@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Card images: enumerate every card element, assign a stable global image index, draw an indexed
-placeholder for each image and write docs/card-image-prompts.md (one prompt per index).
+placeholder for each image and write the prompts into docs/image-prompts.md (one file for the whole site).
 
   python3 tools/gen/card_images.py           # (re)generate manifest, placeholders, prompts MD
+  python3 tools/gen/card_images.py --prompts # rewrite only the prompts (manifest + docs/image-prompts.md), keep every picture file
   python3 tools/gen/card_images.py --check   # exit 1 when the manifest is out of date (used by tests/cards.py)
 
 Indices are stable: a card key that already exists in data/cards/manifest.json keeps its indices; new
@@ -16,7 +17,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 CONTENT = f'{ROOT}/data/content'
 MANIFEST = f'{ROOT}/data/cards/manifest.json'
 OUT = f'{ROOT}/htdocs/assets/_base/images/cards'
-MD = f'{ROOT}/docs/card-image-prompts.md'
 LOGO = f'{ROOT}/htdocs/assets/_base/images/logo-240.png'
 B = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 R = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -29,10 +29,13 @@ PALETTE = {
 }
 ROT = ['calm', 'warm', 'focus', 'peak', 'cultures', 'built', 'sciences', 'governance', 'technology']
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import image_prompts                      # noqa: E402  (one consolidated prompts file + the brand/no-text clause)
+
 STYLE = ('Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, '
          'cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous '
-         'negative space, calm and honest mood. No text, no letters, no logos, no watermarks, no recognisable real '
-         'people, no money piles, no promise of profit. 16:9, 1280x720.')
+         'negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. '
+         + image_prompts.CLAUSE + ' 16:9, 1280x720.')
 KIND_SCENE = {
     'cards': 'an editorial scene that explains the idea of the card in one clear visual metaphor',
     'steps': 'one stage of a process shown as a tangible step, with a path of light leading on to the next stage',
@@ -160,73 +163,9 @@ def draw(idx, key, c, k, n):
     rgb.resize((320, 180), Image.LANCZOS).save(f'{OUT}/img-{idx:04d}-320.webp', 'WEBP', quality=72, method=6)
 
 
-PART = 50                                   # images per prompts file: ~40 KB, small enough for any viewer or editor preview
-MD_DIR = f'{ROOT}/docs/card-image-prompts'
-
-
-def flat(man):
-    """Every image, ordered by its stable index: (index, key, card, k, n)."""
-    out = []
-    for key, c in man['cards'].items():
-        for k, im in enumerate(c['images']):
-            out.append((im['index'], key, c, k, len(c['images']), im['prompt']))
-    return sorted(out, key=lambda r: r[0])
-
-
-def part_name(first):
-    return f'img-{first:04d}-{first + PART - 1:04d}.md'
-
-
 def write_md(man):
-    rows = flat(man)
-    os.makedirs(MD_DIR, exist_ok=True)
-    for f in glob.glob(f'{MD_DIR}/img-*.md'): os.remove(f)
-    parts = {}
-    for r in rows: parts.setdefault(((r[0] - 1) // PART) * PART + 1, []).append(r)
-    for first, items in parts.items():
-        L = [f'# Card image prompts: IMG-{first:04d} to IMG-{first + PART - 1:04d}', '',
-             f'[Back to the index](../card-image-prompts.md). {len(items)} image(s) in this file. To replace a placeholder, generate an image',
-             'from its prompt and save it under the file name shown (1280x720 JPEG recommended). The index never changes when other cards are added.', '']
-        for idx, key, c, k, n, prompt in items:
-            car = f' · image {k + 1} of {n}' if n > 1 else ''
-            L += [f'## IMG-{idx:04d} · {c["title"]}{car}', '',
-                  f'- Card key: `{key}` ({c["kind"]}, {c["page"]} page)', f'- File: `htdocs/assets/_base/images/cards/img-{idx:04d}.webp`',
-                  '- Prompt:', '', '```text', prompt, '```', '']
-        with open(f'{MD_DIR}/{part_name(first)}', 'w', encoding='utf8') as f: f.write('\n'.join(L))
-    used = {r[0] for r in rows}
-    retired = [i for i in range(1, max(used) + 1) if i not in used]
-    I = ['# Card image prompts', '',
-         'Every card element on the site has one image (or a small carousel). The files in `htdocs/assets/_base/images/cards/` are',
-         'indexed **placeholders** (`img-NNNN.webp`, 640x360). To replace one, generate an image from its prompt and save it under the same',
-         'file name (1280x720 JPEG recommended). The index is stable: it never changes when other cards are added.', '',
-         'The prompts are split into small files by index range so that no single document is too long to open or to preview in full.',
-         'Regenerate everything (placeholders, manifest, these files) with `python3 tools/gen/card_images.py`.', '',
-         f'Total: **{len(rows)}** images for **{len(man["cards"])}** cards (IMG-{min(used):04d} to IMG-{max(used):04d}).', '',
-         '| Range | Images | Pages covered | File |', '|---|---|---|---|']
-    for first, items in parts.items():
-        pg = []
-        for r in items:
-            if r[2]['page'] not in pg: pg.append(r[2]['page'])
-        I.append(f'| IMG-{first:04d} to IMG-{first + PART - 1:04d} | {len(items)} | {", ".join(pg)} | [{part_name(first)}](card-image-prompts/{part_name(first)}) |')
-    if retired:
-        def rng(v):
-            o = []; st = pv = v[0]
-            for x in v[1:] + [None]:
-                if x is not None and x == pv + 1: pv = x; continue
-                o.append(f'IMG-{st:04d}' if st == pv else f'IMG-{st:04d} to IMG-{pv:04d}'); st = pv = x
-            return ', '.join(o)
-        I += ['', f'Retired indices (their cards were removed from the site, so they have no prompt): {rng(retired)}.']
-    with open(MD, 'w', encoding='utf8') as f: f.write('\n'.join(I) + '\n')
-
-
-def check_md(man):
-    """Every image index appears exactly once in the split files and no file is long enough to be cut off."""
-    want = sorted(r[0] for r in flat(man)); got = []
-    for f in glob.glob(f'{MD_DIR}/img-*.md'):
-        t = open(f, encoding='utf8').read()
-        if len(t.encode()) > 80000: return False
-        got += [int(x) for x in re.findall(r'^## IMG-(\d{4}) ', t, re.M)]
-    return sorted(got) == want and os.path.getsize(MD) < 20000
+    """One consolidated file for every prompt (cards + social): see tools/gen/image_prompts.py."""
+    return image_prompts.write(man)
 
 
 def main():
@@ -234,9 +173,12 @@ def main():
     man = build_manifest(cards)
     if '--check' in sys.argv:
         cur = load(MANIFEST) if os.path.exists(MANIFEST) else {}
-        ok = cur == man and check_md(man) and all(os.path.exists(f'{OUT}/img-{i["index"]:04d}.webp') for c in man['cards'].values() for i in c['images'])
+        ok = cur == man and image_prompts.check(man) and all(os.path.exists(f'{OUT}/img-{i["index"]:04d}.webp') for c in man['cards'].values() for i in c['images'])
         print('cards manifest up to date' if ok else 'cards manifest OUT OF DATE: run python3 tools/gen/card_images.py')
         sys.exit(0 if ok else 1)
+    if '--prompts' in sys.argv:               # prompts only: manifest + docs/image-prompts.md, the picture files are NOT redrawn
+        with open(MANIFEST, 'w', encoding='utf8') as f: json.dump(man, f, ensure_ascii=False, indent=1)
+        write_md(man); print(f'prompts of {man["next"] - 1} images -> docs/image-prompts.md'); return
     os.makedirs(OUT, exist_ok=True); os.makedirs(os.path.dirname(MANIFEST), exist_ok=True)
     for key, c in man['cards'].items():
         for k, im in enumerate(c['images']):

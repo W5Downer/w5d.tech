@@ -42,7 +42,7 @@
               {{ t($item['label']) }} {{ icon('chevron-down', 'w-4 h-4 opacity-60') }}
             </button>
             <div data-mega-panel class="menu-panel mega-panel absolute inset-x-0 top-full pt-2 z-50" aria-hidden="true">
-              <div class="mega-surface shadow-2xl">
+              <div class="mega-surface shadow-2xl whitespace-normal">
               <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 grid gap-8 items-start {{ !empty($item['promo']) ? 'grid-cols-[minmax(0,1fr)_minmax(0,1fr)_16rem]' : 'grid-cols-2' }}">
                 @foreach($item['groups'] as $g)
                   <div>
@@ -54,14 +54,16 @@
                           $links = [];
                           foreach ($macros as $m) $links[] = ['icon' => $m['icon'], 'label' => $m['name'], 'desc' => $m['tagline'], 'href' => '/macro-works/' . $m['slug'] . '/'];
                         }
+                        // the promo card of this menu already links here: show the destination once on the desktop panel
+                        if (!empty($item['promo']['href'])) $links = array_values(array_filter($links, fn($x) => ($x['href'] ?? '') !== $item['promo']['href']));
                       @endphp
                       @foreach($links as $l)
                         <li>
                           @php $lon = $navLinkOn($l['href']); @endphp
                           <a href="{{ link_to($l['href']) }}" @if($lon !== '') data-active-link aria-current="{{ $lon }}" @endif class="flex items-start gap-3 rounded-xl px-3 py-2 hover:bg-brand-500/10 transition">
                             <span class="mt-0.5 text-brand-500">{{ icon($l['icon'], 'w-5 h-5') }}</span>
-                            <span><span class="block font-semibold text-slate-900 dark:text-white">{{ t($l['label']) }}</span>
-                            <span class="block text-xs text-slate-600 dark:text-slate-400">{{ t($l['desc']) }}</span></span>
+                            <span class="min-w-0 flex-1 whitespace-normal break-words"><span class="block font-semibold text-slate-900 dark:text-white">{{ t($l['label']) }}</span>
+                            <span class="block text-xs leading-snug text-slate-600 dark:text-slate-400 whitespace-normal">{{ t($l['desc']) }}</span></span>
                           </a>
                         </li>
                       @endforeach
@@ -118,6 +120,8 @@
           @php
             $links = $g['items'] ?? [];
             if (($g['each'] ?? '') === 'macros') { $links = []; foreach ($macros as $m) $links[] = ['icon' => $m['icon'], 'label' => $m['name'], 'href' => '/macro-works/' . $m['slug'] . '/']; }
+            // the drawer always ends with the page button (always visible here): do not list the same destination twice
+            $links = array_values(array_filter($links, fn($x) => ($x['href'] ?? '') !== $hc['href']));
           @endphp
           @foreach($links as $l)
             @php $lon = $navLinkOn($l['href']); @endphp

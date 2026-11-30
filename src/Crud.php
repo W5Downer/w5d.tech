@@ -130,6 +130,14 @@ final class Crud
                     $vals[$name] = $raw;
             }
         }
+        // Dependent selects, checked again on the server: a service must belong to the macro work posted next to it.
+        if (isset($d['fields']['macro_slug'], $d['fields']['service_slug']) && empty($err['macro_slug']) && empty($err['service_slug'])) {
+            $mac = (string)($vals['macro_slug'] ?? ''); $svc = (string)($vals['service_slug'] ?? '');
+            $own = $svc !== '' ? (svc_macro_map()[$svc] ?? null) : null;
+            if ($svc !== '' && $own !== null && $mac !== '' && $own !== $mac)
+                $err['service_slug'] = tr3('This service does not belong to the chosen macro work.', 'Ce service n’appartient pas à la macro-œuvre choisie.', 'هذه الخدمة لا تنتمي إلى العمل الكبير المختار.');
+            elseif ($svc !== '' && $mac === '' && $own) $vals['macro_slug'] = $own; // macro left empty: derive it from the service
+        }
         return [$vals, $err];
     }
 

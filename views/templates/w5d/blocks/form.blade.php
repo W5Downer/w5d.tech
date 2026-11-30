@@ -9,7 +9,7 @@
     {!! csrf_field() !!}
     <input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
     {!! \W5D\Integrations::field() !!}
-    @if(!empty($_SESSION['_flash_error']))<p class="mb-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert">{{ __('msg.error') }}</p>@endif
+    @if(!empty($_SESSION['_flash_error']))<p class="mb-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert" data-swal-flash data-kind="error">{{ __('msg.error') }}</p>@endif
     <div class="grid gap-4 sm:grid-cols-2">
       @foreach($d['fields'] as $f)
         @php

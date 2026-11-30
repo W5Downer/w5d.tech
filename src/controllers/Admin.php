@@ -124,7 +124,7 @@ final class Admin
         foreach (ACL::matrix()['menus'] as $m) if ($m['slug'] === $slug) $menu = $m;
         if (!$menu) return Response::html(view('pages.404', ['title' => '404']), 404);
         if ($r = Auth::require($menu['perm'])) return $r;
-        $custom = match ($slug) { 'invoices' => Bills::vInvoices(), 'my-invoices' => Bills::vMine(), 'plan-subscriptions' => Bills::vPlanSubs(), 'milestones' => Bills::vMilestones(), 'placements' => Bills::vPlacements(), 'images' => Media::view(), default => null };
+        $custom = match ($slug) { 'invoices' => Bills::vInvoices(), 'my-invoices' => Bills::vMine(), 'plan-subscriptions' => Bills::vPlanSubs(), 'milestones' => Bills::vMilestones(), 'placements' => Bills::vPlacements(), 'images' => Media::view(), 'company-status' => Company::view(), default => null };
         $view = $custom ?? (Crud::has($slug) ? self::vCrud($slug) : match ($slug) {
             'progressive-pricing' => self::vPricing(),
             'qcm-bank' => Programs::vBank($q),

@@ -165,5 +165,23 @@ final class Variables
     }
 
     public static function unresolved(): array { return array_values(array_unique(self::$unresolved)); }
+    /**
+     * Write one owner override with its audit row (same tables as the Variables screen). Returns false when the path is unknown,
+     * locked, or the value does not fit the type of the default. Used by the Company status checklist.
+     */
+    public static function set(string $path, string $raw, string $who, string $note): bool
+    {
+        $def = self::leaves(self::defaults());
+        if (!array_key_exists($path, $def) || !self::editable($path) || !DB::available()) return false;
+        $val = self::cast($def[$path], $raw);
+        if ($val === null) return false;
+        $cur = self::leaves(self::all());
+        if ((string)$val === (string)($cur[$path] ?? '')) return true;
+        DB::q('INSERT INTO variable_overrides(path, value, changed_by, note) VALUES (?,?,?,?) ON CONFLICT(path) DO UPDATE SET value = excluded.value, changed_by = excluded.changed_by, changed_at = CURRENT_TIMESTAMP, note = excluded.note', [$path, (string)$val, $who, mb_substr($note, 0, 500)]);
+        DB::insert('variable_audit', ['path' => $path, 'old_value' => (string)($cur[$path] ?? ''), 'new_value' => (string)$val, 'changed_by' => $who, 'note' => mb_substr($note, 0, 500)]);
+        self::reset();
+        return true;
+    }
+
     public static function reset(): void { self::$flat = null; }
 }

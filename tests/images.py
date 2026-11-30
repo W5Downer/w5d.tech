@@ -68,7 +68,7 @@ check('owner sees the image library', s == 200 and 'data-dropzone' in t and 'nam
 check('drop zone is a labelled, keyboard-focusable control', 'tabindex="0"' in t and 'for="img-files"' in t)
 check('size presets and quality fields are present', 'data-preset="1280x720"' in t and 'name="quality"' in t and 'name="fit"' in t)
 check('no inline handler (CSP): no onfocus/onclick in the page', not re.search(r'\son(focus|click|change|drop)=', t))
-check('limits are stated to the owner', 'per picture' in t and 'per upload' in t)
+check('limits are stated to the owner', 'per picture' in t and 'per file' in t)
 
 section('CSRF')
 s, h, t = post(own, MOUNT + '/images/upload', {'w': 100, 'h': 100}, [('csrf.png', png(50, 50))], csrf=False)
@@ -89,7 +89,7 @@ for f in new:
 check('every output is a real WebP file', okwebp)
 check('every output has exactly the same size 640x360', sizes == {(640, 360)}, sizes)
 check('file names are safe slugs (no spaces, capitals or punctuation)', all(re.fullmatch(r'[a-z0-9-]+\.webp', f) for f in new), new)
-s, h, t = _call(own, BASE, 'GET', MOUNT + '/images/')
+s, h, t = _call(own, BASE, 'GET', MOUNT + '/images/?g=library')
 check('the library lists them with their address and size', all(f in t for f in new) and '640×360' in t and '/assets/_base/images/library/' in t)
 check('result report shows saved sizes', 'Last upload' in t or 'saved' in t)
 s, h, body = _call(own, BASE, 'GET', '/assets/_base/images/library/' + new[0])

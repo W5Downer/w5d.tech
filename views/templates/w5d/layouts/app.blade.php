@@ -88,6 +88,7 @@
     @include('partials.auth-dialog')
     @include('partials.quickfind')
   @endif
+  <script src="{{ asset('js/swal.min.js') }}" defer></script>
   <script src="{{ asset('js/site.min.js') }}" defer></script>
   <script src="{{ asset('js/forms.min.js') }}" defer></script>
   @include('partials.cookies')

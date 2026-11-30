@@ -15,8 +15,8 @@
       <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">{{ $online ? __('acct.pay_online_title') : ($m === 'bank' ? __('acct.pay_bank_title') : __('acct.pay_title')) }} · {{ $title }}</h1>
       <p class="mt-3 text-slate-600 dark:text-slate-300">{{ $online ? __('acct.pay_online_steps') : __('acct.pay_steps_generic') }}</p>
       @if(!empty($inv) && $lines)<ul class="mt-4 text-sm text-slate-600 dark:text-slate-300">@foreach($lines as $l)<li dir="auto">{{ \W5D\Billing::desc((string)$l['description']) }}</li>@endforeach</ul>@endif
-      @if(!empty($flash))<p class="mt-4 rounded-lg p-3 text-sm bg-emerald-500/10 border border-emerald-500/40" role="status">{{ t($flash['msg']) }}</p>@endif
-      @if(!empty($errors['_form']))<p class="mt-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert">{{ t($errors['_form']) }}</p>@endif
+      @if(!empty($flash))<p class="mt-4 rounded-lg p-3 text-sm bg-emerald-500/10 border border-emerald-500/40" role="status" data-swal-flash data-kind="{{ ($flash['kind'] ?? 'ok') === 'ok' ? 'ok' : (($flash['kind'] ?? '') === 'info' ? 'info' : 'error') }}">{{ t($flash['msg']) }}</p>@endif
+      @if(!empty($errors['_form']))<p class="mt-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert" data-swal-flash data-kind="error">{{ t($errors['_form']) }}</p>@endif
 
       <dl class="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
         @if(!$online)

@@ -15,7 +15,7 @@
   <h2 id="authTitle" class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">{{ $isLogin ? __('ux.auth_title_login') : __('ux.auth_title_register') }}</h2>
   <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ $isLogin ? __('ux.auth_lead_login') : __('ux.auth_lead_register') }}</p>
   @if(!empty($flash))
-    <p class="mt-3 rounded-lg p-3 text-sm {{ $flash['kind'] === 'ok' ? 'bg-emerald-500/10 border border-emerald-500/40' : 'bg-red-500/10 border border-red-500/40' }}" role="status">{{ t($flash['msg']) }}</p>
+    <p class="mt-3 rounded-lg p-3 text-sm {{ $flash['kind'] === 'ok' ? 'bg-emerald-500/10 border border-emerald-500/40' : 'bg-red-500/10 border border-red-500/40' }}" role="status" data-swal-flash data-kind="{{ ($flash['kind'] ?? 'ok') === 'ok' ? 'ok' : (($flash['kind'] ?? '') === 'info' ? 'info' : 'error') }}">{{ t($flash['msg']) }}</p>
   @endif
   <p class="mt-3 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm hidden" role="alert" data-form-error></p>
   <p class="mt-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 p-3 text-sm hidden" role="status" data-form-ok></p>

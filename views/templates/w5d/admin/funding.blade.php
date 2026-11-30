@@ -3,7 +3,7 @@
   $badge = fn($ok) => $ok ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200';
 @endphp
 <p class="mb-4 max-w-3xl text-sm text-slate-600 dark:text-slate-400">Mode <code>{{ $tk['mode'] }}</code>. Every switch and amount is a <code>.env</code> token (see <code>.env.example</code>). A channel is open only when every condition is proven; if a check cannot run, it stays closed. The legal and fiscal wording is research to verify with a Tunisian accountant and lawyer (<code>docs/LEGAL-REVIEW.md</code>).</p>
-@if(!empty($flash))<p class="mb-4 rounded-lg border p-3 text-sm {{ $flash['kind'] === 'ok' ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-red-500/40 bg-red-500/10' }}" role="status">{{ $flash['msg'] }}</p>@endif
+@if(!empty($flash))<p class="mb-4 rounded-lg border p-3 text-sm {{ $flash['kind'] === 'ok' ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-red-500/40 bg-red-500/10' }}" role="status" data-swal-flash data-kind="{{ $flash['kind'] === 'ok' ? 'ok' : 'error' }}">{{ $flash['msg'] }}</p>@endif
 @if($v['errors'])<div class="mb-6 rounded-2xl border border-red-500/40 bg-red-500/10 p-4 text-sm" role="alert" data-funding-errors><p class="font-semibold">Configuration errors: the build fails until these are fixed.</p><ul class="list-disc ps-5 mt-1">@foreach($v['errors'] as $e)<li>{{ $e }}</li>@endforeach</ul></div>@endif
 
 <h2 class="font-display font-semibold mb-3">Registry activation fund: required vs achieved</h2>

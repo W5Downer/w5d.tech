@@ -33,8 +33,9 @@
           <input class="field opacity-70" id="{{ $id }}" type="text" value="{{ $user['id'] }}" readonly aria-readonly="true">
           <p class="text-xs mt-1 text-slate-600 dark:text-slate-400">{{ __('ux.crud_scope') }}</p>
         @elseif($type === 'select')
-          <select class="field" id="{{ $id }}" name="{{ $name }}" @if($req) required @endif>
-            @foreach(\W5D\Crud::options($f) as $ov => $ol)<option value="{{ $ov }}" @if((string)$val === (string)$ov) selected @endif>{{ $ol }}</option>@endforeach
+          @php $copts = \W5D\Crud::options($f); @endphp
+          <select class="field" id="{{ $id }}" name="{{ $name }}" {!! svc_attr(array_keys($copts)) !!} @if($req) required @endif>
+            @foreach($copts as $ov => $ol)<option value="{{ $ov }}"{!! svc_opt($ov) !!} @if((string)$val === (string)$ov) selected @endif>{{ $ol }}</option>@endforeach
           </select>
         @elseif($type === 'password')
           <input class="field" id="{{ $id }}" name="{{ $name }}" type="password" value="" autocomplete="new-password" maxlength="200" dir="ltr">

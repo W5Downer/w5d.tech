@@ -152,7 +152,7 @@ final class Docs
     }
 
     /** Page-JSON slug => public path (the JSON file names flatten the first path segment with a hyphen). */
-    private static function pagePath(string $slug): string
+    public static function pagePath(string $slug): string
     {
         if ($slug === 'home') return '/';
         foreach (['for', 'trust', 'join', 'careers', 'app', 'countries', 'checkout', 'subscription'] as $pre) {
@@ -175,13 +175,13 @@ final class Docs
         $root = ROOT . '/data/content';
         $mt = fn(string $f): int => (int)(@filemtime($f) ?: time());
         $prio = ['/' => 1.0, '/investors/' => .9, '/pricing/' => .8, '/for/' => .8, '/how-it-works/' => .8, '/join/' => .7, '/checkout/' => .9, '/subscription/' => .7,
-            '/trust/' => .6, '/trust/statement/' => .6, '/trust/sampling/' => .5, '/status/' => .5, '/sitemap/' => .3, '/newsletter/' => .4, '/contact/' => .5,
+            '/trust/' => .6, '/trust/statement/' => .6, '/sitemap/' => .3, '/newsletter/' => .4, '/contact/' => .5,
             '/trust/privacy/' => .4, '/trust/terms/' => .4, '/trust/security/' => .4, '/trust/corrections/' => .4,
             '/trust/cookies/' => .4, '/trust/data-rights/' => .4, '/trust/refunds/' => .4, '/trust/editorial/' => .4, '/trust/accessibility/' => .3, '/trust/ads-policy/' => .3, '/trust/imprint/' => .4, '/affiliate/' => .5, '/ontology/' => .5];
         $u = [];
         foreach (glob($root . '/pages/*.json') ?: [] as $f) {
             $j = json_decode((string)file_get_contents($f), true);
-            if (!is_array($j) || str_contains((string)($j['robots'] ?? ''), 'noindex')) continue;
+            if (!is_array($j) || str_contains((string)($j['robots'] ?? ''), 'noindex') || Pages::isPrivate($j)) continue;
             $path = self::pagePath(basename($f, '.json'));
             if (isset(self::GATED[$path]) && Gate::enabled(self::GATED[$path])) continue;
             $u[$path] = ['pr' => $prio[$path] ?? (str_starts_with($path, '/for/') ? .7 : .6), 'mod' => $mt($f)];
@@ -218,7 +218,7 @@ final class Docs
         $x = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
         foreach (self::sitemapUrls() as $path => $m) {
             $pr = $m['pr'];
-            $freq = $path === '/' || $path === '/status/' ? 'daily' : ($pr >= .7 ? 'weekly' : 'monthly');
+            $freq = $path === '/' ? 'daily' : ($pr >= .7 ? 'weekly' : 'monthly');
             $img = \W5D\Social::imageUrl($path);
             $x .= '  <url><loc>' . htmlspecialchars($b . url($path)) . '</loc><lastmod>' . gmdate('Y-m-d', min($m['mod'], $cap)) . '</lastmod><changefreq>' . $freq . '</changefreq><priority>' . number_format($pr, 1) . '</priority>'
                 . '<image:image><image:loc>' . htmlspecialchars($img) . '</image:loc></image:image></url>' . "\n";

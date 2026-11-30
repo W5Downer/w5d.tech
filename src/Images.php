@@ -50,8 +50,10 @@ final class Images
     /**
      * Decode `$bytes`, fit it to $w x $h and return [webp bytes|null, error|null, source width, source height].
      * $fit: cover (fill the frame, centre-crop) or contain (whole picture, transparent bars).
+     * $maxBytes: size budget; the quality is lowered step by step (never below 45) until the picture fits, which is how the
+     * 100 MB disk quota is protected without the owner having to tune anything.
      */
-    public static function convert(string $bytes, int $w, int $h, string $fit = 'cover', int $quality = 80): array
+    public static function convert(string $bytes, int $w, int $h, string $fit = 'cover', int $quality = 80, ?int $maxBytes = null): array
     {
         if (!self::gdOk()) return [null, tr3('The server has no GD/WebP support.', 'Le serveur n’a pas la prise en charge GD/WebP.', 'الخادم لا يدعم GD/WebP.'), 0, 0];
         if ($bytes === '' || strlen($bytes) > self::MAX_BYTES) return [null, tr3('Larger than ', 'Plus grand que ', 'أكبر من ') . (self::MAX_BYTES >> 20) . tr3(' MB or empty.', ' Mo ou vide.', ' ميغابايت أو فارغ.'), 0, 0];
@@ -79,7 +81,12 @@ final class Images
             $s = max($w / $sw, $h / $sh); $cw = max(1, (int)round($w / $s)); $ch = max(1, (int)round($h / $s));
             imagecopyresampled($dst, $src, 0, 0, intdiv($sw - $cw, 2), intdiv($sh - $ch, 2), $w, $h, $cw, $ch);
         }
-        ob_start(); $ok = imagewebp($dst, null, max(30, min(95, $quality))); $out = (string)ob_get_clean();
+        $q = max(30, min(95, $quality));
+        do {
+            ob_start(); $ok = imagewebp($dst, null, $q); $out = (string)ob_get_clean();
+            if (!$ok || $maxBytes === null || strlen($out) <= $maxBytes || $q <= 45) break;
+            $q = max(45, $q - 8);
+        } while (true);
         unset($src, $dst);
         return $ok && $out !== '' ? [$out, null, $sw, $sh] : [null, tr3('WebP encoding failed.', 'L’encodage WebP a échoué.', 'فشل ترميز WebP.'), $sw, $sh];
     }
@@ -111,6 +118,159 @@ final class Images
     public static function delete(string $file): bool
     {
         return self::validFile($file) && is_file(self::dir() . '/' . $file) && @unlink(self::dir() . '/' . $file);
+    }
+
+
+    /* ================= replace site pictures by file name ================= */
+
+    public const IMG = '/htdocs/assets/_base/images';
+    public const VARIANTS = ['-320', '-360', '-sq'];
+    /** Folders whose pictures can be replaced by uploading a file with the same name. Social images are NOT in this list on purpose. */
+    public const GROUPS = ['cards' => 'cards', 'team' => 'team'];
+
+    /** Size budget for one picture: about a quarter of a byte per pixel. */
+    public static function budget(int $w, int $h): int { return max(8 * 1024, (int)($w * $h * 0.25)); }
+
+    /** Normalise an uploaded name to the stem used on disk: IMG_5.PNG -> img-0005 (card numbers are 4 digits). */
+    public static function stem(string $name): string
+    {
+        $s = self::slug($name);
+        if (preg_match('/^img-?(\d{1,4})((?:-320)?)$/', $s, $m)) return 'img-' . str_pad($m[1], 4, '0', STR_PAD_LEFT) . $m[2];
+        return $s;
+    }
+
+    public static function isSocial(string $stem): bool
+    {
+        return str_starts_with($stem, 'og-') || is_file(ROOT . self::IMG . '/social/' . $stem . '.jpg');
+    }
+
+    /**
+     * Which existing site pictures does this stem stand for? Only files that already exist are ever returned, so a file name can
+     * never create a new file in cards/ or team/.
+     * @return array{group:string,stem:string,files:list<array{path:string,rel:string,w:int,h:int,bytes:int}>}|null
+     */
+    public static function target(string $stem, bool $withLibrary = false): ?array
+    {
+        if (!preg_match('/^[a-z0-9][a-z0-9-]{0,63}$/', $stem)) return null;
+        $dirs = ['cards' => ROOT . self::IMG . '/cards', 'team' => ROOT . self::IMG . '/team'];
+        if ($withLibrary) $dirs['library'] = self::dir();
+        foreach ($dirs as $g => $dir) {
+            $names = [];
+            if (preg_match('/^(.*)(-320|-360|-sq)$/', $stem, $m) && is_file($dir . '/' . $stem . '.webp') && ($g !== 'library')) $names = [$stem];   // an explicit variant
+            elseif (is_file($dir . '/' . $stem . '.webp')) {
+                if ($g === 'cards' && !preg_match('/^img-\d{4}$/', $stem)) continue;
+                $names = [$stem];
+                if ($g !== 'library') foreach (self::VARIANTS as $v) if (is_file($dir . '/' . $stem . $v . '.webp')) $names[] = $stem . $v;
+            }
+            if (!$names) continue;
+            $files = [];
+            foreach ($names as $n) {
+                $p = $dir . '/' . $n . '.webp'; $sz = @getimagesize($p);
+                if (!$sz) continue;
+                $files[] = ['path' => $p, 'rel' => $g . '/' . $n . '.webp', 'w' => (int)$sz[0], 'h' => (int)$sz[1], 'bytes' => (int)filesize($p)];
+            }
+            if ($files) return ['group' => $g, 'stem' => $stem, 'files' => $files];
+        }
+        return null;
+    }
+
+    /**
+     * Re-encode `$bytes` into every file of the target at that file's own pixel size, under its size budget.
+     * @return array{0:?array,1:?string} [['files'=>list<string>,'before'=>int,'after'=>int,'sw'=>int,'sh'=>int], error]
+     */
+    public static function replace(array $t, string $bytes, int $quality, ?int &$room = null): array
+    {
+        $out = []; $before = 0; $after = 0; $sw = $sh = 0; $names = [];
+        foreach ($t['files'] as $f) {
+            [$webp, $err, $sw, $sh] = self::convert($bytes, $f['w'], $f['h'], 'cover', $quality, self::budget($f['w'], $f['h']));
+            if ($webp === null) return [null, $err];
+            $out[] = [$f, $webp]; $before += $f['bytes']; $after += strlen($webp);
+        }
+        if ($room !== null && $after - $before > $room) return [null, tr3('Not enough room left on the disk quota for this picture. Use the space tools below, then try again.', 'Plus assez de place dans le quota disque pour cette image. Utilisez les outils d’espace ci-dessous, puis réessayez.', 'لا توجد مساحة كافية في حصة القرص لهذه الصورة. استخدم أدوات المساحة أدناه ثم حاول مرة أخرى.')];
+        foreach ($out as [$f, $webp]) {
+            $tmp = $f['path'] . '.tmp' . getmypid();
+            if (file_put_contents($tmp, $webp, LOCK_EX) === false || !@rename($tmp, $f['path'])) { @unlink($tmp); return [null, tr3('Could not be saved (storage not writable).', 'Enregistrement impossible (stockage non inscriptible).', 'تعذر الحفظ (التخزين غير قابل للكتابة).')]; }
+            @chmod($f['path'], 0644); $names[] = $f['rel'];
+        }
+        if ($room !== null) $room -= ($after - $before);
+        clearstatcache();
+        return [['files' => $names, 'before' => $before, 'after' => $after, 'sw' => $sw, 'sh' => $sh], null];
+    }
+
+    /** index => [key,title,page] for the card pictures registered in data/cards/manifest.json. */
+    public static function cardInfo(): array
+    {
+        static $m = null; if ($m !== null) return $m;
+        $m = []; $f = ROOT . '/data/cards/manifest.json';
+        $j = is_file($f) ? json_decode((string)file_get_contents($f), true) : [];
+        foreach (($j['cards'] ?? []) as $key => $c) foreach (($c['images'] ?? []) as $im) $m[(int)($im['index'] ?? 0)] = ['key' => (string)$key, 'title' => (string)($c['title'] ?? ''), 'page' => (string)($c['page'] ?? '')];
+        return $m;
+    }
+
+    /** One page of a picture group for the screen. @return array{rows:list<array>,total:int,pages:int,page:int,bytes:int} */
+    public static function group(string $g, string $q = '', int $page = 1, int $per = 24): array
+    {
+        $rows = []; $bytes = 0; $q = strtolower(trim($q));
+        if ($g === 'social') {   // shown for reference only: these are the share pictures, never replaced from this screen
+            foreach (glob(ROOT . self::IMG . '/social/*.jpg') ?: [] as $p) {
+                $n = basename($p, '.jpg'); $bytes += (int)filesize($p);
+                if ($q !== '' && !str_contains($n, $q)) continue;
+                $dim = @getimagesize($p);
+                $rows[] = ['file' => $n . '.jpg', 'stem' => $n, 'bytes' => (int)filesize($p), 'w' => (int)($dim[0] ?? 0), 'h' => (int)($dim[1] ?? 0), 'at' => (int)filemtime($p), 'kind' => 'social', 'title' => '', 'page' => '', 'key' => ''];
+            }
+            usort($rows, fn($a, $b) => strcmp($a['stem'], $b['stem']));
+        } elseif ($g === 'library') {
+            foreach (self::library() as $r) { $bytes += $r['bytes']; if ($q === '' || str_contains($r['file'], $q)) $rows[] = $r + ['stem' => substr($r['file'], 0, -5), 'kind' => 'library']; }
+        } else {
+            $dir = ROOT . self::IMG . '/' . ($g === 'team' ? 'team' : 'cards'); $info = $g === 'cards' ? self::cardInfo() : [];
+            foreach (glob($dir . '/*.webp') ?: [] as $p) {
+                $n = basename($p, '.webp'); $sz = filesize($p); $bytes += (int)$sz;
+                if (preg_match('/-(320|360|sq)$/', $n)) continue;                       // variants ride along with their base picture
+                $meta = $g === 'cards' && preg_match('/^img-(\d{4})$/', $n, $m) ? ($info[(int)$m[1]] ?? ['title' => '', 'page' => '', 'key' => '']) : ['title' => '', 'page' => '', 'key' => ''];
+                if ($q !== '' && !str_contains($n, $q) && !str_contains(strtolower($meta['title'] . ' ' . $meta['page']), $q)) continue;
+                $vb = 0; foreach (self::VARIANTS as $v) $vb += (int)@filesize($dir . '/' . $n . $v . '.webp');
+                $dim = @getimagesize($p);
+                $rows[] = ['file' => $n . '.webp', 'stem' => $n, 'bytes' => (int)$sz + $vb, 'w' => (int)($dim[0] ?? 0), 'h' => (int)($dim[1] ?? 0), 'at' => (int)filemtime($p), 'kind' => $g] + $meta;
+            }
+            usort($rows, fn($a, $b) => strcmp($a['stem'], $b['stem']));
+        }
+        $total = count($rows); $pages = max(1, (int)ceil($total / $per)); $page = max(1, min($pages, $page));
+        return ['rows' => array_slice($rows, ($page - 1) * $per, $per), 'total' => $total, 'pages' => $pages, 'page' => $page, 'bytes' => $bytes];
+    }
+
+    /** Quick counts for the group tabs. */
+    public static function counts(): array
+    {
+        $c = [];
+        foreach (['cards' => '/cards', 'team' => '/team', 'social' => '/social'] as $k => $d) {
+            $n = 0; $b = 0;
+            foreach (glob(ROOT . self::IMG . $d . '/*.{webp,jpg}', GLOB_BRACE) ?: [] as $p) { if ($k !== 'social' && preg_match('/-(320|360|sq)\.webp$/', $p)) continue; $n++; $b += (int)filesize($p); }
+            $c[$k] = ['n' => $n, 'bytes' => $b];
+        }
+        $lib = self::library(); $c['library'] = ['n' => count($lib), 'bytes' => array_sum(array_column($lib, 'bytes'))];
+        return $c;
+    }
+
+    /**
+     * Re-encode the pictures of a group at a lower quality and keep the result only when it is clearly smaller (at least 4 %).
+     * @return array{n:int,freed:int,seen:int}
+     */
+    public static function recompress(string $g, int $quality = 70): array
+    {
+        if (!self::gdOk() || !in_array($g, ['cards', 'team', 'library'], true)) return ['n' => 0, 'freed' => 0, 'seen' => 0];
+        $dir = $g === 'library' ? self::dir() : ROOT . self::IMG . '/' . $g; $n = 0; $freed = 0; $seen = 0;
+        foreach (glob($dir . '/*.webp') ?: [] as $p) {
+            $seen++; $old = (int)filesize($p);
+            $raw = @file_get_contents($p); $sz = @getimagesize($p);
+            if ($raw === false || !$sz) continue;
+            [$webp] = self::convert($raw, (int)$sz[0], (int)$sz[1], 'cover', max(45, min(90, $quality)));
+            if ($webp !== null && strlen($webp) <= $old * 0.96) {
+                $tmp = $p . '.tmp' . getmypid();
+                if (file_put_contents($tmp, $webp, LOCK_EX) !== false && @rename($tmp, $p)) { $n++; $freed += $old - strlen($webp); } else @unlink($tmp);
+            }
+        }
+        clearstatcache();
+        return ['n' => $n, 'freed' => $freed, 'seen' => $seen];
     }
 
     /**

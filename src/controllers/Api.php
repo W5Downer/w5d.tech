@@ -76,7 +76,7 @@ final class Api
 
     public static function sliders(Request $q): Response { return self::ok(['sliders' => array_keys(Content::all('sliders'))], $q); }
     public static function slider(Request $q): Response { $x = Content::slider((string)$q->params['name']); return $x ? self::ok($x, $q) : self::notFound(); }
-    public static function pageJson(Request $q): Response { $x = Content::page((string)$q->params['slug']); return $x ? self::ok($x, $q) : self::notFound(); }
+    public static function pageJson(Request $q): Response { $x = Content::page((string)$q->params['slug']); return $x && !\W5D\Controllers\Pages::isPrivate($x) ? self::ok($x, $q) : self::notFound(); }
     public static function governorates(Request $q): Response { return self::ok(['governorates' => Content::file('countries/tn.json')['regions'] ?? []], $q); }
 
     /** GET or POST. Pure computation: nothing is stored. */

@@ -15,10 +15,10 @@
       <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">{{ $title }}</h1>
 
       @if(!empty($flash))
-        <p class="mt-4 rounded-lg p-3 text-sm {{ $flash['kind'] === 'ok' ? 'bg-emerald-500/10 border border-emerald-500/40' : ($flash['kind'] === 'info' ? 'bg-violet-500/10 border border-violet-500/40' : 'bg-red-500/10 border border-red-500/40') }}" role="status">{{ t($flash['msg']) }}</p>
+        <p class="mt-4 rounded-lg p-3 text-sm {{ $flash['kind'] === 'ok' ? 'bg-emerald-500/10 border border-emerald-500/40' : ($flash['kind'] === 'info' ? 'bg-violet-500/10 border border-violet-500/40' : 'bg-red-500/10 border border-red-500/40') }}" role="status" data-swal-flash data-kind="{{ ($flash['kind'] ?? 'ok') === 'ok' ? 'ok' : (($flash['kind'] ?? '') === 'info' ? 'info' : 'error') }}">{{ t($flash['msg']) }}</p>
       @endif
       @if(!empty($errors['_form']))
-        <p class="mt-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert">{{ t($errors['_form']) }}</p>
+        <p class="mt-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert" data-swal-flash data-kind="error">{{ t($errors['_form']) }}</p>
       @endif
       @if(!empty($devLink))
         <p class="mt-4 rounded-lg bg-amber-500/10 border border-amber-500/40 p-3 text-xs break-all" role="note">DEV ONLY (MAIL_DRIVER=log): <a class="underline" href="{{ $devLink }}">{{ $devLink }}</a></p>

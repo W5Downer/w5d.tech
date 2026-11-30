@@ -29,7 +29,7 @@
       $legal = [
         ['/trust/privacy/', 'footer.privacy'], ['/trust/terms/', 'footer.terms'], ['/trust/cookies/', 'footer.cookies'], ['/trust/data-rights/', 'footer.data_rights'],
         ['/trust/refunds/', 'footer.refunds'], ['/trust/security/', 'footer.security'], ['/trust/accessibility/', 'footer.accessibility'], ['/trust/editorial/', 'footer.editorial'],
-        ['/trust/ads-policy/', 'footer.ads'], ['/trust/imprint/', 'footer.imprint'], ['/status/', 'nav.status'], ['/sitemap/', 'footer.sitemap'],
+        ['/trust/ads-policy/', 'footer.ads'], ['/trust/imprint/', 'footer.imprint'], ['/sitemap/', 'footer.sitemap'],
       ];
     @endphp
     <div class="mt-12 pt-8 border-t border-slate-200/60 dark:border-white/5 grid gap-8 lg:grid-cols-12 text-sm" data-rvi="up">

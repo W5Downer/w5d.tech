@@ -60,8 +60,8 @@ with sync_playwright() as pw:
     # wrong credentials
     open_login(p)
     p.fill('#am-identifier', 'nobody@mail.test'); p.fill('#am-password', 'wrong-password-1')
-    p.click('#authDialog [data-submit]'); p.wait_for_selector('#authDialog [data-form-error]:not(.hidden), #authDialog [data-err]:not(:empty)', timeout=8000)
-    check('wrong login shows an error, stays open', dlg_open(p, '#authDialog'))
+    p.click('#authDialog [data-submit]'); p.wait_for_selector('.w5-toast.w5-k-error, #authDialog [data-form-error]:not(.hidden), #authDialog [data-err]:not(:empty)', timeout=8000)
+    check('wrong login shows an error (swal toast), stays open', dlg_open(p, '#authDialog') and p.locator('.w5-toast.w5-k-error').count() >= 1)
     # switch to register inside the modal
     reg = p.locator('#authDialog [data-auth-open="register"]')
     check('register link inside login modal', reg.count() >= 1)
@@ -69,15 +69,15 @@ with sync_playwright() as pw:
     # empty/invalid register
     p.fill('#am-name', 'B'); p.fill('#am-email', 'not-an-email'); p.fill('#am-password', 'short'); p.fill('#am-password2', 'other')
     p.click('#authDialog [data-submit]'); p.wait_for_timeout(1200)
-    errs = p.evaluate("()=>[...document.querySelectorAll('#authDialog [data-err]')].filter(e=>e.textContent.trim()).length+(document.querySelector('#authDialog [data-form-error]:not(.hidden)')?1:0)")
+    errs = p.evaluate("()=>[...document.querySelectorAll('#authDialog [data-err]')].filter(e=>e.textContent.trim()).length+(document.querySelector('#authDialog [data-form-error]:not(.hidden)')?1:0)+document.querySelectorAll('.w5-toast.w5-k-error').length")
     check('register validation errors shown inline', errs >= 1, str(errs))
     check('still open after invalid register', dlg_open(p, '#authDialog'))
     # valid register
     email = f'b{RUN}@mail.test'; pw_ = 'Str0ngPass-' + RUN
     p.fill('#am-name', 'Browser Tester'); p.fill('#am-email', email); p.fill('#am-password', pw_); p.fill('#am-password2', pw_)
     p.check('#am-accept'); p.click('#authDialog [data-submit]')
-    p.wait_for_selector('#authDialog [data-form-ok]:not(.hidden), #authDialog [data-err]:not(:empty), #authDialog [data-form-error]:not(.hidden)', timeout=8000)
-    check('register succeeds (confirmation message)', p.locator('#authDialog [data-form-ok]:not(.hidden)').count() == 1,
+    p.wait_for_selector('.w5-toast.w5-k-ok, #authDialog [data-form-ok]:not(.hidden), #authDialog [data-err]:not(:empty), #authDialog [data-form-error]:not(.hidden)', timeout=8000)
+    check('register succeeds (confirmation toast or message)', p.locator('.w5-toast.w5-k-ok').count() + p.locator('#authDialog [data-form-ok]:not(.hidden)').count() >= 1,
           p.evaluate("()=>document.getElementById('authDialog').innerText.slice(0,300)"))
     tok = None
     for _ in range(10):

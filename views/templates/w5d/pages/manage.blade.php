@@ -5,8 +5,8 @@
 @section('content')
   @foreach($sections as $s)@widget($s['type'], $s)@endforeach
   <x-section :d="['id' => 'mng-form', 'tier' => 'i', 'focus' => 3, 'title' => ['en' => 'Your subscription', 'fr' => 'Votre abonnement', 'ar' => 'اشتراكك']]">
-    @if(!empty($msg))<p class="mb-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert">{{ t($msg) }}</p>@endif
-    @if(!empty($flash))<p class="mb-4 rounded-lg bg-emerald-500/10 border border-emerald-500/40 p-3 text-sm" role="status">{{ __('lbl.status') }}: {{ $flash }}</p>@endif
+    @if(!empty($msg))<p class="mb-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert" data-swal-flash data-kind="error">{{ t($msg) }}</p>@endif
+    @if(!empty($flash))<p class="mb-4 rounded-lg bg-emerald-500/10 border border-emerald-500/40 p-3 text-sm" role="status" data-swal-flash data-kind="ok">{{ __('lbl.status') }}: {{ $flash }}</p>@endif
     @if(empty($sub))
       <form method="post" action="{{ url('/subscription/manage/') }}" class="max-w-xl rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 p-5 sm:p-8 space-y-4">
         {!! csrf_field() !!}

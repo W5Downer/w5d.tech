@@ -336,7 +336,14 @@
     form.addEventListener('submit', function (e) {
       if (sent) return;
       var n = refresh();
-      if (n < total && left > 0 && sub && !window.confirm(sub.getAttribute('data-confirm-text'))) { e.preventDefault(); return; }
+      if (n < total && left > 0 && sub) {
+        if (window.W5Swal) {
+          e.preventDefault();
+          window.W5Swal.confirm({ text: sub.getAttribute('data-confirm-text'), ok: sub.textContent.trim() }).then(function (yes) { if (yes) { sent = true; try { form.requestSubmit(); } catch (x) { form.submit(); } } });
+          return;
+        }
+        if (!window.confirm(sub.getAttribute('data-confirm-text'))) { e.preventDefault(); return; }
+      }
       sent = true;
     });
     function fmt(n) { n = Math.max(0, n); var m = Math.floor(n / 60), s = n % 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
@@ -510,6 +517,7 @@
         else if (top) { top.textContent = errors[k]; top.classList.remove('hidden'); }
       });
       var first = $('[aria-invalid="true"]', form); if (first) first.focus();
+      if (top && top.textContent && window.W5Swal) { window.W5Swal.toast('error', top.textContent); top.classList.add('hidden'); }
     }
     function wire() {
       $$('[data-auth-open]', body).forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); load(modeOf(a), nextOf(a)); }); });
@@ -527,7 +535,7 @@
               var loc = x.j.redirect || '';
               var ok = $('[data-form-ok]', body);
               if (/\/account\/login\//.test(loc) && !/\/account\/login\/\?next/.test(loc) || (x.j.message && /\/account\/login\//.test(loc))) {
-                if (ok) { ok.textContent = x.j.message || ''; ok.classList.remove('hidden'); }
+                if (x.j.message && window.W5Swal) window.W5Swal.toast('ok', x.j.message); else if (ok) { ok.textContent = x.j.message || ''; ok.classList.remove('hidden'); }
                 var link = $('[data-auth-open="login"]', body); if (form.parentNode) form.parentNode.removeChild(form);
                 if (!link) setTimeout(function () { load('login', ''); }, 1800);
                 return;
@@ -585,7 +593,8 @@
   })();
 
   /* ---------- CRUD: confirm before destructive submits ---------- */
-  $$('form[data-confirm]').forEach(function (f) { f.addEventListener('submit', function (e) { if (!window.confirm(f.getAttribute('data-confirm'))) e.preventDefault(); }); });
+  /* swal.js owns data-confirm (animated W5D dialog). This native fallback only runs when swal.js did not load. */
+  $$('form[data-confirm]').forEach(function (f) { f.addEventListener('submit', function (e) { if (window.W5Swal) return; if (!window.confirm(f.getAttribute('data-confirm'))) e.preventDefault(); }); });
 
   /* ---------- contextual help: tooltips (hover / focus / tap) and popups ---------- */
   (function () {

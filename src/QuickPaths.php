@@ -19,7 +19,6 @@ final class QuickPaths
             ['learn', 'graduation-cap', '/join/eligibility/'],
             ['manage', 'users', '/careers/managers/'],
             ['client', 'briefcase', '/partners/'],
-            ['status', 'activity', '/status/'],
             ['help', 'life-buoy', '/faq/'],
             ['account', 'circle-user', $acct],
         ];

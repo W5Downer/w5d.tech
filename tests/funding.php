@@ -126,7 +126,10 @@ putenv('VAT_MATRICULE_FISCAL=SET'); chk('canWithdraw true with both', Ads::canWi
 putenv('ADS_WITHDRAWAL_ALLOWED=false'); chk('canWithdraw false when the switch is off', Ads::canWithdraw() === false);
 putenv('VAT_MATRICULE_FISCAL=');
 
-echo "test 6: /status/ wording\n";
+echo "test 6: /status/ wording (owner-only page: render it as the signed-in owner, and prove a guest gets 404)\n";
+$_SESSION = [];
+chk('/status/ is hidden from a signed-out visitor', explode('|', page('/status/'), 2)[0] === '404');
+$_SESSION = ['uid' => 1, 'user' => ['id' => 1, 'role' => 'owner', 'name' => 'Owner'], 'staff_at' => time(), 'staff_last' => time()];
 [$st, $html] = explode('|', page('/status/'), 2); $txt = main_text($html);
 chk('/status/ renders', $st === '200');
 foreach (['Registry activation fund: 0 TND restricted (sponsorship)', 'AdSense accrued: 0 TND / withdrawn: 0 TND', 'Owner salary deferred: true — published liability', 'Ad revenue is revenue; it is declared when received.', 'Withdrawal before a valid matricule fiscal is not permitted.'] as $s)

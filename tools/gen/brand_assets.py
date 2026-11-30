@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generates brand icons + 1200x630 social placeholder images (alias.jpg) and docs/social-share-image-prompts.md.
-Placeholders are Latin-only (safe fonts). Replace any og-*.jpg with the AI-generated artwork from the prompts doc (same file name)."""
+"""Generates brand icons + 1200x630 social placeholder images (alias.jpg) and the social prompts (data/cards/social-prompts.json -> docs/image-prompts.md).
+Placeholders are Latin-only (safe fonts). Replace any og-*.jpg with the AI-generated artwork from docs/image-prompts.md (same file name)."""
 import os, math, re
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -118,22 +118,18 @@ def card(a):
     return im
 for a in A: card(a).save(f"{SOC}/{a['alias']}.jpg", quality=86, optimize=True)
 
-# ---- prompts doc ----
-STYLE = ('Style guide (applies to every image): 1200×630 px (1.91:1), JPG, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, '
-         'soft glow, flat-3D premium illustration, no photographs of real people, no real brand logos, no stock-market charts, no currency symbols or promised numbers, '
-         'no text inside the image except where stated (text is added by the page title). Honest tone: investing in a path, not a job, no promised returns.')
-L = ['# W5D social share images — prompts & aliases', '',
-     'Every public page maps to an **alias** (file name) in `htdocs/assets/_base/images/social/{alias}.jpg`. The mapping lives in `config/social.php` (`images`) and `src/Social.php` (prefix rules). '
-     'This repository ships **generated placeholder cards** with the same names: replace a file with your final artwork (same name, 1200×630 JPG) and nothing else changes. '
-     'Pages whose alias file is missing fall back to `og-default.jpg` (`SOCIAL_DEFAULT_IMAGE` in `.env`).', '',
-     '> Regenerate the placeholders (and this file) with `python3 tools/gen/brand_assets.py`. Re-running overwrites the placeholder JPGs, so keep your final artwork out of that script’s way by running it only once on a fresh clone.', '',
-     '## Style guide', '', STYLE, '', '## Images', '', '| Alias file | Page(s) |', '|---|---|']
-for a in A: L.append(f"| `{a['alias']}.jpg` | `{a['pages']}` |")
-L += ['', '## Prompts (copy-paste, English)', '']
+# ---- prompts: data/cards/social-prompts.json, then the ONE consolidated file docs/image-prompts.md ----
+import json, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import image_prompts
+STYLE = ('Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, '
+         'soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, '
+         'no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns.')
+SP = []
 for a in A:
-    alt = f"{a['title']} — W5D"
-    L += [f"### {a['alias']}.jpg", f"- **Used on:** `{a['pages']}`", f"- **Alt text:** {alt}",
-          f"- **Prompt:** Wide 1200×630 social-share illustration for the W5D website, theme “{a['title']}”: {a['scene']}. Dark ink background, violet–indigo–cyan glow, premium flat-3D style, generous empty space on the left for the page title, no text, no logos, no real people.", '']
-L += ['## Other brand files', '', '| File | Size | Purpose |', '|---|---|---|', '| `images/icon-192.png`, `icon-512.png` | 192/512 | PWA manifest, Organization logo (JSON-LD) |', '| `images/icon-maskable-512.png` | 512 | Maskable PWA icon |', '| `images/apple-touch-icon.png` | 180 | iOS home screen |', '| `images/favicon.svg`, `favicon-32.png`, `/favicon.ico` | — | Browser tabs |', '']
-open(f'{ROOT}/docs/social-share-image-prompts.md', 'w').write('\n'.join(L))
+    SP.append(dict(alias=a['alias'], pages=a['pages'], alt=f"{a['title']} - W5D",
+                   prompt=f"Social-share illustration for the W5D website, theme \"{a['title']}\": {a['scene']}. {STYLE} {image_prompts.CLAUSE}"))
+os.makedirs(f'{ROOT}/data/cards', exist_ok=True)
+with open(f'{ROOT}/data/cards/social-prompts.json', 'w', encoding='utf8') as f: json.dump(SP, f, ensure_ascii=False, indent=1)
+if os.path.exists(f'{ROOT}/data/cards/manifest.json'): image_prompts.write()
 print(len(A), 'aliases')

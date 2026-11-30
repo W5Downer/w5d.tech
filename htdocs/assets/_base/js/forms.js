@@ -4,6 +4,7 @@
  *  - email  : trim/lowercase + "did you mean gmail.com?" hint
  *  - draft  : form[data-draft] is auto-saved locally (never passwords, codes, keys, references) and offered back
  *  - password: show/hide + strength meter (new-password fields)
+ *  - selects: macro work -> service dependency (all service selects follow), search box on long lists
  *  - number : +/- steppers (input[data-stepper]);  date chips (input[data-date-chips]);  data-format="upper|words|digits"
  */
 (function () {
@@ -208,6 +209,144 @@
   });
   $$('input[data-select-all]').forEach(function (i) { i.addEventListener('focus', function () { i.select(); }); });
 
+  /* ---------- smart selects: dependent macro -> service + searchable long lists ---------- */
+  var S = {
+    en: { search: 'Search…', none: 'No match', macro: 'Macro work', any: 'All macro works', n: ' results', open: 'Open the list' },
+    fr: { search: 'Rechercher…', none: 'Aucun résultat', macro: 'Macro-œuvre', any: 'Toutes les macro-œuvres', n: ' résultats', open: 'Ouvrir la liste' },
+    ar: { search: 'ابحث…', none: 'لا توجد نتيجة', macro: 'العمل الكبير', any: 'كل الأعمال الكبرى', n: ' نتيجة', open: 'افتح القائمة' }
+  };
+  var SL = S[lang] || S.en;
+  function norm(x) { x = String(x || '').toLowerCase(); try { x = x.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0640]/g, ''); } catch (e) {} return x.replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه'); }
+  function fire(el, type) { el.dispatchEvent(new Event(type, { bubbles: true })); }
+  function macroSelOf(scope) { return $('select[name="macro"], select[name="macro_slug"]', scope); }
+
+  // Show only the services of the chosen macro work in EVERY service select of the form; keep a still-valid choice, else clear it.
+  function filterServices(scope, macro) {
+    $$('select[data-svc-select]', scope).forEach(function (sel) {
+      var cur = sel.value, ok = false, first = null;
+      $$('option', sel).forEach(function (o) {
+        var m = o.getAttribute('data-macro');
+        var show = !m || !macro || m === macro;      // options without data-macro (the blank "—") always stay
+        o.hidden = !show; o.disabled = !show;
+        if (show && o.value === cur) ok = true;
+        if (show && !first && o.value !== '') first = o;
+      });
+      if (!ok) {
+        var blank = $('option[value=""]', sel);
+        sel.value = blank ? '' : (first ? first.value : '');
+        fire(sel, 'change');
+      }
+      fire(sel, 'w5d:refresh');
+    });
+  }
+
+  function dependent(scope) {
+    if (scope.getAttribute('data-dep-ready')) return; scope.setAttribute('data-dep-ready', '1');
+    var svcs = $$('select[data-svc-select]', scope); if (!svcs.length) return;
+    var macroSel = macroSelOf(scope);
+    if (!macroSel) {                                   // a service list alone: add its parent "Macro work" select (not submitted)
+      var first = svcs[0], list; try { list = JSON.parse(first.getAttribute('data-macros') || '[]'); } catch (e) { list = []; }
+      if (!list.length) return;
+      var host = first.parentElement, wrap = doc.createElement('div'), id = (first.id || 'svc') + '-macro';
+      wrap.className = (host && host.className || '').replace(/\bhas-error\b/, '').trim();
+      var lab = doc.createElement('label'); lab.className = (host.querySelector('label') || {}).className || 'block text-sm font-medium mb-1'; lab.htmlFor = id; lab.textContent = SL.macro;
+      macroSel = doc.createElement('select'); macroSel.className = 'field'; macroSel.id = id; macroSel.setAttribute('data-macro-parent', '1');
+      var o0 = doc.createElement('option'); o0.value = ''; o0.textContent = SL.any; macroSel.appendChild(o0);
+      list.forEach(function (m) { var o = doc.createElement('option'); o.value = m.slug; o.textContent = m.name; macroSel.appendChild(o); });
+      var cm = (first.options[first.selectedIndex] || {}).getAttribute && first.options[first.selectedIndex].getAttribute('data-macro');
+      if (cm) macroSel.value = cm;
+      wrap.appendChild(lab); wrap.appendChild(macroSel); host.parentNode.insertBefore(wrap, host);
+    }
+    var sync = function () { filterServices(scope, macroSel.value); };
+    macroSel.addEventListener('change', sync); macroSel.addEventListener('input', sync);
+    svcs.forEach(function (sel) {                      // picking a service also settles the parent macro work (never the other way round silently)
+      sel.addEventListener('change', function () {
+        var o = sel.options[sel.selectedIndex], m = o && o.getAttribute('data-macro');
+        if (m && macroSel.value !== m) { macroSel.value = m; fire(macroSel, 'w5d:refresh'); filterServices(scope, m); }
+      });
+    });
+    sync();
+  }
+
+  // Long lists get a search box. The native <select> stays in the form (value, validation, draft); a small combobox drives it.
+  var ssN = 0;
+  function searchable(sel) {
+    if (sel.getAttribute('data-ss-ready') || sel.multiple || sel.hasAttribute('data-nosearch') || sel.classList.contains('ph-cc')) return;
+    if (sel.options.length <= 8 && !sel.hasAttribute('data-svc-select')) return;
+    sel.setAttribute('data-ss-ready', '1'); var uid = 'ss' + (++ssN);
+    var wrap = doc.createElement('div'); wrap.className = 'ss';
+    var btn = doc.createElement('button'); btn.type = 'button'; btn.className = sel.className + ' ss-btn'; btn.id = uid + '-b';
+    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', uid + '-l');
+    var txt = doc.createElement('span'); txt.className = 'ss-val'; btn.appendChild(txt);
+    var pan = doc.createElement('div'); pan.className = 'ss-panel'; pan.hidden = true;
+    var q = doc.createElement('input'); q.type = 'search'; q.className = 'ss-q'; q.placeholder = SL.search; q.setAttribute('aria-label', SL.search); q.setAttribute('autocomplete', 'off'); q.setAttribute('autocapitalize', 'off'); q.spellcheck = false; q.setAttribute('role', 'combobox'); q.setAttribute('aria-controls', uid + '-l'); q.setAttribute('aria-expanded', 'true');
+    var ul = doc.createElement('ul'); ul.className = 'ss-list'; ul.id = uid + '-l'; ul.setAttribute('role', 'listbox');
+    var live = doc.createElement('p'); live.className = 'ss-live'; live.setAttribute('aria-live', 'polite');
+    pan.appendChild(q); pan.appendChild(ul); pan.appendChild(live);
+    sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel); wrap.appendChild(btn); wrap.appendChild(pan);
+    sel.classList.add('ss-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    var items = [], cur = -1, isOpen = false;
+    function label() { var o = sel.options[sel.selectedIndex]; txt.textContent = o ? o.textContent.trim() : ''; btn.classList.toggle('is-empty', !sel.value); }
+    function build() {
+      var term = norm(q.value).split(/\s+/).filter(Boolean); ul.textContent = ''; items = [];
+      var rows = $$('option', sel).filter(function (o) { return !o.hidden && !o.disabled; }).map(function (o) { return { o: o, t: o.textContent.trim(), n: norm(o.textContent) }; });
+      if (term.length) {
+        rows = rows.filter(function (r) { return term.every(function (w) { return r.n.indexOf(w) >= 0; }); });
+        rows.sort(function (a, b) { return (a.n.indexOf(term[0]) === 0 ? 0 : 1) - (b.n.indexOf(term[0]) === 0 ? 0 : 1); });
+      }
+      rows.slice(0, 300).forEach(function (r, i) {
+        var li = doc.createElement('li'); li.setAttribute('role', 'option'); li.id = uid + '-o' + i; li.textContent = r.t; li.className = 'ss-opt'; li._o = r.o;
+        if (r.o.value === sel.value) { li.setAttribute('aria-selected', 'true'); li.classList.add('is-on'); }
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        li.addEventListener('click', function () { pick(r.o); });
+        ul.appendChild(li); items.push(li);
+      });
+      live.textContent = rows.length ? (term.length ? rows.length + SL.n : '') : SL.none;
+      if (!rows.length) { var e = doc.createElement('li'); e.className = 'ss-none'; e.textContent = SL.none; e.setAttribute('role', 'presentation'); ul.appendChild(e); }
+      var on = items.findIndex(function (li) { return li.classList.contains('is-on'); });
+      mark(on >= 0 && !term.length ? on : (items.length ? 0 : -1), true);
+    }
+    function mark(i, scroll) {
+      if (items[cur]) items[cur].classList.remove('is-cur');
+      cur = i; var li = items[i];
+      if (li) { li.classList.add('is-cur'); q.setAttribute('aria-activedescendant', li.id); if (scroll) li.scrollIntoView({ block: 'nearest' }); } else q.removeAttribute('aria-activedescendant');
+    }
+    function pick(o) { sel.value = o.value; close(true); fire(sel, 'input'); fire(sel, 'change'); }
+    function open() {
+      if (isOpen || sel.disabled) return; isOpen = true; q.value = ''; build();
+      pan.hidden = false; btn.setAttribute('aria-expanded', 'true'); wrap.classList.add('is-open');
+      var r = btn.getBoundingClientRect(); wrap.classList.toggle('is-up', innerHeight - r.bottom < 280 && r.top > innerHeight - r.bottom);
+      q.focus({ preventScroll: true }); var on = ul.querySelector('.is-on'); if (on) on.scrollIntoView({ block: 'nearest' });
+      doc.addEventListener('mousedown', away, true);
+    }
+    function close(back) { if (!isOpen) return; isOpen = false; pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); wrap.classList.remove('is-open'); doc.removeEventListener('mousedown', away, true); label(); if (back) btn.focus({ preventScroll: true }); }
+    function away(e) { if (!wrap.contains(e.target)) close(false); }
+    btn.addEventListener('click', function () { isOpen ? close(true) : open(); });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { open(); q.value = e.key; build(); e.preventDefault(); } });
+    q.addEventListener('input', build);
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (items.length) mark((cur + 1) % items.length, true); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (items.length) mark((cur - 1 + items.length) % items.length, true); }
+      else if (e.key === 'Home' && e.ctrlKey) { e.preventDefault(); mark(0, true); }
+      else if (e.key === 'End' && e.ctrlKey) { e.preventDefault(); mark(items.length - 1, true); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (items[cur]) pick(items[cur]._o); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+      else if (e.key === 'Tab') close(false);
+    });
+    sel.addEventListener('change', label); sel.addEventListener('input', label); sel.addEventListener('w5d:refresh', function () { label(); if (isOpen) build(); });
+    sel.addEventListener('focus', function () { btn.focus(); });
+    if (sel.id) { var lb = $('label[for="' + sel.id + '"]'); if (lb) { btn.setAttribute('aria-labelledby', lb.id || (lb.id = uid + '-t')); } }
+    if (sel.required) btn.setAttribute('aria-required', 'true');
+    label();
+  }
+
+  function smart(root) {
+    var forms = $$('form', root); if (root.tagName === 'FORM') forms.push(root);
+    forms.forEach(dependent);
+    if (!forms.length || $$('select[data-svc-select]', root).some(function (s) { return !s.closest('form'); })) dependent(root === doc ? doc.body : root);
+    $$('select.field', root).forEach(searchable);
+  }
+
   function init(root) {
     $$('input[type=tel][data-phone]', root).forEach(phone);
     $$('input[type=email]', root).forEach(email);
@@ -215,6 +354,7 @@
     $$('input[data-stepper]', root).forEach(stepper);
     $$('input[data-date-chips]', root).forEach(dateChips);
     $$('input[data-format]', root).forEach(fmt);
+    smart(root);
     $$('form[data-draft]', root).forEach(draft);
   }
   init(doc);

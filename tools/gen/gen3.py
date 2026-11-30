@@ -83,7 +83,7 @@ page('home', 'W5D — take a part today, lead an expert team',
   {'type': 'slider', 'id': 'home-hero', 'source': 'home'},
   kpis('home-trust-strip', None, [
      ('{{ counts.macros }}', 'macro works', None, None, 0), ('{{ counts.services }}', 'registered services', None, None, 0),
-     ('{{ experts.developers_today }}', 'developers delivering in Tunisia today', 'Dated {{ dates.as_of }}', None, 0),
+     ('{{ experts.developers_today }}', 'delivery team in Tunisia today (developers)', 'Dated {{ dates.as_of }}', None, 0),
      ('{{ d.experts_current }}', 'experts certified today', 'Design ceiling: {{ d.experts_target }}', None, 0),
      ('{{ price.day }}', '{{ money.currency }} per part per day, today', 'Cap {{ pricing.cap }}× base', None, 2)]),
   {'type': 'investor-strip', 'id': 'home-investors', 'tier': 'e', 'focus': 4, 'eyebrow': L('Investors'), 'title': L('One part a day is a **position in the path**, not a promise.'),

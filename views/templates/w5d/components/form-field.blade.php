@@ -13,8 +13,8 @@
   @else
     <label for="{{ $id }}" class="block text-sm font-medium mb-1">{{ t($label) }}@if($required) <span aria-hidden="true">*</span>@endif</label>
     @if($type === 'select')
-      <select class="field" id="{{ $id }}" name="{{ $name }}" @if($required) required @endif>
-        @foreach($options as $ov => $ol)<option value="{{ $ov }}" @if((string)$val === (string)$ov) selected @endif>{{ t($ol) }}</option>@endforeach
+      <select class="field" id="{{ $id }}" name="{{ $name }}" {!! svc_attr(array_keys($options)) !!} @if($required) required @endif>
+        @foreach($options as $ov => $ol)<option value="{{ $ov }}"{!! svc_opt($ov) !!} @if((string)$val === (string)$ov) selected @endif>{{ t($ol) }}</option>@endforeach
       </select>
     @elseif($type === 'textarea')
       <textarea class="field" id="{{ $id }}" name="{{ $name }}" rows="{{ $rows }}" @if($required) required @endif placeholder="{{ t($placeholder) }}">{{ $val }}</textarea>

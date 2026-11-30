@@ -9,7 +9,7 @@
     <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/5 p-6 sm:p-8">
       <p class="eyebrow">{{ $inv['number'] }}</p>
       <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">{{ $title }}</h1>
-      @if(!empty($errors['_form']))<p class="mt-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert">{{ t($errors['_form']) }}</p>@endif
+      @if(!empty($errors['_form']))<p class="mt-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert" data-swal-flash data-kind="error">{{ t($errors['_form']) }}</p>@endif
       <ul class="mt-5 divide-y divide-slate-200 dark:divide-white/10 text-sm">
         @foreach($lines as $l)<li class="py-2 flex justify-between gap-4"><span dir="auto">{{ \W5D\Billing::desc((string)$l['description']) }}</span><span class="tabular-nums whitespace-nowrap">{{ number_format((float)$l['amount'], 2) }} {{ $inv['currency'] }}</span></li>@endforeach
         <li class="py-2 flex justify-between gap-4 font-semibold"><span>{{ tr3('Total', 'Total', 'المجموع') }}</span><span class="tabular-nums">{{ number_format((float)$inv['amount'], 2) }} {{ $inv['currency'] }}</span></li>

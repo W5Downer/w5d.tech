@@ -100,7 +100,7 @@
 
 @elseif($v['kind'] === 'settings')
   <p class="mb-4 max-w-3xl text-sm text-slate-600 dark:text-slate-400">{{ $v['intro'] }}</p>
-  @if(!empty($flash))<p class="mb-4 rounded-lg border p-3 text-sm {{ $flash['kind'] === 'ok' ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-red-500/40 bg-red-500/10' }}" role="status">{{ $flash['msg'] }}</p>@endif
+  @if(!empty($flash))<p class="mb-4 rounded-lg border p-3 text-sm {{ $flash['kind'] === 'ok' ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-red-500/40 bg-red-500/10' }}" role="status" data-swal-flash data-kind="{{ $flash['kind'] === 'ok' ? 'ok' : 'error' }}">{{ $flash['msg'] }}</p>@endif
   <form method="post" action="{{ $v['action'] }}" class="space-y-6" autocomplete="off">
     {!! csrf_field() !!}
     <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 sm:p-5">
@@ -195,7 +195,7 @@
     $gl = ['money' => 'Money', 'dates' => 'Dates', 'experts' => 'Experts, spans and derivation', 'quality' => 'Quality and integrity', 'storage' => 'Storage budget (MB)', 'waves' => 'Wave cohorts', 'economics' => 'Unit economics (declared parameters)', 'gates' => 'Revenue gates and rules', 'cat' => 'Revenue catalogue prices (A1-J3, TND)', 'flags' => 'Behaviour switches', 'investor' => 'Investor limits', 'pricing' => 'Pricing function (published under Progressive Pricing)'];
   @endphp
   <p class="mb-4 max-w-3xl text-sm text-slate-600 dark:text-slate-400">Every number, date and switch the site prints comes from here. Change a value, give a reason, save: it goes live on every page, the API and the checkout, and is written to the change log below with your name and the date. <strong>Reset</strong> returns a value to the file default. Locked rows are records or are governed elsewhere.</p>
-  @if(!empty($flash))<p class="mb-4 rounded-lg border p-3 text-sm {{ $flash['kind'] === 'ok' ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-red-500/40 bg-red-500/10' }}" role="status">{{ $flash['msg'] }}</p>@endif
+  @if(!empty($flash))<p class="mb-4 rounded-lg border p-3 text-sm {{ $flash['kind'] === 'ok' ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-red-500/40 bg-red-500/10' }}" role="status" data-swal-flash data-kind="{{ $flash['kind'] === 'ok' ? 'ok' : 'error' }}">{{ $flash['msg'] }}</p>@endif
   <form method="post" action="{{ admin_url('variables/save') }}" class="space-y-6">
     {!! csrf_field() !!}
     <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 p-4 sm:p-5">
@@ -259,6 +259,9 @@
 
 @elseif(str_starts_with((string)$v['kind'], 'bill-'))
   @include('admin.billing')
+
+@elseif($v['kind'] === 'company')
+  @include('admin.company')
 
 @elseif($v['kind'] === 'images')
   @include('admin.images')

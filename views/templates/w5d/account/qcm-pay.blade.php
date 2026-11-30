@@ -14,8 +14,8 @@
       <p class="eyebrow">{{ $p['ref'] }} · {{ $p['rule_name'] }}</p>
       <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">{{ $title }}</h1>
       <p class="mt-3 text-slate-600 dark:text-slate-300">{{ __('acct.pay_steps') }}</p>
-      @if(!empty($flash))<p class="mt-4 rounded-lg p-3 text-sm bg-emerald-500/10 border border-emerald-500/40" role="status">{{ t($flash['msg']) }}</p>@endif
-      @if(!empty($errors['_form']))<p class="mt-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert">{{ t($errors['_form']) }}</p>@endif
+      @if(!empty($flash))<p class="mt-4 rounded-lg p-3 text-sm bg-emerald-500/10 border border-emerald-500/40" role="status" data-swal-flash data-kind="{{ ($flash['kind'] ?? 'ok') === 'ok' ? 'ok' : (($flash['kind'] ?? '') === 'info' ? 'info' : 'error') }}">{{ t($flash['msg']) }}</p>@endif
+      @if(!empty($errors['_form']))<p class="mt-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert" data-swal-flash data-kind="error">{{ t($errors['_form']) }}</p>@endif
       <dl class="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
         <dt class="text-slate-600 dark:text-slate-400">{{ __('acct.pay_to') }}</dt><dd class="font-mono font-semibold" dir="ltr">{{ $d17['gsm'] }} <button type="button" class="btn-link text-xs ms-2" data-copy-text="{{ $d17['gsm'] }}">{{ __('cta.copy') }}</button></dd>
         <dt class="text-slate-600 dark:text-slate-400">{{ __('acct.pay_holder') }}</dt><dd>{{ $d17['name'] }}</dd>

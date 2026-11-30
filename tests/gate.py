@@ -44,7 +44,7 @@ s, h, b = call(g, 'POST', '/careers/managers/', {'name': 'x'})
 check('guest POST manager application is gated', s == 302 and nxt(h)[0] == '/account/login/', (s, h.get('Location')))
 
 print('public things stay public')
-for path in ('/contact/', '/newsletter/', '/join/eligibility/', '/pricing/', '/for/', '/status/'):
+for path in ('/contact/', '/newsletter/', '/join/eligibility/', '/pricing/', '/for/'):
     s, h, b = call(g, 'GET', path)
     check(f'GET {path} 200 for guests', s == 200, s)
 t = _csrf(g, BASE, '/contact/')

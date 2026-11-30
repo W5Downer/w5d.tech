@@ -119,6 +119,7 @@ run "sitemap.xml (complete, indexable, no gated/noindex)"  python3 tests/sitemap
 run "motion + chromeless pages (browser)"           python3 tests/motion.py "$BASE"
 run "dashboards"                                    python3 tests/dash.py "$BASE"
 run "sign-in gate"                                  python3 tests/gate.py "$BASE"
+run "private pages, menu de-dup, company status checklist"  python3 tests/private.py "$BASE"
 run "mail + unsubscribe"                            python3 tests/mail.py "$BASE"
 run "CRUD + ACL"                                    python3 tests/crud.py "$BASE"
 run "team sign-in (password or e-mailed code) + privacy"  python3 tests/staff.py "$BASE"

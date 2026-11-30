@@ -20,7 +20,7 @@
       {!! csrf_field() !!}
       <input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
       {!! \W5D\Integrations::field() !!}
-      @if(!empty($errors['_form']))<p class="mb-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert">{{ t($errors['_form']) }}</p>@endif
+      @if(!empty($errors['_form']))<p class="mb-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert" data-swal-flash data-kind="error">{{ t($errors['_form']) }}</p>@endif
       <div class="grid gap-4 sm:grid-cols-2">
         <x-form-field name="name" :label="['en' => 'Full name', 'fr' => 'Nom complet', 'ar' => 'الاسم الكامل']" :required="true" :errors="$errors" />
         <x-form-field name="email" type="email" :label="['en' => 'Email', 'fr' => 'E-mail', 'ar' => 'البريد الإلكتروني']" :required="true" :errors="$errors" />
@@ -31,7 +31,7 @@
       <div class="mt-6"><button type="submit" class="btn-peak">{{ tr3('Send my pledge', 'Envoyer mon engagement', 'أرسل تعهدي') }}</button></div>
     </form>
     @endif
-    <p class="mt-8 text-sm"><a class="btn-link" href="{{ url('/status/') }}">{{ tr3('See the funding status', 'Voir le statut du financement', 'اطّلع على حالة التمويل') }}</a> · <a class="btn-link" href="{{ url('/trust/statement/') }}">{{ __('cta.read_limits') }}</a></p>
+    <p class="mt-8 text-sm"><a class="btn-link" href="{{ url('/trust/statement/') }}">{{ __('cta.read_limits') }}</a></p>
     <p class="mt-3 text-xs text-slate-600 dark:text-slate-400">{{ tr3('The legal wording is under review by a Tunisian lawyer and accountant; verify before you rely on it.', 'La formulation juridique est en cours de revue par un avocat et un expert-comptable tunisiens ; vérifiez avant de vous y fier.', 'الصياغة القانونية قيد مراجعة محامٍ ومحاسب تونسيين؛ تحقق قبل الاعتماد عليها.') }}</p>
   </div>
 </section>

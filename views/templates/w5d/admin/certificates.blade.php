@@ -5,7 +5,7 @@
   {!! csrf_field() !!}
   <div class="md:col-span-2"><label class="block text-xs mb-1" for="ci-u">Person (verified accounts)</label><select class="field" id="ci-u" name="user_id">@foreach($v['users'] as $u)<option value="{{ $u['id'] }}">{{ $u['name'] }} · {{ $u['email'] }}</option>@endforeach</select></div>
   <div><label class="block text-xs mb-1" for="ci-l">Level</label><select class="field" id="ci-l" name="level">@foreach($v['levels'] as $i => $n)<option value="{{ $i }}">L{{ $i }} · {{ $n }}</option>@endforeach</select></div>
-  <div class="md:col-span-3"><label class="block text-xs mb-1" for="ci-s">Service</label><select class="field" id="ci-s" name="service">@foreach($v['services'] as $k => $n)<option value="{{ $k }}">{{ $n }}</option>@endforeach</select></div>
+  <div class="md:col-span-3"><label class="block text-xs mb-1" for="ci-s">Service</label><select class="field" id="ci-s" name="service" {!! svc_attr(array_keys($v['services'])) !!}>@foreach($v['services'] as $k => $n)<option value="{{ $k }}"{!! svc_opt($k) !!}>{{ $n }}</option>@endforeach</select></div>
   <button class="btn-focus" type="submit">{{ icon('award', 'w-4 h-4') }} Issue</button>
 </form>
 @endif

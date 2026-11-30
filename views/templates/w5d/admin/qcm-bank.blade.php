@@ -8,7 +8,7 @@
 <p class="mb-4 max-w-3xl text-sm text-slate-600 dark:text-slate-400">One JSON file per service in <code>data/qcm/</code>. Each service needs enough active questions at a level for a round to run (target {{ $v['target'] }} per service). Questions carry English, French and Arabic text; answers are never shown to people in graded rounds. Rounds already started keep their own copy.</p>
 
 <form method="get" action="{{ $base }}" class="mb-4 flex flex-wrap items-end gap-3">
-  <div class="grow min-w-[16rem]"><label for="bk-svc" class="block text-xs mb-1">Service</label><select id="bk-svc" name="service" class="field">@foreach($svcs as $k => $n)<option value="{{ $k }}" @if($k === $slug) selected @endif>{{ $n }}</option>@endforeach</select></div>
+  <div class="grow min-w-[16rem]"><label for="bk-svc" class="block text-xs mb-1">Service</label><select id="bk-svc" name="service" class="field" {!! svc_attr(array_keys($svcs)) !!}>@foreach($svcs as $k => $n)<option value="{{ $k }}"{!! svc_opt($k) !!} @if($k === $slug) selected @endif>{{ $n }}</option>@endforeach</select></div>
   <div><label for="bk-lv" class="block text-xs mb-1">Level</label><select id="bk-lv" name="level" class="field"><option value="0">All</option>@foreach([1,2,3,4] as $l)<option value="{{ $l }}" @if($lv === $l) selected @endif>L{{ $l }}</option>@endforeach</select></div>
   <button class="btn-focus" type="submit">Show</button>
   <a class="btn-ghost" href="{{ $base . 'export/?service=' . rawurlencode($slug) }}">{{ icon('download', 'w-4 h-4') }} Export JSON</a>

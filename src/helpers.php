@@ -196,3 +196,31 @@ function brand(string $name, string $class = 'w-5 h-5'): Html
 
 /** Absolute URL for a site path. */
 function abs_url(string $path = ''): string { return W5D\Env::baseUrl() . url($path); }
+
+/* ---- smart selects: service -> macro work map (drives the dependent / searchable selects in forms.js) ---- */
+
+/** @return array<string,string> service slug => macro slug */
+function svc_macro_map(): array
+{
+    static $m = null;
+    if ($m === null) { $m = []; foreach (Content::all('services') as $s) $m[(string)$s['slug']] = (string)($s['macro'] ?? ''); }
+    return $m;
+}
+
+/** ` data-macro="…"` for an <option> whose value is a service slug (empty string for any other option). */
+function svc_opt(mixed $value): string
+{
+    $m = svc_macro_map()[(string)$value] ?? '';
+    return $m === '' ? '' : ' data-macro="' . e($m) . '"';
+}
+
+/** Attributes for a <select> whose options are service slugs: tells forms.js which macro works exist (localised names). Empty for other selects. */
+function svc_attr(iterable $values): string
+{
+    $map = svc_macro_map(); $n = 0;
+    foreach ($values as $v) if (isset($map[(string)$v]) && ++$n >= 2) break;
+    if ($n < 2) return '';
+    $names = [];
+    foreach (Content::all('macros') as $mm) $names[] = ['slug' => (string)$mm['slug'], 'name' => t($mm['name'])];
+    return ' data-svc-select data-macros="' . e(json_encode($names, JSON_UNESCAPED_UNICODE)) . '"';
+}

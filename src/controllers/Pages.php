@@ -36,8 +36,20 @@ final class Pages
     {
         $slug = str_replace('/', '-', trim($slug, '/'));
         $p = Content::page($slug);
-        return $p ? self::render($q, $p) : self::notFound($q);
+        if (!$p) return self::notFound($q);
+        if (self::isPrivate($p)) {
+            // Classified pages (company status, internal method, doctrine): the signed-in owner only. Everyone else gets the same 404 as a
+            // page that does not exist, so nothing is revealed and no sign-in address is leaked.
+            if (!self::isOwner()) return self::notFound($q);
+            return self::render($q, $p)->withHeaders(['X-Robots-Tag' => 'noindex, nofollow', 'Cache-Control' => 'no-store, private']);
+        }
+        return self::render($q, $p);
     }
+
+    /** A page JSON file with "private": "owner" is visible to the signed-in owner only (never in menus, sitemap, search, API or social cards). */
+    public static function isPrivate(array $page): bool { return ($page['private'] ?? '') === 'owner'; }
+
+    public static function isOwner(): bool { return Auth::check() && Auth::role() === 'owner'; }
 
     public const AUDIENCES = ['owner', 'admin', 'leader', 'member', 'investor', 'customer', 'user'];
     /** Doors that belong to the team: visible only to a signed-in person of that role (the owner sees all three). Everyone else gets a 404. */
@@ -271,7 +283,7 @@ final class Pages
     {
         $L = [self::class, 'L'];
         $links = fn(array $a) => array_map(fn($x) => ['title' => $x[1], 'href' => $x[0], 'icon' => 'arrow-right'], $a);
-        $core = [['/', $L('Home', 'Accueil', 'الرئيسية')], ['/for/', $L('Choose your door', 'Choisissez votre porte', 'اختر بابك')], ['/investors/', $L('Investors', 'Investisseurs', 'المستثمرون')], ['/pricing/', $L('Pricing', 'Tarification', 'الأسعار')], ['/plans/', $L('Plans', 'Formules', 'الباقات')], ['/checkout/', $L('Checkout', 'Paiement', 'الدفع')], ['/subscription/', $L('Daily subscription', 'Abonnement quotidien', 'اشتراك يومي')], ['/careers/managers/', $L('Become a manager', 'Devenir manager', 'كن مديرا')], ['/join/', $L('Join', 'Rejoindre', 'انضم')], ['/how-it-works/', $L('How it works', 'Comment ça marche', 'كيف يعمل')], ['/status/', $L('Status', 'Statut', 'الحالة')], ['/trust/', $L('Trust', 'Confiance', 'الثقة')], ['/trust/statement/', $L('Declared limits', 'Limites déclarées', 'الحدود المعلنة')], ['/trust/sampling/', $L('Sampling', 'Échantillonnage', 'العيّنات')], ['/trust/editorial/', $L('Editorial policy', 'Politique éditoriale', 'السياسة التحريرية')], ['/trust/corrections/', $L('Corrections', 'Corrections', 'التصويبات')], ['/trust/privacy/', $L('Privacy', 'Confidentialité', 'الخصوصية')], ['/trust/cookies/', $L('Cookies', 'Cookies', 'ملفات الارتباط')], ['/trust/data-rights/', $L('Your data rights', 'Vos droits sur les données', 'حقوقك في بياناتك')], ['/trust/terms/', $L('Terms', 'Conditions', 'الشروط')], ['/trust/refunds/', $L('Refunds', 'Remboursements', 'الاسترداد')], ['/trust/security/', $L('Security', 'Sécurité', 'الأمان')], ['/trust/accessibility/', $L('Accessibility', 'Accessibilité', 'إتاحة الوصول')], ['/trust/ads-policy/', $L('Advertising policy', 'Politique publicitaire', 'سياسة الإعلانات')], ['/trust/imprint/', $L('Imprint', 'Mentions légales', 'الإشعار القانوني')], ['/about/', $L('About', 'À propos', 'من نحن')], ['/contact/', $L('Contact', 'Contact', 'اتصل')], ['/developers/', $L('Developers', 'Développeurs', 'المطورون')], ['/agents/', $L('AI agents', 'Agents IA', 'وكلاء الذكاء الاصطناعي')]];
+        $core = [['/', $L('Home', 'Accueil', 'الرئيسية')], ['/for/', $L('Choose your door', 'Choisissez votre porte', 'اختر بابك')], ['/investors/', $L('Investors', 'Investisseurs', 'المستثمرون')], ['/pricing/', $L('Pricing', 'Tarification', 'الأسعار')], ['/plans/', $L('Plans', 'Formules', 'الباقات')], ['/checkout/', $L('Checkout', 'Paiement', 'الدفع')], ['/subscription/', $L('Daily subscription', 'Abonnement quotidien', 'اشتراك يومي')], ['/careers/managers/', $L('Become a manager', 'Devenir manager', 'كن مديرا')], ['/join/', $L('Join', 'Rejoindre', 'انضم')], ['/how-it-works/', $L('How it works', 'Comment ça marche', 'كيف يعمل')], ['/trust/', $L('Trust', 'Confiance', 'الثقة')], ['/trust/statement/', $L('Declared limits', 'Limites déclarées', 'الحدود المعلنة')], ['/trust/editorial/', $L('Editorial policy', 'Politique éditoriale', 'السياسة التحريرية')], ['/trust/corrections/', $L('Corrections', 'Corrections', 'التصويبات')], ['/trust/privacy/', $L('Privacy', 'Confidentialité', 'الخصوصية')], ['/trust/cookies/', $L('Cookies', 'Cookies', 'ملفات الارتباط')], ['/trust/data-rights/', $L('Your data rights', 'Vos droits sur les données', 'حقوقك في بياناتك')], ['/trust/terms/', $L('Terms', 'Conditions', 'الشروط')], ['/trust/refunds/', $L('Refunds', 'Remboursements', 'الاسترداد')], ['/trust/security/', $L('Security', 'Sécurité', 'الأمان')], ['/trust/accessibility/', $L('Accessibility', 'Accessibilité', 'إتاحة الوصول')], ['/trust/ads-policy/', $L('Advertising policy', 'Politique publicitaire', 'سياسة الإعلانات')], ['/trust/imprint/', $L('Imprint', 'Mentions légales', 'الإشعار القانوني')], ['/about/', $L('About', 'À propos', 'من نحن')], ['/contact/', $L('Contact', 'Contact', 'اتصل')], ['/developers/', $L('Developers', 'Développeurs', 'المطورون')], ['/agents/', $L('AI agents', 'Agents IA', 'وكلاء الذكاء الاصطناعي')]];
         $macros = array_map(fn($m) => ['title' => $m['name'], 'href' => '/macro-works/' . $m['slug'] . '/', 'icon' => $m['icon']], array_values(Content::all('macros')));
         $svcs = array_map(fn($s) => ['title' => $s['title'], 'href' => '/services/' . $s['slug'] . '/', 'icon' => 'layers'], array_values(Content::all('services')));
         $prjs = array_map(fn($p) => ['title' => $p['name'], 'href' => '/projects/' . $p['slug'] . '/', 'icon' => $p['icon'] ?? 'folder'], array_values(Content::all('projects')));

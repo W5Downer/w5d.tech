@@ -60,16 +60,18 @@
       </div>
     </aside>
     <main id="main" class="flex-1 min-w-0 w-full p-4 sm:p-8">
-      @if(!empty($flash))<p class="mb-5 rounded-lg border p-3 text-sm {{ $flash['kind'] === 'ok' ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-red-500/40 bg-red-500/10' }}" role="status">{{ $flash['msg'] }}</p>@php unset($_SESSION['_admin_flash']); @endphp@endif
+      @if(!empty($flash))<p class="mb-5 rounded-lg border p-3 text-sm {{ $flash['kind'] === 'ok' ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-red-500/40 bg-red-500/10' }}" role="status" data-swal-flash data-kind="{{ $flash['kind'] === 'ok' ? 'ok' : 'error' }}">{{ $flash['msg'] }}</p>@php unset($_SESSION['_admin_flash']); @endphp@endif
       @yield('content')
     </main>
   </div>
   @else
     @yield('content')
   @endauth
+  <script src="{{ asset('js/swal.min.js') }}" defer></script>
   <script src="{{ asset('js/site.min.js') }}" defer></script>
   <script src="{{ asset('js/forms.min.js') }}" defer></script>
   <script src="{{ asset('js/portal.min.js') }}" defer></script>
+  @if(\W5D\Auth::check() && ($active ?? '') === 'images')<script src="{{ asset('js/imgtool.min.js') }}" defer></script>@endif
   @include('partials.integrations')
 </body>
 </html>

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace W5D;
 
-use W5D\Controllers\{Pages, Forms, Checkout, Api, Docs, Admin, Accounts, Unsubscribe, Programs, PayHooks, Funds, Pwa, Bills, Media};
+use W5D\Controllers\{Pages, Forms, Checkout, Api, Docs, Admin, Accounts, Unsubscribe, Programs, PayHooks, Funds, Pwa, Bills, Media, Company};
 
 final class App
 {
@@ -218,8 +218,12 @@ final class App
         $r->post($m . '/payments/review', [Admin::class, 'reviewPayment']);
         $r->post($m . '/payment-methods/save', [Admin::class, 'savePayMethods']);
         $r->post($m . '/billing/act', [Bills::class, 'act']);
+        $r->post($m . '/company-status/save', [Company::class, 'save']);
         $r->post($m . '/images/upload', [Media::class, 'upload']);
         $r->post($m . '/images/delete', [Media::class, 'delete']);
+        $r->post($m . '/images/queue', [Media::class, 'queue']);
+        $r->post($m . '/images/match', [Media::class, 'match']);
+        $r->post($m . '/images/tool', [Media::class, 'tool']);
         $r->post($m . '/integrations/save', [Admin::class, 'saveIntegrations']);
         // QCM bank / review, affiliates, certificates (src/controllers/Programs.php)
         $r->get($m . '/qcm-bank/export', [Programs::class, 'bankExport']);

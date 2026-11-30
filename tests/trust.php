@@ -1,5 +1,5 @@
 <?php
-// php tests/trust.php — real-content checks for every trust page and /status/.
+// php tests/trust.php — real-content checks for every public trust page; the owner-only pages must stay hidden.
 // Throw-away SQLite file; the dev database is never touched.
 $tmp = sys_get_temp_dir() . '/w5d-trust-' . getmypid();
 @mkdir($tmp);
@@ -20,15 +20,18 @@ function main_text(string $html): string { return html_entity_decode(preg_replac
 function wc(string $t): int { return preg_match_all('/[\p{L}\p{N}][\p{L}\p{N}\'’\-]*/u', $t); }
 
 $root = dirname(__DIR__);
-$files = array_merge(glob($root . '/data/content/pages/trust*.json') ?: [], [$root . '/data/content/pages/status.json']);
-$slugs = [];
+$files = glob($root . '/data/content/pages/trust*.json') ?: [];
+$slugs = []; $private = [];
 foreach ($files as $f) {
     $j = json_decode((string)file_get_contents($f), true); $slug = $j['slug'];
-    $path = $slug === 'status' ? '/status/' : ($slug === 'trust' ? '/trust/' : '/trust/' . substr($slug, 6) . '/');
+    $path = $slug === 'trust' ? '/trust/' : '/trust/' . substr($slug, 6) . '/';
+    // owner-only pages ("private": "owner") are not public trust pages: they are checked separately below and in tests/private.py
+    if (($j['private'] ?? '') === 'owner') { $private[$path] = $j; continue; }
     $slugs[$path] = $j;
 }
 echo "trust pages: " . count($slugs) . "\n";
-chk('at least 14 trust pages + status exist', count($slugs) >= 15, (string)count($slugs));
+chk('at least 13 public trust pages exist', count($slugs) >= 13, (string)count($slugs));
+chk('the sampling page is private to the owner, not public', isset($private['/trust/sampling/']));
 
 $links = [];
 foreach ($slugs as $path => $j) {
@@ -60,12 +63,12 @@ foreach ($links as $h => $byLang) {
     }
 }
 
-// footer links resolve and every trust page is reachable from the footer
-$nav = json_decode((string)file_get_contents($root . '/data/content/nav/footer.json'), true);
-$foot = [];
-foreach ($nav['columns'] as $c) foreach ($c['items'] as $i) $foot[] = $i['href'];
-foreach ($slugs as $path => $_) chk("footer links to $path", in_array($path, $foot, true));
-foreach ($foot as $h) { [$st] = page($h, 'en'); chk("footer link $h resolves", $st === 200 || ($st >= 300 && $st < 400), (string)$st); }
+// every public trust page is reachable from the rendered footer (columns + legal strip), and no private page is
+[$st, $home] = page('/', 'en'); preg_match('~<footer.*?</footer>~s', $home, $fm); $foot = $fm[0] ?? '';
+foreach ($slugs as $path => $_) chk("footer links to $path", str_contains($foot, 'href="' . $path . '"'));
+foreach (['/status/', '/trust/sampling/', '/ontology/'] as $pp) chk("footer does not link to private $pp", !str_contains($foot, 'href="' . $pp . '"'));
+preg_match_all('~href="(/[^"#?]*)"~', $foot, $fh);
+foreach (array_unique($fh[1]) as $h) { if (str_contains($h, '/assets/') || str_contains($h, '.')) continue; [$st] = page($h, 'en'); chk("footer link $h resolves", $st === 200 || ($st >= 300 && $st < 400), (string)$st); }
 
 // the trust index lists every other trust page
 [$st, $html] = page('/trust/', 'en');
@@ -75,7 +78,7 @@ foreach ($slugs as $path => $_) if ($path !== '/trust/') chk("trust index links 
 $sm = (string)(page('/sitemap.xml', 'en')[1]);
 foreach ($slugs as $path => $_) chk("sitemap.xml lists $path", str_contains($sm, $path));
 $hs = (string)page('/sitemap/', 'en')[1];
-foreach ($slugs as $path => $_) if ($path !== '/status/') chk("human sitemap lists $path", str_contains($hs, 'href="' . $path . '"'));
+foreach ($slugs as $path => $_) chk("human sitemap lists $path", str_contains($hs, 'href="' . $path . '"'));
 
 // corrections page keeps its form: CSRF + desk
 [$st, $html] = page('/trust/corrections/', 'en');
@@ -83,10 +86,8 @@ chk('corrections form posts to /contact/', str_contains($html, 'id="co-form"') &
 chk('corrections form carries a CSRF token', str_contains($html, '_csrf'));
 chk('corrections desk option is present', str_contains($html, 'value="corrections"'));
 
-// /status/ keeps its live blocks
-[$st, $html] = page('/status/', 'en');
-chk('status keeps data-funding-status', str_contains($html, 'data-funding-status'));
-chk('status register row for payment channels', str_contains($html, 'Payment channels'));
+// private pages: 404 for everyone in this (signed-out) run, and never in a sitemap
+foreach (['/status/', '/trust/sampling/', '/ontology/'] as $pp) { chk("$pp is 404 when signed out", page($pp, 'en')[0] === 404); chk("sitemap.xml does not list $pp", !str_contains($sm, $pp)); chk("human sitemap does not list $pp", !str_contains($hs, 'href="' . $pp . '"')); }
 
 echo "\n" . ($bad ? "TRUST FAILED: $bad failed, $ok passed" : "TRUST OK: $ok checks passed") . "\n";
 ob_end_flush();
