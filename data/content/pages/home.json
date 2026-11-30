@@ -62,9 +62,9 @@
         {
           "value": "{{ experts.developers_today }}",
           "label": {
-            "en": "developers delivering in Tunisia today",
-            "fr": "développeurs en activité en Tunisie aujourd’hui",
-            "ar": "مطوّرون يقدّمون خدماتهم في تونس اليوم"
+            "en": "delivery team in Tunisia today (developers)",
+            "fr": "équipe de livraison en Tunisie aujourd’hui (développeurs)",
+            "ar": "فريق التسليم في تونس اليوم (مطوّرون)"
           },
           "note": {
             "en": "Dated {{ dates.as_of }}",
@@ -492,19 +492,7 @@
         "en": "From doctrine (L0) to programme horizon (L5). Every service sits at L2 and every page says which layer it speaks about.",
         "fr": "De la doctrine (L0) à l’horizon du programme (L5). Chaque service se situe au niveau L2 et chaque page précise la couche dont elle traite.",
         "ar": "من العقيدة (L0) إلى أفق البرنامج (L5). تقع كل خدمة في L2، وتوضح كل صفحة الطبقة التي تتناولها."
-      },
-      "ctas": [
-        {
-          "label": {
-            "en": "See the ontology",
-            "fr": "Voir l’ontologie",
-            "ar": "اطّلع على الأنطولوجيا"
-          },
-          "href": "/ontology/",
-          "style": "link",
-          "arrow": true
-        }
-      ]
+      }
     },
     {
       "type": "project-cards",

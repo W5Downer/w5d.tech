@@ -377,9 +377,9 @@
             "ar": "هل سأرى إعلانات اليوم؟"
           },
           "a": {
-            "en": "No. No advertising code exists on this site. You can confirm it in the live [status page](/status/).",
-            "fr": "Non. Aucun code publicitaire n’existe sur ce site. Vous pouvez le vérifier sur la [page de statut](/status/).",
-            "ar": "لا. لا يوجد أي كود إعلاني في هذا الموقع، ويمكنك التحقق في [صفحة الحالة](/status/) الحية."
+            "en": "No. No advertising code exists on this site.",
+            "fr": "Non. Aucun code publicitaire n’existe sur ce site.",
+            "ar": "لا."
           }
         },
         {
@@ -432,9 +432,9 @@
       },
       "paragraphs": [
         {
-          "en": "Read the [cookie policy](/trust/cookies/), the [editorial policy](/trust/editorial/), the [privacy policy](/trust/privacy/), the [declared limits](/trust/statement/), the [imprint](/trust/imprint/) and the live [status page](/status/). Advertising rules of the networks change often; we read them again at each review.",
-          "fr": "Lisez la [politique de cookies](/trust/cookies/), la [politique éditoriale](/trust/editorial/), la [politique de confidentialité](/trust/privacy/), les [limites déclarées](/trust/statement/), les [mentions légales](/trust/imprint/) et la [page de statut](/status/). Les règles publicitaires des réseaux changent souvent ; nous les relisons à chaque revue.",
-          "ar": "اقرأ [سياسة الكوكيز](/trust/cookies/) و[السياسة التحريرية](/trust/editorial/) و[سياسة الخصوصية](/trust/privacy/) و[الحدود المعلنة](/trust/statement/) و[الإشعار القانوني](/trust/imprint/) و[صفحة الحالة](/status/) الحية. وقواعد الشبكات الإعلانية تتغير كثيرًا، فنقرؤها من جديد عند كل مراجعة."
+          "en": "Read the [cookie policy](/trust/cookies/), the [editorial policy](/trust/editorial/), the [privacy policy](/trust/privacy/), the [declared limits](/trust/statement/) and the [imprint](/trust/imprint/). Advertising rules of the networks change often; we read them again at each review.",
+          "fr": "Lisez la [politique de cookies](/trust/cookies/), la [politique éditoriale](/trust/editorial/), la [politique de confidentialité](/trust/privacy/), les [limites déclarées](/trust/statement/) et les [mentions légales](/trust/imprint/). Les règles publicitaires des réseaux changent souvent ; nous les relisons à chaque revue.",
+          "ar": "اقرأ [سياسة الكوكيز](/trust/cookies/) و[السياسة التحريرية](/trust/editorial/) و[سياسة الخصوصية](/trust/privacy/) و[الحدود المعلنة](/trust/statement/) و[الإشعار القانوني](/trust/imprint/). وقواعد الشبكات الإعلانية تتغير كثيرًا، فنقرؤها من جديد عند كل مراجعة."
         },
         {
           "en": "This page is a plain-language statement of how W5D operates. It is not legal advice, and it is reviewed against Tunisian law with a qualified Tunisian lawyer and accountant before it is relied on. Last review: {{ dates.as_of }}; reviewed at least every {{ legal.review_months }} months.",

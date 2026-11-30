@@ -16,7 +16,7 @@ The public preview at `w5d.metax.academy` presents W5D as **“a company and a w
 | **Studio** | Live | “Static-first sites, built to be checked”; applies the same discipline to client work | A service-delivery vehicle: static-first, no blocking loaders, no third-party requests, every figure dated  |
 | **MacroLifeTech – L2 programmes** | 5 programmes | The five macro works are presented as L2 programmes | Confirms the five macro works are the programme layer above services |
 | **MetaX pillars** | 9 | Nine pillars listed | Cross-cutting organisational/ontological dimensions |
-| **Developers (Tunisia)** | 26 | A developer count, dated | Real delivery capacity today, distinct from the 130,000-member design ceiling |
+| **Developers (Tunisia)** | 1 | A developer count, dated | Real delivery capacity today, distinct from the 130,000-member design ceiling |
 | **Departments** | 16 | 16 departments in the registry | Administrative structure around the ontology |
 
 ### 3.2 What the project layer tells us about W5D’s maturity
@@ -25,8 +25,8 @@ The site is **status-transparent to the point of self-limitation**: it publishes
 
 The project register therefore reveals a **three-speed organisation**:
 
-1. **Live/operational**: MetaX Academy, Ontology Department, Studio, 2030B, 26 developers, 16 departments.
+1. **Live/operational**: MetaX Academy, Ontology Department, Studio, 2030B, 1 developer, 16 departments.
 2. **Concept/draft**: KernID, SelfAI, كن أعلم, WebBooks.
 3. **Design ceiling**: the 130-service, 1,000-per-service architecture described in the dossier — a target state, not current headcount.
 
-This distinction is crucial: the dossier’s 130,000-member design equation is **not** a claim that 130,000 experts are currently active. The site’s “26 developers (Tunisia)” and “5 programmes” are the real delivery footprint today.
+This distinction is crucial: the dossier’s 130,000-member design equation is **not** a claim that 130,000 experts are currently active. The site’s “1 developer (Tunisia)” and “5 programmes” are the real delivery footprint today.

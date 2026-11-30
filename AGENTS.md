@@ -59,6 +59,8 @@ src/controllers/            Pages Forms Checkout Accounts Admin Api Docs Unsubsc
 src/Pricing.php             THE price function (only place a price is computed)  -> docs/pricing.md
 src/Blade.php ViewEnv.php View.php ViewCache.php                                  -> docs/templates.md
 src/Variables.php + config/variables.php   every number the site prints (tokens {{ money.base_day }})
+src/CompanyTasks.php + controllers/Company.php   owner checklist (portal "Company status"); ticking sets variables and company.legal_form
+page JSON "private": "owner"   404 for everyone but the signed-in owner (status, trust-sampling, ontology); never link them from public pages
 src/ACL.php config/roles.php               8 roles, 31 menus, permissions
 src/Mail.php Payments.php Account.php Auth.php Gate.php Seo.php Social.php OAuth.php
 views/templates/w5d/        layouts, partials, components, 33 blocks, pages, account, admin, mail
@@ -67,13 +69,13 @@ lang/{en,fr,ar}.php         UI strings (fr/ar must have every key)
 db/migrations/              001..005 (auto-run by Migrator on first DB use; DB_AUTO_MIGRATE=false to disable)
 bin/                        lint view preflight migrate mail rollup archive backup health sync-content
 tools/                      Node asset build (Tailwind, Lucide subset, fonts) + Python generators (tools/gen)
-docs/                       pricing.md templates.md design.md ontology-six-layers.md social-share-image-prompts.md notes/
+docs/                       pricing.md templates.md design.md ontology-six-layers.md image-prompts.md notes/
 ```
 
 ## 5. Rules that must not be broken (the linter and tests enforce most)
 
 1. **One fact, one place.** Never type a price, a count, a year, or `130,000` in a template/content/lang file. Use tokens (`{{ money.base_day }}`, `{{ counts.services }}`, `{{ dates.offer_year }}`). Prices come only from `Pricing::perPart()`.
-2. **Honesty (Sidq).** `experts.current` is 0; real footprint is 26 developers. 130,000 is a design equation, not employment. No page promises a job; pages that mention the figure link to `/trust/statement/`.
+2. **Honesty (Sidq).** `experts.current` is 0; real footprint is 1 developer (the owner). 130,000 is a design equation, not employment. No page promises a job; pages that mention the figure link to `/trust/statement/`.
 3. **Three languages always.** Every user-facing string/content field needs en + fr + ar. Add to all three or lint fails. Use logical CSS (`ms-/me-/text-start`), not `ml-/mr-`.
 4. **One `btn-peak` per section**; each section has exactly one reading tier (e/i/x) and focus level (1-5). See `docs/design.md`.
 5. **No third-party runtime requests** (CSP is `default-src 'self'`; `script-src 'self'`, no inline scripts). New JS goes in `htdocs/assets/_base/js/site.js`.
@@ -100,7 +102,7 @@ Everything from the 2026-11-17 notes plus, this session: all 31 admin menus are 
 
 1. **Not tested on the real host** (Apache + ModSecurity + real TLS + real SMTP). `production.sh` simulates production on PHP's built-in server only. After upload run: `php bin/preflight.php`, `php bin/mail.php test you@domain fr all`, then the checklist in section 8.
 2. **Owner action required before go-live** (cannot be done by an agent): real `OWNER_EMAIL` on the team domain with a working mailbox (the sign-in code is e-mailed) and `WEBMASTER_PASSWORD_HASH` made with `php bin/password-hash.php` (single-quoted in `.env`; never a plain password); SMTP credentials + `MAIL_FOOTER_ADDRESS`; real `PAYMENT_D17_GSM` (dev value `+21620123456` is a demo); `SOCIAL_*` profile URLs; cron for `bin/rollup.php` and `bin/backup.php`.
-3. **Social share images are generated placeholders** (`htdocs/assets/_base/images/social/`). Replace with final art per `docs/social-share-image-prompts.md` (same filenames).
+3. **Social share images are generated placeholders** (`htdocs/assets/_base/images/social/`). Replace with final art per `docs/image-prompts.md` (same filenames).
 4. **Admin screens are read-only lists** except: status editing (manager applications, inbox, subscriptions), D17 review, pricing publish, variables, seed. No create/edit UI for teams, cohorts, payroll, tickets, campaigns, clients, quality. Tables and ACL permissions exist; building edit forms is the next feature area (follow the `reviewPayment` pattern: permission check, CSRF, audit row, flash).
 5. **Admin table headers/notes are English only** (owner-only screens); lint exempts them. i18n them if non-English staff will use the portal.
 6. **UI audit gaps**: Playwright covers desktop guest/signed-in flows, JSON-LD, console errors, and 320-390 px overflow. Not covered: visual regression, form error states per language on every page, light theme on every inner page, keyboard-only navigation, axe/WCAG automated scan.

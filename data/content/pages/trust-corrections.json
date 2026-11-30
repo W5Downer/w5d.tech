@@ -101,9 +101,9 @@
           "ar": "**مشكلة ترجمة.** جملة فرنسية أو عربية تقول غير ما تقوله الإنجليزية أو تبدو رديئة لمتحدث أصلي."
         },
         {
-          "en": "**An unfair sample result.** A result of the [{{ quality.sampling_percent }}% sampling](/trust/sampling/) that you believe is mistaken, together with the source that supports you.",
-          "fr": "**Un résultat d’échantillon inéquitable.** Un résultat de l’[échantillonnage à {{ quality.sampling_percent }} %](/trust/sampling/) que vous croyez erroné, avec la source qui vous donne raison.",
-          "ar": "**نتيجة عيّنة غير منصفة.** نتيجة من [عيّنات {{ quality.sampling_percent }}%](/trust/sampling/) ترى أنها خاطئة، مع المصدر الذي يسندك."
+          "en": "**An unfair sample result.** A result of the {{ quality.sampling_percent }}% sampling that you believe is mistaken, together with the source that supports you.",
+          "fr": "**Un résultat d’échantillon inéquitable.** Un résultat de l’échantillonnage à {{ quality.sampling_percent }} % que vous croyez erroné, avec la source qui vous donne raison.",
+          "ar": "**نتيجة عيّنة غير منصفة.** نتيجة من عيّنات {{ quality.sampling_percent }}% ترى أنها خاطئة، مع المصدر الذي يسندك."
         },
         {
           "en": "**A content-rights issue.** Material that you believe is yours and is used without credit. See the [imprint](/trust/imprint/) for how intellectual property is handled.",
@@ -487,9 +487,9 @@
       },
       "paragraphs": [
         {
-          "en": "The desk is one part of how W5D tries to earn trust. The [editorial policy](/trust/editorial/) sets the standard that corrections are measured against, the [statement of what W5D promises](/trust/statement/) lists what we claim, and the [sampling method](/trust/sampling/) explains the second look at reports. The [status page](/status/) shows what is live and what is not. All of them are listed on the [trust index](/trust/).",
-          "fr": "Le pôle est une des façons dont W5D tente de mériter la confiance. La [politique éditoriale](/trust/editorial/) fixe la norme à laquelle se mesurent les corrections, la [déclaration de ce que W5D promet](/trust/statement/) liste ce que nous affirmons, et la [méthode d’échantillonnage](/trust/sampling/) explique le second regard sur les rapports. La [page de statut](/status/) montre ce qui est actif et ce qui ne l’est pas. Toutes sont listées dans l’[index de confiance](/trust/).",
-          "ar": "المكتب جزء من سعي W5D إلى كسب الثقة. فـ[السياسة التحريرية](/trust/editorial/) تضع المعيار الذي تُقاس به التصويبات، و[بيان ما تعد به W5D](/trust/statement/) يسرد ما ندّعيه، و[طريقة العيّنات](/trust/sampling/) تشرح النظرة الثانية إلى التقارير. و[صفحة الحالة](/status/) تبيّن ما هو قائم وما ليس كذلك. وكلها مدرجة في [فهرس الثقة](/trust/)."
+          "en": "The desk is one part of how W5D tries to earn trust. The [editorial policy](/trust/editorial/) sets the standard that corrections are measured against and the [statement of what W5D promises](/trust/statement/) lists what we claim. All of them are listed on the [trust index](/trust/).",
+          "fr": "Le pôle est une des façons dont W5D tente de mériter la confiance. La [politique éditoriale](/trust/editorial/) fixe la norme à laquelle se mesurent les corrections et la [déclaration de ce que W5D promet](/trust/statement/) liste ce que nous affirmons. Toutes sont listées dans l’[index de confiance](/trust/).",
+          "ar": "المكتب جزء من سعي W5D إلى كسب الثقة. فـ[السياسة التحريرية](/trust/editorial/) تضع المعيار الذي تُقاس به التصويبات، و[بيان ما تعد به W5D](/trust/statement/) يسرد ما ندّعيه. وكلها مدرجة في [فهرس الثقة](/trust/)."
         }
       ]
     },

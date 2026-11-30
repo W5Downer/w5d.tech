@@ -391,9 +391,9 @@
           "ar": "معظم حالات الاستيلاء على الحسابات لا تكسر الموقع، بل تستعمل كلمة مرور أُعيد استخدامها في مكان آخر. استخدم كلمة مرور طويلة خاصة بهذا الموقع وحده، وغيّرها إن اشتبهت في تسريبها. وسجّل الخروج على الحاسوب المشترك. ولن نطلب منك كلمة المرور بالبريد ولا برسالة أبدًا، وأي رسالة تطلبها ليست منا. وإن وصلتك واحدة فأرسلها إلينا عبر [مكاتب التواصل](/contact/)."
         },
         {
-          "en": "Check the address bar before you type anything. Payments, certificates and receipts you receive from us carry a verification code that anyone can check on this site. If you doubt a certificate or a payment page, check it there rather than trusting the message that led you to it. The [status page](/status/) says which payment channels are open, so a request to pay by a channel that is closed is a warning sign.",
-          "fr": "Vérifiez la barre d’adresse avant de saisir quoi que ce soit. Les paiements, certificats et reçus que vous recevez de nous portent un code de vérification que chacun peut contrôler sur ce site. Si vous doutez d’un certificat ou d’une page de paiement, vérifiez-le là plutôt que de croire le message qui vous y a conduit. La [page de statut](/status/) dit quels canaux de paiement sont ouverts : une demande de paiement par un canal fermé est donc un signal d’alerte.",
-          "ar": "تحقق من شريط العنوان قبل أن تكتب أي شيء. فالمدفوعات والشهادات والإيصالات التي تتلقاها منا تحمل رمز تحقق يستطيع أي شخص فحصه في هذا الموقع. وإن شككت في شهادة أو صفحة دفع فتحقق منها هناك ولا تثق بالرسالة التي أوصلتك إليها. و[صفحة الحالة](/status/) تقول أي قنوات الدفع مفتوحة، فطلب الدفع عبر قناة مغلقة علامة تحذير."
+          "en": "Check the address bar before you type anything. Payments, certificates and receipts you receive from us carry a verification code that anyone can check on this site. If you doubt a certificate or a payment page, check it there rather than trusting the message that led you to it.",
+          "fr": "Vérifiez la barre d’adresse avant de saisir quoi que ce soit. Les paiements, certificats et reçus que vous recevez de nous portent un code de vérification que chacun peut contrôler sur ce site. Si vous doutez d’un certificat ou d’une page de paiement, vérifiez-le là plutôt que de croire le message qui vous y a conduit.",
+          "ar": "تحقق من شريط العنوان قبل أن تكتب أي شيء. فالمدفوعات والشهادات والإيصالات التي تتلقاها منا تحمل رمز تحقق يستطيع أي شخص فحصه في هذا الموقع. وإن شككت في شهادة أو صفحة دفع فتحقق منها هناك ولا تثق بالرسالة التي أوصلتك إليها."
         }
       ]
     },
@@ -505,9 +505,9 @@
       },
       "paragraphs": [
         {
-          "en": "Security connects to the rest of the trust pages: the [privacy notice](/trust/privacy/) says what we hold, [your data rights](/trust/data-rights/) says how to act on it, the [accessibility statement](/trust/accessibility/) covers how the site works for everyone, and the [imprint](/trust/imprint/) says who is responsible. Everything is indexed on the [trust index](/trust/), and the live state of the programme is on the [status page](/status/).",
-          "fr": "La sécurité se relie au reste des pages de confiance : l’[avis de confidentialité](/trust/privacy/) dit ce que nous détenons, [vos droits sur les données](/trust/data-rights/) dit comment agir, la [déclaration d’accessibilité](/trust/accessibility/) couvre le fonctionnement du site pour tous, et les [mentions légales](/trust/imprint/) disent qui est responsable. Tout est indexé dans l’[index de confiance](/trust/) et l’état en direct du programme est sur la [page de statut](/status/).",
-          "ar": "يرتبط الأمان ببقية صفحات الثقة: فـ[إشعار الخصوصية](/trust/privacy/) يقول ما نحتفظ به، و[حقوقك في بياناتك](/trust/data-rights/) يقول كيف تتصرف حياله، و[بيان إتاحة الوصول](/trust/accessibility/) يغطي عمل الموقع للجميع، و[الإشعار القانوني](/trust/imprint/) يقول من المسؤول. وكل ذلك مفهرس في [فهرس الثقة](/trust/)، والحالة الحية للبرنامج في [صفحة الحالة](/status/)."
+          "en": "Security connects to the rest of the trust pages: the [privacy notice](/trust/privacy/) says what we hold, [your data rights](/trust/data-rights/) says how to act on it, the [accessibility statement](/trust/accessibility/) covers how the site works for everyone, and the [imprint](/trust/imprint/) says who is responsible. Everything is indexed on the [trust index](/trust/).",
+          "fr": "La sécurité se relie au reste des pages de confiance : l’[avis de confidentialité](/trust/privacy/) dit ce que nous détenons, [vos droits sur les données](/trust/data-rights/) dit comment agir, la [déclaration d’accessibilité](/trust/accessibility/) couvre le fonctionnement du site pour tous, et les [mentions légales](/trust/imprint/) disent qui est responsable. Tout est indexé dans l’[index de confiance](/trust/).",
+          "ar": "يرتبط الأمان ببقية صفحات الثقة: فـ[إشعار الخصوصية](/trust/privacy/) يقول ما نحتفظ به، و[حقوقك في بياناتك](/trust/data-rights/) يقول كيف تتصرف حياله، و[بيان إتاحة الوصول](/trust/accessibility/) يغطي عمل الموقع للجميع، و[الإشعار القانوني](/trust/imprint/) يقول من المسؤول. وكل ذلك مفهرس في [فهرس الثقة](/trust/)."
         }
       ]
     },

@@ -59,7 +59,7 @@ Three rules the engine enforces:
 
 **No CDN, no jQuery, no icon font.** The carousel, theme switch, language switcher, and map are dependency‑free in `assets/_base/js/site.js` and `assets/_base/css/attention.css`. The `w5d` template's original Tailwind + Lucide sources are compiled/vendored locally during onboarding (see §The one front‑end template).
 
-**Honesty constraint.** `experts_current` is **0** today. The real footprint is **26 developers in Tunisia**. "130,000 experts" is a **design equation** (5 × 26 × 1,000), not a claim of employment. Every page that mentions the number links to `/trust/statement/`, and no page promises a job. See `docs/ontology-six-layers.md`.
+**Honesty constraint.** `experts_current` is **0** today. The real footprint is **1 developer in Tunisia** (the owner, who also manages the team). "130,000 experts" is a **design equation** (5 × 26 × 1,000), not a claim of employment. Every page that mentions the number links to `/trust/statement/`, and no page promises a job. See `docs/ontology-six-layers.md`.
 
 ---
 
@@ -475,11 +475,9 @@ Every page is a route. Every route is a template + a content JSON + (optionally)
 | Investors | `/investors/` | Request the dossier |
 | **Pricing** | `/pricing/` | **See the progressive price** → live chart |
 | About | `/about/` | Meet the founder |
-| Ontology | `/ontology/` | Read the expert docs |
 | Careers | `/careers/` | Apply as manager |
 | FAQ | `/faq/` | Ask a question |
 | Contact | `/contact/` | Write to the right desk |
-| Status | `/status/` | — |
 | Trust | `/trust/*` | File a correction |
 | Thank you | `/join/thanks/` | Share with a friend |
 | 404 | `/404` | Back home |
@@ -523,6 +521,7 @@ The **Pricing** page uses the `w5d` template's pricing section as its skeleton b
 | 25 | **System & Storage** | Storage health, DB driver, archive status, backup status, queues |
 | 26–39 | **Later menus** | Manager applications, subscriptions, D17 payments, mail outbox, API & Docs, inbox, QCM rules/bank/review, affiliates, certificates, payment methods, integrations, funding |
 | 40 | **Team** | Owner-only: create and manage team members (admin, leader, manager, member) by @team e-mail; they sign in with a password (optional, set in Team) or an e-mailed code |
+| 53 | **Company status** | Owner-only checklist of real-world tasks (registrations, bank, accountant, lawyer, provider contract, contact mailbox, hours, reply time, brand, figures review). Ticking records who and when, keeps the reference and real date of a registration, writes the governed variable through the audited Variables store, and sets `company.legal_form` (company outranks auto_entrepreneur outranks pending), which the footer sentence reads on every page. Table `company_tasks` (migration 012) |
 | 41 | **Setup guide** | Owner-only: step-by-step `.env` variables with live set/unset state (values never shown) and how to get paid for each registry status of the company |
 
 Every portal page and account panel carries a help icon (tooltip or popup, en/fr/ar). The portal is installable as an app (Chrome/Edge/Android; iOS: Share → Add to Home Screen) and shows an offline indicator; it never stores private pages offline.
@@ -631,6 +630,8 @@ php bin/cron.php                 # cron: ONE line (*/5) that runs whatever is du
 php bin/billing.php              # cron: plan renewal invoices + lapsed plans (never charges anybody)
 cd tools && node build.mjs       # rebuild Tailwind + icons + fonts (local, no CDN)
 ```
+
+**Image library and prompts.** Owner portal, *Image library*: drop any number of pictures (the browser queues them in batches under PHP `max_file_uploads` / `post_max_size`, with a progress dialog). A file named like a site picture (`img-0042.png`) replaces it in place as a size-budgeted `.webp` (social share pictures are never replaced); other names go to the library. The disk meter follows `DISK_QUOTA_MB` (100 by default) and the space tools preview and clean old sessions, logs, scratch files, duplicates and unused pictures. Every image prompt of the site is in the single file [`docs/image-prompts.md`](docs/image-prompts.md); each one asks for the W5D brand and logo (uploaded with the prompt) inside the scene and for no text.
 
 Billing, image library and asset bundles: see sections 5 and 7 of [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). After changing any CSS/JS source run `cd tools && node build.mjs` (never edit `bundle*.css` or `*.min.js`).
 
@@ -1250,7 +1251,7 @@ COMMON LOOP TRIGGERS — do not do these
 - **Mail**: `MAIL_DRIVER=log|smtp|mail`, five types (verify_email, password_reset, order_receipt, payment_status, form_ack) x en/fr/ar, responsive light/dark layout in `views/templates/w5d/mail/` with `x-mail-*` components. Test with `php bin/mail.php test you@example.org fr all`; inspect with `php bin/mail.php status`.
 - **Unsubscribe**: every non-staff mail has a footer link to the signed `/unsubscribe/?e=&s=&l=` page; dated-update mail also carries `List-Unsubscribe` + `List-Unsubscribe-Post` (RFC 8058). Suppressed addresses stop receiving updates only; service mail is always sent. Resubscribe is on the confirmation page.
 - **D17 (Tunisia)**: `PAYMENT_D17_*` env, pay page `/pay/{ORD}/?s=sig`, manual admin verify/reject.
-- **SEO**: full head (canonical, hreflang, Open Graph, Twitter, JSON-LD), `sitemap.xml` with images, `robots.txt`, `security.txt`, `humans.txt`, web manifest. Share networks are configured by `SOCIAL_*` env keys. Image prompts and aliases: `docs/social-share-image-prompts.md` (placeholders generated by `python3 tools/gen/brand_assets.py`; replace with final art).
+- **SEO**: full head (canonical, hreflang, Open Graph, Twitter, JSON-LD), `sitemap.xml` with images, `robots.txt`, `security.txt`, `humans.txt`, web manifest. Share networks are configured by `SOCIAL_*` env keys. Image prompts and aliases: `docs/image-prompts.md` (placeholders generated by `python3 tools/gen/brand_assets.py`; replace with final art).
 - **Tests**: `bash tests/smoke.sh` (720 URL checks), `python3 tests/{flows,auth,d17,mail,ui}.py`, `php bin/lint.php`. `tests/ui.py` needs Playwright + chromium.
 - **Verification suites added with the Google/team-sign-in work**: `tests/google.py` (OAuth branding guard), `tests/smtp.py` (real SMTP transport against the stub relay `tests/_smtpstub.py`), `tests/pwa_install.py` (Chromium installability verdict + install events), `tests/ux.py` (dead/redirecting links, confirm dialogs, resend-code flow), `tests/breakglass.py` (`bin/staff-code.php` + Users screen limits), `tests/i18n.py` (FR/AR consistency). All run inside `bash tests/production.sh`.
 - **Break-glass team code**: `php bin/staff-code.php name@w5d.tech` prints a one-time sign-in code without sending mail (CLI only, authorised addresses only, audit-logged as `console`, the code itself is never logged). Use it only when the mail relay is down.

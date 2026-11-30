@@ -454,9 +454,9 @@
       },
       "paragraphs": [
         {
-          "en": "Read the [privacy policy](/trust/privacy/) for what we collect and keep, [your data rights](/trust/data-rights/) for how to use them, the [advertising policy](/trust/ads-policy/) for where advertising is never shown, and the [security page](/trust/security/) for how cookies are protected. The [status page](/status/) shows the current state of the integrations discussed here.",
-          "fr": "Lisez la [politique de confidentialité](/trust/privacy/) pour ce que nous collectons et conservons, [vos droits sur vos données](/trust/data-rights/) pour les exercer, la [politique publicitaire](/trust/ads-policy/) pour savoir où la publicité n’apparaît jamais, et la [page sécurité](/trust/security/) pour la protection des cookies. La [page de statut](/status/) montre l’état actuel des intégrations évoquées ici.",
-          "ar": "اقرأ [سياسة الخصوصية](/trust/privacy/) لمعرفة ما نجمعه ونحتفظ به، و[حقوقك في بياناتك](/trust/data-rights/) لمعرفة كيف تمارسها، و[سياسة الإعلانات](/trust/ads-policy/) لمعرفة أين لا يظهر الإعلان أبدًا، و[صفحة الأمان](/trust/security/) لمعرفة كيف تُحمى الملفات. وتعرض [صفحة الحالة](/status/) الوضع الحالي للتكاملات المذكورة هنا."
+          "en": "Read the [privacy policy](/trust/privacy/) for what we collect and keep, [your data rights](/trust/data-rights/) for how to use them, the [advertising policy](/trust/ads-policy/) for where advertising is never shown, and the [security page](/trust/security/) for how cookies are protected.",
+          "fr": "Lisez la [politique de confidentialité](/trust/privacy/) pour ce que nous collectons et conservons, [vos droits sur vos données](/trust/data-rights/) pour les exercer, la [politique publicitaire](/trust/ads-policy/) pour savoir où la publicité n’apparaît jamais, et la [page sécurité](/trust/security/) pour la protection des cookies.",
+          "ar": "اقرأ [سياسة الخصوصية](/trust/privacy/) لمعرفة ما نجمعه ونحتفظ به، و[حقوقك في بياناتك](/trust/data-rights/) لمعرفة كيف تمارسها، و[سياسة الإعلانات](/trust/ads-policy/) لمعرفة أين لا يظهر الإعلان أبدًا، و[صفحة الأمان](/trust/security/) لمعرفة كيف تُحمى الملفات."
         },
         {
           "en": "This page is a plain-language statement of how W5D operates. It is not legal advice, and it is reviewed against Tunisian law with a qualified Tunisian lawyer and accountant before it is relied on. Last review: {{ dates.as_of }}; reviewed at least every {{ legal.review_months }} months.",

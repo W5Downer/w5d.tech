@@ -211,18 +211,6 @@
      "fr": "L’échantillonnage ne remplace pas l’examen de chaque rapport par un responsable. Il permet que personne ne sache quel rapport sera vérifié à nouveau.",
      "ar": "لا يحل أخذ العينات محل مراجعة المدير لكل تقرير. والغرض منه ضمان ألا يعرف أحد أي تقرير ستُعاد مراجعته."
     }
-   ],
-   "ctas": [
-    {
-     "label": {
-      "en": "Sampling details",
-      "fr": "Détails de l’échantillonnage",
-      "ar": "تفاصيل أخذ العينات"
-     },
-     "href": "/trust/sampling/",
-     "style": "link",
-     "arrow": true
-    }
    ]
   },
   {

@@ -607,5 +607,7 @@
         }
       ]
     }
-  ]
+  ],
+  "private": "owner",
+  "robots": "noindex,nofollow"
 }

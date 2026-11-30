@@ -23,6 +23,7 @@ return [
         'support' => $L('Support tickets: requester, status, due date.', 'Tickets de support : demandeur, statut, échéance.', 'تذاكر الدعم: مقدم الطلب والحالة والاستحقاق.'),
         'content' => $L('Site pages and sections (read-only; edit the content files).', 'Pages et sections du site (lecture seule).', 'صفحات الموقع وأقسامه (قراءة فقط).'),
         'variables' => $L('Every variable and sign-in gate with default, current value, history.', 'Chaque variable et accès avec défaut, valeur, historique.', 'كل متغير وبوابة بقيمتها وسجلها.'),
+        'company-status' => $L('Owner checklist of real-world company tasks; ticking records who and when and updates the variables they govern.', 'Liste du propriétaire des tâches réelles de l’entreprise ; cocher enregistre qui et quand et met à jour les variables concernées.', 'قائمة المالك لمهام الشركة الواقعية؛ التأشير يسجل من ومتى ويحدّث المتغيرات المعنية.'),
         'users' => $L('Accounts with role, language, verification. Passwords and tokens are never shown.', 'Comptes avec rôle, langue, vérification. Mots de passe et jetons jamais affichés.', 'الحسابات بدورها ولغتها. لا تُعرض كلمات المرور والرموز.'),
         'reports' => $L('Daily roll-ups per macro work.', 'Cumuls quotidiens par macro-œuvre.', 'حصائل يومية لكل عمل كبير.'),
         'compliance' => $L('Consent records: who agreed to what and when.', 'Consentements : qui a accepté quoi et quand.', 'سجلات الموافقة: من وافق على ماذا ومتى.'),

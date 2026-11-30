@@ -34,14 +34,6 @@
         },
         {
           "label": {
-            "en": "Ontology",
-            "fr": "Ontologie",
-            "ar": "الأنطولوجيا"
-          },
-          "href": "/ontology/"
-        },
-        {
-          "label": {
             "en": "Tunisia hub",
             "fr": "Pôle tunisien",
             "ar": "مركز تونس"
@@ -238,14 +230,6 @@
         },
         {
           "label": {
-            "en": "Contact",
-            "fr": "Contact",
-            "ar": "اتصل"
-          },
-          "href": "/contact/"
-        },
-        {
-          "label": {
             "en": "Trust index",
             "fr": "Index de confiance",
             "ar": "فهرس الثقة"
@@ -254,123 +238,11 @@
         },
         {
           "label": {
-            "en": "Declared limits",
-            "fr": "Limites déclarées",
-            "ar": "الحدود المعلنة"
-          },
-          "href": "/trust/statement/"
-        },
-        {
-          "label": {
-            "en": "{{ quality.sampling_percent }}% sampling",
-            "fr": "Échantillonnage à {{ quality.sampling_percent }} %",
-            "ar": "عيّنات {{ quality.sampling_percent }}%"
-          },
-          "href": "/trust/sampling/"
-        },
-        {
-          "label": {
-            "en": "Editorial policy",
-            "fr": "Politique éditoriale",
-            "ar": "السياسة التحريرية"
-          },
-          "href": "/trust/editorial/"
-        },
-        {
-          "label": {
             "en": "Corrections",
             "fr": "Corrections",
             "ar": "التصويبات"
           },
           "href": "/trust/corrections/"
-        },
-        {
-          "label": {
-            "en": "Privacy",
-            "fr": "Confidentialité",
-            "ar": "الخصوصية"
-          },
-          "href": "/trust/privacy/"
-        },
-        {
-          "label": {
-            "en": "Cookies",
-            "fr": "Cookies",
-            "ar": "ملفات الارتباط"
-          },
-          "href": "/trust/cookies/"
-        },
-        {
-          "label": {
-            "en": "Your data rights",
-            "fr": "Vos droits sur les données",
-            "ar": "حقوقك في بياناتك"
-          },
-          "href": "/trust/data-rights/"
-        },
-        {
-          "label": {
-            "en": "Terms",
-            "fr": "Conditions",
-            "ar": "الشروط"
-          },
-          "href": "/trust/terms/"
-        },
-        {
-          "label": {
-            "en": "Refunds",
-            "fr": "Remboursements",
-            "ar": "الاسترداد"
-          },
-          "href": "/trust/refunds/"
-        },
-        {
-          "label": {
-            "en": "Security",
-            "fr": "Sécurité",
-            "ar": "الأمان"
-          },
-          "href": "/trust/security/"
-        },
-        {
-          "label": {
-            "en": "Accessibility",
-            "fr": "Accessibilité",
-            "ar": "إتاحة الوصول"
-          },
-          "href": "/trust/accessibility/"
-        },
-        {
-          "label": {
-            "en": "Advertising policy",
-            "fr": "Politique publicitaire",
-            "ar": "سياسة الإعلانات"
-          },
-          "href": "/trust/ads-policy/"
-        },
-        {
-          "label": {
-            "en": "Imprint",
-            "fr": "Mentions légales",
-            "ar": "الإشعار القانوني"
-          },
-          "href": "/trust/imprint/"
-        },
-        {
-          "label": {
-            "en": "Status",
-            "fr": "Statut",
-            "ar": "الحالة"
-          },
-          "href": "/status/"
-        },
-        {
-          "label": {
-            "en": "Sitemap",
-            "fr": "Plan du site",
-            "ar": "خريطة الموقع"
-          },
-          "href": "/sitemap/"
         }
       ]
     }

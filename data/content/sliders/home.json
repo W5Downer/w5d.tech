@@ -165,15 +165,6 @@
      "href": "/macro-works/",
      "style": "peak",
      "arrow": true
-    },
-    {
-     "label": {
-      "en": "Read the ontology",
-      "fr": "Lire l’ontologie",
-      "ar": "اقرأ الأنطولوجيا"
-     },
-     "href": "/ontology/",
-     "style": "ghost"
     }
    ]
   },
@@ -250,15 +241,6 @@
      "href": "/trust/statement/",
      "style": "peak",
      "arrow": true
-    },
-    {
-     "label": {
-      "en": "See the status page",
-      "fr": "Voir la page d’état",
-      "ar": "عرض صفحة الحالة"
-     },
-     "href": "/status/",
-     "style": "ghost"
     }
    ]
   }

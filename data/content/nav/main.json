@@ -19,9 +19,9 @@
         },
         {
           "heading": {
-            "en": "Explore the ontology",
-            "fr": "Explorer l’ontologie",
-            "ar": "استكشف الأنطولوجيا"
+            "en": "Browse the programme",
+            "fr": "Parcourir le programme",
+            "ar": "تصفّح البرنامج"
           },
           "items": [
             {
@@ -51,20 +51,6 @@
                 "ar": "ما هو قائم، وما هو مجرد مفهوم"
               },
               "href": "/projects/"
-            },
-            {
-              "icon": "network",
-              "label": {
-                "en": "Ontology",
-                "fr": "Ontologie",
-                "ar": "الأنطولوجيا"
-              },
-              "desc": {
-                "en": "Six layers, one vocabulary",
-                "fr": "Six couches, un vocabulaire",
-                "ar": "ست طبقات، ومفردات واحدة"
-              },
-              "href": "/ontology/"
             }
           ]
         }
@@ -313,20 +299,6 @@
                 "ar": "شارك رابطا وتابع كل إحالة في حسابك"
               },
               "href": "/affiliate/"
-            },
-            {
-              "icon": "layers",
-              "label": {
-                "en": "Hire a service",
-                "fr": "Confier un service",
-                "ar": "اطلب خدمة"
-              },
-              "desc": {
-                "en": "Browse the catalogue, then write to the partners desk",
-                "fr": "Parcourez le catalogue, puis écrivez au bureau partenaires",
-                "ar": "تصفح الفهرس ثم راسل مكتب الشركاء"
-              },
-              "href": "/services/"
             }
           ]
         }
@@ -580,34 +552,6 @@
                 "ar": "الحدود المعلنة والعينات والخصوصية والشروط والأمان"
               },
               "href": "/trust/"
-            },
-            {
-              "icon": "activity",
-              "label": {
-                "en": "Status",
-                "fr": "État",
-                "ar": "الحالة"
-              },
-              "desc": {
-                "en": "Dated, sourced, auditable",
-                "fr": "Daté, sourcé, auditable",
-                "ar": "مؤرّخ، وموثّق المصادر، وقابل للتدقيق"
-              },
-              "href": "/status/"
-            },
-            {
-              "icon": "file-search",
-              "label": {
-                "en": "{{ quality.sampling_percent }}% sampling",
-                "fr": "Échantillonnage {{ quality.sampling_percent }} %",
-                "ar": "عينة {{ quality.sampling_percent }}٪"
-              },
-              "desc": {
-                "en": "How the random audit works",
-                "fr": "Comment fonctionne l’audit aléatoire",
-                "ar": "كيف يعمل التدقيق العشوائي"
-              },
-              "href": "/trust/sampling/"
             }
           ]
         }

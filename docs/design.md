@@ -55,7 +55,7 @@ DNA = the static source template `views/static/w5d-main/` (owner's `Kaddoussi/w5
 
 ```bash
 cd tools && npm ci && node build.mjs     # Tailwind compile + Lucide/brand icon subset (scans views/src/data/config for icon('name')) + fonts
-python3 tools/gen/brand_assets.py        # placeholder social/brand images (replace with final art: docs/social-share-image-prompts.md)
+python3 tools/gen/brand_assets.py        # placeholder social/brand images (replace with final art: docs/image-prompts.md)
 ```
 
 Output (including the bundles and `.min.js` files) is committed; the runtime never needs Node. After changing any CSS/JS source run `cd tools && node build.mjs` and commit the result.

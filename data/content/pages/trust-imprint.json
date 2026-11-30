@@ -61,9 +61,9 @@
           "ar": "يُنشر هذا الموقع باسم {{ company.brand }} ويُدار من {{ company.country }} منذ {{ company.since }}. وأسماء W5D وMetaX Academy وشعار W5D أسماء تستخدمها {{ company.brand }}. والمسؤول عن النشر هو المؤسس والمالك المذكور في [صفحة الفريق](/team/)، وهو يتحمل مسؤولية كل صفحة وفق قواعد [السياسة التحريرية](/trust/editorial/)."
         },
         {
-          "en": "W5D is a programme, and a young one. Part of what the site describes, such as the network of certified experts and the registry activation, is a plan with dates, not a finished fact. The [status page](/status/) shows, with live figures, how far each element has gone. We ask you to read this notice together with that page.",
-          "fr": "W5D est un programme, et un jeune programme. Une partie de ce que décrit le site, comme le réseau d’experts certifiés et l’activation du registre, est un plan avec des dates, non un fait accompli. La [page de statut](/status/) montre, avec des chiffres en direct, où en est chaque élément. Nous vous demandons de lire cet avis avec cette page.",
-          "ar": "W5D برنامج، وهو برنامج فتيّ. وجزء مما يصفه الموقع، كشبكة الخبراء المعتمدين وتفعيل السجل، خطة بمواعيد لا واقع منجز. وتُظهر [صفحة الحالة](/status/) بأرقام حية مدى تقدم كل عنصر. ونرجو أن تقرأ هذا الإشعار مع تلك الصفحة."
+          "en": "W5D is a programme, and a young one. Part of what the site describes, such as the network of certified experts and the registry activation, is a plan with dates, not a finished fact.",
+          "fr": "W5D est un programme, et un jeune programme. Une partie de ce que décrit le site, comme le réseau d’experts certifiés et l’activation du registre, est un plan avec des dates, non un fait accompli.",
+          "ar": "W5D برنامج، وهو برنامج فتيّ. وجزء مما يصفه الموقع، كشبكة الخبراء المعتمدين وتفعيل السجل، خطة بمواعيد لا واقع منجز."
         }
       ]
     },
@@ -145,9 +145,9 @@
             "ar": "المعرّف الجبائي"
           },
           {
-            "en": "Not shown, for the same reason. Until it exists the business cannot issue tax invoices, which is why some payment channels are closed. See the [status page](/status/).",
-            "fr": "Non indiqué, pour la même raison. Tant qu’il n’existe pas, l’entreprise ne peut pas émettre de factures fiscales, c’est pourquoi certains canaux de paiement sont fermés. Voir la [page de statut](/status/).",
-            "ar": "غير مذكور للسبب نفسه. وإلى أن يوجد لا يستطيع النشاط إصدار فواتير جبائية، ولهذا أُغلقت بعض قنوات الدفع. انظر [صفحة الحالة](/status/)."
+            "en": "Not shown, for the same reason. Until it exists the business cannot issue tax invoices, which is why some payment channels are closed.",
+            "fr": "Non indiqué, pour la même raison. Tant qu’il n’existe pas, l’entreprise ne peut pas émettre de factures fiscales, c’est pourquoi certains canaux de paiement sont fermés.",
+            "ar": "غير مذكور للسبب نفسه. وإلى أن يوجد لا يستطيع النشاط إصدار فواتير جبائية، ولهذا أُغلقت بعض قنوات الدفع."
           }
         ],
         [
@@ -222,9 +222,9 @@
           "ar": "يعدّد الإشعار القانوني المعتاد رقم تسجيل ورأس مال وعنوانًا. وقد يُغري موقعًا لا يملك شيئًا من ذلك بعد أن يطبع ما يبدو صحيحًا. ونحن لا نفعل لثلاثة أسباب. فالمعرّف الزائف يمكن التحقق منه في سجل خلال ثوانٍ، وما إن يُكتشف زيفه حتى يُشكَّ في كل ما سواه. والمعرّف الزائف قد يضلل المشتري في من يتعاقد معه وما الحماية التي يملكها. وفي أنظمة قانونية كثيرة ومنها التونسي يُعدّ انتحال هوية قانونية مخالفة في ذاته، وهو خطر لن نتحمله نيابةً عن أحد."
         },
         {
-          "en": "What we do instead is say what is true. The site is run by its founder, the registration is in progress, the money you may be asked to pay is handled by the channels the [terms](/trust/terms/) describe, and every channel that needs a registered business is closed until the business is registered. You can see which channels are open and which are closed, with the reason, on the live [status page](/status/).",
-          "fr": "Ce que nous faisons à la place, c’est dire ce qui est vrai. Le site est exploité par son fondateur, l’immatriculation est en cours, l’argent que l’on peut vous demander est traité par les canaux que décrivent les [conditions](/trust/terms/), et tout canal qui exige une entreprise immatriculée est fermé jusqu’à l’immatriculation. Vous pouvez voir quels canaux sont ouverts et lesquels sont fermés, avec la raison, sur la [page de statut](/status/) en direct.",
-          "ar": "وما نفعله بدلًا من ذلك أن نقول الحقيقة. يديره مؤسسه، والتسجيل قيد الإنجاز، والمال الذي قد يُطلب منك دفعه تعالجه القنوات التي تصفها [الشروط](/trust/terms/)، وكل قناة تتطلب نشاطًا مسجلًا مغلقة حتى يتم التسجيل. ويمكنك رؤية القنوات المفتوحة والمغلقة مع السبب في [صفحة الحالة](/status/) الحية."
+          "en": "What we do instead is say what is true. The site is run by its founder, the registration is in progress, the money you may be asked to pay is handled by the channels the [terms](/trust/terms/) describe, and every channel that needs a registered business is closed until the business is registered.",
+          "fr": "Ce que nous faisons à la place, c’est dire ce qui est vrai. Le site est exploité par son fondateur, l’immatriculation est en cours, l’argent que l’on peut vous demander est traité par les canaux que décrivent les [conditions](/trust/terms/), et tout canal qui exige une entreprise immatriculée est fermé jusqu’à l’immatriculation.",
+          "ar": "وما نفعله بدلًا من ذلك أن نقول الحقيقة. يديره مؤسسه، والتسجيل قيد الإنجاز، والمال الذي قد يُطلب منك دفعه تعالجه القنوات التي تصفها [الشروط](/trust/terms/)، وكل قناة تتطلب نشاطًا مسجلًا مغلقة حتى يتم التسجيل."
         }
       ]
     },
@@ -315,9 +315,9 @@
             "ar": "هل W5D شركة مسجّلة؟"
           },
           "a": {
-            "en": "Not at the last review ({{ dates.as_of }}). The registration is in progress and the footer states the current legal form on every page. If you are about to pay, read the [status page](/status/) first.",
-            "fr": "Pas à la dernière revue ({{ dates.as_of }}). L’immatriculation est en cours et le pied de page indique la forme juridique actuelle sur chaque page. Si vous êtes sur le point de payer, lisez d’abord la [page de statut](/status/).",
-            "ar": "ليست كذلك عند آخر مراجعة ({{ dates.as_of }}). التسجيل قيد الإنجاز ويذكر التذييل الشكل القانوني الحالي في كل صفحة. وإن كنت على وشك الدفع فاقرأ [صفحة الحالة](/status/) أولًا."
+            "en": "Not at the last review ({{ dates.as_of }}). The registration is in progress and the footer states the current legal form on every page.",
+            "fr": "Pas à la dernière revue ({{ dates.as_of }}). L’immatriculation est en cours et le pied de page indique la forme juridique actuelle sur chaque page.",
+            "ar": "ليست كذلك عند آخر مراجعة ({{ dates.as_of }}). التسجيل قيد الإنجاز ويذكر التذييل الشكل القانوني الحالي في كل صفحة."
           }
         },
         {
@@ -417,15 +417,6 @@
           "href": "/contact/",
           "style": "peak",
           "arrow": true
-        },
-        {
-          "label": {
-            "en": "Live status",
-            "fr": "Statut en direct",
-            "ar": "الحالة الحية"
-          },
-          "href": "/status/",
-          "style": "ghost"
         }
       ]
     }

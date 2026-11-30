@@ -11,7 +11,7 @@ return [
         'reddit'   => ['label' => 'Reddit', 'href' => 'https://www.reddit.com/submit?url={url}&title={text}'],
         'email'    => ['label' => 'E-mail', 'href' => 'mailto:?subject={text}&body={url}'],
     ],
-    // exact path => image alias (file: htdocs/assets/_base/images/social/{alias}.jpg). See docs/social-share-image-prompts.md
+    // exact path => image alias (file: htdocs/assets/_base/images/social/{alias}.jpg). See docs/image-prompts.md
     'images' => [
         '/' => 'og-home', '/investors/' => 'og-investors', '/pricing/' => 'og-pricing', '/checkout/' => 'og-checkout', '/subscription/' => 'og-subscription',
         '/how-it-works/' => 'og-how-it-works', '/join/' => 'og-join', '/join/eligibility/' => 'og-join-eligibility', '/app/register/' => 'og-app-register',

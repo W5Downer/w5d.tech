@@ -257,9 +257,9 @@
           "ar": "البيع المسبق هو الحالة التي تدفع فيها قبل أن يستطيع النشاط إصدار فاتورة قانونيًا، ولذلك يحظى بأشد الحماية. ويتضمن عقد البيع المسبق شرطًا واقفًا مكتوبًا حرفيًا في صفحته الأولى: لا يسري العقد إلا عند حدوث {{ funding.f4_condition }}. وإلى ذلك الحين يُحفظ دفعك في حساب ضمان، ولا تستطيع W5D إنفاقه، ولا يُحتسب بيعًا ولا إيرادًا. وإذا لم يتحقق الشرط في التاريخ المذكور في العقد يعيد وكيل الضمان إليك دفعك كاملًا. ويمكنك أيضًا العدول قبل تحقق الشرط."
         },
         {
-          "en": "This channel is available only when the contract template contains that condition and an escrow agent has been named. If either is missing, the channel is closed and the site says so on the [status page](/status/). A credit is personal to you and cannot be moved to another account or turned into cash; it can only be used for the named service.",
-          "fr": "Ce canal n’est disponible que lorsque le modèle de contrat comporte cette condition et qu’un agent séquestre a été désigné. Si l’un des deux manque, le canal est fermé et le site l’indique sur la [page de statut](/status/). Un crédit est personnel et ne peut ni être transféré vers un autre compte ni être converti en espèces ; il ne sert qu’au service désigné.",
-          "ar": "لا تتاح هذه القناة إلا حين يتضمن نموذج العقد ذلك الشرط ويُسمّى وكيل ضمان. فإذا غاب أحدهما أُغلقت القناة وبيّن الموقع ذلك في [صفحة الحالة](/status/). والرصيد شخصي لا يُنقل إلى حساب آخر ولا يتحول إلى نقد؛ ولا يُستعمل إلا للخدمة المسماة."
+          "en": "This channel is available only when the contract template contains that condition and an escrow agent has been named. If either is missing, the channel is closed. A credit is personal to you and cannot be moved to another account or turned into cash; it can only be used for the named service.",
+          "fr": "Ce canal n’est disponible que lorsque le modèle de contrat comporte cette condition et qu’un agent séquestre a été désigné. Si l’un des deux manque, le canal est fermé. Un crédit est personnel et ne peut ni être transféré vers un autre compte ni être converti en espèces ; il ne sert qu’au service désigné.",
+          "ar": "لا تتاح هذه القناة إلا حين يتضمن نموذج العقد ذلك الشرط ويُسمّى وكيل ضمان. فإذا غاب أحدهما أُغلقت القناة. والرصيد شخصي لا يُنقل إلى حساب آخر ولا يتحول إلى نقد؛ ولا يُستعمل إلا للخدمة المسماة."
         }
       ]
     },
@@ -280,9 +280,9 @@
           "ar": "الرعاية ليست قرضًا ولا استثمارًا: لا تدرّ فائدة ولا ربحًا ولا سهمًا، ولا يُسدَّد شيء إلا عبر شرط الاسترداد. والمبلغ مخصص لغرض واحد هو تفعيل ملف السجل، ويُحفظ بمعزل عن بقية الأموال. وإذا لم يتم تفعيل السجل أو تم التخلي عنه يُسترد المبلغ كاملًا للراعي عبر القناة نفسها خلال الأيام المذكورة في الاتفاقية. ويذكر نموذج الاتفاقية في صفحته الأولى التخصيص والاسترداد وبند عدم العائد."
         },
         {
-          "en": "Like pre-sale, this channel opens only if its template carries the restriction and the refund clause. The amounts received and refunded are published as totals on the [status page](/status/). To sponsor, see the [sponsorship page](/sponsor/) when it is open.",
-          "fr": "Comme la prévente, ce canal ne s’ouvre que si son modèle comporte la restriction et la clause de remboursement. Les montants reçus et remboursés sont publiés en totaux sur la [page de statut](/status/). Pour parrainer, voir la [page de parrainage](/sponsor/) lorsqu’elle est ouverte.",
-          "ar": "وكالبيع المسبق لا تُفتح هذه القناة إلا إذا حمل نموذجها بند التخصيص وبند الاسترداد. وتُنشر المبالغ المستلمة والمستردة مجاميع في [صفحة الحالة](/status/). وللرعاية انظر [صفحة الرعاية](/sponsor/) عندما تكون مفتوحة."
+          "en": "Like pre-sale, this channel opens only if its template carries the restriction and the refund clause. To sponsor, see the [sponsorship page](/sponsor/) when it is open.",
+          "fr": "Comme la prévente, ce canal ne s’ouvre que si son modèle comporte la restriction et la clause de remboursement. Pour parrainer, voir la [page de parrainage](/sponsor/) lorsqu’elle est ouverte.",
+          "ar": "وكالبيع المسبق لا تُفتح هذه القناة إلا إذا حمل نموذجها بند التخصيص وبند الاسترداد. وللرعاية انظر [صفحة الرعاية](/sponsor/) عندما تكون مفتوحة."
         }
       ]
     },

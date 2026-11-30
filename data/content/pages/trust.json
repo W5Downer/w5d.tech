@@ -99,25 +99,6 @@
           }
         },
         {
-          "icon": "file-search",
-          "title": {
-            "en": "Sampling method",
-            "fr": "Méthode d’échantillonnage",
-            "ar": "منهجية أخذ العينات"
-          },
-          "body": {
-            "en": "How a fixed share of weekly reports is drawn at random and re-checked against source evidence, and what happens when a sample fails.",
-            "fr": "Comment une part fixe des rapports hebdomadaires est tirée au hasard et revérifiée par rapport aux preuves sources, et ce qui se passe quand un échantillon échoue.",
-            "ar": "كيف تُسحب نسبة ثابتة من التقارير الأسبوعية عشوائيًا وتُراجع على الأدلة المصدرية، وماذا يحدث حين تفشل عينة."
-          },
-          "href": "/trust/sampling/",
-          "cta": {
-            "en": "Read",
-            "fr": "Lire",
-            "ar": "اقرأ"
-          }
-        },
-        {
           "icon": "newspaper",
           "title": {
             "en": "Editorial policy",
@@ -149,25 +130,6 @@
             "ar": "نموذج ووعد: سمِّ الصفحة والجملة وأعطِ مصدرك وتلقَّ ردًا كتابيًا خلال المدة المعلنة."
           },
           "href": "/trust/corrections/",
-          "cta": {
-            "en": "Read",
-            "fr": "Lire",
-            "ar": "اقرأ"
-          }
-        },
-        {
-          "icon": "activity",
-          "title": {
-            "en": "Live status",
-            "fr": "Statut en direct",
-            "ar": "الحالة الحية"
-          },
-          "body": {
-            "en": "Live counts, funding channels and their reasons for being open or closed, and the state of the advertising gate. Awaiting means awaiting.",
-            "fr": "Comptes en direct, canaux de financement et raisons de leur ouverture ou fermeture, état de la porte publicitaire. En attente signifie en attente.",
-            "ar": "أعداد حية وقنوات التمويل وأسباب فتحها أو إغلاقها وحالة بوابة الإعلانات. وقيد الانتظار يعني قيد الانتظار."
-          },
-          "href": "/status/",
           "cta": {
             "en": "Read",
             "fr": "Lire",
@@ -478,9 +440,9 @@
             "ar": "هل الرقم حديث"
           },
           {
-            "en": "[Status](/status/) and [editorial policy](/trust/editorial/)",
-            "fr": "[Statut](/status/) et [politique éditoriale](/trust/editorial/)",
-            "ar": "[الحالة](/status/) و[السياسة التحريرية](/trust/editorial/)"
+            "en": "[Editorial policy](/trust/editorial/)",
+            "fr": "[Politique éditoriale](/trust/editorial/)",
+            "ar": "[السياسة التحريرية](/trust/editorial/)"
           },
           {
             "en": "Every figure carries its date and its source.",
@@ -544,6 +506,11 @@
           "en": "We also say plainly what these mechanisms cannot do. They cannot tell whether a legal statement is correct under Tunisian law, which is why the legal pages are described as plain-language statements reviewed with a lawyer and an accountant, and are not offered as legal advice. They cannot make our Arabic and French read like the work of a professional editor in each language; that review is part of what the programme is meant to pay for. And they cannot check a promise we have not yet made, so the most important rule is the simplest: if a sentence on any of these pages is wrong, tell us.",
           "fr": "Nous disons aussi clairement ce que ces mécanismes ne peuvent pas faire. Ils ne peuvent pas dire si une déclaration juridique est exacte en droit tunisien, c’est pourquoi les pages juridiques sont décrites comme des déclarations en langage clair revues avec un avocat et un comptable, et non offertes comme avis juridique. Ils ne peuvent pas faire que notre arabe et notre français se lisent comme le travail d’un éditeur professionnel dans chaque langue ; cette relecture fait partie de ce que le programme doit financer. Et ils ne peuvent pas contrôler une promesse que nous n’avons pas encore faite, de sorte que la règle la plus importante est la plus simple : si une phrase de l’une de ces pages est fausse, dites-le-nous.",
           "ar": "ونقول بوضوح أيضًا ما لا تستطيعه هذه الآليات. فهي لا تعرف هل البيان القانوني صحيح بموجب القانون التونسي، ولذلك توصف الصفحات القانونية بأنها بيانات مبسّطة تُراجَع مع محامٍ ومحاسب ولا تُقدَّم استشارة قانونية. ولا تجعل عربيتنا وفرنسيتنا تُقرآن كعمل محرر محترف في كل لغة؛ وهذه المراجعة جزء مما ينبغي أن يموّله البرنامج. ولا تفحص وعدًا لم نقطعه بعد، فأهم القواعد أبسطها: إن كانت جملة في أي من هذه الصفحات خاطئة فأخبرنا."
+        },
+        {
+          "en": "If you find a figure, a date or a sentence on any page that does not match what you see, tell us through the [corrections desk](/trust/corrections/). A correction is published with its date instead of being quietly edited, and a person answers within the reply time shown in the footer.",
+          "fr": "Si vous trouvez un chiffre, une date ou une phrase qui ne correspond pas à ce que vous constatez, dites-le-nous via le [guichet des corrections](/trust/corrections/). Une correction est publiée avec sa date au lieu d’être modifiée en silence, et une personne répond dans le délai indiqué en pied de page.",
+          "ar": "إن وجدت رقما أو تاريخا أو جملة في أي صفحة لا تطابق ما تراه، فأخبرنا عبر [مكتب التصحيحات](/trust/corrections/). يُنشر التصحيح مع تاريخه بدل تعديله بصمت، ويجيبك شخص خلال مدة الرد المبينة في التذييل."
         }
       ]
     },
@@ -565,9 +532,9 @@
             "ar": "هل W5D شركة مسجّلة؟"
           },
           "a": {
-            "en": "Not at the last review. The [imprint](/trust/imprint/) says what exists and what is pending, and the [status page](/status/) shows which payment channels are closed for that reason.",
-            "fr": "Pas à la dernière revue. Les [mentions légales](/trust/imprint/) disent ce qui existe et ce qui est en cours, et la [page de statut](/status/) montre quels canaux de paiement sont fermés pour cette raison.",
-            "ar": "ليست كذلك عند آخر مراجعة. يقول [الإشعار القانوني](/trust/imprint/) ما هو قائم وما هو قيد الإنجاز، وتُظهر [صفحة الحالة](/status/) القنوات المغلقة لهذا السبب."
+            "en": "Not at the last review. The [imprint](/trust/imprint/) says what exists and what is pending.",
+            "fr": "Pas à la dernière revue. Les [mentions légales](/trust/imprint/) disent ce qui existe et ce qui est en cours.",
+            "ar": "ليست كذلك عند آخر مراجعة. يقول [الإشعار القانوني](/trust/imprint/) ما هو قائم وما هو قيد الإنجاز."
           }
         },
         {
@@ -613,9 +580,9 @@
             "ar": "من أين أبدأ؟"
           },
           "a": {
-            "en": "If you are about to pay: [declared limits](/trust/statement/), [refunds](/trust/refunds/), then [status](/status/). If you care about data: [privacy](/trust/privacy/) and [cookies](/trust/cookies/).",
-            "fr": "Si vous êtes sur le point de payer : [limites déclarées](/trust/statement/), [remboursements](/trust/refunds/), puis [statut](/status/). Si les données vous importent : [confidentialité](/trust/privacy/) et [cookies](/trust/cookies/).",
-            "ar": "إن كنت على وشك الدفع: [الحدود المعلنة](/trust/statement/) ثم [الاسترداد](/trust/refunds/) ثم [الحالة](/status/). وإن كانت البيانات تهمك: [الخصوصية](/trust/privacy/) و[الكوكيز](/trust/cookies/)."
+            "en": "If you are about to pay: [declared limits](/trust/statement/) and [refunds](/trust/refunds/). If you care about data: [privacy](/trust/privacy/) and [cookies](/trust/cookies/).",
+            "fr": "Si vous êtes sur le point de payer : [limites déclarées](/trust/statement/) et [remboursements](/trust/refunds/). Si les données vous importent : [confidentialité](/trust/privacy/) et [cookies](/trust/cookies/).",
+            "ar": "إن كنت على وشك الدفع: [الحدود المعلنة](/trust/statement/) ثم [الاسترداد](/trust/refunds/). وإن كانت البيانات تهمك: [الخصوصية](/trust/privacy/) و[الكوكيز](/trust/cookies/)."
           }
         }
       ]
@@ -667,15 +634,6 @@
           "href": "/trust/corrections/",
           "style": "peak",
           "arrow": true
-        },
-        {
-          "label": {
-            "en": "Live status",
-            "fr": "Statut en direct",
-            "ar": "الحالة الحية"
-          },
-          "href": "/status/",
-          "style": "ghost"
         }
       ]
     }

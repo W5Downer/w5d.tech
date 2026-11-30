@@ -422,9 +422,9 @@
       },
       "paragraphs": [
         {
-          "en": "Read the [declared limits](/trust/statement/), the [sampling method](/trust/sampling/), the [corrections page](/trust/corrections/), the [advertising policy](/trust/ads-policy/), the [accessibility statement](/trust/accessibility/), the [imprint](/trust/imprint/) and the live [status page](/status/).",
-          "fr": "Lisez les [limites déclarées](/trust/statement/), la [méthode d’échantillonnage](/trust/sampling/), la [page des corrections](/trust/corrections/), la [politique publicitaire](/trust/ads-policy/), la [déclaration d’accessibilité](/trust/accessibility/), les [mentions légales](/trust/imprint/) et la [page de statut](/status/).",
-          "ar": "اقرأ [الحدود المعلنة](/trust/statement/) و[منهجية أخذ العينات](/trust/sampling/) و[صفحة التصويبات](/trust/corrections/) و[سياسة الإعلانات](/trust/ads-policy/) و[بيان إمكانية الوصول](/trust/accessibility/) و[الإشعار القانوني](/trust/imprint/) و[صفحة الحالة](/status/) الحية."
+          "en": "Read the [declared limits](/trust/statement/), the [corrections page](/trust/corrections/), the [advertising policy](/trust/ads-policy/), the [accessibility statement](/trust/accessibility/) and the [imprint](/trust/imprint/).",
+          "fr": "Lisez les [limites déclarées](/trust/statement/), la [page des corrections](/trust/corrections/), la [politique publicitaire](/trust/ads-policy/), la [déclaration d’accessibilité](/trust/accessibility/) et les [mentions légales](/trust/imprint/).",
+          "ar": "اقرأ [الحدود المعلنة](/trust/statement/) و[صفحة التصويبات](/trust/corrections/) و[سياسة الإعلانات](/trust/ads-policy/) و[بيان إمكانية الوصول](/trust/accessibility/) و[الإشعار القانوني](/trust/imprint/)."
         },
         {
           "en": "This page is a plain-language statement of how W5D operates. It is not legal advice, and it is reviewed against Tunisian law with a qualified Tunisian lawyer and accountant before it is relied on. Last review: {{ dates.as_of }}; reviewed at least every {{ legal.review_months }} months.",
@@ -457,15 +457,6 @@
           "href": "/trust/corrections/",
           "style": "peak",
           "arrow": true
-        },
-        {
-          "label": {
-            "en": "Sampling method",
-            "fr": "Méthode d’échantillonnage",
-            "ar": "منهجية أخذ العينات"
-          },
-          "href": "/trust/sampling/",
-          "style": "ghost"
         }
       ]
     }

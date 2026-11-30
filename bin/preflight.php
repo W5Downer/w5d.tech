@@ -75,7 +75,7 @@ $envf = ROOT . '/.env';
 if (is_file($envf)) { (fileperms($envf) & 0007) === 0 ? $add('OK', '.env permissions', substr(sprintf('%o', fileperms($envf)), -4)) : $add('WARN', '.env permissions', 'world-readable: chmod 600 .env'); }
 else $add('FAIL', '.env', 'missing');
 $img = ROOT . '/htdocs/assets/_base/images';
-is_dir($img) ? $add('OK', 'social images dir', 'present (replace placeholders with final art: docs/social-share-image-prompts.md)') : $add('WARN', 'social images dir', 'missing');
+is_dir($img) ? $add('OK', 'social images dir', 'present (replace placeholders with final art: docs/image-prompts.md)') : $add('WARN', 'social images dir', 'missing');
 $git = ROOT . '/.git'; if (is_dir($git)) $add('WARN', '.git present', 'make sure the web server cannot serve it (the root .htaccess returns 404; prefer docroot = htdocs/)');
 $bk = (int)@filemtime(ROOT . '/storage/backups'); $add('WARN', 'backups', 'BACKUP_DRIVER=' . $get('BACKUP_DRIVER', 'external') . ': schedule `php bin/backup.php` and `php bin/rollup.php` (cron); last storage/backups touch ' . ($bk ? date('Y-m-d', $bk) : 'never'));
 

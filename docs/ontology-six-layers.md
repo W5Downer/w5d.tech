@@ -20,7 +20,7 @@ Content lives in `data/content/layers/l0.json` ... `l5.json` (`{slug, code, orde
 
 ## Honesty constraint (do not weaken)
 
-- `experts.current` is **0** today (overridden from `rollups_daily` when data exists); real footprint is **26 developers** in Tunisia (`experts.developers_today`).
+- `experts.current` is **0** today (overridden from `rollups_daily` when data exists); real footprint is **1 developer** in Tunisia (the owner) (`experts.developers_today`).
 - "130,000 experts" is a **design equation** (5 macros x 26 services x 1,000 posts per service), **not** a claim of employment or a promise of a job.
 - Every page that mentions the figure links to `/trust/statement/`. Sampling is fixed at 5% (`quality.sampling_percent`).
 - Linter rejects hard-coded `130,000`; use tokens.
