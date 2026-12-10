@@ -338,9 +338,9 @@
       "ar": "كيف يتحقق شخص من شهادتي؟"
      },
      "a": {
-      "en": "With the code, on the verification page or through the public JSON endpoint. The name is masked.",
-      "fr": "Avec le code, sur la page de vérification ou via le point d’accès JSON public. Le nom est masqué.",
-      "ar": "بالرمز في صفحة التحقق أو عبر نقطة JSON العامة. الاسم مخفي."
+      "en": "With the code, on the verification page. The name is masked.",
+      "fr": "Avec le code, sur la page de vérification. Le nom est masqué.",
+      "ar": "بالرمز في صفحة التحقق. الاسم مخفي."
      }
     },
     {

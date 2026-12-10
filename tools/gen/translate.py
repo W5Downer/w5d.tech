@@ -16,7 +16,7 @@ cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
 
 def h(lang, s): return lang + ':' + hashlib.sha1(s.encode()).hexdigest()
 
-SYS = ("You are a professional translator for a company website (investor and expert-recruitment copy, "
+SYS = ("You are a professional translator for a company website (contributor and expert-recruitment copy, "
        "sober, precise, no hype). Translate each string of the JSON array from English into {L}. "
        "Rules: keep placeholders like {{ a.b }} / {{ a.b|num }} EXACTLY unchanged; keep markdown markers (**bold**, *em*, `code`, "
        "[text](url) with url unchanged); keep numbers, currency codes (TND), URLs, emails, slugs, and brand/product names "

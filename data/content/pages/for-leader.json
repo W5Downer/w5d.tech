@@ -53,9 +53,9 @@
         }
       ],
       "note": {
-        "en": "A part is an investment in a path, not a job. W5D does not promise employment, returns or resale value.",
-        "fr": "Une part est un investissement dans un parcours, pas un emploi. W5D ne promet ni emploi, ni rendement, ni valeur de revente.",
-        "ar": "الحصة مساهمة في مسار وليست وظيفة. لا تَعِد W5D بعمل أو عائد أو قيمة إعادة بيع."
+        "en": "A team leader coordinates members inside a project. It is a role, not a job offer.",
+        "fr": "Un chef d’équipe coordonne des membres au sein d’un projet. C’est un rôle, pas une offre d’emploi.",
+        "ar": "يُنسّق قائد الفريق الأعضاء داخل مشروع. وهو دور وليس عرض عمل."
       }
     },
     {
@@ -70,9 +70,9 @@
         "ar": "لوحتك مسبقا"
       },
       "lead": {
-        "en": "This is what you find the day you sign in. Nothing here is a promise of outcome; it is a list of tools.",
-        "fr": "Voici ce que vous trouvez le jour où vous vous connectez. Rien ici n’est une promesse de résultat ; c’est une liste d’outils.",
-        "ar": "هذا ما تجده يوم تسجّل الدخول. لا شيء هنا وعد بنتيجة؛ إنها قائمة أدوات."
+        "en": "Your team, its members and its weekly reviews.",
+        "fr": "Votre équipe, ses membres et ses revues hebdomadaires.",
+        "ar": "فريقك وأعضاؤه ومراجعاته الأسبوعية."
       }
     },
     {
@@ -195,8 +195,8 @@
             "ar": "هل هذا عرض عمل؟"
           },
           "a": {
-            "en": "No. A part is an investment in a path, not a job. W5D does not promise employment.",
-            "fr": "Non. Une part est un investissement dans un parcours, pas un emploi.",
+            "en": "No. A part is a contribution to a path, not a job. W5D does not promise employment.",
+            "fr": "Non. Une part est une contribution à un parcours, pas un emploi.",
             "ar": "لا. الحصة مساهمة في مسار وليست وظيفة."
           }
         }
@@ -218,9 +218,9 @@
         "ar": "قُد بالأدلة."
       },
       "body": {
-        "en": "A part is an investment in a path, not a job. W5D does not promise employment, returns or resale value.",
-        "fr": "Une part est un investissement dans un parcours, pas un emploi. W5D ne promet ni emploi, ni rendement, ni valeur de revente.",
-        "ar": "الحصة مساهمة في مسار وليست وظيفة. لا تَعِد W5D بعمل أو عائد أو قيمة إعادة بيع."
+        "en": "Apply to lead a team, or open your team if you already do.",
+        "fr": "Candidatez pour diriger une équipe, ou ouvrez la vôtre si c’est déjà le cas.",
+        "ar": "تقدّم لقيادة فريق، أو افتح فريقك إن كنت تقوده بالفعل."
       },
       "ctas": [
         {

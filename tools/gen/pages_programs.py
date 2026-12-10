@@ -27,7 +27,7 @@ affiliate = {
             cta(L('How the money works', 'Comment l’argent circule', 'كيف تعمل المبالغ'), '#aff-rates')]},
   {'type': 'kpis', 'id': 'aff-rates', 'tier': 'e', 'focus': 3,
    'items': [
-     {'value': '{{ affiliate.commission_pct|pct }}', 'label': L('of a referred investor’s verified payment', 'du paiement vérifié d’un investisseur parrainé', 'من المدفوعات الموثقة للمستثمر المُحال')},
+     {'value': '{{ affiliate.commission_pct|pct }}', 'label': L('of a referred contributor’s verified payment', 'du paiement vérifié d’un contributeur parrainé', 'من المدفوعات الموثقة للمساهم المُحال')},
      {'value': '{{ affiliate.signup_bonus|money }}', 'label': L('when a referred account confirms its e-mail', 'lorsqu’un compte parrainé confirme son e-mail', 'عند تأكيد الحساب المُحال لبريده')},
      {'value': '{{ affiliate.cert_bonus|money }}', 'label': L('when a referred account earns its first certificate', 'lorsqu’un compte parrainé obtient son premier certificat', 'عند نيل الحساب المُحال شهادته الأولى')},
      {'value': '{{ affiliate.cookie_days }}', 'label': L('days your link is remembered', 'jours de mémorisation de votre lien', 'يوما يُحفظ فيها رابطك')}]},

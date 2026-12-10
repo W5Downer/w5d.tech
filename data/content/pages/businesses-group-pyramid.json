@@ -1,0 +1,438 @@
+{
+ "slug": "businesses-group-pyramid",
+ "title": {
+  "en": "The Businesses.group pyramid",
+  "fr": "La pyramide de Businesses.group",
+  "ar": "هرم Businesses.group"
+ },
+ "description": {
+  "en": "Member, Leader, Partner, Founder: how a business moves up the Businesses.group pyramid, and where W5D stands.",
+  "fr": "Membre, Leader, Partenaire, Fondateur : comment une entreprise monte dans la pyramide de Businesses.group, et où en est W5D.",
+  "ar": "عضو وقائد وشريك ومؤسس: كيف ترتقي الشركة في هرم Businesses.group وأين تقف W5D."
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "id": "bgy-hero",
+   "variant": "classic",
+   "gradient": "built",
+   "icon": "network",
+   "eyebrow": {
+    "en": "Businesses.group",
+    "fr": "Businesses.group",
+    "ar": "Businesses.group"
+   },
+   "title": {
+    "en": "A pyramid of businesses. **Climbed by solving problems.**",
+    "fr": "Une pyramide d’entreprises. **Gravie en résolvant des problèmes.**",
+    "ar": "هرم من الأعمال. **يُصعد بحل المشكلات.**"
+   },
+   "lead": {
+    "en": "Every business starts as a Member. It moves up by resolving other businesses’ complex problems, sharing ideas and solutions, and exchanging services and tools; never by paying.",
+    "fr": "Toute entreprise commence comme Membre. Elle monte en résolvant les problèmes complexes d’autres entreprises, en partageant idées et solutions, et en échangeant services et outils ; jamais en payant.",
+    "ar": "تبدأ كل شركة عضوًا. وترتقي بحل المشكلات المعقدة لدى أعمال أخرى ومشاركة الأفكار والحلول وتبادل الخدمات والأدوات؛ لا بالدفع أبدًا."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "W5D’s place in it",
+      "fr": "La place de W5D",
+      "ar": "موقع W5D فيه"
+     },
+     "href": "/businesses-group/founder/",
+     "style": "peak",
+     "arrow": true
+    }
+   ],
+   "note": {
+    "en": "Reality today: one developer in Tunisia, no certified experts yet. No job, income or return is promised. Businesses.group is {{ bg.site_state_label }}.",
+    "fr": "Réalité aujourd’hui : un développeur en Tunisie, aucun expert certifié pour l’instant. Aucun emploi, revenu ou rendement n’est promis. Businesses.group est {{ bg.site_state_label }}.",
+    "ar": "الواقع اليوم: مطوّر واحد في تونس ولا خبراء معتمدون بعد. لا وعد بوظيفة أو دخل أو عائد. حالة Businesses.group: {{ bg.site_state_label }}."
+   }
+  },
+  {
+   "type": "kpis",
+   "id": "bgy-kpis",
+   "tier": "i",
+   "focus": 4,
+   "title": {
+    "en": "The shape, computed from settings",
+    "fr": "La forme, calculée depuis les paramètres",
+    "ar": "الشكل محسوبًا من الإعدادات"
+   },
+   "items": [
+    {
+     "value": "{{ bg.tiers }}",
+     "label": {
+      "en": "tiers",
+      "fr": "paliers",
+      "ar": "مراتب"
+     }
+    },
+    {
+     "value": "{{ bg.levels_per_tier }}",
+     "label": {
+      "en": "levels in each tier",
+      "fr": "niveaux par palier",
+      "ar": "مستويات في كل مرتبة"
+     }
+    },
+    {
+     "value": "{{ bg.levels_total }}",
+     "label": {
+      "en": "levels in total",
+      "fr": "niveaux au total",
+      "ar": "مستوى في المجموع"
+     }
+    },
+    {
+     "value": 0,
+     "label": {
+      "en": "ways to buy a level",
+      "fr": "façons d’acheter un niveau",
+      "ar": "طرق لشراء مستوى"
+     },
+     "zero_label": {
+      "en": "None",
+      "fr": "Aucune",
+      "ar": "لا توجد"
+     }
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "id": "bgy-tiers",
+   "tier": "i",
+   "focus": 5,
+   "cols": 4,
+   "title": {
+    "en": "Four tiers",
+    "fr": "Quatre paliers",
+    "ar": "أربع مراتب"
+   },
+   "items": [
+    {
+     "icon": "user",
+     "title": {
+      "en": "Member",
+      "fr": "Membre",
+      "ar": "عضو"
+     },
+     "body": {
+      "en": "Takes part, declares capabilities and needs, completes first exchanges. “I can do this, and I need that.”",
+      "fr": "Participe, déclare capacités et besoins, réalise ses premiers échanges. « Je sais faire ceci, et j’ai besoin de cela. »",
+      "ar": "يشارك ويعلن قدراته واحتياجاته وينجز أول تبادلاته. «أستطيع هذا وأحتاج ذاك»."
+     }
+    },
+    {
+     "icon": "life-buoy",
+     "title": {
+      "en": "Leader",
+      "fr": "Leader",
+      "ar": "قائد"
+     },
+     "body": {
+      "en": "Repeatedly resolves other members’ problems and helps others do the same. “I solve problems for others, reliably.”",
+      "fr": "Résout de façon répétée les problèmes d’autres membres et aide à en faire autant. « Je résous les problèmes des autres, de façon fiable. »",
+      "ar": "يحل مرارًا مشكلات أعضاء آخرين ويساعد غيره على ذلك. «أحل مشكلات الآخرين بثبات»."
+     }
+    },
+    {
+     "icon": "handshake",
+     "title": {
+      "en": "Partner",
+      "fr": "Partenaire",
+      "ar": "شريك"
+     },
+     "body": {
+      "en": "Co-designs solutions and tools with other businesses and carries shared work across categories. “I build solutions with others.”",
+      "fr": "Conçoit solutions et outils avec d’autres entreprises et porte des travaux communs entre catégories. « Je construis des solutions avec d’autres. »",
+      "ar": "يصمم حلولًا وأدوات مع أعمال أخرى ويحمل أعمالًا مشتركة بين الفئات. «أبني الحلول مع الآخرين»."
+     }
+    },
+    {
+     "icon": "landmark",
+     "title": {
+      "en": "Founder",
+      "fr": "Fondateur",
+      "ar": "مؤسس"
+     },
+     "body": {
+      "en": "Shapes a category or the platform’s practice, mentors leaders and partners, keeps the commons healthy. “I keep a part of the commons alive.”",
+      "fr": "Façonne une catégorie ou la pratique de la plateforme, accompagne leaders et partenaires, garde les communs en bonne santé. « Je maintiens vivante une part des communs. »",
+      "ar": "يشكّل فئة أو ممارسة المنصة ويرشد القادة والشركاء ويحفظ المشاع سليمًا. «أُبقي جزءًا من المشاع حيًّا»."
+     }
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "bgy-evidence",
+   "tier": "i",
+   "focus": 4,
+   "title": {
+    "en": "What counts as evidence",
+    "fr": "Ce qui compte comme preuve",
+    "ar": "ما يُحتسب دليلًا"
+   },
+   "columns": [
+    {
+     "en": "Evidence",
+     "fr": "Preuve",
+     "ar": "الدليل"
+    },
+    {
+     "en": "Example",
+     "fr": "Exemple",
+     "ar": "مثال"
+    },
+    {
+     "en": "Counts when",
+     "fr": "Compte quand",
+     "ar": "يُحتسب عندما"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "en": "Problem resolved",
+      "fr": "Problème résolu",
+      "ar": "مشكلة حُلّت"
+     },
+     {
+      "en": "A complex problem posted by another member is closed with a delivered solution",
+      "fr": "Un problème complexe posté par un autre membre est clos par une solution livrée",
+      "ar": "مشكلة معقدة نشرها عضو آخر أُغلقت بحل مُسلَّم"
+     },
+     {
+      "en": "The problem owner confirms",
+      "fr": "Son propriétaire confirme",
+      "ar": "يؤكد صاحب المشكلة"
+     }
+    ],
+    [
+     {
+      "en": "Idea or solution shared",
+      "fr": "Idée ou solution partagée",
+      "ar": "فكرة أو حل مُشارك"
+     },
+     {
+      "en": "A reusable method, template or checklist in the commons library",
+      "fr": "Une méthode, un modèle ou une liste réutilisables dans la bibliothèque commune",
+      "ar": "منهج أو نموذج أو قائمة قابلة لإعادة الاستعمال في المكتبة المشتركة"
+     },
+     {
+      "en": "Another business confirms it was used",
+      "fr": "Une autre entreprise confirme l’avoir utilisé",
+      "ar": "تؤكد شركة أخرى أنها استعملته"
+     }
+    ],
+    [
+     {
+      "en": "Service exchanged",
+      "fr": "Service échangé",
+      "ar": "خدمة جرى تبادلها"
+     },
+     {
+      "en": "A service given in a recorded exchange",
+      "fr": "Un service fourni dans un échange enregistré",
+      "ar": "خدمة قُدّمت في تبادل مسجّل"
+     },
+     {
+      "en": "Both sides confirm delivery",
+      "fr": "Les deux parties confirment la livraison",
+      "ar": "يؤكد الطرفان التسليم"
+     }
+    ],
+    [
+     {
+      "en": "Tool exchanged",
+      "fr": "Outil échangé",
+      "ar": "أداة جرى تبادلها"
+     },
+     {
+      "en": "A tool, script, dataset or process handed over",
+      "fr": "Un outil, script, jeu de données ou processus remis",
+      "ar": "أداة أو نص برمجي أو بيانات أو عملية سُلّمت"
+     },
+     {
+      "en": "The receiver confirms it works",
+      "fr": "Le destinataire confirme qu’il fonctionne",
+      "ar": "يؤكد المستلم أنها تعمل"
+     }
+    ],
+    [
+     {
+      "en": "Mentoring or stewardship",
+      "fr": "Accompagnement ou intendance",
+      "ar": "إرشاد أو رعاية"
+     },
+     {
+      "en": "Helping a lower-level business through a first exchange; moderating a category commons",
+      "fr": "Aider une entreprise de niveau inférieur lors d’un premier échange ; modérer les communs d’une catégorie",
+      "ar": "مساعدة شركة أدنى مستوى في أول تبادل؛ أو إدارة مشاع فئة"
+     },
+     {
+      "en": "The helped business or a higher-tier reviewer confirms",
+      "fr": "L’entreprise aidée ou un évaluateur de palier supérieur confirme",
+      "ar": "تؤكد الشركة المستفيدة أو مراجع من مرتبة أعلى"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "steps",
+   "id": "bgy-rules",
+   "tier": "i",
+   "focus": 4,
+   "title": {
+    "en": "The rules of the climb",
+    "fr": "Les règles de la montée",
+    "ar": "قواعد الارتقاء"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Evidence only",
+      "fr": "Preuves seulement",
+      "ar": "الأدلة فقط"
+     },
+     "body": {
+      "en": "Points come only from confirmed evidence, weighted by problem complexity and with diminishing returns per counterparty.",
+      "fr": "Les points viennent uniquement de preuves confirmées, pondérées par la complexité du problème et dégressives par contrepartie.",
+      "ar": "تأتي النقاط من الأدلة المؤكدة فقط، موزونة بتعقيد المشكلة ومتناقصة لكل طرف مقابل."
+     }
+    },
+    {
+     "title": {
+      "en": "No purchase",
+      "fr": "Aucun achat",
+      "ar": "لا شراء"
+     },
+     "body": {
+      "en": "Money, fees, ads, operator affiliation, account age and logins never give points.",
+      "fr": "L’argent, les frais, la publicité, l’affiliation à l’opérateur, l’ancienneté du compte et les connexions ne donnent jamais de points.",
+      "ar": "المال والرسوم والإعلانات والانتساب إلى المشغّل وعمر الحساب وعدد الدخول لا تمنح نقاطًا أبدًا."
+     }
+    },
+    {
+     "title": {
+      "en": "Breadth gates",
+      "fr": "Seuils de diversité",
+      "ar": "بوابات التنوع"
+     },
+     "body": {
+      "en": "Between tiers a business also needs several different counterparties, several categories and enough time.",
+      "fr": "Entre deux paliers, il faut aussi plusieurs contreparties différentes, plusieurs catégories et assez de temps.",
+      "ar": "بين المراتب تحتاج الشركة أيضًا إلى عدة أطراف مختلفة وعدة فئات ووقت كافٍ."
+     }
+    },
+    {
+     "title": {
+      "en": "Review and appeal",
+      "fr": "Évaluation et recours",
+      "ar": "المراجعة والاعتراض"
+     },
+     "body": {
+      "en": "A reviewer of the target tier or above, from another business, decides in writing; one appeal.",
+      "fr": "Un évaluateur du palier visé ou supérieur, d’une autre entreprise, décide par écrit ; un recours.",
+      "ar": "يقرر مراجع من المرتبة المستهدفة أو أعلى، من شركة أخرى، كتابةً؛ مع اعتراض واحد."
+     }
+    },
+    {
+     "title": {
+      "en": "No leaderboard",
+      "fr": "Pas de classement",
+      "ar": "لا لوحة ترتيب"
+     },
+     "body": {
+      "en": "A profile shows its tier, level and evidence summary. There is no “top” list.",
+      "fr": "Un profil montre son palier, son niveau et le résumé de ses preuves. Il n’y a pas de liste « top ».",
+      "ar": "يعرض الملف مرتبته ومستواه وملخص أدلته. ولا توجد قائمة «الأوائل»."
+     }
+    }
+   ]
+  },
+  {
+   "type": "timeline",
+   "id": "bgy-w5d",
+   "tier": "i",
+   "focus": 5,
+   "title": {
+    "en": "W5D’s place",
+    "fr": "La place de W5D",
+    "ar": "موقع W5D"
+   },
+   "items": [
+    {
+     "when": {
+      "en": "Today ({{ dates.as_of }})",
+      "fr": "Aujourd’hui ({{ dates.as_of }})",
+      "ar": "اليوم ({{ dates.as_of }})"
+     },
+     "title": {
+      "en": "{{ bg.w5d_level_label }}",
+      "fr": "{{ bg.w5d_level_label }}",
+      "ar": "{{ bg.w5d_level_label }}"
+     },
+     "body": {
+      "en": "Nothing recorded yet. Businesses.group is {{ bg.site_state_label }}.",
+      "fr": "Rien d’enregistré pour l’instant. Businesses.group est {{ bg.site_state_label }}.",
+      "ar": "لا شيء مسجّل بعد. حالة Businesses.group: {{ bg.site_state_label }}."
+     }
+    },
+    {
+     "when": {
+      "en": "Goal",
+      "fr": "Objectif",
+      "ar": "الهدف"
+     },
+     "title": {
+      "en": "{{ bg.w5d_goal_label }} tier",
+      "fr": "Palier {{ bg.w5d_goal_label }}",
+      "ar": "مرتبة {{ bg.w5d_goal_label }}"
+     },
+     "body": {
+      "en": "A stated goal. It becomes a status only when the platform’s reviewers record it.",
+      "fr": "Un objectif affiché. Il ne devient un statut que lorsque les évaluateurs de la plateforme l’enregistrent.",
+      "ar": "هدف معلن. لا يصير صفة إلا إذا سجّله مراجعو المنصة."
+     }
+    }
+   ]
+  },
+  {
+   "type": "bg-disclosure",
+   "id": "bgy-disclosure",
+   "tier": "e",
+   "focus": 4
+  },
+  {
+   "type": "cta",
+   "id": "bgy-final",
+   "gradient": "built",
+   "title": {
+    "en": "See W5D’s **profile.**",
+    "fr": "Voyez **le profil** de W5D.",
+    "ar": "اطّلع على **ملف** W5D."
+   },
+   "body": {
+    "en": "The same fields as every business.",
+    "fr": "Les mêmes champs que toute entreprise.",
+    "ar": "الحقول نفسها لكل شركة."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open the profile",
+      "fr": "Ouvrir le profil",
+      "ar": "افتح الملف"
+     },
+     "href": "/businesses-group/member/",
+     "style": "peak",
+     "arrow": true
+    }
+   ]
+  }
+ ]
+}

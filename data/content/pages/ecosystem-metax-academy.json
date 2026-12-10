@@ -1,0 +1,406 @@
+{
+ "slug": "ecosystem-metax-academy",
+ "title": {
+  "en": "MetaX.academy — one estate, nine pillars (beta)",
+  "fr": "MetaX.academy — un domaine, neuf piliers (bêta)",
+  "ar": "MetaX.academy — عقار واحد وتسع ركائز (تجريبي)"
+ },
+ "description": {
+  "en": "What metax.academy publishes today, how it relates to W5D, and what is missing.",
+  "fr": "Ce que metax.academy publie aujourd’hui, son lien avec W5D et ce qui manque.",
+  "ar": "ما ينشره metax.academy اليوم وعلاقته بـ W5D وما ينقصه."
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "id": "emx-hero",
+   "variant": "classic",
+   "gradient": "built",
+   "icon": "graduation-cap",
+   "eyebrow": {
+    "en": "Ecosystem · MetaX.academy · beta",
+    "fr": "Écosystème · MetaX.academy · bêta",
+    "ar": "المنظومة · MetaX.academy · تجريبي"
+   },
+   "title": {
+    "en": "MetaX.academy. **One estate, nine pillars.**",
+    "fr": "MetaX.academy. **Un domaine, neuf piliers.**",
+    "ar": "MetaX.academy. **عقار واحد وتسع ركائز.**"
+   },
+   "lead": {
+    "en": "MetaX.academy presents itself as one estate with nine pillars and a shared set of principles: truthfulness, falsifiability, declared limits and correctability. Its licence names the structural harms it refuses to cause.",
+    "fr": "MetaX.academy se présente comme un domaine avec neuf piliers et des principes communs : sincérité, falsifiabilité, limites déclarées et corrigibilité. Sa licence nomme les torts structurels qu’elle refuse de causer.",
+    "ar": "يقدّم MetaX.academy نفسه عقارًا واحدًا بتسع ركائز ومبادئ مشتركة: الصدق وقابلية الدحض وإعلان الحدود وقابلية التصحيح. وتسمّي رخصته الأضرار البنيوية التي ترفض التسبب بها."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open metax.academy (external)",
+      "fr": "Ouvrir metax.academy (externe)",
+      "ar": "افتح metax.academy (خارجي)"
+     },
+     "href": "https://metax.academy",
+     "style": "peak",
+     "arrow": true
+    },
+    {
+     "label": {
+      "en": "How it can make you more expert",
+      "fr": "Comment il peut vous rendre plus expert",
+      "ar": "كيف يجعلك أخبر"
+     },
+     "href": "/ecosystem/metax-expert-path/",
+     "style": "ghost",
+     "arrow": true
+    }
+   ],
+   "note": {
+    "en": "Beta. This site is in beta: we describe only what it publishes, as of {{ dates.as_of }}, and we list what is missing. No job, income or return is promised.",
+    "fr": "Bêta. Ce site est en bêta : nous ne décrivons que ce qu’il publie, au {{ dates.as_of }}, et nous listons ce qui manque. Aucun emploi, revenu ou rendement n’est promis.",
+    "ar": "نسخة تجريبية. هذا الموقع في مرحلة تجريبية: نصف فقط ما ينشره بتاريخ {{ dates.as_of }} ونسرد ما ينقصه. لا وعد بوظيفة أو دخل أو عائد."
+   }
+  },
+  {
+   "type": "cards",
+   "id": "emx-pillars",
+   "tier": "i",
+   "focus": 5,
+   "cols": 3,
+   "title": {
+    "en": "The nine pillars, by name",
+    "fr": "Les neuf piliers, par leur nom",
+    "ar": "الركائز التسع بأسمائها"
+   },
+   "lead": {
+    "en": "W5D lists the names the site publishes. It does not describe the content of a pillar it has not read.",
+    "fr": "W5D liste les noms publiés par le site. Elle ne décrit pas le contenu d’un pilier qu’elle n’a pas lu.",
+    "ar": "تسرد W5D الأسماء التي ينشرها الموقع ولا تصف محتوى ركيزة لم تقرأها."
+   },
+   "items": [
+    {
+     "icon": "cpu",
+     "tag": {
+      "en": "1",
+      "fr": "1",
+      "ar": "1"
+     },
+     "title": {
+      "en": "TopTech",
+      "fr": "TopTech",
+      "ar": "TopTech"
+     }
+    },
+    {
+     "icon": "compass",
+     "tag": {
+      "en": "2",
+      "fr": "2",
+      "ar": "2"
+     },
+     "title": {
+      "en": "Method",
+      "fr": "Méthode",
+      "ar": "المنهج"
+     }
+    },
+    {
+     "icon": "mountain",
+     "tag": {
+      "en": "3",
+      "fr": "3",
+      "ar": "3"
+     },
+     "title": {
+      "en": "Ascent",
+      "fr": "Ascension",
+      "ar": "الارتقاء"
+     }
+    },
+    {
+     "icon": "atom",
+     "tag": {
+      "en": "4",
+      "fr": "4",
+      "ar": "4"
+     },
+     "title": {
+      "en": "Meta-X",
+      "fr": "Meta-X",
+      "ar": "Meta-X"
+     }
+    },
+    {
+     "icon": "school",
+     "tag": {
+      "en": "5",
+      "fr": "5",
+      "ar": "5"
+     },
+     "title": {
+      "en": "Academies",
+      "fr": "Académies",
+      "ar": "الأكاديميات"
+     }
+    },
+    {
+     "icon": "award",
+     "tag": {
+      "en": "6",
+      "fr": "6",
+      "ar": "6"
+     },
+     "title": {
+      "en": "Credentials",
+      "fr": "Titres",
+      "ar": "الشهادات"
+     }
+    },
+    {
+     "icon": "library",
+     "tag": {
+      "en": "7",
+      "fr": "7",
+      "ar": "7"
+     },
+     "title": {
+      "en": "Library",
+      "fr": "Bibliothèque",
+      "ar": "المكتبة"
+     }
+    },
+    {
+     "icon": "file-text",
+     "tag": {
+      "en": "8",
+      "fr": "8",
+      "ar": "8"
+     },
+     "title": {
+      "en": "License",
+      "fr": "Licence",
+      "ar": "الترخيص"
+     }
+    },
+    {
+     "icon": "info",
+     "tag": {
+      "en": "9",
+      "fr": "9",
+      "ar": "9"
+     },
+     "title": {
+      "en": "About",
+      "fr": "À propos",
+      "ar": "حول"
+     }
+    }
+   ]
+  },
+  {
+   "type": "definitions",
+   "id": "emx-dna",
+   "tier": "i",
+   "focus": 4,
+   "title": {
+    "en": "The shared principles, as published",
+    "fr": "Les principes communs, tels que publiés",
+    "ar": "المبادئ المشتركة كما هي منشورة"
+   },
+   "items": [
+    {
+     "term": {
+      "en": "Truthfulness (Sidq)",
+      "fr": "Sincérité (Sidq)",
+      "ar": "الصدق"
+     },
+     "def": {
+      "en": "Say what is so, and no more.",
+      "fr": "Dire ce qui est, et pas davantage.",
+      "ar": "قل ما هو كائن ولا تزد."
+     }
+    },
+    {
+     "term": {
+      "en": "Falsifiability",
+      "fr": "Falsifiabilité",
+      "ar": "قابلية الدحض"
+     },
+     "def": {
+      "en": "State what would prove a claim wrong.",
+      "fr": "Dire ce qui prouverait qu’une affirmation est fausse.",
+      "ar": "بيّن ما الذي يثبت خطأ الادعاء."
+     }
+    },
+    {
+     "term": {
+      "en": "Declared limits",
+      "fr": "Limites déclarées",
+      "ar": "الحدود المعلنة"
+     },
+     "def": {
+      "en": "Publish what the work does not do.",
+      "fr": "Publier ce que le travail ne fait pas.",
+      "ar": "انشر ما لا يفعله العمل."
+     }
+    },
+    {
+     "term": {
+      "en": "Correctability",
+      "fr": "Corrigibilité",
+      "ar": "قابلية التصحيح"
+     },
+     "def": {
+      "en": "Make errors easy to report and fix.",
+      "fr": "Rendre les erreurs faciles à signaler et à corriger.",
+      "ar": "اجعل الأخطاء سهلة الإبلاغ والإصلاح."
+     }
+    },
+    {
+     "term": {
+      "en": "Licence ML-2.3",
+      "fr": "Licence ML-2.3",
+      "ar": "الرخصة ML-2.3"
+     },
+     "def": {
+      "en": "Its Part H lists twenty-five structural harms in six strata that users may not cause with the material.",
+      "fr": "Sa partie H énumère vingt-cinq torts structurels en six strates que les utilisateurs ne doivent pas causer avec le contenu.",
+      "ar": "يسرد جزؤها H خمسة وعشرين ضررًا بنيويًا في ست طبقات لا يجوز للمستخدمين إحداثها بالمادة."
+     }
+    },
+    {
+     "term": {
+      "en": "Own statement",
+      "fr": "Sa propre déclaration",
+      "ar": "بيانها الذاتي"
+     },
+     "def": {
+      "en": "A page where MetaX.academy states its own limits about itself.",
+      "fr": "Une page où MetaX.academy énonce ses propres limites.",
+      "ar": "صفحة تعلن فيها MetaX.academy حدودها بنفسها."
+     }
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "emx-w5d",
+   "tier": "i",
+   "focus": 4,
+   "title": {
+    "en": "How it relates to W5D",
+    "fr": "Son lien avec W5D",
+    "ar": "علاقته بـ W5D"
+   },
+   "columns": [
+    {
+     "en": "Question",
+     "fr": "Question",
+     "ar": "السؤال"
+    },
+    {
+     "en": "Honest answer",
+     "fr": "Réponse honnête",
+     "ar": "الجواب الصريح"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "en": "Is MetaX Academy a W5D project?",
+      "fr": "MetaX Academy est-il un projet de W5D ?",
+      "ar": "هل MetaX Academy مشروع لـ W5D؟"
+     },
+     {
+      "en": "W5D’s project file lists it as the academy layer that forms capability for the services. Its own site is separate and in beta.",
+      "fr": "Le dossier de projet de W5D le liste comme le volet académique qui forme les capacités pour les services. Son site est distinct et en bêta.",
+      "ar": "يدرجه ملف مشروع W5D كطبقة أكاديمية تُكوّن القدرات للخدمات. وموقعه مستقل وتجريبي."
+     }
+    ],
+    [
+     {
+      "en": "Does a MetaX credential replace W5D certification?",
+      "fr": "Un titre MetaX remplace-t-il la certification W5D ?",
+      "ar": "هل تغني شهادة MetaX عن اعتماد W5D؟"
+     },
+     {
+      "en": "No. W5D certification has its own questions, thresholds and records.",
+      "fr": "Non. La certification W5D a ses propres questions, seuils et registres.",
+      "ar": "لا. لاعتماد W5D أسئلته وعتباته وسجلاته."
+     }
+    ]
+   ],
+   "ctas": [
+    {
+     "label": {
+      "en": "Open W5D’s project page",
+      "fr": "Ouvrir la page projet de W5D",
+      "ar": "افتح صفحة مشروع W5D"
+     },
+     "href": "/projects/meta-x-academy/",
+     "style": "ghost",
+     "arrow": true
+    }
+   ]
+  },
+  {
+   "type": "notice",
+   "id": "emx-missing",
+   "tier": "e",
+   "focus": 4,
+   "title": {
+    "en": "What is missing (honest list)",
+    "fr": "Ce qui manque (liste honnête)",
+    "ar": "ما هو ناقص (قائمة صريحة)"
+   },
+   "items": [
+    {
+     "en": "The placement diagnostic is described on the site as being written: there is no way yet to test your level there.",
+     "fr": "Le diagnostic de placement est décrit sur le site comme en cours de rédaction : il n’existe pas encore de moyen d’y tester votre niveau.",
+     "ar": "يصف الموقع اختبار التحديد بأنه قيد الكتابة: لا توجد بعد طريقة لقياس مستواك هناك."
+    },
+    {
+     "en": "The content of each pillar (curricula, credential rules, library holdings) was not read in full; W5D describes none of it.",
+     "fr": "Le contenu de chaque pilier (programmes, règles de titres, fonds de la bibliothèque) n’a pas été lu en entier ; W5D n’en décrit rien.",
+     "ar": "لم يُقرأ محتوى كل ركيزة (المناهج وقواعد الشهادات ومقتنيات المكتبة) كاملًا؛ ولا تصف W5D شيئًا منه."
+    },
+    {
+     "en": "No dated evidence of learner outcomes is published; W5D claims none.",
+     "fr": "Aucune preuve datée de résultats d’apprenants n’est publiée ; W5D n’en revendique aucune.",
+     "ar": "لا أدلة مؤرخة على نتائج المتعلمين؛ ولا تدّعي W5D أي نتائج."
+    },
+    {
+     "en": "W5D’s own project file still says “live” for MetaX Academy; this page, based on a fresh reading, says beta. The project file is being aligned.",
+     "fr": "Le dossier projet de W5D dit encore « en service » pour MetaX Academy ; cette page, fondée sur une lecture récente, dit bêta. Le dossier est en cours d’alignement.",
+     "ar": "ما زال ملف مشروع W5D يقول «قائم» عن MetaX Academy؛ وهذه الصفحة المبنية على قراءة حديثة تقول تجريبي. ويجري توحيد الملف."
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "id": "emx-final",
+   "gradient": "built",
+   "title": {
+    "en": "Read how this can **make you more expert.**",
+    "fr": "Lisez comment cela peut **vous rendre plus expert.**",
+    "ar": "اقرأ كيف يمكن أن **يجعلك أخبر.**"
+   },
+   "body": {
+    "en": "A candid reading, with its limits.",
+    "fr": "Une lecture franche, avec ses limites.",
+    "ar": "قراءة صريحة بحدودها."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open the expert path",
+      "fr": "Ouvrir le parcours d’expertise",
+      "ar": "افتح مسار الخبرة"
+     },
+     "href": "/ecosystem/metax-expert-path/",
+     "style": "peak",
+     "arrow": true
+    }
+   ]
+  }
+ ]
+}

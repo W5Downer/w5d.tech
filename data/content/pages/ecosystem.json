@@ -1,0 +1,383 @@
+{
+ "slug": "ecosystem",
+ "title": {
+  "en": "The wider ecosystem (beta)",
+  "fr": "L’écosystème élargi (bêta)",
+  "ar": "المنظومة الأوسع (تجريبية)"
+ },
+ "description": {
+  "en": "2030B, MetaX.academy, Dyon and Businesses.group around W5D: what each one publishes today and what is missing.",
+  "fr": "2030B, MetaX.academy, Dyon et Businesses.group autour de W5D : ce que chacun publie aujourd’hui et ce qui manque.",
+  "ar": "2030B وMetaX.academy وDyon وBusinesses.group حول W5D: ما ينشره كل منها اليوم وما ينقصه."
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "id": "eco-hero",
+   "variant": "classic",
+   "gradient": "built",
+   "icon": "orbit",
+   "eyebrow": {
+    "en": "Ecosystem · beta",
+    "fr": "Écosystème · bêta",
+    "ar": "المنظومة · تجريبية"
+   },
+   "title": {
+    "en": "Four neighbours of W5D. **Described only as far as they publish.**",
+    "fr": "Quatre voisins de W5D. **Décrits seulement dans la mesure où ils publient.**",
+    "ar": "أربعة جيران لـ W5D. **موصوفة بقدر ما تنشره فقط.**"
+   },
+   "lead": {
+    "en": "W5D does one thing: certified weekly work packages. Around it, other sites cover the long horizon, the learning method, a personal commitments tool and a business platform. All are young. This page says what is real and what is not there yet.",
+    "fr": "W5D fait une chose : des lots de travail hebdomadaires certifiés. Autour, d’autres sites couvrent l’horizon long, la méthode d’apprentissage, un outil personnel d’engagements et une plateforme d’entreprises. Tous sont jeunes. Cette page dit ce qui existe et ce qui n’existe pas encore.",
+    "ar": "تفعل W5D شيئًا واحدًا: حزم عمل أسبوعية معتمدة. وحولها مواقع أخرى تغطي الأفق البعيد ومنهج التعلّم وأداة شخصية للالتزامات ومنصة للأعمال. وكلها فتية. توضح هذه الصفحة ما هو قائم وما لم يوجد بعد."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open the comparison",
+      "fr": "Voir la comparaison",
+      "ar": "افتح المقارنة"
+     },
+     "href": "#eco-table",
+     "style": "peak",
+     "arrow": true
+    }
+   ],
+   "note": {
+    "en": "Beta. This site is in beta: we describe only what it publishes, as of {{ dates.as_of }}, and we list what is missing. No job, income or return is promised.",
+    "fr": "Bêta. Ce site est en bêta : nous ne décrivons que ce qu’il publie, au {{ dates.as_of }}, et nous listons ce qui manque. Aucun emploi, revenu ou rendement n’est promis.",
+    "ar": "نسخة تجريبية. هذا الموقع في مرحلة تجريبية: نصف فقط ما ينشره بتاريخ {{ dates.as_of }} ونسرد ما ينقصه. لا وعد بوظيفة أو دخل أو عائد."
+   }
+  },
+  {
+   "type": "cards",
+   "id": "eco-cards",
+   "tier": "i",
+   "focus": 5,
+   "cols": 4,
+   "title": {
+    "en": "Open one",
+    "fr": "Ouvrez-en un",
+    "ar": "افتح واحدًا"
+   },
+   "items": [
+    {
+     "icon": "sunrise",
+     "href": "/ecosystem/2030b/",
+     "tag": {
+      "en": "Beta",
+      "fr": "Bêta",
+      "ar": "تجريبي"
+     },
+     "title": {
+      "en": "2030B",
+      "fr": "2030B",
+      "ar": "2030B"
+     },
+     "body": {
+      "en": "Ten projects, thirty books and a long-horizon frame for the whole person.",
+      "fr": "Dix projets, trente livres et un cadre d’horizon long pour la personne entière.",
+      "ar": "عشرة مشاريع وثلاثون كتابًا وإطار بعيد المدى للإنسان كاملًا."
+     },
+     "cta": {
+      "en": "Read",
+      "fr": "Lire",
+      "ar": "اقرأ"
+     }
+    },
+    {
+     "icon": "graduation-cap",
+     "href": "/ecosystem/metax-academy/",
+     "tag": {
+      "en": "Beta",
+      "fr": "Bêta",
+      "ar": "تجريبي"
+     },
+     "title": {
+      "en": "MetaX.academy",
+      "fr": "MetaX.academy",
+      "ar": "MetaX.academy"
+     },
+     "body": {
+      "en": "One estate, nine pillars: method, ascent, academies, credentials, library, licence.",
+      "fr": "Un domaine, neuf piliers : méthode, ascension, académies, titres, bibliothèque, licence.",
+      "ar": "عقار واحد وتسع ركائز: المنهج والارتقاء والأكاديميات والشهادات والمكتبة والترخيص."
+     },
+     "cta": {
+      "en": "Read",
+      "fr": "Lire",
+      "ar": "اقرأ"
+     }
+    },
+    {
+     "icon": "trending-up",
+     "href": "/ecosystem/metax-expert-path/",
+     "tag": {
+      "en": "Beta",
+      "fr": "Bêta",
+      "ar": "تجريبي"
+     },
+     "title": {
+      "en": "How MetaX makes you more expert",
+      "fr": "Comment MetaX vous rend plus expert",
+      "ar": "كيف تجعلك MetaX أخبر"
+     },
+     "body": {
+      "en": "A candid reading: what the published method can do for you, and what it cannot yet show.",
+      "fr": "Une lecture franche : ce que la méthode publiée peut faire pour vous, et ce qu’elle ne peut pas encore montrer.",
+      "ar": "قراءة صريحة: ما يمكن للمنهج المنشور أن يقدمه لك وما لا يستطيع إثباته بعد."
+     },
+     "cta": {
+      "en": "Read",
+      "fr": "Lire",
+      "ar": "اقرأ"
+     }
+    },
+    {
+     "icon": "book-check",
+     "href": "/ecosystem/dyon/",
+     "tag": {
+      "en": "Beta",
+      "fr": "Bêta",
+      "ar": "تجريبي"
+     },
+     "title": {
+      "en": "Dyon",
+      "fr": "Dyon",
+      "ar": "Dyon"
+     },
+     "body": {
+      "en": "The Commitments Ledger: local-first, no interest and no late fees by design.",
+      "fr": "Le registre des engagements : local d’abord, sans intérêts ni pénalités de retard par conception.",
+      "ar": "دفتر الالتزامات: محلي أولًا، بلا فوائد ولا غرامات تأخير بحكم التصميم."
+     },
+     "cta": {
+      "en": "Read",
+      "fr": "Lire",
+      "ar": "اقرأ"
+     }
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "eco-table",
+   "tier": "i",
+   "focus": 4,
+   "title": {
+    "en": "Side by side",
+    "fr": "Côte à côte",
+    "ar": "جنبًا إلى جنب"
+   },
+   "columns": [
+    {
+     "en": "Site",
+     "fr": "Site",
+     "ar": "الموقع"
+    },
+    {
+     "en": "Address",
+     "fr": "Adresse",
+     "ar": "العنوان"
+    },
+    {
+     "en": "State",
+     "fr": "État",
+     "ar": "الحالة"
+    },
+    {
+     "en": "Published (as read)",
+     "fr": "Publié (tel que lu)",
+     "ar": "المنشور (كما قُرئ)"
+    },
+    {
+     "en": "Missing",
+     "fr": "Manquant",
+     "ar": "الناقص"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "en": "2030B",
+      "fr": "2030B",
+      "ar": "2030B"
+     },
+     {
+      "en": "2030b.biz",
+      "fr": "2030b.biz",
+      "ar": "2030b.biz"
+     },
+     {
+      "en": "Beta",
+      "fr": "Bêta",
+      "ar": "تجريبي"
+     },
+     {
+      "en": "Ten project indexes, book list, roadmap, principles, journeys",
+      "fr": "Dix index de projets, liste des livres, feuille de route, principes, parcours",
+      "ar": "عشرة فهارس مشاريع وقائمة كتب وخارطة طريق ومبادئ ومسارات"
+     },
+     {
+      "en": "Project detail pages did not load when fetched directly",
+      "fr": "Les pages de détail des projets ne se chargeaient pas en accès direct",
+      "ar": "لم تُحمَّل صفحات تفاصيل المشاريع عند جلبها مباشرة"
+     }
+    ],
+    [
+     {
+      "en": "MetaX.academy",
+      "fr": "MetaX.academy",
+      "ar": "MetaX.academy"
+     },
+     {
+      "en": "metax.academy",
+      "fr": "metax.academy",
+      "ar": "metax.academy"
+     },
+     {
+      "en": "Beta",
+      "fr": "Bêta",
+      "ar": "تجريبي"
+     },
+     {
+      "en": "Nine pillars, shared principles, licence text, own statement",
+      "fr": "Neuf piliers, principes communs, texte de licence, déclaration propre",
+      "ar": "تسع ركائز ومبادئ مشتركة ونص الترخيص وبيان ذاتي"
+     },
+     {
+      "en": "Placement diagnostic is “being written”",
+      "fr": "Le diagnostic de placement est « en cours de rédaction »",
+      "ar": "اختبار التحديد «قيد الكتابة»"
+     }
+    ],
+    [
+     {
+      "en": "Dyon",
+      "fr": "Dyon",
+      "ar": "Dyon"
+     },
+     {
+      "en": "dyon.store",
+      "fr": "dyon.store",
+      "ar": "dyon.store"
+     },
+     {
+      "en": "Beta",
+      "fr": "Bêta",
+      "ar": "تجريبي"
+     },
+     {
+      "en": "The Commitments Ledger, in-app guide, English, French, Arabic",
+      "fr": "Le registre des engagements, guide intégré, anglais, français, arabe",
+      "ar": "دفتر الالتزامات ودليل مدمج بالإنجليزية والفرنسية والعربية"
+     },
+     {
+      "en": "No account and no sync by design; nothing to “sign in” to",
+      "fr": "Ni compte ni synchronisation par conception ; rien où se connecter",
+      "ar": "لا حساب ولا مزامنة بحكم التصميم؛ لا شيء لتسجيل الدخول إليه"
+     }
+    ],
+    [
+     {
+      "en": "Businesses.group",
+      "fr": "Businesses.group",
+      "ar": "Businesses.group"
+     },
+     {
+      "en": "businesses.group",
+      "fr": "businesses.group",
+      "ar": "businesses.group"
+     },
+     {
+      "en": "{{ bg.site_state_label }}",
+      "fr": "{{ bg.site_state_label }}",
+      "ar": "{{ bg.site_state_label }}"
+     },
+     {
+      "en": "Nothing public yet; W5D’s own pages describe the plan",
+      "fr": "Rien de public encore ; les pages de W5D décrivent le plan",
+      "ar": "لا شيء علني بعد؛ وتصف صفحات W5D الخطة"
+     },
+     {
+      "en": "The platform itself",
+      "fr": "La plateforme elle-même",
+      "ar": "المنصة نفسها"
+     }
+    ]
+   ],
+   "note": {
+    "en": "“As read” means read on the date shown above. Sites change: open the real site before relying on any line.",
+    "fr": "« Tel que lu » signifie lu à la date indiquée plus haut. Les sites évoluent : ouvrez le vrai site avant de vous fier à une ligne.",
+    "ar": "«كما قُرئ» يعني ما قُرئ بالتاريخ المبيّن أعلاه. المواقع تتغير: افتح الموقع الفعلي قبل الاعتماد على أي سطر."
+   }
+  },
+  {
+   "type": "cards",
+   "id": "eco-bg",
+   "tier": "i",
+   "focus": 3,
+   "cols": 1,
+   "title": {
+    "en": "And the business platform",
+    "fr": "Et la plateforme d’entreprises",
+    "ar": "ومنصة الأعمال"
+   },
+   "items": [
+    {
+     "icon": "network",
+     "href": "/businesses-group/",
+     "title": {
+      "en": "Businesses.group",
+      "fr": "Businesses.group",
+      "ar": "Businesses.group"
+     },
+     "body": {
+      "en": "A pyramid of businesses, Member to Founder. W5D is a member with the stated goal of reaching the Founder tier.",
+      "fr": "Une pyramide d’entreprises, de Membre à Fondateur. W5D en est membre avec l’objectif affiché d’atteindre le palier Fondateur.",
+      "ar": "هرم من الأعمال من عضو إلى مؤسس. W5D عضو فيه وهدفها المعلن بلوغ مرتبة المؤسس."
+     },
+     "cta": {
+      "en": "Read the relation",
+      "fr": "Lire la relation",
+      "ar": "اقرأ العلاقة"
+     }
+    }
+   ]
+  },
+  {
+   "type": "bg-disclosure",
+   "id": "eco-disclosure",
+   "tier": "e",
+   "focus": 4
+  },
+  {
+   "type": "cta",
+   "id": "eco-final",
+   "gradient": "built",
+   "title": {
+    "en": "Start with **W5D’s own work.**",
+    "fr": "Commencez par **le travail propre de W5D.**",
+    "ar": "ابدأ **بعمل W5D نفسها.**"
+   },
+   "body": {
+    "en": "Services, macro works and projects, each with its status.",
+    "fr": "Services, macro-œuvres et projets, chacun avec son statut.",
+    "ar": "الخدمات والأعمال الكبرى والمشاريع وكلٌّ بحالته."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "See the projects",
+      "fr": "Voir les projets",
+      "ar": "اطّلع على المشاريع"
+     },
+     "href": "/projects/",
+     "style": "peak",
+     "arrow": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "slug": "businesses-group-limits",
+ "title": {
+  "en": "What this relationship does not mean",
+  "fr": "Ce que ce lien ne signifie pas",
+  "ar": "ما لا تعنيه هذه العلاقة"
+ },
+ "description": {
+  "en": "The limits of W5D’s relationship with Businesses.group, in plain words.",
+  "fr": "Les limites du lien entre W5D et Businesses.group, en mots simples.",
+  "ar": "حدود علاقة W5D بـ Businesses.group بكلمات بسيطة."
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "id": "bgl-hero",
+   "variant": "classic",
+   "gradient": "built",
+   "icon": "network",
+   "eyebrow": {
+    "en": "Businesses.group",
+    "fr": "Businesses.group",
+    "ar": "Businesses.group"
+   },
+   "title": {
+    "en": "What this relationship **does not mean.**",
+    "fr": "Ce que ce lien **ne signifie pas.**",
+    "ar": "ما **لا تعنيه** هذه العلاقة."
+   },
+   "lead": {
+    "en": "Seven plain statements. They apply to every page about Businesses.group on this site.",
+    "fr": "Sept énoncés simples. Ils s’appliquent à toute page sur Businesses.group de ce site.",
+    "ar": "سبعة بيانات بسيطة. تسري على كل صفحة عن Businesses.group في هذا الموقع."
+   },
+   "note": {
+    "en": "Reality today: one developer in Tunisia, no certified experts yet. No job, income or return is promised. Businesses.group is {{ bg.site_state_label }}.",
+    "fr": "Réalité aujourd’hui : un développeur en Tunisie, aucun expert certifié pour l’instant. Aucun emploi, revenu ou rendement n’est promis. Businesses.group est {{ bg.site_state_label }}.",
+    "ar": "الواقع اليوم: مطوّر واحد في تونس ولا خبراء معتمدون بعد. لا وعد بوظيفة أو دخل أو عائد. حالة Businesses.group: {{ bg.site_state_label }}."
+   }
+  },
+  {
+   "type": "prose",
+   "id": "bgl-list",
+   "tier": "e",
+   "focus": 5,
+   "title": {
+    "en": "The limits",
+    "fr": "Les limites",
+    "ar": "الحدود"
+   },
+   "list": [
+    {
+     "en": "W5D is not the legal operator of Businesses.group unless and until a page says so.",
+     "fr": "W5D n’est pas l’opérateur juridique de Businesses.group tant qu’une page ne le dit pas.",
+     "ar": "W5D ليست المشغّل القانوني لـ Businesses.group ما لم تُعلن صفحة ذلك."
+    },
+    {
+     "en": "Membership gives no priority in ranking, visibility, fees, verification or disputes.",
+     "fr": "L’adhésion ne donne aucune priorité de classement, de visibilité, de frais, de vérification ni de litiges.",
+     "ar": "العضوية لا تمنح أولوية في الترتيب أو الظهور أو الرسوم أو التحقق أو النزاعات."
+    },
+    {
+     "en": "A level in the pyramid is earned by confirmed evidence only. It is never bought, and W5D’s goal of the Founder tier is a goal, not a status.",
+     "fr": "Un niveau dans la pyramide se gagne uniquement par des preuves confirmées. Il ne s’achète jamais, et l’objectif de W5D, le palier Fondateur, est un objectif et non un statut.",
+     "ar": "المستوى في الهرم يُكتسب بأدلة مؤكدة فقط ولا يُشترى، وهدف W5D بلوغ مرتبة المؤسس هدف لا صفة قائمة."
+    },
+    {
+     "en": "A recorded exchange is not automatically enforceable or tax-exempt.",
+     "fr": "Un échange enregistré n’est ni automatiquement exécutoire ni exonéré d’impôt.",
+     "ar": "التبادل المسجّل ليس ملزمًا تلقائيًا ولا معفى من الضريبة."
+    },
+    {
+     "en": "Businesses.group has no internal currency and no transferable credits. Pyramid points are not a currency.",
+     "fr": "Businesses.group n’a ni monnaie interne ni crédits transférables. Les points de la pyramide ne sont pas une monnaie.",
+     "ar": "لا عملة داخلية ولا أرصدة قابلة للتحويل في Businesses.group. ونقاط الهرم ليست عملة."
+    },
+    {
+     "en": "W5D’s services follow W5D’s status labels.",
+     "fr": "Les services de W5D suivent les libellés de statut de W5D.",
+     "ar": "خدمات W5D تتبع تسميات الحالة لدى W5D."
+    },
+    {
+     "en": "The registration status of any entity is shown in its own legal notice.",
+     "fr": "Le statut d’immatriculation de toute entité figure dans son propre avis légal.",
+     "ar": "تُعرض حالة تسجيل أي كيان في إشعاره القانوني الخاص."
+    }
+   ]
+  },
+  {
+   "type": "bg-disclosure",
+   "id": "bgl-disclosure",
+   "tier": "e",
+   "focus": 4
+  },
+  {
+   "type": "cta",
+   "id": "bgl-final",
+   "gradient": "built",
+   "title": {
+    "en": "Back to **the hub.**",
+    "fr": "Retour **au hub.**",
+    "ar": "العودة **إلى الصفحة الرئيسية للعلاقة.**"
+   },
+   "body": {
+    "en": "Three relations and the pyramid.",
+    "fr": "Trois liens et la pyramide.",
+    "ar": "ثلاث علاقات والهرم."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open the hub",
+      "fr": "Ouvrir le hub",
+      "ar": "افتح الصفحة"
+     },
+     "href": "/businesses-group/",
+     "style": "peak",
+     "arrow": true
+    }
+   ]
+  }
+ ]
+}

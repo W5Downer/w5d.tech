@@ -142,16 +142,16 @@
     },
     {
       "heading": {
-        "en": "Invest",
-        "fr": "Investir",
-        "ar": "استثمر"
+        "en": "Contribute",
+        "fr": "Contribuer",
+        "ar": "ساهم"
       },
       "items": [
         {
           "label": {
-            "en": "Invest today",
-            "fr": "Investir aujourd’hui",
-            "ar": "استثمر اليوم"
+            "en": "Contribute today",
+            "fr": "Contribuer aujourd’hui",
+            "ar": "ساهم اليوم"
           },
           "href": "/checkout/"
         },
@@ -181,11 +181,11 @@
         },
         {
           "label": {
-            "en": "Investor dossier",
-            "fr": "Dossier investisseur",
-            "ar": "ملف المستثمر"
+            "en": "Contribution dossier",
+            "fr": "Dossier de contribution",
+            "ar": "ملف المساهم"
           },
-          "href": "/investors/"
+          "href": "/contribute/"
         },
         {
           "label": {

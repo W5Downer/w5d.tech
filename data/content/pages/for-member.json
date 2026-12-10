@@ -53,9 +53,9 @@
         }
       ],
       "note": {
-        "en": "A part is an investment in a path, not a job. W5D does not promise employment, returns or resale value.",
-        "fr": "Une part est un investissement dans un parcours, pas un emploi. W5D ne promet ni emploi, ni rendement, ni valeur de revente.",
-        "ar": "الحصة مساهمة في مسار وليست وظيفة. لا تَعِد W5D بعمل أو عائد أو قيمة إعادة بيع."
+        "en": "Membership follows certification and weekly delivery. It is not a job and it promises no pay.",
+        "fr": "L’adhésion découle de la certification et de la livraison hebdomadaire. Ce n’est pas un emploi et elle ne promet aucune rémunération.",
+        "ar": "تأتي العضوية بعد الاعتماد والتسليم الأسبوعي. وهي ليست وظيفة ولا تَعِد بأجر."
       }
     },
     {
@@ -70,9 +70,9 @@
         "ar": "لوحتك مسبقا"
       },
       "lead": {
-        "en": "This is what you find the day you sign in. Nothing here is a promise of outcome; it is a list of tools.",
-        "fr": "Voici ce que vous trouvez le jour où vous vous connectez. Rien ici n’est une promesse de résultat ; c’est une liste d’outils.",
-        "ar": "هذا ما تجده يوم تسجّل الدخول. لا شيء هنا وعد بنتيجة؛ إنها قائمة أدوات."
+        "en": "Your certification, tasks and weekly delivery.",
+        "fr": "Votre certification, vos tâches et votre livraison hebdomadaire.",
+        "ar": "اعتمادك ومهامك وتسليمك الأسبوعي."
       }
     },
     {
@@ -218,9 +218,9 @@
         "ar": "ابدأ بفحص مدته ثلاثون ثانية."
       },
       "body": {
-        "en": "A part is an investment in a path, not a job. W5D does not promise employment, returns or resale value.",
-        "fr": "Une part est un investissement dans un parcours, pas un emploi. W5D ne promet ni emploi, ni rendement, ni valeur de revente.",
-        "ar": "الحصة مساهمة في مسار وليست وظيفة. لا تَعِد W5D بعمل أو عائد أو قيمة إعادة بيع."
+        "en": "Check your eligibility, then take your first round.",
+        "fr": "Vérifiez votre éligibilité, puis passez votre première session.",
+        "ar": "تحقّق من أهليتك ثم ابدأ جولتك الأولى."
       },
       "ctas": [
         {

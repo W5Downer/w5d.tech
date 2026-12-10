@@ -1,0 +1,284 @@
+{
+ "slug": "ecosystem-dyon",
+ "title": {
+  "en": "Dyon — the Commitments Ledger (beta)",
+  "fr": "Dyon — le registre des engagements (bêta)",
+  "ar": "Dyon — دفتر الالتزامات (تجريبي)"
+ },
+ "description": {
+  "en": "What dyon.store publishes today, how it differs from W5D’s identity-linked accounts, and what is missing.",
+  "fr": "Ce que dyon.store publie aujourd’hui, en quoi il diffère des comptes liés à l’identité de W5D, et ce qui manque.",
+  "ar": "ما ينشره dyon.store اليوم وكيف يختلف عن حسابات W5D المرتبطة بالهوية وما ينقصه."
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "id": "edy-hero",
+   "variant": "classic",
+   "gradient": "built",
+   "icon": "book-check",
+   "eyebrow": {
+    "en": "Ecosystem · Dyon · beta",
+    "fr": "Écosystème · Dyon · bêta",
+    "ar": "المنظومة · Dyon · تجريبي"
+   },
+   "title": {
+    "en": "Dyon. **Your commitments, kept on your device.**",
+    "fr": "Dyon. **Vos engagements, gardés sur votre appareil.**",
+    "ar": "Dyon. **التزاماتك محفوظة على جهازك.**"
+   },
+   "lead": {
+    "en": "Dyon presents itself as a ledger of personal commitments: local-first, with no account, no servers and no sharing, and with no interest or late fees by design.",
+    "fr": "Dyon se présente comme un registre d’engagements personnels : local d’abord, sans compte, sans serveurs et sans partage, et sans intérêts ni pénalités de retard par conception.",
+    "ar": "يقدّم Dyon نفسه دفترًا للالتزامات الشخصية: محلي أولًا بلا حساب ولا خوادم ولا مشاركة وبلا فوائد ولا غرامات تأخير بحكم التصميم."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open dyon.store (external)",
+      "fr": "Ouvrir dyon.store (externe)",
+      "ar": "افتح dyon.store (خارجي)"
+     },
+     "href": "https://dyon.store",
+     "style": "peak",
+     "arrow": true
+    },
+    {
+     "label": {
+      "en": "Back to the ecosystem",
+      "fr": "Retour à l’écosystème",
+      "ar": "العودة إلى المنظومة"
+     },
+     "href": "/ecosystem/",
+     "style": "ghost",
+     "arrow": true
+    }
+   ],
+   "note": {
+    "en": "Beta. This site is in beta: we describe only what it publishes, as of {{ dates.as_of }}, and we list what is missing. No job, income or return is promised.",
+    "fr": "Bêta. Ce site est en bêta : nous ne décrivons que ce qu’il publie, au {{ dates.as_of }}, et nous listons ce qui manque. Aucun emploi, revenu ou rendement n’est promis.",
+    "ar": "نسخة تجريبية. هذا الموقع في مرحلة تجريبية: نصف فقط ما ينشره بتاريخ {{ dates.as_of }} ونسرد ما ينقصه. لا وعد بوظيفة أو دخل أو عائد."
+   }
+  },
+  {
+   "type": "cards",
+   "id": "edy-facts",
+   "tier": "i",
+   "focus": 5,
+   "cols": 3,
+   "title": {
+    "en": "What the site publishes",
+    "fr": "Ce que le site publie",
+    "ar": "ما ينشره الموقع"
+   },
+   "items": [
+    {
+     "icon": "hard-drive",
+     "title": {
+      "en": "Local-first",
+      "fr": "Local d’abord",
+      "ar": "محلي أولًا"
+     },
+     "body": {
+      "en": "Data stays on the device. No account, no servers, no sharing.",
+      "fr": "Les données restent sur l’appareil. Pas de compte, pas de serveurs, pas de partage.",
+      "ar": "تبقى البيانات على الجهاز. لا حساب ولا خوادم ولا مشاركة."
+     }
+    },
+    {
+     "icon": "ban",
+     "title": {
+      "en": "No interest, no late fees",
+      "fr": "Ni intérêts ni pénalités",
+      "ar": "لا فوائد ولا غرامات"
+     },
+     "body": {
+      "en": "Stated as a rule of the design (RL-01): the ledger never adds interest or late fees to a commitment.",
+      "fr": "Énoncé comme règle de conception (RL-01) : le registre n’ajoute jamais d’intérêts ni de pénalités de retard à un engagement.",
+      "ar": "معلن كقاعدة تصميم (RL-01): لا يضيف الدفتر فوائد ولا غرامات تأخير على أي التزام."
+     }
+    },
+    {
+     "icon": "moon",
+     "title": {
+      "en": "Islamic mode",
+      "fr": "Mode islamique",
+      "ar": "الوضع الإسلامي"
+     },
+     "body": {
+      "en": "A cultural layer only: it changes wording and presentation, not the ledger’s rules.",
+      "fr": "Une couche culturelle seulement : elle change le vocabulaire et la présentation, pas les règles du registre.",
+      "ar": "طبقة ثقافية فقط: تغيّر الصياغة والعرض لا قواعد الدفتر."
+     }
+    },
+    {
+     "icon": "life-buoy",
+     "title": {
+      "en": "In-app guide",
+      "fr": "Guide intégré",
+      "ar": "دليل مدمج"
+     },
+     "body": {
+      "en": "A guide inside the app explains how to use it.",
+      "fr": "Un guide intégré à l’application explique son usage.",
+      "ar": "دليل داخل التطبيق يشرح الاستعمال."
+     }
+    },
+    {
+     "icon": "languages",
+     "title": {
+      "en": "English, French, Arabic",
+      "fr": "Anglais, français, arabe",
+      "ar": "الإنجليزية والفرنسية والعربية"
+     },
+     "body": {
+      "en": "The same three languages as W5D.",
+      "fr": "Les trois mêmes langues que W5D.",
+      "ar": "اللغات الثلاث نفسها لدى W5D."
+     }
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "edy-recon",
+   "tier": "e",
+   "focus": 5,
+   "title": {
+    "en": "Dyon is not W5D’s “identity-linked accounts”",
+    "fr": "Dyon n’est pas les « comptes liés à l’identité » de W5D",
+    "ar": "Dyon ليس «حسابات W5D المرتبطة بالهوية»"
+   },
+   "lead": {
+    "en": "W5D’s earlier project file described Dyon as an account system linking each contributor to a verified person. The real site describes something different, so W5D corrected its own file.",
+    "fr": "L’ancien dossier de projet de W5D décrivait Dyon comme un système de comptes reliant chaque contributeur à une personne vérifiée. Le vrai site décrit autre chose : W5D a corrigé son propre dossier.",
+    "ar": "وصف ملف مشروع W5D السابق Dyon بأنه نظام حسابات يربط كل مساهم بشخص موثّق. والموقع الفعلي يصف شيئًا آخر فصحّحت W5D ملفها."
+   },
+   "columns": [
+    {
+     "en": "Point",
+     "fr": "Point",
+     "ar": "النقطة"
+    },
+    {
+     "en": "Dyon (the real site)",
+     "fr": "Dyon (le vrai site)",
+     "ar": "Dyon (الموقع الفعلي)"
+    },
+    {
+     "en": "W5D accountable identity (W5D’s own need)",
+     "fr": "Identité attribuable de W5D (besoin propre de W5D)",
+     "ar": "هوية W5D المسؤولة (حاجة W5D نفسها)"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "en": "Accounts",
+      "fr": "Comptes",
+      "ar": "الحسابات"
+     },
+     {
+      "en": "None",
+      "fr": "Aucun",
+      "ar": "لا توجد"
+     },
+     {
+      "en": "Required for reports and certificates",
+      "fr": "Requis pour les rapports et certificats",
+      "ar": "مطلوبة للتقارير والشهادات"
+     }
+    ],
+    [
+     {
+      "en": "Where data lives",
+      "fr": "Où vivent les données",
+      "ar": "أين تعيش البيانات"
+     },
+     {
+      "en": "On the device",
+      "fr": "Sur l’appareil",
+      "ar": "على الجهاز"
+     },
+     {
+      "en": "On W5D’s servers, under the privacy pages",
+      "fr": "Sur les serveurs de W5D, selon les pages de confidentialité",
+      "ar": "على خوادم W5D وفق صفحات الخصوصية"
+     }
+    ],
+    [
+     {
+      "en": "Purpose",
+      "fr": "Finalité",
+      "ar": "الغاية"
+     },
+     {
+      "en": "Personal commitments",
+      "fr": "Engagements personnels",
+      "ar": "الالتزامات الشخصية"
+     },
+     {
+      "en": "Accountable authors of weekly work",
+      "fr": "Auteurs responsables du travail hebdomadaire",
+      "ar": "مؤلفون مسؤولون عن العمل الأسبوعي"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "notice",
+   "id": "edy-missing",
+   "tier": "e",
+   "focus": 4,
+   "title": {
+    "en": "What is missing (honest list)",
+    "fr": "Ce qui manque (liste honnête)",
+    "ar": "ما هو ناقص (قائمة صريحة)"
+   },
+   "items": [
+    {
+     "en": "Dyon has no account and no sync by design: W5D cannot show you your commitments, and no W5D feature reads Dyon data.",
+     "fr": "Dyon n’a ni compte ni synchronisation par conception : W5D ne peut pas afficher vos engagements et aucune fonction de W5D ne lit les données de Dyon.",
+     "ar": "لا حساب ولا مزامنة في Dyon بحكم التصميم: لا تستطيع W5D عرض التزاماتك ولا تقرأ أي ميزة في W5D بيانات Dyon."
+    },
+    {
+     "en": "The site’s legal and religious wording (including what Islamic mode changes) was not reviewed by W5D, and W5D gives no religious or legal ruling.",
+     "fr": "Le vocabulaire juridique et religieux du site (y compris ce que change le mode islamique) n’a pas été examiné par W5D, qui ne donne aucun avis religieux ni juridique.",
+     "ar": "لم تراجع W5D الصياغة القانونية والدينية للموقع (بما فيها ما يغيّره الوضع الإسلامي) ولا تصدر حكمًا دينيًا أو قانونيًا."
+    },
+    {
+     "en": "Platforms, versions and prices of the app were not verified; open the site for the current state.",
+     "fr": "Les plateformes, versions et prix de l’application n’ont pas été vérifiés ; ouvrez le site pour l’état actuel.",
+     "ar": "لم تُتحقق منصات التطبيق وإصداراته وأسعاره؛ افتح الموقع للحالة الراهنة."
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "id": "edy-final",
+   "gradient": "built",
+   "title": {
+    "en": "Open Dyon and **read its guide.**",
+    "fr": "Ouvrez Dyon et **lisez son guide.**",
+    "ar": "افتح Dyon و**اقرأ دليله.**"
+   },
+   "body": {
+    "en": "The real site is the only source for what the app does.",
+    "fr": "Le vrai site est la seule source de ce que fait l’application.",
+    "ar": "الموقع الفعلي هو المصدر الوحيد لما يفعله التطبيق."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open dyon.store (external)",
+      "fr": "Ouvrir dyon.store (externe)",
+      "ar": "افتح dyon.store (خارجي)"
+     },
+     "href": "https://dyon.store",
+     "style": "peak",
+     "arrow": true
+    }
+   ]
+  }
+ ]
+}

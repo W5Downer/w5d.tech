@@ -1,0 +1,225 @@
+{
+ "slug": "businesses-group-member",
+ "title": {
+  "en": "W5D as a member: profile, categories, status",
+  "fr": "W5D comme membre : profil, catégories, statut",
+  "ar": "W5D كعضو: الملف والفئات والحالة"
+ },
+ "description": {
+  "en": "W5D’s member profile on Businesses.group: the same fields as every business.",
+  "fr": "Le profil de membre de W5D sur Businesses.group : les mêmes champs que toute entreprise.",
+  "ar": "ملف W5D كعضو في Businesses.group: الحقول نفسها لكل شركة."
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "id": "bgm-hero",
+   "variant": "classic",
+   "gradient": "built",
+   "icon": "network",
+   "eyebrow": {
+    "en": "Businesses.group",
+    "fr": "Businesses.group",
+    "ar": "Businesses.group"
+   },
+   "title": {
+    "en": "W5D as a member. **Same fields as everyone.**",
+    "fr": "W5D comme membre. **Les mêmes champs que tous.**",
+    "ar": "W5D كعضو. **الحقول نفسها كغيرها.**"
+   },
+   "lead": {
+    "en": "The profile below is what W5D declares. The platform shows it with an operator-affiliated badge, always, and with no ranking or fee advantage.",
+    "fr": "Le profil ci-dessous est ce que W5D déclare. La plateforme l’affiche avec un badge d’affiliation à l’opérateur, toujours, sans avantage de classement ni de frais.",
+    "ar": "الملف أدناه هو ما تعلنه W5D. تعرضه المنصة دائمًا بشارة الانتساب إلى المشغّل، دون أفضلية في الترتيب أو الرسوم."
+   },
+   "note": {
+    "en": "Reality today: one developer in Tunisia, no certified experts yet. No job, income or return is promised. Businesses.group is {{ bg.site_state_label }}.",
+    "fr": "Réalité aujourd’hui : un développeur en Tunisie, aucun expert certifié pour l’instant. Aucun emploi, revenu ou rendement n’est promis. Businesses.group est {{ bg.site_state_label }}.",
+    "ar": "الواقع اليوم: مطوّر واحد في تونس ولا خبراء معتمدون بعد. لا وعد بوظيفة أو دخل أو عائد. حالة Businesses.group: {{ bg.site_state_label }}."
+   }
+  },
+  {
+   "type": "table",
+   "id": "bgm-profile",
+   "tier": "i",
+   "focus": 5,
+   "title": {
+    "en": "The profile",
+    "fr": "Le profil",
+    "ar": "الملف"
+   },
+   "columns": [
+    {
+     "en": "Field",
+     "fr": "Champ",
+     "ar": "الحقل"
+    },
+    {
+     "en": "Value",
+     "fr": "Valeur",
+     "ar": "القيمة"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "en": "Primary category",
+      "fr": "Catégorie principale",
+      "ar": "الفئة الرئيسية"
+     },
+     {
+      "en": "{{ bg.w5d_primary }} Software Development",
+      "fr": "{{ bg.w5d_primary }} Développement logiciel",
+      "ar": "{{ bg.w5d_primary }} تطوير البرمجيات"
+     }
+    ],
+    [
+     {
+      "en": "Secondary categories",
+      "fr": "Catégories secondaires",
+      "ar": "الفئات الثانوية"
+     },
+     {
+      "en": "{{ bg.w5d_secondary }}",
+      "fr": "{{ bg.w5d_secondary }}",
+      "ar": "{{ bg.w5d_secondary }}"
+     }
+    ],
+    [
+     {
+      "en": "Pyramid level today",
+      "fr": "Niveau dans la pyramide aujourd’hui",
+      "ar": "المستوى في الهرم اليوم"
+     },
+     {
+      "en": "{{ bg.w5d_level_label }}. Goal: {{ bg.w5d_goal_label }}.",
+      "fr": "{{ bg.w5d_level_label }}. Objectif : {{ bg.w5d_goal_label }}.",
+      "ar": "{{ bg.w5d_level_label }}. الهدف: {{ bg.w5d_goal_label }}."
+     }
+    ],
+    [
+     {
+      "en": "Business type",
+      "fr": "Type d’entreprise",
+      "ar": "نوع النشاط"
+     },
+     {
+      "en": "Platform business and consultancy (declared by W5D)",
+      "fr": "Entreprise de plateforme et conseil (déclaré par W5D)",
+      "ar": "نشاط منصّة واستشارات (بإعلان من W5D)"
+     }
+    ],
+    [
+     {
+      "en": "Capabilities",
+      "fr": "Capacités",
+      "ar": "القدرات"
+     },
+     {
+      "en": "Computed from catalogue rows above Planned: {{ bg.offered }} today. Not yet evidenced.",
+      "fr": "Calculées à partir des lignes du catalogue au-dessus de Planifiée : {{ bg.offered }} aujourd’hui. Pas encore prouvées.",
+      "ar": "محسوبة من صفوف الكتالوج الأعلى من «مخطط لها»: {{ bg.offered }} اليوم. لم تُثبت بعد."
+     }
+    ],
+    [
+     {
+      "en": "Needs",
+      "fr": "Besoins",
+      "ar": "الاحتياجات"
+     },
+     {
+      "en": "Written by the owner; empty until written.",
+      "fr": "Rédigés par le propriétaire ; vides tant qu’ils ne sont pas rédigés.",
+      "ar": "يكتبها المالك وهي فارغة حتى تُكتب."
+     }
+    ],
+    [
+     {
+      "en": "Verification",
+      "fr": "Vérification",
+      "ar": "التحقق"
+     },
+     {
+      "en": "Not yet verified. Read from Businesses.group once it is open.",
+      "fr": "Pas encore vérifiée. Lue depuis Businesses.group une fois ouverte.",
+      "ar": "لم يُتحقق منها بعد. تُقرأ من Businesses.group بعد افتتاحها."
+     }
+    ],
+    [
+     {
+      "en": "Operator affiliation",
+      "fr": "Affiliation à l’opérateur",
+      "ar": "الانتساب إلى المشغّل"
+     },
+     {
+      "en": "Operator-affiliated member badge, always shown",
+      "fr": "Badge de membre affilié à l’opérateur, toujours affiché",
+      "ar": "شارة عضو منتسب إلى المشغّل تُعرض دائمًا"
+     }
+    ],
+    [
+     {
+      "en": "Languages",
+      "fr": "Langues",
+      "ar": "اللغات"
+     },
+     {
+      "en": "English, French, Arabic",
+      "fr": "Anglais, français, arabe",
+      "ar": "الإنجليزية والفرنسية والعربية"
+     }
+    ],
+    [
+     {
+      "en": "Location",
+      "fr": "Lieu",
+      "ar": "الموقع"
+     },
+     {
+      "en": "{{ company.country }}",
+      "fr": "{{ company.country }}",
+      "ar": "{{ company.country }}"
+     }
+    ]
+   ],
+   "note": {
+    "en": "Figures as of {{ dates.as_of }}. The profile is a declaration by W5D; it becomes a verified fact only when Businesses.group verifies it.",
+    "fr": "Chiffres au {{ dates.as_of }}. Le profil est une déclaration de W5D ; il ne devient un fait vérifié que lorsque Businesses.group le vérifie.",
+    "ar": "الأرقام بتاريخ {{ dates.as_of }}. الملف إعلان من W5D ولا يصير حقيقة موثّقة إلا إذا تحققت منه Businesses.group."
+   }
+  },
+  {
+   "type": "bg-disclosure",
+   "id": "bgm-disclosure",
+   "tier": "e",
+   "focus": 4
+  },
+  {
+   "type": "cta",
+   "id": "bgm-final",
+   "gradient": "built",
+   "title": {
+    "en": "See the **services** behind the categories.",
+    "fr": "Voyez les **services** derrière les catégories.",
+    "ar": "اطّلع على **الخدمات** خلف الفئات."
+   },
+   "body": {
+    "en": "Each row carries its status.",
+    "fr": "Chaque ligne porte son statut.",
+    "ar": "كل صف يحمل حالته."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open the crosswalk",
+      "fr": "Ouvrir la correspondance",
+      "ar": "افتح جدول التصنيف"
+     },
+     "href": "/businesses-group/services/",
+     "style": "peak",
+     "arrow": true
+    }
+   ]
+  }
+ ]
+}

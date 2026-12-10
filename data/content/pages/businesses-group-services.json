@@ -1,0 +1,92 @@
+{
+ "slug": "businesses-group-services",
+ "title": {
+  "en": "Which W5D services belong to which category",
+  "fr": "Quels services de W5D relèvent de quelle catégorie",
+  "ar": "أي خدمات W5D تتبع أي فئة"
+ },
+ "description": {
+  "en": "W5D’s services against the Businesses.group categories, each with its status.",
+  "fr": "Les services de W5D face aux catégories de Businesses.group, chacun avec son statut.",
+  "ar": "خدمات W5D مقابل فئات Businesses.group وكل منها بحالته."
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "id": "bgs-hero",
+   "variant": "classic",
+   "gradient": "built",
+   "icon": "network",
+   "eyebrow": {
+    "en": "Businesses.group",
+    "fr": "Businesses.group",
+    "ar": "Businesses.group"
+   },
+   "title": {
+    "en": "Where each W5D service belongs. **With its status.**",
+    "fr": "Où se place chaque service de W5D. **Avec son statut.**",
+    "ar": "أين تقع كل خدمة من W5D. **مع حالتها.**"
+   },
+   "lead": {
+    "en": "{{ bg.touched }} of the {{ bg.categories_total }} categories are touched by a W5D service; the others belong to Businesses.group members, not to W5D. These numbers are computed, not typed.",
+    "fr": "{{ bg.touched }} des {{ bg.categories_total }} catégories sont touchées par un service de W5D ; les autres appartiennent aux membres de Businesses.group, pas à W5D. Ces nombres sont calculés, pas saisis.",
+    "ar": "تمسّ خدمة من W5D عدد {{ bg.touched }} من أصل {{ bg.categories_total }} فئة؛ والبقية تخص أعضاء Businesses.group لا W5D. هذه الأرقام محسوبة لا مكتوبة."
+   },
+   "note": {
+    "en": "Reality today: one developer in Tunisia, no certified experts yet. No job, income or return is promised. Businesses.group is {{ bg.site_state_label }}.",
+    "fr": "Réalité aujourd’hui : un développeur en Tunisie, aucun expert certifié pour l’instant. Aucun emploi, revenu ou rendement n’est promis. Businesses.group est {{ bg.site_state_label }}.",
+    "ar": "الواقع اليوم: مطوّر واحد في تونس ولا خبراء معتمدون بعد. لا وعد بوظيفة أو دخل أو عائد. حالة Businesses.group: {{ bg.site_state_label }}."
+   }
+  },
+  {
+   "type": "bg-crosswalk",
+   "id": "bgs-table",
+   "mode": "all",
+   "tier": "i",
+   "focus": 5,
+   "title": {
+    "en": "The crosswalk",
+    "fr": "La correspondance",
+    "ar": "جدول التصنيف"
+   },
+   "note": {
+    "en": "Every row is declared by W5D and can be changed from the owner dashboard. {{ bg.regulated }} services touch regulated professions and show Referral or coordination only. No row says “available” unless its status says so. Taxonomy version {{ bg.taxonomy_version }}.",
+    "fr": "Chaque ligne est déclarée par W5D et modifiable depuis le tableau de bord du propriétaire. {{ bg.regulated }} services touchent des professions réglementées et affichent Orientation ou coordination seulement. Aucune ligne ne dit « disponible » sans que son statut le dise. Taxonomie version {{ bg.taxonomy_version }}.",
+    "ar": "كل صف بإعلان من W5D ويمكن تعديله من لوحة المالك. تمسّ {{ bg.regulated }} خدمة مهنًا منظّمة وتظهر «إحالة أو تنسيق فقط». لا يقول أي صف «متاحة» ما لم تقل حالته ذلك. إصدار التصنيف {{ bg.taxonomy_version }}."
+   }
+  },
+  {
+   "type": "bg-disclosure",
+   "id": "bgs-disclosure",
+   "tier": "e",
+   "focus": 4
+  },
+  {
+   "type": "cta",
+   "id": "bgs-final",
+   "gradient": "built",
+   "title": {
+    "en": "Read **what this does not mean.**",
+    "fr": "Lisez **ce que cela ne signifie pas.**",
+    "ar": "اقرأ **ما لا يعنيه هذا.**"
+   },
+   "body": {
+    "en": "Plain bullets, three languages.",
+    "fr": "Des points simples, trois langues.",
+    "ar": "نقاط بسيطة بثلاث لغات."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Read the limits",
+      "fr": "Lire les limites",
+      "ar": "اقرأ الحدود"
+     },
+     "href": "/businesses-group/limits/",
+     "style": "peak",
+     "arrow": true
+    }
+   ]
+  }
+ ]
+}

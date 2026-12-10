@@ -10,7 +10,7 @@ PAGE = page('trust-statement',
    "Lisez ceci avant d’investir, de postuler ou de partager. C’est la description honnête la plus courte de ce qu’est W5D, et de ce qu’elle n’est pas.",
    "اقرأ هذا قبل أن تستثمر أو تتقدم أو تشارك. هو أقصر وصف صادق لما هي عليه W5D ولما ليست عليه."),
   ("Statement", "Déclaration", "البيان"),
-  [(("Back to investing", "Retour à l’investissement", "العودة إلى الاستثمار"), '/investors/', 'peak', True)]),
+  [(("Back to investing", "Retour à l’investissement", "العودة إلى الاستثمار"), '/contribute/', 'peak', True)]),
  prose('ts-intro', ("Why limits come first", "Pourquoi les limites passent en premier", "لماذا تأتي الحدود أولًا"), [
   ("A young programme is tempted to lead with its ambition. W5D leads with its limits, because the ambition is easy to see and the limits are what a careful person needs to know. The six statements below are the ones that matter most before money, time or reputation is committed. They are written to be quoted, and each one can be checked against another page of this site or against the live figures on the [status page](/status/).",
    "Un jeune programme est tenté de commencer par son ambition. W5D commence par ses limites, car l’ambition se voit facilement et les limites sont ce qu’une personne prudente doit savoir. Les six déclarations ci-dessous sont celles qui comptent le plus avant d’engager de l’argent, du temps ou une réputation. Elles sont écrites pour être citées, et chacune peut être vérifiée sur une autre page de ce site ou sur les chiffres en direct de la [page de statut](/status/).",
@@ -18,7 +18,7 @@ PAGE = page('trust-statement',
   ("These limits apply wherever you live. A reader in Tunisia will find that some of them point to rules of Tunisian law that we are still confirming with a lawyer and an accountant; a reader abroad will find that none of them removes the rights you keep under the law of your own country. Where a limit and a mandatory law disagree, the law wins.",
    "Ces limites s’appliquent où que vous viviez. Un lecteur en Tunisie verra que certaines renvoient à des règles du droit tunisien que nous confirmons encore avec un avocat et un comptable ; un lecteur à l’étranger verra qu’aucune ne supprime les droits qu’il conserve selon la loi de son pays. Lorsqu’une limite et une loi impérative divergent, la loi l’emporte.",
    "تسري هذه الحدود أينما كنت. فقارئ في تونس سيجد أن بعضها يحيل إلى قواعد من القانون التونسي ما زلنا نؤكدها مع محامٍ ومحاسب، وقارئ في الخارج سيجد أن أيًّا منها لا يُسقط الحقوق التي يحتفظ بها بموجب قانون بلده. وحيث تخالف حدٌّ قانونًا آمرًا فالقانون هو الغالب.")]),
- prose('ts-jobs', ("1. A part is an investment in a path, not a job", "1. Une part est un investissement dans un parcours, pas un emploi", "1. الحصة استثمار في مسار لا وظيفة"), [
+ prose('ts-jobs', ("1. A part is a contribution to a path, not a job", "1. Une part est une contribution à un parcours, pas un emploi", "1. الحصة مساهمة في مسار لا وظيفة"), [
   ("W5D does not promise employment to anyone who buys a part, registers or is certified. Posts are created as certified headcount and funded capacity grow.",
    "W5D ne promet d’emploi à personne qui achète une part, s’inscrit ou est certifié. Les postes sont créés à mesure que l’effectif certifié et la capacité financée augmentent.",
    "لا تَعِد W5D بوظيفة لأي شخص يشتري حصة أو يسجّل أو يُعتمد. وتُنشأ الوظائف مع نمو العدد المعتمد والطاقة الممولة."),

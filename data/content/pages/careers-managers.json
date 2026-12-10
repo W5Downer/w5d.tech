@@ -255,7 +255,7 @@
      "a": {
       "en": "Leads about {{ experts.team_size }} experts, sets a weekly rubric, signs a weekly report and answers for the quality of what the team delivers.",
       "fr": "Dirige environ {{ experts.team_size }} experts, fixe une grille hebdomadaire, signe un rapport hebdomadaire et répond de la qualité de ce que l’équipe livre.",
-      "ar": "يقود نحو {{ experts.team_size }} خبيرا ويضع معيارا أسبوعيا ويوقّع تقريرا أسبوعيا ويُسأل عن جودة ما يسلّمه الفريق."
+      "ar": "يقود نحو {{ experts.team_size|expert }} ويضع معيارا أسبوعيا ويوقّع تقريرا أسبوعيا ويُسأل عن جودة ما يسلّمه الفريق."
      }
     },
     {

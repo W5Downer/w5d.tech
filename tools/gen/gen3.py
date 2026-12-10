@@ -78,7 +78,7 @@ LIM = cta('Read the declared limits', '/trust/statement/', 'link', True)
 
 # ===== HOME =====
 page('home', 'W5D — take a part today, lead an expert team',
- 'W5D is a company and a working ontology: five macro works, {{ counts.services }} services. Investors take a part every day; expert team managers are recruited first.',
+ 'W5D is a company and a working ontology: five macro works, {{ counts.services }} services. Contributors take a part every day; expert team managers are recruited first.',
  [
   {'type': 'slider', 'id': 'home-hero', 'source': 'home'},
   kpis('home-trust-strip', None, [
@@ -86,7 +86,7 @@ page('home', 'W5D — take a part today, lead an expert team',
      ('{{ experts.developers_today }}', 'delivery team in Tunisia today (developers)', 'Dated {{ dates.as_of }}', None, 0),
      ('{{ d.experts_current }}', 'experts certified today', 'Design ceiling: {{ d.experts_target }}', None, 0),
      ('{{ price.day }}', '{{ money.currency }} per part per day, today', 'Cap {{ pricing.cap }}× base', None, 2)]),
-  {'type': 'investor-strip', 'id': 'home-investors', 'tier': 'e', 'focus': 4, 'eyebrow': L('Investors'), 'title': L('One part a day is a **position in the path**, not a promise.'),
+  {'type': 'contributor-strip', 'id': 'home-contributors', 'tier': 'e', 'focus': 4, 'eyebrow': L('Contributors'), 'title': L('One part a day is a **position in the path**, not a promise.'),
    'lead': L('Parts fund certification and delivery capacity. The price is a public function of programme progress and time. You see the whole schedule before you confirm, and you can pause or stop.'),
    'ctas': [INV, SUB]},
   prose('home-problem', 'Graduates are many. Verified, supervised work is scarce.', [
@@ -107,31 +107,31 @@ page('home', 'W5D — take a part today, lead an expert team',
      ('Evidence is sampled', '{{ quality.sampling_percent }}% of reports are re-checked at random and the rollup is public.', 'Weekly')],
      lead='The pipeline is deliberately boring: every step leaves a dated record.', ctas=[cta('See the certification path', '/how-it-works/', 'link', True)], type='pipeline'),
   {'type': 'macro-cards', 'id': 'home-macros', 'tier': 'i', 'focus': 3, 'title': L('Five macro works, {{ experts.services_per_macro }} services each'), 'lead': L('The top-level demand map. Choose the one that matches your field or your thesis.'), 'ctas': [cta('Explore all macro works', '/macro-works/', 'link', True)]},
-  fcta('home-mid-cta', 'Take your first part **today**.', 'It takes three steps. In demo mode no money moves; your pledge and your reference are recorded.', [INV, cta('See today\'s price', '/pricing/', 'ghost', False)], 'peak', 'A part is an investment in a path, not a job. No return is promised.'),
+  fcta('home-mid-cta', 'Take your first part **today**.', 'It takes three steps. In demo mode no money moves; your pledge and your reference are recorded.', [INV, cta('See today\'s price', '/pricing/', 'ghost', False)], 'peak', 'A part is a contribution to a path, not a job. No return is promised.'),
   {'type': 'gov-map', 'id': 'home-gov-map', 'tier': 'e', 'focus': 3, 'title': L('{{ counts.governorates }} governorates, one standard'), 'lead': L('Experts register from their governorate. Hubs, universities and coordinators are listed per region as they are confirmed.'), 'ctas': [cta('Open the Tunisia hub', '/countries/tunisia/', 'link', True)]},
   {'type': 'stack', 'id': 'home-stack', 'tier': 'x', 'focus': 1, 'title': L('The ontology in six layers'), 'lead': L('From doctrine (L0) to programme horizon (L5). Every service sits at L2 and every page says which layer it speaks about.'), 'ctas': [cta('See the ontology', '/ontology/', 'link', True)]},
   {'type': 'project-cards', 'id': 'home-projects', 'tier': 'i', 'focus': 2, 'title': L('Projects: live, building, concept, draft'), 'lead': L('Status and date are on every card.'),
    'only': ['meta-x-academy', 'ontology-department', 'studio', 'kernid', 'selfai', '2030b'], 'limit': 6, 'ctas': [cta('All {{ counts.projects }} projects', '/projects/', 'link', True)]},
   {'type': 'quote', 'id': 'home-founder', 'tier': 'e', 'focus': 2, 'gradient': 'warm', 'text': L('No page asserts more than its evidence supports.'), 'by': L('The rule of Sidq, W5D doctrine'), 'ctas': [cta('Read the declarations', '/about/', 'link', True)]},
   notice('home-limits'),
-  faq('home-faq', 'Questions investors and managers ask first', [
+  faq('home-faq', 'Questions contributors and managers ask first', [
      ('What exactly am I buying when I take a part?', 'A part is a dated contribution to the programme that funds certification and delivery capacity. It is not equity, a loan, a salary or a promise of return. The price function and your schedule are shown before you confirm.'),
      ('Why does the price rise?', 'The price per part rises with programme progress (p) and elapsed time (t), capped at {{ pricing.cap }}× the base. Earlier parts cost less. The formula is public on the pricing page.'),
      ('Can I stop a daily subscription?', 'Yes. Every subscription has a management key. Pause, resume or cancel at any time; future days are not charged after you cancel.'),
      ('Is the {{ d.experts_target }} figure real?', 'It is a design equation ({{ counts.macros }} × {{ experts.services_per_macro }} × {{ experts.per_service }}). Today {{ experts.developers_today }} developers deliver and {{ d.experts_current }} experts are certified.'),
      ('Why are managers recruited first?', 'Because a team of about {{ experts.team_size }} needs an accountable person before it needs more members. Managers set the pace and sign the report.')],
      ctas=[cta('Ask us', '/contact/', 'link', True)]),
-  fcta('home-final', 'Start with one part. **Or lead a team.**', 'Investors take a part. Managers apply. Graduates check eligibility. Everyone sees the limits first.', [INV, cta('Apply as a manager', '/careers/managers/', 'ghost', False)], 'peak'),
+  fcta('home-final', 'Start with one part. **Or lead a team.**', 'Contributors take a part. Managers apply. Graduates check eligibility. Everyone sees the limits first.', [INV, cta('Apply as a manager', '/careers/managers/', 'ghost', False)], 'peak'),
   {'type': 'sticky-cta', 'id': 'sticky', 'href': '/checkout/', 'label': L('Take a part today')},
  ])
 
-# ===== INVESTORS =====
-page('investors', 'Investors — take a part every day',
- 'The investor dossier: what a part funds, how the price is computed, how to commit to a daily part, and what W5D does not promise.',
+# ===== CONTRIBUTORS =====
+page('contributors', 'Contributors — take a part every day',
+ 'The contributor dossier: what a part funds, how the price is computed, how to commit to a daily part, and what W5D does not promise.',
  [
   hero('inv-hero', 'Take a part of W5D. **Every day.**', 'A part is {{ price.day }} {{ money.currency }} today. Commit to at least one part per day for as many days as you choose, and see the full schedule before you confirm.',
-       [INV, SUB], eyebrow='Investor dossier', gradient='peak', variant='product', badges=[('shield-check', 'Public price function'), ('pause', 'Pause or cancel any time'), ('file-text', 'Dated, sourced figures')],
-       note='Demo mode: no payment is taken. A part is an investment in a path, not a job. No return is promised.'),
+       [INV, SUB], eyebrow='Contributor dossier', gradient='peak', variant='product', badges=[('shield-check', 'Public price function'), ('pause', 'Pause or cancel any time'), ('file-text', 'Dated, sourced figures')],
+       note='Demo mode: no payment is taken. A part is a contribution to a path, not a job. No return is promised.'),
   kpis('inv-numbers', 'The numbers behind a part', [
      ('{{ price.day }}', '{{ money.currency }} per part per day, today', 'Base {{ money.base_day }}, cap {{ pricing.cap }}×', None, 2),
      ('{{ money.salary_monthly }}', '{{ money.currency }} per expert post per month', 'Salary model per 30-day month', None, 0),
@@ -162,12 +162,12 @@ page('investors', 'Investors — take a part every day',
      ('Cap', 'The price never exceeds {{ pricing.cap }}× base, whatever p and t are.'),
      ('Demo mode', 'Pledges are recorded, no payment is taken, no money moves.'),
      ('Management key', 'A secret token that lets you pause, resume or cancel a subscription.')]),
-  notice('inv-limits', ['A part is an investment in a path, not a job. W5D does not promise employment.', 'No return, dividend or resale value is promised. The price function is public.', 'Experts certified today: {{ d.experts_current }}. The design ceiling is {{ d.experts_target }}.']),
-  faq('inv-faq', 'Investor questions', [
+  notice('inv-limits', ['A part is a contribution to a path, not a job. W5D does not promise employment.', 'No return, dividend or resale value is promised. The price function is public.', 'Experts certified today: {{ d.experts_current }}. The design ceiling is {{ d.experts_target }}.']),
+  faq('inv-faq', 'Contributor questions', [
      ('Is this a security or equity?', 'No. A part is a contribution to a published programme. Legal structuring for any future instrument would be published before it is offered.'),
      ('Who verifies the figures?', 'Progress comes from the daily rollup; the price function and its constants are in the public pricing page and the JSON API; every change to a constant is logged.'),
-     ('Can I get the dossier by email?', 'Yes. Use the contact form and choose the investor desk, or write to {{ investor.contact }}.')],
-     ctas=[cta('Contact the investor desk', '/contact/?desk=investors', 'link', True)]),
+     ('Can I get the dossier by email?', 'Yes. Use the contact form and choose the contributor desk, or write to {{ contributor.contact }}.')],
+     ctas=[cta('Contact the contributor desk', '/contact/?desk=contributors', 'link', True)]),
   fcta('inv-final', 'Take a part **today**.', 'Three steps, a full schedule, a reference you can verify.', [INV, SUB], 'peak', 'Demo mode: no payment is taken.'),
   {'type': 'sticky-cta', 'id': 'sticky', 'href': '/checkout/', 'label': L('Take a part today')},
  ])
@@ -251,7 +251,7 @@ page('join', 'Join as an expert — check, register, certify',
  'Graduates: check eligibility, register, complete certification tasks, then deliver weekly units. Nothing is promised before evidence.',
  [
   hero('join-hero', 'Your diploma can become a **service.**', 'Check in thirty seconds which of the {{ counts.services }} services fits your field, then register. Certification comes first, delivery follows.',
-       [cta('Check my eligibility', '/join/eligibility/', 'peak', True), cta('Register now', '/app/register', 'ghost', False)], eyebrow='Join', gradient='technology', note='A part is an investment in a path, not a job. W5D does not promise employment.'),
+       [cta('Check my eligibility', '/join/eligibility/', 'peak', True), cta('Register now', '/app/register', 'ghost', False)], eyebrow='Join', gradient='technology', note='A part is a contribution to a path, not a job. W5D does not promise employment.'),
   steps('join-steps', 'The path', [
      ('Check', 'Diploma level and field give you a short list of services.', '30 seconds'),
      ('Register', 'Open an applicant file linked to one verified identity.', '5 minutes'),
@@ -272,7 +272,7 @@ page('join-eligibility', 'Check my eligibility', 'Thirty-second eligibility chec
  ])
 page('app-register', 'Register as an expert applicant', 'Open an applicant file. Registration is not a job offer.',
  [
-  hero('reg-hero', 'Open your **applicant file.**', 'One file, one identity. Registration starts certification; it is not a job offer.', [cta('Open the form', '#reg-form', 'peak', True)], eyebrow='Register', gradient='technology', note='A part is an investment in a path, not a job.'),
+  hero('reg-hero', 'Open your **applicant file.**', 'One file, one identity. Registration starts certification; it is not a job offer.', [cta('Open the form', '#reg-form', 'peak', True)], eyebrow='Register', gradient='technology', note='A part is a contribution to a path, not a job.'),
   form('reg-form', '/app/register', 'Applicant file', [
      fld('name', 'Full name', 'text', True), fld('email', 'Email', 'email', True), fld('phone', 'Phone', 'tel'),
      fld('region', 'Governorate', 'select', True, {'': 'Choose…'}),
@@ -354,9 +354,9 @@ page('countries-tunisia', 'Tunisia hub — 24 governorates',
  ])
 
 # ===== FAQ / CONTACT / STATUS / NEWSLETTER =====
-page('faq', 'FAQ — straight answers', 'Frequently asked questions for investors, managers and graduates.', [
+page('faq', 'FAQ — straight answers', 'Frequently asked questions for contributors, managers and graduates.', [
   hero('faq-hero', 'Straight **answers.**', 'If an answer is missing, ask. We publish corrections within 14 days.', [cta('Ask a question', '/contact/', 'peak', True)], eyebrow='FAQ', gradient='calm'),
-  faq('faq-investors', 'Investors', [
+  faq('faq-contributors', 'Contributors', [
      ('How much is a part?', '{{ price.day }} {{ money.currency }} per day today, rising with progress and time up to {{ pricing.cap }}× base.'),
      ('Is anything guaranteed?', 'No return, no resale value, no employment. See the declared limits.'),
      ('Can I buy every day?', 'Yes, with a daily subscription. You see the full schedule and can pause or cancel.')], ctas=[INV]),
@@ -368,18 +368,18 @@ page('faq', 'FAQ — straight answers', 'Frequently asked questions for investor
      ('Will I get a job?', 'W5D does not promise employment. It offers a supervised path with dated evidence.')], ctas=[cta('Check my eligibility', '/join/eligibility/', 'link', True)]),
   fcta('faq-final', 'Still unsure? **Write to the right desk.**', '', [cta('Contact', '/contact/', 'peak', True)], 'calm'),
  ])
-page('contact', 'Contact — write to the right desk', 'Contact desks: investors, managers, partners, press, corrections.', [
-  hero('con-hero', 'Write to the **right desk.**', 'Pick a desk so the right person answers. Investors and manager candidates get a reply within five working days.', [cta('Open the form', '#con-form', 'peak', True)], eyebrow='Contact', gradient='warm'),
+page('contact', 'Contact — write to the right desk', 'Contact desks: contributors, managers, partners, press, corrections.', [
+  hero('con-hero', 'Write to the **right desk.**', 'Pick a desk so the right person answers. Contributors and manager candidates get a reply within five working days.', [cta('Open the form', '#con-form', 'peak', True)], eyebrow='Contact', gradient='warm'),
   {'type': 'contact-desks', 'id': 'con-desks', 'tier': 'e', 'focus': 3, 'title': L('Desks'), 'items': [
-     {'icon': 'coins', 'title': L('Investors'), 'body': L('Dossier, schedule and legal questions.'), 'href': '/contact/?desk=investors'},
+     {'icon': 'coins', 'title': L('Contributors'), 'body': L('Dossier, schedule and legal questions.'), 'href': '/contact/?desk=contributors'},
      {'icon': 'users', 'title': L('Managers'), 'body': L('Application status and scoring.'), 'href': '/careers/managers/'},
      {'icon': 'handshake', 'title': L('Partners'), 'body': L('Scoping a delivery.'), 'href': '/contact/?desk=partners'},
      {'icon': 'newspaper', 'title': L('Press'), 'body': L('Facts, dates, figures.'), 'href': '/contact/?desk=press'},
      {'icon': 'file-pen', 'title': L('Corrections'), 'body': L('Report an error. Answered in 14 days.'), 'href': '/trust/corrections/'},
-     {'icon': 'mail', 'title': L('Direct'), 'body': L('{{ investor.contact }}'), 'href': 'mailto:{{ investor.contact }}'}]},
+     {'icon': 'mail', 'title': L('Direct'), 'body': L('{{ contributor.contact }}'), 'href': 'mailto:{{ contributor.contact }}'}]},
   form('con-form', '/contact/', 'Your message', [
      fld('name', 'Full name', 'text', True), fld('email', 'Email', 'email', True),
-     fld('desk', 'Desk', 'select', True, {'investors': 'Investors', 'managers': 'Managers', 'partners': 'Partners', 'press': 'Press', 'general': 'General'}),
+     fld('desk', 'Desk', 'select', True, {'contributors': 'Contributors', 'managers': 'Managers', 'partners': 'Partners', 'press': 'Press', 'general': 'General'}),
      fld('subject', 'Subject', 'text'), fld('message', 'Message', 'textarea', True, span=2, rows=6)], 'Send'),
  ])
 page('newsletter', 'Newsletter — dated updates only', 'Subscribe to dated programme updates.', [
@@ -409,8 +409,8 @@ page('trust', 'Trust and limits', 'Declared limits, sampling method, privacy, te
      {'icon': 'shield', 'title': 'Security', 'body': 'Controls and disclosure.', 'href': '/trust/security/', 'cta': 'Read'},
      {'icon': 'file-pen', 'title': 'Corrections', 'body': 'Report an error; 14-day answer.', 'href': '/trust/corrections/', 'cta': 'Read'}], tier='e', focus=3)])
 page('trust-statement', 'Declared limits', 'What W5D does not promise: no job, no return, no headcount claim, and how the price works.', [
-  hero('ts-hero', 'Declared **limits.**', 'Read this before you invest, apply or share.', [cta('Back to investing', '/investors/', 'peak', True)], eyebrow='Statement', gradient='calm'),
-  prose('ts-jobs', '1. A part is an investment in a path, not a job', ['W5D does not promise employment to anyone who buys a part, registers or is certified. Posts are created as certified headcount and funded capacity grow.'], tier='e', focus=3),
+  hero('ts-hero', 'Declared **limits.**', 'Read this before you invest, apply or share.', [cta('Back to investing', '/contribute/', 'peak', True)], eyebrow='Statement', gradient='calm'),
+  prose('ts-jobs', '1. A part is a contribution to a path, not a job', ['W5D does not promise employment to anyone who buys a part, registers or is certified. Posts are created as certified headcount and funded capacity grow.'], tier='e', focus=3),
   prose('ts-design', '2. The headcount is a design equation', ['"{{ d.experts_target }} experts" is {{ counts.macros }} × {{ experts.services_per_macro }} × {{ experts.per_service }}. It is a design ceiling, not a claim of employment.', 'Today: {{ experts.developers_today }} developers deliver in Tunisia; {{ d.experts_current }} experts are certified (as of {{ dates.as_of }}).'], tier='e', focus=2),
   prose('ts-returns', '3. No return is promised', ['No return, dividend or resale value is promised. A part funds a published programme at a published price.'], tier='e', focus=2),
   prose('ts-price', '4. The price function', ['price = base × (1 + α·p^k) × (1 + β·t^m), capped at {{ pricing.cap }}× base, with base {{ money.base_day }} {{ money.currency }} per day. The curve is public; constants change only with a dated, logged entry.'], tier='i', focus=2, ctas=[cta('See the curve', '/pricing/', 'link', True)]),
@@ -423,7 +423,7 @@ page('trust-sampling', '5% sampling', 'How a random 5% of reports is re-checked.
   prose('sp-body', 'What it is', ['Each week {{ quality.sampling_percent }}% of reports are drawn at random and re-checked against the source evidence. At the design ceiling that is about {{ d.reviews_per_week }} reviews a week.', 'Sampling does not replace manager review of every report; it makes weak reports risky for everyone.', 'The rate is fixed by doctrine and appears on every page that mentions it.'], tier='x', focus=2)])
 page('trust-privacy', 'Privacy', 'What W5D collects, why, and for how long.', [
   hero('pv-hero', 'Privacy, **in plain terms.**', 'We collect what a form asks for, and nothing else. No third-party trackers, no CDN, no fonts from elsewhere.', [cta('Contact the privacy desk', '/contact/', 'peak', True)], eyebrow='Privacy', gradient='calm'),
-  prose('pv-body', 'What we keep', ['Form submissions are stored in our own database. We use one session cookie for security and one for your language choice.', 'Applicant data follows Organic Law 2004-63 and INPDP rules. You may ask for access, correction or deletion at {{ investor.contact }}.', 'We do not sell data. We do not load third-party scripts.'], tier='e', focus=2)])
+  prose('pv-body', 'What we keep', ['Form submissions are stored in our own database. We use one session cookie for security and one for your language choice.', 'Applicant data follows Organic Law 2004-63 and INPDP rules. You may ask for access, correction or deletion at {{ contributor.contact }}.', 'We do not sell data. We do not load third-party scripts.'], tier='e', focus=2)])
 page('trust-terms', 'Terms', 'Demo-mode terms for pledges and subscriptions.', [
   hero('tm-hero', 'Terms, **demo mode.**', 'These terms apply while no payment provider is connected.', [cta('Declared limits', '/trust/statement/', 'peak', True)], eyebrow='Terms', gradient='calm'),
   prose('tm-body', 'Pledges and subscriptions', ['A pledge records an intention at a dated price. No payment is taken and no money moves in demo mode.', 'You may pause, resume or cancel with your management key at any time. Cancelling stops all future days.', 'Real-payment terms will be published and shown before any charge.'], tier='i', focus=2)])

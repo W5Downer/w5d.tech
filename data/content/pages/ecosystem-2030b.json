@@ -1,0 +1,451 @@
+{
+ "slug": "ecosystem-2030b",
+ "title": {
+  "en": "2030B — ten projects, one complete person (beta)",
+  "fr": "2030B — dix projets, une personne complète (bêta)",
+  "ar": "2030B — عشرة مشاريع وإنسان كامل (تجريبي)"
+ },
+ "description": {
+  "en": "What 2030b.biz publishes today, how it relates to W5D, and what is missing.",
+  "fr": "Ce que 2030b.biz publie aujourd’hui, son lien avec W5D et ce qui manque.",
+  "ar": "ما ينشره 2030b.biz اليوم وعلاقته بـ W5D وما ينقصه."
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "id": "e30-hero",
+   "variant": "classic",
+   "gradient": "built",
+   "icon": "sunrise",
+   "eyebrow": {
+    "en": "Ecosystem · 2030B · beta",
+    "fr": "Écosystème · 2030B · bêta",
+    "ar": "المنظومة · 2030B · تجريبي"
+   },
+   "title": {
+    "en": "2030B. **A long horizon for the whole person.**",
+    "fr": "2030B. **Un horizon long pour la personne entière.**",
+    "ar": "2030B. **أفق بعيد للإنسان كاملًا.**"
+   },
+   "lead": {
+    "en": "2030B presents ten projects, each aimed at one human quality, with thirty books and a set of principles and journeys. W5D’s own project file calls it the longer strategic frame around W5D.",
+    "fr": "2030B présente dix projets, chacun visant une qualité humaine, avec trente livres, des principes et des parcours. Le dossier de projet de W5D le décrit comme le cadre stratégique plus long autour de W5D.",
+    "ar": "يعرض 2030B عشرة مشاريع يستهدف كل منها صفة إنسانية، مع ثلاثين كتابًا ومبادئ ومسارات. ويصفه ملف مشروع W5D بأنه الإطار الاستراتيجي الأطول حول W5D."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open 2030b.biz (external)",
+      "fr": "Ouvrir 2030b.biz (externe)",
+      "ar": "افتح 2030b.biz (خارجي)"
+     },
+     "href": "https://2030b.biz",
+     "style": "peak",
+     "arrow": true
+    },
+    {
+     "label": {
+      "en": "Back to the ecosystem",
+      "fr": "Retour à l’écosystème",
+      "ar": "العودة إلى المنظومة"
+     },
+     "href": "/ecosystem/",
+     "style": "ghost",
+     "arrow": true
+    }
+   ],
+   "note": {
+    "en": "Beta. This site is in beta: we describe only what it publishes, as of {{ dates.as_of }}, and we list what is missing. No job, income or return is promised.",
+    "fr": "Bêta. Ce site est en bêta : nous ne décrivons que ce qu’il publie, au {{ dates.as_of }}, et nous listons ce qui manque. Aucun emploi, revenu ou rendement n’est promis.",
+    "ar": "نسخة تجريبية. هذا الموقع في مرحلة تجريبية: نصف فقط ما ينشره بتاريخ {{ dates.as_of }} ونسرد ما ينقصه. لا وعد بوظيفة أو دخل أو عائد."
+   }
+  },
+  {
+   "type": "cards",
+   "id": "e30-projects",
+   "tier": "i",
+   "focus": 5,
+   "cols": 5,
+   "title": {
+    "en": "The ten projects, as listed",
+    "fr": "Les dix projets, tels que listés",
+    "ar": "المشاريع العشرة كما هي مدرجة"
+   },
+   "items": [
+    {
+     "icon": "brain",
+     "title": {
+      "en": "Be Smarter",
+      "fr": "Sois plus intelligent",
+      "ar": "كن أذكى"
+     },
+     "body": {
+      "en": "Knowledge and reasoning.",
+      "fr": "Connaissance et raisonnement.",
+      "ar": "المعرفة والاستدلال."
+     }
+    },
+    {
+     "icon": "shield-check",
+     "title": {
+      "en": "Be Honester",
+      "fr": "Sois plus honnête",
+      "ar": "كن أصدق"
+     },
+     "body": {
+      "en": "Honesty and integrity.",
+      "fr": "Honnêteté et intégrité.",
+      "ar": "الصدق والنزاهة."
+     }
+    },
+    {
+     "icon": "heart-pulse",
+     "title": {
+      "en": "Be Healthier",
+      "fr": "Sois en meilleure santé",
+      "ar": "كن أصح"
+     },
+     "body": {
+      "en": "Body and mind health.",
+      "fr": "Santé du corps et de l’esprit.",
+      "ar": "صحة الجسد والعقل."
+     }
+    },
+    {
+     "icon": "palette",
+     "title": {
+      "en": "Be Creater",
+      "fr": "Sois plus créatif",
+      "ar": "كن أبدع"
+     },
+     "body": {
+      "en": "Creativity and making.",
+      "fr": "Créativité et fabrication.",
+      "ar": "الإبداع والصنع."
+     }
+    },
+    {
+     "icon": "heart-handshake",
+     "title": {
+      "en": "Be Kinder",
+      "fr": "Sois plus bienveillant",
+      "ar": "كن أرحم"
+     },
+     "body": {
+      "en": "Kindness and care.",
+      "fr": "Bienveillance et soin.",
+      "ar": "اللطف والرعاية."
+     }
+    },
+    {
+     "icon": "flame",
+     "title": {
+      "en": "Be Braver",
+      "fr": "Sois plus courageux",
+      "ar": "كن أشجع"
+     },
+     "body": {
+      "en": "Courage in action.",
+      "fr": "Courage en action.",
+      "ar": "الشجاعة في الفعل."
+     }
+    },
+    {
+     "icon": "lamp",
+     "title": {
+      "en": "Be Wiser",
+      "fr": "Sois plus sage",
+      "ar": "كن أحكم"
+     },
+     "body": {
+      "en": "Judgement and wisdom.",
+      "fr": "Jugement et sagesse.",
+      "ar": "الحكمة وحسن التقدير."
+     }
+    },
+    {
+     "icon": "scale",
+     "title": {
+      "en": "Be Fairer",
+      "fr": "Sois plus juste",
+      "ar": "كن أعدل"
+     },
+     "body": {
+      "en": "Fairness and justice.",
+      "fr": "Équité et justice.",
+      "ar": "الإنصاف والعدل."
+     }
+    },
+    {
+     "icon": "bird",
+     "title": {
+      "en": "Be Freer",
+      "fr": "Sois plus libre",
+      "ar": "كن أحرر"
+     },
+     "body": {
+      "en": "Freedom with responsibility.",
+      "fr": "Liberté et responsabilité.",
+      "ar": "الحرية مع المسؤولية."
+     }
+    },
+    {
+     "icon": "sparkles",
+     "title": {
+      "en": "Be Grateful",
+      "fr": "Sois plus reconnaissant",
+      "ar": "كن أشكر"
+     },
+     "body": {
+      "en": "Gratitude and acknowledgement.",
+      "fr": "Gratitude et reconnaissance.",
+      "ar": "الامتنان والتقدير."
+     }
+    }
+   ]
+  },
+  {
+   "type": "definitions",
+   "id": "e30-pub",
+   "tier": "i",
+   "focus": 4,
+   "title": {
+    "en": "What the site publishes",
+    "fr": "Ce que le site publie",
+    "ar": "ما ينشره الموقع"
+   },
+   "items": [
+    {
+     "term": {
+      "en": "The equation",
+      "fr": "L’équation",
+      "ar": "المعادلة"
+     },
+     "def": {
+      "en": "A complete human = smart + honest + healthy + creative + kind + brave + wise + fair + free + grateful.",
+      "fr": "Un être humain complet = intelligent + honnête + en bonne santé + créatif + bienveillant + courageux + sage + équitable + libre + reconnaissant.",
+      "ar": "إنسان كامل = ذكي + صادق + سليم + مبدع + لطيف + شجاع + حكيم + عادل + حر + شاكر."
+     }
+    },
+    {
+     "term": {
+      "en": "Books",
+      "fr": "Livres",
+      "ar": "الكتب"
+     },
+     "def": {
+      "en": "A list of thirty books across the ten projects.",
+      "fr": "Une liste de trente livres répartis sur les dix projets.",
+      "ar": "قائمة من ثلاثين كتابًا موزعة على المشاريع العشرة."
+     }
+    },
+    {
+     "term": {
+      "en": "Complementary credits",
+      "fr": "Crédits complémentaires",
+      "ar": "أرصدة تكميلية"
+     },
+     "def": {
+      "en": "Ten complementary credits are described. The site states they are not a financial product and cannot be exchanged for fiat money. W5D takes no position on them and does not sell, promote or accept them.",
+      "fr": "Dix crédits complémentaires sont décrits. Le site indique qu’ils ne sont pas un produit financier et ne s’échangent pas contre de la monnaie. W5D ne prend pas position, ne les vend, ne les promeut ni ne les accepte.",
+      "ar": "يُوصف عشرة أرصدة تكميلية. ينص الموقع على أنها ليست منتجًا ماليًا ولا تُصرف بنقد. لا تتخذ W5D موقفًا منها ولا تبيعها ولا تروّج لها ولا تقبلها."
+     }
+    },
+    {
+     "term": {
+      "en": "Principles and journeys",
+      "fr": "Principes et parcours",
+      "ar": "المبادئ والمسارات"
+     },
+     "def": {
+      "en": "Seven principles, and six journeys: Reader, Learner, Builder, Educator, Partner, Contributor.",
+      "fr": "Sept principes et six parcours : Lecteur, Apprenant, Bâtisseur, Éducateur, Partenaire, Contributeur.",
+      "ar": "سبعة مبادئ وستة مسارات: قارئ ومتعلم وبانٍ ومعلّم وشريك ومساهم."
+     }
+    },
+    {
+     "term": {
+      "en": "Roadmap",
+      "fr": "Feuille de route",
+      "ar": "خارطة الطريق"
+     },
+     "def": {
+      "en": "One project at a time: Be Smarter is described as operational, Be Honester as being built, the others to follow. Dates are on the site; W5D does not repeat them.",
+      "fr": "Un projet à la fois : Be Smarter est décrit comme opérationnel, Be Honester en construction, les autres à suivre. Les dates sont sur le site ; W5D ne les répète pas.",
+      "ar": "مشروع بعد آخر: يوصف Be Smarter بأنه قيد التشغيل وBe Honester قيد البناء والبقية تتبع. التواريخ على الموقع ولا تكررها W5D."
+     }
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "e30-w5d",
+   "tier": "i",
+   "focus": 4,
+   "title": {
+    "en": "How it relates to W5D",
+    "fr": "Son lien avec W5D",
+    "ar": "علاقته بـ W5D"
+   },
+   "columns": [
+    {
+     "en": "Question",
+     "fr": "Question",
+     "ar": "السؤال"
+    },
+    {
+     "en": "Honest answer",
+     "fr": "Réponse honnête",
+     "ar": "الجواب الصريح"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "en": "Is W5D part of 2030B?",
+      "fr": "W5D fait-elle partie de 2030B ?",
+      "ar": "هل W5D جزء من 2030B؟"
+     },
+     {
+      "en": "W5D’s project file treats 2030B as the longer frame around W5D. W5D’s services and certification run on their own rules.",
+      "fr": "Le dossier de projet de W5D traite 2030B comme le cadre plus long autour de W5D. Les services et la certification de W5D suivent leurs propres règles.",
+      "ar": "يعامل ملف مشروع W5D الموقع 2030B كإطار أطول حول W5D. وتعمل خدمات W5D واعتمادها بقواعدها الخاصة."
+     }
+    ],
+    [
+     {
+      "en": "Does a 2030B credit buy a W5D part?",
+      "fr": "Un crédit 2030B achète-t-il une part W5D ?",
+      "ar": "هل يشتري رصيد 2030B حصة في W5D؟"
+     },
+     {
+      "en": "No. W5D accepts its own payment methods only.",
+      "fr": "Non. W5D n’accepte que ses propres moyens de paiement.",
+      "ar": "لا. لا تقبل W5D إلا وسائل الدفع الخاصة بها."
+     }
+    ],
+    [
+     {
+      "en": "Which W5D services draw on it?",
+      "fr": "Quels services de W5D s’en inspirent ?",
+      "ar": "أي خدمات W5D تستند إليه؟"
+     },
+     {
+      "en": "Science policy, education and culture, cultural policy (see the project page).",
+      "fr": "Politique scientifique, éducation et culture, politique culturelle (voir la page du projet).",
+      "ar": "سياسة العلوم والتعليم والثقافة والسياسة الثقافية (انظر صفحة المشروع)."
+     }
+    ]
+   ],
+   "ctas": [
+    {
+     "label": {
+      "en": "Open W5D’s project page",
+      "fr": "Ouvrir la page projet de W5D",
+      "ar": "افتح صفحة مشروع W5D"
+     },
+     "href": "/projects/2030b/",
+     "style": "ghost",
+     "arrow": true
+    }
+   ]
+  },
+  {
+   "type": "notice",
+   "id": "e30-missing",
+   "tier": "e",
+   "focus": 4,
+   "title": {
+    "en": "What is missing (honest list)",
+    "fr": "Ce qui manque (liste honnête)",
+    "ar": "ما هو ناقص (قائمة صريحة)"
+   },
+   "items": [
+    {
+     "en": "Project detail pages did not load when fetched directly, so W5D cannot describe any single project beyond its name.",
+     "fr": "Les pages de détail des projets ne se chargeaient pas en accès direct : W5D ne peut décrire aucun projet au-delà de son nom.",
+     "ar": "لم تُحمَّل صفحات تفاصيل المشاريع عند جلبها مباشرة، فلا تستطيع W5D وصف أي مشروع بأكثر من اسمه."
+    },
+    {
+     "en": "The thirty book titles and authors are not reproduced here: read them on the site.",
+     "fr": "Les titres et auteurs des trente livres ne sont pas reproduits ici : lisez-les sur le site.",
+     "ar": "لا نعيد هنا عناوين الكتب الثلاثين ولا مؤلفيها: اقرأها على الموقع."
+    },
+    {
+     "en": "The rules of the complementary credits (issue, use, limits) were not read in full; W5D therefore says nothing about them beyond the site’s own statement above.",
+     "fr": "Les règles des crédits complémentaires (émission, usage, limites) n’ont pas été lues en entier ; W5D n’en dit donc rien au-delà de la déclaration du site ci-dessus.",
+     "ar": "لم تُقرأ قواعد الأرصدة التكميلية (الإصدار والاستعمال والحدود) كاملة؛ لذا لا تقول W5D عنها أكثر من بيان الموقع أعلاه."
+    },
+    {
+     "en": "No dated evidence of results (readers, learners, builders) is published; W5D does not claim any.",
+     "fr": "Aucune preuve datée de résultats (lecteurs, apprenants, bâtisseurs) n’est publiée ; W5D n’en revendique aucune.",
+     "ar": "لا أدلة مؤرخة على نتائج (قرّاء أو متعلمين أو بناة)؛ ولا تدّعي W5D أي نتائج."
+    }
+   ]
+  },
+  {
+   "type": "faq",
+   "id": "e30-faq",
+   "tier": "e",
+   "focus": 2,
+   "title": {
+    "en": "Questions",
+    "fr": "Questions",
+    "ar": "أسئلة"
+   },
+   "items": [
+    {
+     "q": {
+      "en": "Is 2030B finished?",
+      "fr": "2030B est-il terminé ?",
+      "ar": "هل 2030B مكتمل؟"
+     },
+     "a": {
+      "en": "No. The site itself presents a sequence in which one project is operational, one is being built and the rest are planned.",
+      "fr": "Non. Le site présente lui-même une séquence où un projet est opérationnel, un en construction et les autres prévus.",
+      "ar": "لا. يعرض الموقع نفسه تسلسلًا فيه مشروع قيد التشغيل وآخر قيد البناء والبقية مخطط لها."
+     }
+    },
+    {
+     "q": {
+      "en": "Can I join through W5D?",
+      "fr": "Puis-je participer via W5D ?",
+      "ar": "هل أستطيع المشاركة عبر W5D؟"
+     },
+     "a": {
+      "en": "Not through W5D. Use 2030B’s own journeys on its site. W5D’s own path is the services and certification pages.",
+      "fr": "Pas via W5D. Utilisez les parcours propres de 2030B sur son site. Le parcours de W5D, ce sont les pages services et certification.",
+      "ar": "ليس عبر W5D. استعمل مسارات 2030B على موقعه. ومسار W5D هو صفحات الخدمات والاعتماد."
+     }
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "id": "e30-final",
+   "gradient": "built",
+   "title": {
+    "en": "Read the **honest map** of the ecosystem.",
+    "fr": "Lisez **la carte honnête** de l’écosystème.",
+    "ar": "اقرأ **الخريطة الصريحة** للمنظومة."
+   },
+   "body": {
+    "en": "Four neighbours, each with what is missing.",
+    "fr": "Quatre voisins, chacun avec ce qui manque.",
+    "ar": "أربعة جيران ولكل منها ما ينقصه."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open the ecosystem",
+      "fr": "Ouvrir l’écosystème",
+      "ar": "افتح المنظومة"
+     },
+     "href": "/ecosystem/",
+     "style": "peak",
+     "arrow": true
+    }
+   ]
+  }
+ ]
+}

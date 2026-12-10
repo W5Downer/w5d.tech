@@ -1,0 +1,351 @@
+{
+ "slug": "ecosystem-metax-expert-path",
+ "title": {
+  "en": "How MetaX.academy can make you more expert (beta)",
+  "fr": "Comment MetaX.academy peut vous rendre plus expert (bêta)",
+  "ar": "كيف يمكن أن تجعلك MetaX.academy أخبر (تجريبي)"
+ },
+ "description": {
+  "en": "A candid reading of what the published MetaX method can do for a learner, what it cannot yet show, and how to combine it with W5D’s own work packages.",
+  "fr": "Une lecture franche de ce que la méthode MetaX publiée peut apporter à un apprenant, de ce qu’elle ne peut pas encore montrer, et de la façon de la combiner avec les lots de travail de W5D.",
+  "ar": "قراءة صريحة لما يمكن أن يقدمه منهج MetaX المنشور للمتعلم وما لا يستطيع إثباته بعد وكيف يجمعه المتعلم مع حزم عمل W5D."
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "id": "emp-hero",
+   "variant": "classic",
+   "gradient": "built",
+   "icon": "trending-up",
+   "eyebrow": {
+    "en": "Ecosystem · MetaX.academy · beta",
+    "fr": "Écosystème · MetaX.academy · bêta",
+    "ar": "المنظومة · MetaX.academy · تجريبي"
+   },
+   "title": {
+    "en": "More expert, **by a method you can check.**",
+    "fr": "Plus expert, **par une méthode que vous pouvez vérifier.**",
+    "ar": "أخبر أكثر، **بمنهج تستطيع التحقق منه.**"
+   },
+   "lead": {
+    "en": "This page is W5D’s reading, not a promise by MetaX.academy. It shows what a learner can reasonably expect from a method built on truthfulness, falsifiability, declared limits and correctability, and what nobody can yet prove.",
+    "fr": "Cette page est la lecture de W5D, pas une promesse de MetaX.academy. Elle montre ce qu’un apprenant peut raisonnablement attendre d’une méthode fondée sur la sincérité, la falsifiabilité, les limites déclarées et la corrigibilité, et ce que personne ne peut encore prouver.",
+    "ar": "هذه الصفحة قراءة W5D وليست وعدًا من MetaX.academy. تبيّن ما يتوقعه المتعلم بإنصاف من منهج قائم على الصدق وقابلية الدحض وإعلان الحدود وقابلية التصحيح وما لا يستطيع أحد إثباته بعد."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "See the five habits",
+      "fr": "Voir les cinq habitudes",
+      "ar": "اطّلع على العادات الخمس"
+     },
+     "href": "#emp-habits",
+     "style": "peak",
+     "arrow": true
+    },
+    {
+     "label": {
+      "en": "Back to MetaX.academy",
+      "fr": "Retour à MetaX.academy",
+      "ar": "العودة إلى MetaX.academy"
+     },
+     "href": "/ecosystem/metax-academy/",
+     "style": "ghost",
+     "arrow": true
+    }
+   ],
+   "note": {
+    "en": "Beta. This site is in beta: we describe only what it publishes, as of {{ dates.as_of }}, and we list what is missing. No job, income or return is promised.",
+    "fr": "Bêta. Ce site est en bêta : nous ne décrivons que ce qu’il publie, au {{ dates.as_of }}, et nous listons ce qui manque. Aucun emploi, revenu ou rendement n’est promis.",
+    "ar": "نسخة تجريبية. هذا الموقع في مرحلة تجريبية: نصف فقط ما ينشره بتاريخ {{ dates.as_of }} ونسرد ما ينقصه. لا وعد بوظيفة أو دخل أو عائد."
+   }
+  },
+  {
+   "type": "steps",
+   "id": "emp-habits",
+   "tier": "i",
+   "focus": 5,
+   "title": {
+    "en": "Five habits the method asks for",
+    "fr": "Cinq habitudes que la méthode demande",
+    "ar": "خمس عادات يطلبها المنهج"
+   },
+   "lead": {
+    "en": "Each habit is something you can do today, with or without the site, and each can be checked by someone else.",
+    "fr": "Chaque habitude est faisable dès aujourd’hui, avec ou sans le site, et vérifiable par quelqu’un d’autre.",
+    "ar": "كل عادة يمكنك فعلها اليوم بالموقع أو بدونه ويمكن لغيرك التحقق منها."
+   },
+   "items": [
+    {
+     "title": {
+      "en": "State the claim",
+      "fr": "Énoncer l’affirmation",
+      "ar": "صِغ الادعاء"
+     },
+     "body": {
+      "en": "Write what you can now do in one sentence a stranger could test.",
+      "fr": "Écrivez en une phrase ce que vous savez faire, assez précise pour qu’un inconnu la teste.",
+      "ar": "اكتب في جملة ما تستطيع فعله بحيث يختبره غريب."
+     }
+    },
+    {
+     "title": {
+      "en": "Say what would prove you wrong",
+      "fr": "Dire ce qui prouverait que vous avez tort",
+      "ar": "قل ما الذي يثبت خطأك"
+     },
+     "body": {
+      "en": "Name the test, the case or the reviewer that would show the claim fails.",
+      "fr": "Nommez le test, le cas ou l’évaluateur qui montrerait que l’affirmation échoue.",
+      "ar": "سمِّ الاختبار أو الحالة أو المراجع الذي يُظهر فشل الادعاء."
+     }
+    },
+    {
+     "title": {
+      "en": "Declare your limits",
+      "fr": "Déclarer vos limites",
+      "ar": "أعلن حدودك"
+     },
+     "body": {
+      "en": "List what you cannot yet do. A short honest list is stronger than a long vague one.",
+      "fr": "Listez ce que vous ne savez pas encore faire. Une courte liste honnête vaut plus qu’une longue liste vague.",
+      "ar": "اذكر ما لا تستطيع فعله بعد. قائمة قصيرة صادقة أقوى من طويلة غامضة."
+     }
+    },
+    {
+     "title": {
+      "en": "Practise on real work",
+      "fr": "Pratiquer sur du travail réel",
+      "ar": "تدرّب على عمل حقيقي"
+     },
+     "body": {
+      "en": "Do a small real task with a named beneficiary and an acceptance rule, as a W5D weekly work package does.",
+      "fr": "Faites une petite tâche réelle avec un bénéficiaire désigné et une règle d’acceptation, comme un lot hebdomadaire W5D.",
+      "ar": "نفّذ مهمة صغيرة حقيقية بمستفيد محدد وقاعدة قبول كما تفعل حزمة عمل أسبوعية في W5D."
+     }
+    },
+    {
+     "title": {
+      "en": "Correct and record",
+      "fr": "Corriger et consigner",
+      "ar": "صحّح وسجّل"
+     },
+     "body": {
+      "en": "When a reviewer finds an error, fix it, record what changed and update your claim.",
+      "fr": "Quand un évaluateur trouve une erreur, corrigez-la, consignez ce qui a changé et mettez à jour votre affirmation.",
+      "ar": "عندما يجد المراجع خطأً أصلحه وسجّل ما تغيّر وحدّث ادعاءك."
+     }
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "id": "emp-claims",
+   "tier": "i",
+   "focus": 5,
+   "title": {
+    "en": "What can honestly be said",
+    "fr": "Ce qui peut être dit honnêtement",
+    "ar": "ما يمكن قوله بصدق"
+   },
+   "columns": [
+    {
+     "en": "Statement",
+     "fr": "Énoncé",
+     "ar": "العبارة"
+    },
+    {
+     "en": "Evidence we have",
+     "fr": "Preuves dont nous disposons",
+     "ar": "الأدلة المتاحة"
+    },
+    {
+     "en": "Status",
+     "fr": "Statut",
+     "ar": "الحالة"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "en": "The method asks for checkable claims and declared limits.",
+      "fr": "La méthode demande des affirmations vérifiables et des limites déclarées.",
+      "ar": "يطلب المنهج ادعاءات قابلة للتحقق وحدودًا معلنة."
+     },
+     {
+      "en": "Published principles and the site’s own statement, as read.",
+      "fr": "Principes publiés et déclaration propre du site, tels que lus.",
+      "ar": "المبادئ المنشورة وبيان الموقع الذاتي كما قُرئ."
+     },
+     {
+      "en": "Published",
+      "fr": "Publié",
+      "ar": "منشور"
+     }
+    ],
+    [
+     {
+      "en": "Following the method makes a learner measurably better.",
+      "fr": "Suivre la méthode améliore mesurablement l’apprenant.",
+      "ar": "اتباع المنهج يحسّن المتعلم قياسيًا."
+     },
+     {
+      "en": "No dated outcome data found.",
+      "fr": "Aucune donnée datée de résultats trouvée.",
+      "ar": "لم نجد بيانات نتائج مؤرخة."
+     },
+     {
+      "en": "Not shown",
+      "fr": "Non démontré",
+      "ar": "غير مثبت"
+     }
+    ],
+    [
+     {
+      "en": "There is a test of your starting level.",
+      "fr": "Il existe un test de votre niveau de départ.",
+      "ar": "يوجد اختبار لمستواك الأولي."
+     },
+     {
+      "en": "The placement diagnostic is described as being written.",
+      "fr": "Le diagnostic de placement est décrit comme en cours de rédaction.",
+      "ar": "اختبار التحديد موصوف بأنه قيد الكتابة."
+     },
+     {
+      "en": "Missing",
+      "fr": "Manquant",
+      "ar": "ناقص"
+     }
+    ],
+    [
+     {
+      "en": "A MetaX credential leads to a job.",
+      "fr": "Un titre MetaX mène à un emploi.",
+      "ar": "شهادة MetaX تؤدي إلى وظيفة."
+     },
+     {
+      "en": "Nothing supports this and W5D does not say it.",
+      "fr": "Rien ne l’appuie et W5D ne le dit pas.",
+      "ar": "لا شيء يدعم ذلك ولا تقوله W5D."
+     },
+     {
+      "en": "Not claimed",
+      "fr": "Non revendiqué",
+      "ar": "غير مدّعى"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "cards",
+   "id": "emp-combine",
+   "tier": "i",
+   "focus": 4,
+   "cols": 3,
+   "title": {
+    "en": "How to combine it with W5D",
+    "fr": "Comment la combiner avec W5D",
+    "ar": "كيف تجمعه مع W5D"
+   },
+   "items": [
+    {
+     "icon": "clipboard-check",
+     "href": "/join/eligibility/",
+     "title": {
+      "en": "Check eligibility",
+      "fr": "Vérifier l’éligibilité",
+      "ar": "تحقق من الأهلية"
+     },
+     "body": {
+      "en": "See the service fields and diplomas W5D accepts, then choose where to practise.",
+      "fr": "Voyez les domaines de service et diplômes acceptés par W5D, puis choisissez où pratiquer.",
+      "ar": "اطّلع على مجالات الخدمات والشهادات التي تقبلها W5D ثم اختر أين تتدرب."
+     }
+    },
+    {
+     "icon": "layers",
+     "href": "/services/",
+     "title": {
+      "en": "Pick a service",
+      "fr": "Choisir un service",
+      "ar": "اختر خدمة"
+     },
+     "body": {
+      "en": "Each service lists its deliverables, evidence and boundaries: the real task for habit four.",
+      "fr": "Chaque service liste ses livrables, preuves et limites : la tâche réelle de l’habitude quatre.",
+      "ar": "تسرد كل خدمة مخرجاتها وأدلتها وحدودها: المهمة الحقيقية للعادة الرابعة."
+     }
+    },
+    {
+     "icon": "award",
+     "href": "/certification/",
+     "title": {
+      "en": "Take W5D certification",
+      "fr": "Passer la certification W5D",
+      "ar": "اجتز اعتماد W5D"
+     },
+     "body": {
+      "en": "The certification is W5D’s own check, with its own records. It is not a MetaX credential.",
+      "fr": "La certification est le contrôle propre de W5D, avec ses propres registres. Ce n’est pas un titre MetaX.",
+      "ar": "الاعتماد فحص خاص بـ W5D بسجلاته. وليس شهادة MetaX."
+     }
+    }
+   ]
+  },
+  {
+   "type": "notice",
+   "id": "emp-missing",
+   "tier": "e",
+   "focus": 4,
+   "title": {
+    "en": "Limits of this page",
+    "fr": "Limites de cette page",
+    "ar": "حدود هذه الصفحة"
+   },
+   "items": [
+    {
+     "en": "This is W5D’s reading of published principles, not an endorsement or a promise by MetaX.academy.",
+     "fr": "C’est la lecture par W5D de principes publiés, pas une recommandation ni une promesse de MetaX.academy.",
+     "ar": "هذه قراءة W5D لمبادئ منشورة وليست تزكية أو وعدًا من MetaX.academy."
+    },
+    {
+     "en": "No outcome data, no pass rates and no timelines are available, so none are given here.",
+     "fr": "Aucune donnée de résultats, aucun taux de réussite ni calendrier n’est disponible : aucun n’est donné ici.",
+     "ar": "لا بيانات نتائج ولا نسب نجاح ولا جداول زمنية، فلا تُذكر هنا."
+    },
+    {
+     "en": "Reality today at W5D: one developer in Tunisia, no certified experts yet. No job, income or return is promised.",
+     "fr": "Réalité aujourd’hui chez W5D : un développeur en Tunisie, aucun expert certifié pour l’instant. Aucun emploi, revenu ou rendement n’est promis.",
+     "ar": "الواقع اليوم في W5D: مطوّر واحد في تونس ولا خبراء معتمدون بعد. لا وعد بوظيفة أو دخل أو عائد."
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "id": "emp-final",
+   "gradient": "built",
+   "title": {
+    "en": "Open MetaX.academy and **check it yourself.**",
+    "fr": "Ouvrez MetaX.academy et **vérifiez par vous-même.**",
+    "ar": "افتح MetaX.academy و**تحقق بنفسك.**"
+   },
+   "body": {
+    "en": "The real site is the only source for its content.",
+    "fr": "Le vrai site est la seule source de son contenu.",
+    "ar": "الموقع الفعلي هو المصدر الوحيد لمحتواه."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open metax.academy (external)",
+      "fr": "Ouvrir metax.academy (externe)",
+      "ar": "افتح metax.academy (خارجي)"
+     },
+     "href": "https://metax.academy",
+     "style": "peak",
+     "arrow": true
+    }
+   ]
+  }
+ ]
+}

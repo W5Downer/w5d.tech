@@ -15,7 +15,7 @@ nav_main = {'items': [
      nl('coins', 'Invest today', 'Buy a part now: 3 steps, demo checkout', '/checkout/'),
      nl('calendar-check', 'Daily subscription', 'At least one part, every day', '/subscription/'),
      nl('trending-up', 'Progressive price', 'The published curve, live', '/pricing/'),
-     nl('briefcase', 'Investor dossier', 'What a part funds, and what it does not', '/investors/')]},
+     nl('briefcase', 'Contributor dossier', 'What a part funds, and what it does not', '/contribute/')]},
    {'heading': L('Verify before you commit'), 'items': [
      nl('shield-check', 'Declared limits', 'No job, no return, no promise', '/trust/statement/'),
      nl('activity', 'Status', 'Dated, sourced, auditable', '/status/'),
@@ -47,7 +47,7 @@ write('nav', 'main', nav_main)
 def fl(label, href): return {'label': L(label), 'href': href}
 write('nav', 'footer', {'columns': [
  {'heading': L('Programme'), 'items': [fl('Macro works', '/macro-works/'), fl('130 services', '/services/'), fl('Projects', '/projects/'), fl('Ontology', '/ontology/'), fl('Tunisia hub', '/countries/tunisia/')]},
- {'heading': L('Invest'), 'items': [fl('Invest today', '/checkout/'), fl('Daily subscription', '/subscription/'), fl('Progressive price', '/pricing/'), fl('Investor dossier', '/investors/'), fl('Manage a subscription', '/subscription/manage/')]},
+ {'heading': L('Invest'), 'items': [fl('Invest today', '/checkout/'), fl('Daily subscription', '/subscription/'), fl('Progressive price', '/pricing/'), fl('Contributor dossier', '/contribute/'), fl('Manage a subscription', '/subscription/manage/')]},
  {'heading': L('Join'), 'items': [fl('Check eligibility', '/join/eligibility/'), fl('Register', '/app/register'), fl('Become a manager', '/careers/managers/'), fl('How it works', '/how-it-works/'), fl('Partners', '/partners/')]},
  {'heading': L('Trust'), 'items': [fl('Declared limits', '/trust/statement/'), fl('5% sampling', '/trust/sampling/'), fl('Privacy', '/trust/privacy/'), fl('Terms', '/trust/terms/'), fl('Security', '/trust/security/'), fl('Corrections', '/trust/corrections/')]},
  {'heading': L('Build'), 'items': [fl('Developers', '/developers/'), fl('AI agents', '/agents/'), fl('llms.txt', '/llms.txt'), fl('Sitemap', '/sitemap/'), fl('Status', '/status/')]},
@@ -130,10 +130,10 @@ def slide(g, icon, eyebrow, title, lead, ctas, note=None):
     if note: s['note'] = L(note)
     return s
 write('sliders', 'home', {'label': L('W5D highlights'), 'interval': 8000, 'slides': [
- slide('peak', 'coins', 'For investors', 'Take a part of W5D **today**. Then again tomorrow.',
+ slide('peak', 'coins', 'For contributors', 'Take a part of W5D **today**. Then again tomorrow.',
    'One part is {{ price.day }} {{ money.currency }} per day at today\'s published price. Buy one part, or commit to at least one part every day until {{ dates.deadline }}.',
    [cta('Take a part today', '/checkout/', 'peak', True), cta('See the daily subscription', '/subscription/', 'ghost', False)],
-   'A part is an investment in a path, not a job. No return is promised. Read the declared limits.'),
+   'A part is a contribution to a path, not a job. No return is promised. Read the declared limits.'),
  slide('governance', 'users', 'For expert team managers', 'Lead about {{ experts.team_size }} experts. **Run** a service.',
    'W5D is recruiting managers first: people who can turn a rubric into weekly work for a team and sign a report they are willing to defend.',
    [cta('Apply as a manager', '/careers/managers/', 'peak', True), cta('See the roles', '/careers/', 'ghost', False)],
@@ -166,7 +166,7 @@ for slug, (ic, name, eb, title, lead) in MS.items():
       slide(slug, 'users', name + ' · leaders', 'Lead a **{{ experts.team_size }}-expert** team in ' + name + '.',
             '{{ experts.managers_per_service }} managers per service by design. Managers translate a service leader\'s rubric into weekly assignments and sign the report.',
             [cta('Apply as a manager', '/careers/managers/', 'peak', True), cta('Open careers', '/careers/', 'ghost', False)]),
-      slide(slug, 'coins', name + ' · investors', 'Fund the path into **' + name + '**.',
+      slide(slug, 'coins', name + ' · contributors', 'Fund the path into **' + name + '**.',
             'A part funds certification and delivery capacity across the programme at a published, capped price. No return is promised.',
             [cta('Take a part today', '/checkout/?macro=' + slug, 'peak', True), cta('See the price', '/pricing/', 'ghost', False)],
             'Demo mode: no payment is taken.'),

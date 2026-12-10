@@ -1,0 +1,248 @@
+{
+ "slug": "businesses-group-partner",
+ "title": {
+  "en": "Work with W5D through Businesses.group",
+  "fr": "Travaillez avec W5D via Businesses.group",
+  "ar": "اعمل مع W5D عبر Businesses.group"
+ },
+ "description": {
+  "en": "How another business can propose an exchange to W5D on Businesses.group, and what W5D can offer today.",
+  "fr": "Comment une autre entreprise peut proposer un échange à W5D sur Businesses.group, et ce que W5D peut offrir aujourd’hui.",
+  "ar": "كيف تقترح شركة أخرى تبادلًا مع W5D على Businesses.group، وما تستطيع W5D تقديمه اليوم."
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "id": "bgp-hero",
+   "variant": "classic",
+   "gradient": "built",
+   "icon": "network",
+   "eyebrow": {
+    "en": "Businesses.group",
+    "fr": "Businesses.group",
+    "ar": "Businesses.group"
+   },
+   "title": {
+    "en": "Work with W5D **through Businesses.group.**",
+    "fr": "Travaillez avec W5D **via Businesses.group.**",
+    "ar": "اعمل مع W5D **عبر Businesses.group.**"
+   },
+   "lead": {
+    "en": "Four ways to transact exist on the platform. W5D can only offer what its service status allows, and today that list is short.",
+    "fr": "Quatre façons de transiger existent sur la plateforme. W5D ne peut offrir que ce que le statut de ses services permet, et cette liste est courte aujourd’hui.",
+    "ar": "توجد أربع طرق للتعامل على المنصة. ولا تقدّم W5D إلا ما تسمح به حالة خدماتها، وهذه القائمة قصيرة اليوم."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "See W5D’s services and categories",
+      "fr": "Voir les services et catégories de W5D",
+      "ar": "اطّلع على خدمات W5D وفئاتها"
+     },
+     "href": "/businesses-group/services/",
+     "style": "peak",
+     "arrow": true
+    }
+   ],
+   "note": {
+    "en": "Reality today: one developer in Tunisia, no certified experts yet. No job, income or return is promised. Businesses.group is {{ bg.site_state_label }}.",
+    "fr": "Réalité aujourd’hui : un développeur en Tunisie, aucun expert certifié pour l’instant. Aucun emploi, revenu ou rendement n’est promis. Businesses.group est {{ bg.site_state_label }}.",
+    "ar": "الواقع اليوم: مطوّر واحد في تونس ولا خبراء معتمدون بعد. لا وعد بوظيفة أو دخل أو عائد. حالة Businesses.group: {{ bg.site_state_label }}."
+   }
+  },
+  {
+   "type": "cards",
+   "id": "bgp-models",
+   "tier": "i",
+   "focus": 4,
+   "cols": 4,
+   "title": {
+    "en": "Four ways to transact",
+    "fr": "Quatre façons de transiger",
+    "ar": "أربع طرق للتعامل"
+   },
+   "items": [
+    {
+     "icon": "repeat",
+     "title": {
+      "en": "Direct reciprocal",
+      "fr": "Réciprocité directe",
+      "ar": "تبادل مباشر"
+     },
+     "body": {
+      "en": "Two businesses exchange services or tools with each other.",
+      "fr": "Deux entreprises s’échangent des services ou des outils.",
+      "ar": "شركتان تتبادلان الخدمات أو الأدوات."
+     }
+    },
+    {
+     "icon": "share-2",
+     "title": {
+      "en": "Multilateral",
+      "fr": "Multilatéral",
+      "ar": "متعدد الأطراف"
+     },
+     "body": {
+      "en": "Three or more businesses close a loop of contributions.",
+      "fr": "Trois entreprises ou plus bouclent un cycle de contributions.",
+      "ar": "ثلاث شركات أو أكثر تُغلق حلقة من المساهمات."
+     }
+    },
+    {
+     "icon": "blend",
+     "title": {
+      "en": "Hybrid",
+      "fr": "Hybride",
+      "ar": "مختلط"
+     },
+     "body": {
+      "en": "Part non-cash exchange, part money.",
+      "fr": "Une part d’échange non monétaire, une part en argent.",
+      "ar": "جزء تبادل غير نقدي وجزء مال."
+     }
+    },
+    {
+     "icon": "receipt",
+     "title": {
+      "en": "Conventional",
+      "fr": "Conventionnel",
+      "ar": "تجاري تقليدي"
+     },
+     "body": {
+      "en": "An ordinary commercial transaction, recorded on the platform.",
+      "fr": "Une transaction commerciale ordinaire, enregistrée sur la plateforme.",
+      "ar": "معاملة تجارية عادية تُسجَّل على المنصة."
+     }
+    }
+   ],
+   "ctas": []
+  },
+  {
+   "type": "bg-crosswalk",
+   "id": "bgp-offer",
+   "mode": "offer",
+   "tier": "i",
+   "focus": 5,
+   "title": {
+    "en": "What W5D can offer today",
+    "fr": "Ce que W5D peut offrir aujourd’hui",
+    "ar": "ما تستطيع W5D تقديمه اليوم"
+   },
+   "lead": {
+    "en": "Computed from the service catalogue: only services with the status Available on request or Delivered with evidence appear here.",
+    "fr": "Calculé à partir du catalogue de services : seuls les services au statut Disponible sur demande ou Livrée avec preuves apparaissent ici.",
+    "ar": "محسوب من كتالوج الخدمات: لا تظهر هنا إلا الخدمات بحالة «متاحة عند الطلب» أو «نُفِّذت بأدلة»."
+   },
+   "empty": {
+    "en": "No service is available on request yet.",
+    "fr": "Aucun service n’est encore disponible sur demande.",
+    "ar": "لا توجد خدمة متاحة عند الطلب بعد."
+   }
+  },
+  {
+   "type": "steps",
+   "id": "bgp-how",
+   "tier": "i",
+   "focus": 3,
+   "title": {
+    "en": "How a request starts",
+    "fr": "Comment démarre une demande",
+    "ar": "كيف يبدأ الطلب"
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Check the status",
+      "fr": "Vérifier le statut",
+      "ar": "تحقق من الحالة"
+     },
+     "body": {
+      "en": "Only an offerable service can be proposed. Planned services cannot.",
+      "fr": "Seul un service proposable peut être proposé. Les services planifiés ne le peuvent pas.",
+      "ar": "لا يُقترح إلا ما كان قابلًا للعرض. والخدمات المخطط لها لا تُقترح."
+     }
+    },
+    {
+     "title": {
+      "en": "One door per job",
+      "fr": "Une porte par mission",
+      "ar": "باب واحد لكل مهمة"
+     },
+     "body": {
+      "en": "Use either the Businesses.group exchange proposal or the W5D engagement flow, never both for the same job.",
+      "fr": "Utilisez soit la proposition d’échange de Businesses.group, soit le parcours de mission de W5D, jamais les deux pour la même mission.",
+      "ar": "استعمل إما اقتراح التبادل في Businesses.group أو مسار التعاقد في W5D، ولا تجمع بينهما للمهمة نفسها."
+     }
+    },
+    {
+     "title": {
+      "en": "Regulated activity: ask a member",
+      "fr": "Activité réglementée : demandez à un membre",
+      "ar": "نشاط منظّم: اسأل عضوًا"
+     },
+     "body": {
+      "en": "For work W5D does not deliver, ask a licensed member in that category. W5D only refers or coordinates.",
+      "fr": "Pour ce que W5D ne livre pas, demandez à un membre agréé de la catégorie. W5D se limite à orienter ou coordonner.",
+      "ar": "لما لا تنفذه W5D اسأل عضوًا مرخّصًا في تلك الفئة. تكتفي W5D بالإحالة أو التنسيق."
+     }
+    }
+   ]
+  },
+  {
+   "type": "notice",
+   "id": "bgp-limits",
+   "tier": "e",
+   "focus": 3,
+   "title": {
+    "en": "No internal currency",
+    "fr": "Pas de monnaie interne",
+    "ar": "لا عملة داخلية"
+   },
+   "items": [
+    {
+     "en": "No internal currency. No transferable credits. W5D’s own part, price and payment rules apply to W5D services and are not Businesses.group rules.",
+     "fr": "Pas de monnaie interne. Pas de crédits transférables. Les règles de parts, de prix et de paiement de W5D s’appliquent aux services de W5D ; ce ne sont pas des règles de Businesses.group.",
+     "ar": "لا عملة داخلية ولا أرصدة قابلة للتحويل. قواعد W5D للأجزاء والأسعار والدفع تخص خدمات W5D وليست قواعد Businesses.group."
+    },
+    {
+     "en": "Recording an exchange does not make it enforceable or tax-exempt.",
+     "fr": "Enregistrer un échange ne le rend ni exécutoire ni exonéré d’impôt.",
+     "ar": "تسجيل التبادل لا يجعله ملزمًا ولا معفى من الضريبة."
+    }
+   ]
+  },
+  {
+   "type": "bg-disclosure",
+   "id": "bgp-disclosure",
+   "tier": "e",
+   "focus": 4
+  },
+  {
+   "type": "cta",
+   "id": "bgp-final",
+   "gradient": "built",
+   "title": {
+    "en": "Tell us the **problem.**",
+    "fr": "Décrivez-nous **le problème.**",
+    "ar": "أخبرنا **بالمشكلة.**"
+   },
+   "body": {
+    "en": "A scoping call is free and starts the W5D flow, not a Businesses.group exchange.",
+    "fr": "Un entretien de cadrage est gratuit et lance le parcours W5D, pas un échange Businesses.group.",
+    "ar": "مكالمة تحديد النطاق مجانية وتبدأ مسار W5D لا تبادلًا على Businesses.group."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open the partners desk",
+      "fr": "Ouvrir le bureau des partenaires",
+      "ar": "افتح مكتب الشركاء"
+     },
+     "href": "/partners/",
+     "style": "peak",
+     "arrow": true
+    }
+   ]
+  }
+ ]
+}

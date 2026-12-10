@@ -53,9 +53,9 @@
         }
       ],
       "note": {
-        "en": "A part is an investment in a path, not a job. W5D does not promise employment, returns or resale value.",
-        "fr": "Une part est un investissement dans un parcours, pas un emploi. W5D ne promet ni emploi, ni rendement, ni valeur de revente.",
-        "ar": "الحصة مساهمة في مسار وليست وظيفة. لا تَعِد W5D بعمل أو عائد أو قيمة إعادة بيع."
+        "en": "An account is free to open and promises nothing: no job, no income, and no certificate before you pass.",
+        "fr": "Un compte est gratuit et ne promet rien : ni emploi, ni revenu, ni certificat avant la réussite.",
+        "ar": "فتح الحساب مجاني ولا يَعِد بشيء: لا وظيفة ولا دخل ولا شهادة قبل النجاح."
       }
     },
     {
@@ -70,9 +70,9 @@
         "ar": "لوحتك مسبقا"
       },
       "lead": {
-        "en": "This is what you find the day you sign in. Nothing here is a promise of outcome; it is a list of tools.",
-        "fr": "Voici ce que vous trouvez le jour où vous vous connectez. Rien ici n’est une promesse de résultat ; c’est une liste d’outils.",
-        "ar": "هذا ما تجده يوم تسجّل الدخول. لا شيء هنا وعد بنتيجة؛ إنها قائمة أدوات."
+        "en": "Your profile, notifications and the first steps.",
+        "fr": "Votre profil, vos notifications et les premières étapes.",
+        "ar": "ملفك وإشعاراتك والخطوات الأولى."
       }
     },
     {
@@ -108,9 +108,9 @@
             "ar": "حساب واحد وثلاثة أدوار"
           },
           "body": {
-            "en": "Choose investor, customer or learner when you register. You can follow everything in one dashboard.",
-            "fr": "Choisissez investisseur, client ou apprenant à l’inscription. Tout se suit dans un seul tableau de bord.",
-            "ar": "اختر مستثمرا أو عميلا أو متعلما عند التسجيل وتابع كل شيء في لوحة واحدة."
+            "en": "Choose contributor, customer or learner when you register. You can follow everything in one dashboard.",
+            "fr": "Choisissez contributeur, client ou apprenant à l’inscription. Tout se suit dans un seul tableau de bord.",
+            "ar": "اختر مساهما أو عميلا أو متعلما عند التسجيل وتابع كل شيء في لوحة واحدة."
           }
         },
         {
@@ -170,9 +170,9 @@
             "ar": "اختر بابك"
           },
           "body": {
-            "en": "Invest, apply, or order work, whichever fits you.",
-            "fr": "Investir, candidater ou commander du travail, selon votre cas.",
-            "ar": "استثمر أو قدّم أو اطلب عملا حسب حالتك."
+            "en": "Contribute, apply, or order work, whichever fits you.",
+            "fr": "Contribuer, candidater ou commander du travail, selon votre cas.",
+            "ar": "ساهم أو قدّم أو اطلب عملا حسب حالتك."
           }
         }
       ]
@@ -218,9 +218,9 @@
         "ar": "أنشئ حسابك المجاني."
       },
       "body": {
-        "en": "A part is an investment in a path, not a job. W5D does not promise employment, returns or resale value.",
-        "fr": "Une part est un investissement dans un parcours, pas un emploi. W5D ne promet ni emploi, ni rendement, ni valeur de revente.",
-        "ar": "الحصة مساهمة في مسار وليست وظيفة. لا تَعِد W5D بعمل أو عائد أو قيمة إعادة بيع."
+        "en": "Create an account and look around before you decide anything.",
+        "fr": "Créez un compte et explorez avant de décider quoi que ce soit.",
+        "ar": "أنشئ حسابًا وتصفّح قبل أن تقرر أي شيء."
       },
       "ctas": [
         {

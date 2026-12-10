@@ -53,9 +53,9 @@
         }
       ],
       "note": {
-        "en": "A part is an investment in a path, not a job. W5D does not promise employment, returns or resale value.",
-        "fr": "Une part est un investissement dans un parcours, pas un emploi. W5D ne promet ni emploi, ni rendement, ni valeur de revente.",
-        "ar": "الحصة مساهمة في مسار وليست وظيفة. لا تَعِد W5D بعمل أو عائد أو قيمة إعادة بيع."
+        "en": "Owner access is set in the server environment. It is not something you can apply for.",
+        "fr": "L’accès propriétaire est défini dans l’environnement du serveur. Il ne se demande pas.",
+        "ar": "يُحدَّد دخول المالك في بيئة الخادم. ولا يمكن التقدّم بطلب له."
       }
     },
     {
@@ -70,9 +70,9 @@
         "ar": "لوحتك مسبقا"
       },
       "lead": {
-        "en": "This is what you find the day you sign in. Nothing here is a promise of outcome; it is a list of tools.",
-        "fr": "Voici ce que vous trouvez le jour où vous vous connectez. Rien ici n’est une promesse de résultat ; c’est une liste d’outils.",
-        "ar": "هذا ما تجده يوم تسجّل الدخول. لا شيء هنا وعد بنتيجة؛ إنها قائمة أدوات."
+        "en": "The desks, queues and decisions you see first.",
+        "fr": "Les bureaux, files et décisions que vous voyez en premier.",
+        "ar": "المكاتب والطوابير والقرارات التي تراها أولًا."
       }
     },
     {
@@ -195,9 +195,9 @@
             "ar": "أين تُعرَّف بيانات المالك؟"
           },
           "a": {
-            "en": "In the server environment file, never in the website content. The password is stored as a hash.",
-            "fr": "Dans le fichier d’environnement du serveur, jamais dans le contenu du site. Le mot de passe est stocké haché.",
-            "ar": "في ملف بيئة الخادم وليس في محتوى الموقع. تُخزَّن كلمة المرور مجزأة."
+            "en": "In the server environment file, never in the website content. The password is stored only in scrambled form.",
+            "fr": "Dans le fichier d’environnement du serveur, jamais dans le contenu du site. Le mot de passe n’est conservé que sous forme brouillée.",
+            "ar": "في ملف بيئة الخادم وليس في محتوى الموقع. لا تُخزَّن كلمة المرور إلا بصورة مشفّرة."
           }
         }
       ]
@@ -218,9 +218,9 @@
         "ar": "لوحتك على بعد تسجيل دخول واحد."
       },
       "body": {
-        "en": "A part is an investment in a path, not a job. W5D does not promise employment, returns or resale value.",
-        "fr": "Une part est un investissement dans un parcours, pas un emploi. W5D ne promet ni emploi, ni rendement, ni valeur de revente.",
-        "ar": "الحصة مساهمة في مسار وليست وظيفة. لا تَعِد W5D بعمل أو عائد أو قيمة إعادة بيع."
+        "en": "Sign in to see what needs a decision today.",
+        "fr": "Connectez-vous pour voir ce qui attend une décision aujourd’hui.",
+        "ar": "سجّل الدخول لترى ما ينتظر قرارًا اليوم."
       },
       "ctas": [
         {

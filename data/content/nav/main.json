@@ -112,9 +112,9 @@
                 "ar": "سجّل"
               },
               "desc": {
-                "en": "Open a Dyon-linked applicant file",
-                "fr": "Ouvrir un dossier de candidature lié à Dyon",
-                "ar": "افتح ملف متقدم مرتبطًا بـ Dyon"
+                "en": "Open a named applicant file",
+                "fr": "Ouvrir un dossier de candidature nominatif",
+                "ar": "افتح ملف متقدم باسمك"
               },
               "href": "/app/register/"
             },
@@ -245,7 +245,7 @@
               "desc": {
                 "en": "Lead about {{ experts.team_size }} experts",
                 "fr": "Encadrer environ {{ experts.team_size }} experts",
-                "ar": "قد فريقًا يضم نحو {{ experts.team_size }} خبيرًا"
+                "ar": "قد فريقًا يضم نحو {{ experts.team_size|expert }}"
               },
               "href": "/careers/managers/"
             },
@@ -325,9 +325,9 @@
     },
     {
       "label": {
-        "en": "Invest",
-        "fr": "Investir",
-        "ar": "استثمر"
+        "en": "Contribute",
+        "fr": "Contribuer",
+        "ar": "ساهم"
       },
       "active_prefix": "/invest",
       "groups": [
@@ -341,9 +341,9 @@
             {
               "icon": "coins",
               "label": {
-                "en": "Invest today",
-                "fr": "Investir aujourd’hui",
-                "ar": "استثمر اليوم"
+                "en": "Contribute today",
+                "fr": "Contribuer aujourd’hui",
+                "ar": "ساهم اليوم"
               },
               "desc": {
                 "en": "Buy a part now: 3 easy steps",
@@ -397,16 +397,16 @@
             {
               "icon": "briefcase",
               "label": {
-                "en": "Investor dossier",
-                "fr": "Dossier investisseur",
-                "ar": "ملف المستثمر"
+                "en": "Contribution dossier",
+                "fr": "Dossier de contribution",
+                "ar": "ملف المساهم"
               },
               "desc": {
                 "en": "What a part funds, and what it does not",
                 "fr": "Ce qu’une part finance, et ce qu’elle ne finance pas",
                 "ar": "ما الذي تموّله الحصة، وما الذي لا تموّله"
               },
-              "href": "/investors/"
+              "href": "/contribute/"
             },
             {
               "icon": "wallet",

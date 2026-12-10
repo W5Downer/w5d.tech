@@ -1,0 +1,220 @@
+{
+ "slug": "businesses-group-founder",
+ "title": {
+  "en": "W5D and the Founder level",
+  "fr": "W5D et le niveau Fondateur",
+  "ar": "W5D ومستوى المؤسس"
+ },
+ "description": {
+  "en": "W5D’s goal is the Founder level of the Businesses.group pyramid. A goal is not a status. The founding seat of category C01 is a separate, time-limited matter.",
+  "fr": "L’objectif de W5D est le niveau Fondateur de la pyramide de Businesses.group. Un objectif n’est pas un statut. Le siège fondateur de la catégorie C01 est une question distincte, limitée dans le temps.",
+  "ar": "هدف W5D هو مستوى المؤسس في هرم Businesses.group. الهدف ليس صفة قائمة. ومقعد التأسيس لفئة C01 مسألة منفصلة ومحدودة بالزمن."
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "id": "bgf-hero",
+   "variant": "classic",
+   "gradient": "built",
+   "icon": "network",
+   "eyebrow": {
+    "en": "Businesses.group",
+    "fr": "Businesses.group",
+    "ar": "Businesses.group"
+   },
+   "title": {
+    "en": "The Founder level. **A goal, not a crown.**",
+    "fr": "Le niveau Fondateur. **Un objectif, pas une couronne.**",
+    "ar": "مستوى المؤسس. **هدف لا تاج.**"
+   },
+   "lead": {
+    "en": "W5D starts at {{ bg.w5d_level_label }} and works toward the {{ bg.w5d_goal_label }} tier by resolving other businesses’ problems, sharing solutions and exchanging services and tools. It gets no shortcut.",
+    "fr": "W5D commence au niveau {{ bg.w5d_level_label }} et vise le palier {{ bg.w5d_goal_label }} en résolvant les problèmes d’autres entreprises, en partageant des solutions et en échangeant des services et des outils. Elle n’a aucun raccourci.",
+    "ar": "تبدأ W5D من مستوى {{ bg.w5d_level_label }} وتسعى إلى مرتبة {{ bg.w5d_goal_label }} بحل مشكلات أعمال أخرى ومشاركة الحلول وتبادل الخدمات والأدوات. ولا اختصار لها."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "See the pyramid",
+      "fr": "Voir la pyramide",
+      "ar": "اطّلع على الهرم"
+     },
+     "href": "/businesses-group/pyramid/",
+     "style": "peak",
+     "arrow": true
+    }
+   ],
+   "note": {
+    "en": "Reality today: one developer in Tunisia, no certified experts yet. No job, income or return is promised. Businesses.group is {{ bg.site_state_label }}.",
+    "fr": "Réalité aujourd’hui : un développeur en Tunisie, aucun expert certifié pour l’instant. Aucun emploi, revenu ou rendement n’est promis. Businesses.group est {{ bg.site_state_label }}.",
+    "ar": "الواقع اليوم: مطوّر واحد في تونس ولا خبراء معتمدون بعد. لا وعد بوظيفة أو دخل أو عائد. حالة Businesses.group: {{ bg.site_state_label }}."
+   }
+  },
+  {
+   "type": "definitions",
+   "id": "bgf-two",
+   "tier": "i",
+   "focus": 4,
+   "title": {
+    "en": "Two different things that share a word",
+    "fr": "Deux choses différentes qui partagent un mot",
+    "ar": "أمران مختلفان يتشاركان كلمة"
+   },
+   "items": [
+    {
+     "term": {
+      "en": "Founder level (the goal)",
+      "fr": "Niveau Fondateur (l’objectif)",
+      "ar": "مستوى المؤسس (الهدف)"
+     },
+     "def": {
+      "en": "The top tier of the pyramid. Any business can reach it, only by confirmed evidence. W5D’s current level is {{ bg.w5d_level_label }}; the goal is {{ bg.w5d_goal_label }}.",
+      "fr": "Le palier supérieur de la pyramide. Toute entreprise peut l’atteindre, uniquement par des preuves confirmées. Le niveau actuel de W5D est {{ bg.w5d_level_label }} ; l’objectif est {{ bg.w5d_goal_label }}.",
+      "ar": "المرتبة العليا في الهرم. يمكن لأي شركة بلوغها بأدلة مؤكدة فقط. مستوى W5D الحالي {{ bg.w5d_level_label }} والهدف {{ bg.w5d_goal_label }}."
+     }
+    },
+    {
+     "term": {
+      "en": "Founding seat of C01 (a programme)",
+      "fr": "Siège fondateur de C01 (un programme)",
+      "ar": "مقعد التأسيس لفئة C01 (برنامج)"
+     },
+     "def": {
+      "en": "One time-limited seat per category. Reservation expires and unused seats are released publicly. It gives a badge and a number, and nothing else. State today: {{ bg.founding_state_label }}.",
+      "fr": "Un siège limité dans le temps par catégorie. La réservation expire et les sièges inutilisés sont libérés publiquement. Il donne un badge et un numéro, et rien d’autre. État aujourd’hui : {{ bg.founding_state_label }}.",
+      "ar": "مقعد محدود بالزمن لكل فئة. ينتهي الحجز وتُعاد المقاعد غير المستعملة علنًا. يمنح شارة ورقمًا ولا شيء غير ذلك. الحالة اليوم: {{ bg.founding_state_label }}."
+     }
+    },
+    {
+     "term": {
+      "en": "What W5D is not",
+      "fr": "Ce que W5D n’est pas",
+      "ar": "ما ليست عليه W5D"
+     },
+     "def": {
+      "en": "W5D is not described here as the legal operator of Businesses.group. The operator is a separate entity, named only when its legal notice is published.",
+      "fr": "W5D n’est pas présentée ici comme l’opérateur juridique de Businesses.group. L’opérateur est une entité distincte, nommée seulement quand son avis légal est publié.",
+      "ar": "لا تُعرَّف W5D هنا بأنها المشغّل القانوني لـ Businesses.group. المشغّل كيان مستقل لا يُسمّى إلا عند نشر إشعاره القانوني."
+     }
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "id": "bgf-path",
+   "tier": "i",
+   "focus": 3,
+   "title": {
+    "en": "W5D’s plan for the climb",
+    "fr": "Le plan de W5D pour monter",
+    "ar": "خطة W5D للارتقاء"
+   },
+   "lead": {
+    "en": "These are plans, labelled as plans. Nothing below has happened yet.",
+    "fr": "Ce sont des plans, présentés comme tels. Rien de ce qui suit n’a encore eu lieu.",
+    "ar": "هذه خطط وهي معنونة كخطط. لا شيء مما يلي قد حدث بعد."
+   },
+   "items": [
+    {
+     "title": {
+      "en": "Resolve problems",
+      "fr": "Résoudre des problèmes",
+      "ar": "حل المشكلات"
+     },
+     "body": {
+      "en": "Offer help on small businesses’ software problems in Tunisia; record each closed problem with the owner’s confirmation.",
+      "fr": "Proposer de l’aide sur les problèmes logiciels de petites entreprises en Tunisie ; enregistrer chaque problème clos avec la confirmation de son propriétaire.",
+      "ar": "تقديم المساعدة في مشكلات البرمجيات لدى الأعمال الصغيرة في تونس وتسجيل كل مشكلة مُغلقة بتأكيد صاحبها."
+     }
+    },
+    {
+     "title": {
+      "en": "Share solutions",
+      "fr": "Partager des solutions",
+      "ar": "مشاركة الحلول"
+     },
+     "body": {
+      "en": "Publish checklists and templates from W5D’s own delivery work in the commons library, only what can be reused.",
+      "fr": "Publier dans la bibliothèque commune des listes de contrôle et des modèles issus du travail de W5D, seulement ce qui est réutilisable.",
+      "ar": "نشر قوائم تحقق ونماذج من عمل W5D في المكتبة المشتركة، وما يمكن إعادة استعماله فقط."
+     }
+    },
+    {
+     "title": {
+      "en": "Exchange services and tools",
+      "fr": "Échanger services et outils",
+      "ar": "تبادل الخدمات والأدوات"
+     },
+     "body": {
+      "en": "Hand over documented scripts and tools; give services only when their status permits it.",
+      "fr": "Remettre des scripts et outils documentés ; ne fournir des services que si leur statut le permet.",
+      "ar": "تسليم نصوص وأدوات موثقة؛ وعدم تقديم خدمة إلا إذا سمحت بها حالتها."
+     }
+    },
+    {
+     "title": {
+      "en": "Be reviewed like everyone",
+      "fr": "Être évaluée comme tout le monde",
+      "ar": "الخضوع للمراجعة كغيرها"
+     },
+     "body": {
+      "en": "Tier-up decisions come from a reviewer of another business; W5D’s own reviewers are excluded by a conflict-of-interest block.",
+      "fr": "Les décisions de changement de palier viennent d’un évaluateur d’une autre entreprise ; les évaluateurs de W5D sont exclus par un blocage des conflits d’intérêts.",
+      "ar": "تصدر قرارات الارتقاء من مراجع من شركة أخرى، ويُستبعد مراجعو W5D بقاعدة منع تعارض المصالح."
+     }
+    }
+   ]
+  },
+  {
+   "type": "prose",
+   "id": "bgf-honest",
+   "tier": "i",
+   "focus": 2,
+   "title": {
+    "en": "What is not on this page",
+    "fr": "Ce qui n’est pas sur cette page",
+    "ar": "ما ليس في هذه الصفحة"
+   },
+   "paragraphs": [
+    {
+     "en": "Founding seat number: assigned by the platform when it opens. Not yet assigned. No member count, no “first”, no “leading”, no “largest”, and no biography used as a credential.",
+     "fr": "Numéro de siège fondateur : attribué par la plateforme à son ouverture. Pas encore attribué. Aucun nombre de membres, aucun « premier », aucun « leader », aucun « plus grand », et aucune biographie utilisée comme titre.",
+     "ar": "رقم مقعد التأسيس: تمنحه المنصة عند افتتاحها. لم يُمنح بعد. لا عدد أعضاء ولا «الأول» ولا «الرائد» ولا «الأكبر» ولا سيرة تُستعمل كشهادة."
+    }
+   ]
+  },
+  {
+   "type": "bg-disclosure",
+   "id": "bgf-disclosure",
+   "tier": "e",
+   "focus": 4
+  },
+  {
+   "type": "cta",
+   "id": "bgf-final",
+   "gradient": "built",
+   "title": {
+    "en": "See how the **pyramid** works.",
+    "fr": "Voyez comment fonctionne **la pyramide.**",
+    "ar": "اطّلع على طريقة عمل **الهرم.**"
+   },
+   "body": {
+    "en": "Evidence, not payment.",
+    "fr": "Des preuves, pas un paiement.",
+    "ar": "أدلة لا مال."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Open the pyramid",
+      "fr": "Ouvrir la pyramide",
+      "ar": "افتح الهرم"
+     },
+     "href": "/businesses-group/pyramid/",
+     "style": "peak",
+     "arrow": true
+    }
+   ]
+  }
+ ]
+}

@@ -245,7 +245,7 @@ def gen(svc):
     n += 1; d = D[0]
     qs.append(make(svc, L, n, T('The acceptance package links “{d}” to which of these?', 'Le dossier d’acceptation relie « {d} » à quels éléments ?', 'بأي من هذه العناصر تربط حزمة القبول «{d}»؟'), base | {'d': d['name']},
         [C('The source', 'La source', 'المصدر'), C('The reviewer', 'Le relecteur', 'المراجع'), C('The exception log', 'Le journal des exceptions', 'سجل الاستثناءات')],
-        [C('The investor’s order reference', 'La référence de commande de l’investisseur', 'مرجع طلب المستثمر'), C('Today’s price of a part', 'Le prix du jour d’une part', 'سعر الحصة اليوم')],
+        [C('The contributor’s order reference', 'La référence de commande du contributeur', 'مرجع طلب المساهم'), C('Today’s price of a part', 'Le prix du jour d’une part', 'سعر الحصة اليوم')],
         T('The package links each unit to its source, reviewer, version, exception log and authorisation. Orders and prices are not part of it.', 'Le dossier relie chaque unité à sa source, son relecteur, sa version, son journal d’exceptions et son autorisation. Commandes et prix n’en font pas partie.', 'تربط الحزمة كل وحدة بمصدرها ومراجعها ونسختها وسجل استثناءاتها وتفويضها. أما الطلبات والأسعار فليست منها.'), kind='multiple', tags=['evidence']) | {})
     qs[-1]['explain'] = fill(qs[-1]['explain'], base)
     n += 1
@@ -261,7 +261,7 @@ def gen(svc):
     n += 1; d = D[1]
     qs.append(make(svc, L, n, T('“{svc}” lists a full-capacity pilot target of {t} for “{d}”. How should that figure be read?', '« {svc} » indique pour « {d} » une cible pilote à pleine capacité de {t}. Comment lire ce chiffre ?', 'تذكر «{svc}» هدفا تجريبيا بكامل الطاقة قدره {t} لـ «{d}». كيف يُقرأ هذا الرقم؟'), base | {'d': d['name'], 't': str(d['target'])},
         [C('A staged output from commissioned cases, not a promise', 'Une production par étapes issue de cas commandés, pas une promesse', 'مخرج مرحلي من حالات مكلَّف بها، وليس وعدا')],
-        [C('A guarantee delivered every week', 'Une garantie livrée chaque semaine', 'ضمان يُسلَّم كل أسبوع'), C('A minimum paid to each member', 'Un minimum versé à chaque membre', 'حد أدنى يُدفع لكل عضو'), C('A forecast of investor returns', 'Une prévision de rendement pour l’investisseur', 'توقع لعوائد المستثمر')],
+        [C('A guarantee delivered every week', 'Une garantie livrée chaque semaine', 'ضمان يُسلَّم كل أسبوع'), C('A minimum paid to each member', 'Un minimum versé à chaque membre', 'حد أدنى يُدفع لكل عضو'), C('A forecast of contributor returns', 'Une prévision de rendement pour le contributeur', 'توقع لعوائد المساهم')],
         T('Targets are pilot outputs at full, resourced capacity, from commissioned cases. They are not a promise to finish a whole programme each week.', 'Les cibles sont des productions pilotes à pleine capacité dotée, issues de cas commandés. Elles ne promettent pas d’achever un programme entier chaque semaine.', 'الأهداف مخرجات تجريبية بكامل الطاقة الموفَّرة من حالات مكلَّف بها، وليست وعدا بإنجاز برنامج كامل كل أسبوع.'), tags=['honesty']))
     n += 1; d = D[3]
     qs.append(make(svc, L, n, T('Which deliverable of “{svc}” is counted in “{u}”?', 'Quel livrable de « {svc} » est compté en « {u} » ?', 'أي مخرَج من مخرجات «{svc}» يُحسب بوحدة «{u}»؟'), base | {'u': d['unit']},
@@ -287,9 +287,9 @@ def gen(svc):
         T('Corrections are published within the declared delay.', 'Les corrections sont publiées dans le délai déclaré.', 'تُنشر التصويبات خلال الأجل المعلن.'), tags=['integrity']))
     n += 1
     qs.append(make(svc, L, n, T('A client of “{svc}” asks whether a W5D part guarantees income. What is the honest answer?', 'Un client de « {svc} » demande si une part W5D garantit un revenu. Quelle est la réponse honnête ?', 'يسأل عميل في «{svc}» هل تضمن حصة W5D دخلا. ما الجواب الصادق؟'), base,
-        [C('No: it is an investment in a certified path, not a job, and no return is promised', 'Non : c’est un investissement dans un parcours certifié, pas un emploi, et aucun rendement n’est promis', 'لا: هي استثمار في مسار معتمد وليست وظيفة، ولا يُوعد بأي عائد')],
+        [C('No: it is a contribution to a certified path, not a job, and no return is promised', 'Non : c’est une contribution à un parcours certifié, pas un emploi, et aucun rendement n’est promis', 'لا: هي مساهمة في مسار معتمد وليست وظيفة، ولا يُوعد بأي عائد')],
         [C('Yes, a minimum monthly income', 'Oui, un revenu mensuel minimum', 'نعم، دخل شهري أدنى'), C('Yes, after the first certificate', 'Oui, après le premier certificat', 'نعم، بعد أول شهادة'), C('Yes, if the client signs', 'Oui, si le client signe', 'نعم، إن وقّع العميل')],
-        T('W5D never promises income: a part is an investment in a path, not a job.', 'W5D ne promet jamais de revenu : une part est un investissement dans un parcours, pas un emploi.', 'W5D لا تعد بدخل أبدا: الحصة استثمار في مسار لا وظيفة.'), tags=['honesty']))
+        T('W5D never promises income: a part is a contribution to a path, not a job.', 'W5D ne promet jamais de revenu : une part est une contribution à un parcours, pas un emploi.', 'W5D لا تعد بدخل أبدا: الحصة مساهمة في مسار لا وظيفة.'), tags=['honesty']))
     n += 1
     qs.append(make(svc, L, n, T('Which of these must a lead expert on “{svc}” refuse to do?', 'Lesquelles de ces actions un expert référent de « {svc} » doit-il refuser ?', 'أي مما يلي يجب أن يرفضه الخبير القائد في «{svc}»؟'), base,
         [C('Sign off work that has no evidence', 'Valider un travail sans preuves', 'اعتماد عمل بلا أدلة'), C('Change the sample rate for one person', 'Modifier le taux d’échantillonnage pour une seule personne', 'تغيير نسبة المعاينة لشخص واحد')],

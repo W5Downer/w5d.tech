@@ -1,0 +1,187 @@
+{
+ "slug": "businesses-group",
+ "title": {
+  "en": "W5D and Businesses.group",
+  "fr": "W5D et Businesses.group",
+  "ar": "W5D وBusinesses.group"
+ },
+ "description": {
+  "en": "How W5D relates to Businesses.group: a member that aims at the Founder level, a possible partner, and what none of this means.",
+  "fr": "Comment W5D se rattache à Businesses.group : un membre qui vise le niveau Fondateur, un partenaire possible, et ce que cela ne signifie pas.",
+  "ar": "كيف ترتبط W5D بمنصة Businesses.group: عضو يستهدف مستوى المؤسس، وشريك محتمل، وما لا تعنيه هذه العلاقة."
+ },
+ "sections": [
+  {
+   "type": "hero",
+   "id": "bg-hero",
+   "variant": "classic",
+   "gradient": "built",
+   "icon": "network",
+   "eyebrow": {
+    "en": "Businesses.group",
+    "fr": "Businesses.group",
+    "ar": "Businesses.group"
+   },
+   "title": {
+    "en": "W5D and Businesses.group. **Three relations, said plainly.**",
+    "fr": "W5D et Businesses.group. **Trois liens, dits simplement.**",
+    "ar": "W5D وBusinesses.group. **ثلاث علاقات بوضوح.**"
+   },
+   "lead": {
+    "en": "Businesses.group is a separate platform where businesses complete each other, organised as a pyramid. W5D is one of its members and has a stated goal: reach the Founder level by solving other businesses’ problems. This page explains how, and what it does not mean.",
+    "fr": "Businesses.group est une plateforme distincte où les entreprises se complètent, organisée en pyramide. W5D en est un membre et s’est fixé un objectif : atteindre le niveau Fondateur en résolvant les problèmes d’autres entreprises. Cette page explique comment, et ce que cela ne signifie pas.",
+    "ar": "Businesses.group منصة مستقلة تُكمِّل فيها الأعمال بعضها وتنتظم في هرم. W5D أحد أعضائها ولها هدف معلن: بلوغ مستوى المؤسس بحل مشكلات أعمال أخرى. تشرح هذه الصفحة كيف، وما لا تعنيه العلاقة."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Read the limits",
+      "fr": "Lire les limites",
+      "ar": "اقرأ الحدود"
+     },
+     "href": "/businesses-group/limits/",
+     "style": "peak",
+     "arrow": true
+    },
+    {
+     "label": {
+      "en": "See W5D’s categories",
+      "fr": "Voir les catégories de W5D",
+      "ar": "اطّلع على فئات W5D"
+     },
+     "href": "/businesses-group/services/",
+     "style": "ghost",
+     "arrow": true
+    }
+   ],
+   "note": {
+    "en": "Reality today: one developer in Tunisia, no certified experts yet. No job, income or return is promised. Businesses.group is {{ bg.site_state_label }}.",
+    "fr": "Réalité aujourd’hui : un développeur en Tunisie, aucun expert certifié pour l’instant. Aucun emploi, revenu ou rendement n’est promis. Businesses.group est {{ bg.site_state_label }}.",
+    "ar": "الواقع اليوم: مطوّر واحد في تونس ولا خبراء معتمدون بعد. لا وعد بوظيفة أو دخل أو عائد. حالة Businesses.group: {{ bg.site_state_label }}."
+   }
+  },
+  {
+   "type": "cards",
+   "id": "bg-relations",
+   "tier": "i",
+   "focus": 4,
+   "cols": 4,
+   "title": {
+    "en": "Four pages, four questions",
+    "fr": "Quatre pages, quatre questions",
+    "ar": "أربع صفحات وأربعة أسئلة"
+   },
+   "items": [
+    {
+     "icon": "crown",
+     "href": "/businesses-group/founder/",
+     "title": {
+      "en": "Founder: a goal and a seat",
+      "fr": "Fondateur : un objectif et un siège",
+      "ar": "المؤسس: هدف ومقعد"
+     },
+     "body": {
+      "en": "The Founder level is where W5D wants to go. The founding seat of category C01 is a different, time-limited thing.",
+      "fr": "Le niveau Fondateur est la destination de W5D. Le siège fondateur de la catégorie C01 est autre chose, limité dans le temps.",
+      "ar": "مستوى المؤسس هو وجهة W5D. أما مقعد التأسيس لفئة C01 فشيء آخر محدود بالزمن."
+     },
+     "cta": {
+      "en": "Read",
+      "fr": "Lire",
+      "ar": "اقرأ"
+     }
+    },
+    {
+     "icon": "handshake",
+     "href": "/businesses-group/partner/",
+     "title": {
+      "en": "Partner: work with W5D",
+      "fr": "Partenaire : travailler avec W5D",
+      "ar": "الشريك: اعمل مع W5D"
+     },
+     "body": {
+      "en": "How another business can propose an exchange to W5D, using only services whose status permits it.",
+      "fr": "Comment une autre entreprise peut proposer un échange à W5D, avec les seuls services dont le statut le permet.",
+      "ar": "كيف تقترح شركة أخرى تبادلًا مع W5D، بالخدمات التي تسمح بها حالتها فقط."
+     },
+     "cta": {
+      "en": "Read",
+      "fr": "Lire",
+      "ar": "اقرأ"
+     }
+    },
+    {
+     "icon": "id-card",
+     "href": "/businesses-group/member/",
+     "title": {
+      "en": "Member: W5D’s profile",
+      "fr": "Membre : le profil de W5D",
+      "ar": "العضو: ملف W5D"
+     },
+     "body": {
+      "en": "The same fields as every business: categories, capabilities, needs, verification state, affiliation badge.",
+      "fr": "Les mêmes champs que toute entreprise : catégories, capacités, besoins, état de vérification, badge d’affiliation.",
+      "ar": "الحقول نفسها لكل شركة: الفئات والقدرات والاحتياجات وحالة التحقق وشارة الانتساب."
+     },
+     "cta": {
+      "en": "Read",
+      "fr": "Lire",
+      "ar": "اقرأ"
+     }
+    },
+    {
+     "icon": "triangle",
+     "href": "/businesses-group/pyramid/",
+     "title": {
+      "en": "The pyramid",
+      "fr": "La pyramide",
+      "ar": "الهرم"
+     },
+     "body": {
+      "en": "Member, Leader, Partner, Founder: how a business climbs, and where W5D stands today.",
+      "fr": "Membre, Leader, Partenaire, Fondateur : comment une entreprise monte, et où en est W5D aujourd’hui.",
+      "ar": "عضو وقائد وشريك ومؤسس: كيف ترتقي الشركة، وأين تقف W5D اليوم."
+     },
+     "cta": {
+      "en": "Read",
+      "fr": "Lire",
+      "ar": "اقرأ"
+     }
+    }
+   ]
+  },
+  {
+   "type": "bg-disclosure",
+   "id": "bg-disclosure",
+   "tier": "e",
+   "focus": 4
+  },
+  {
+   "type": "cta",
+   "id": "bg-final",
+   "gradient": "built",
+   "title": {
+    "en": "Start with the **limits.**",
+    "fr": "Commencez par **les limites.**",
+    "ar": "ابدأ **بالحدود.**"
+   },
+   "body": {
+    "en": "Two minutes, plain words, nothing promised.",
+    "fr": "Deux minutes, des mots simples, rien de promis.",
+    "ar": "دقيقتان بكلمات بسيطة ولا وعود."
+   },
+   "ctas": [
+    {
+     "label": {
+      "en": "Read the limits",
+      "fr": "Lire les limites",
+      "ar": "اقرأ الحدود"
+     },
+     "href": "/businesses-group/limits/",
+     "style": "peak",
+     "arrow": true
+    }
+   ]
+  }
+ ]
+}

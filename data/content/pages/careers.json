@@ -8,7 +8,7 @@
  "description": {
   "en": "W5D recruits expert team managers first: leaders of about {{ experts.team_size }} experts, who turn a service rubric into weekly work and sign the report.",
   "fr": "W5D recrute d’abord des responsables d’équipes d’experts : des personnes qui dirigent environ {{ experts.team_size }} experts, transforment une grille de service en travail hebdomadaire et signent le rapport.",
-  "ar": "تستقطب W5D مديري فرق الخبراء أولًا: قادةً لنحو {{ experts.team_size }} خبيرًا، يحوّلون معيار الخدمة إلى مهام أسبوعية ويوقّعون التقرير."
+  "ar": "تستقطب W5D مديري فرق الخبراء أولًا: قادةً لنحو {{ experts.team_size|expert }}، يحوّلون معيار الخدمة إلى مهام أسبوعية ويوقّعون التقرير."
  },
  "sections": [
   {
@@ -24,7 +24,7 @@
    "lead": {
     "en": "We are recruiting managers first. A manager leads about {{ experts.team_size }} experts, turns a service leader's rubric into weekly assignments, and answers for the report.",
     "fr": "Nous recrutons d’abord des responsables. Un responsable dirige environ {{ experts.team_size }} experts, transforme la grille d’un responsable de service en tâches hebdomadaires et répond du rapport.",
-    "ar": "نستقطب المديرين أولًا. يقود المدير نحو {{ experts.team_size }} خبيرًا، ويحوّل معيار قائد الخدمة إلى مهام أسبوعية، ويتحمل مسؤولية التقرير."
+    "ar": "نستقطب المديرين أولًا. يقود المدير نحو {{ experts.team_size|expert }}، ويحوّل معيار قائد الخدمة إلى مهام أسبوعية، ويتحمل مسؤولية التقرير."
    },
    "ctas": [
     {
@@ -58,7 +58,7 @@
      "label": {
       "en": "About {{ experts.team_size }} experts per team",
       "fr": "Environ {{ experts.team_size }} experts par équipe",
-      "ar": "نحو {{ experts.team_size }} خبيرًا في كل فريق"
+      "ar": "نحو {{ experts.team_size|expert }} في كل فريق"
      }
     },
     {
@@ -72,9 +72,9 @@
     {
      "icon": "badge-check",
      "label": {
-      "en": "Dyon-linked accountability",
-      "fr": "Responsabilité liée à Dyon",
-      "ar": "مساءلة مرتبطة بـ Dyon"
+      "en": "Named-account accountability",
+      "fr": "Responsabilité par compte nominatif",
+      "ar": "مساءلة عبر حساب اسمي"
      }
     }
    ]
@@ -118,7 +118,7 @@
      "body": {
       "en": "Leads about {{ experts.team_size }} experts: weekly assignments, review, sign-off. The first role we recruit.",
       "fr": "Encadre environ {{ experts.team_size }} experts : répartition hebdomadaire des tâches, revue et validation. Le premier poste que nous recrutons.",
-      "ar": "يقود نحو {{ experts.team_size }} خبيرًا: توزيع المهام أسبوعيًا ومراجعتها واعتمادها. أول منصب نعمل على استقطابه."
+      "ar": "يقود نحو {{ experts.team_size|expert }}: توزيع المهام أسبوعيًا ومراجعتها واعتمادها. أول منصب نعمل على استقطابه."
      },
      "count": {
       "en": "{{ d.managers_target }} by design",

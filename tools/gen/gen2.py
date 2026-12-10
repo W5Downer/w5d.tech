@@ -50,7 +50,7 @@ proj('studio', 'Studio', 'Static-first sites, built to be checked.', 'layout-tem
  [('2026-11-15', 'Live', 'Client work uses the same standard.')], needs='Front-end engineers, accessibility reviewers.')
 proj('macrolifetech-l2', 'MacroLifeTech L2 programmes', 'The five macro works presented as five programmes.', 'layers', 'live',
  ['The five macro works are presented as five L2 programmes above the services. The register shows five programmes, each dated.',
-  'They are the programme layer an investor funds when they take a part.'],
+  'They are the programme layer a contributor funds when they take a part.'],
  ['regulatory-impact', 'municipal-capacity' if False else 'municipal-capacity'.replace('municipal-capacity', 'official-stats'), 'research-data'], 'Five programmes on the public preview.',
  [('2026-11-15', 'Five programmes', 'Cultures, Built, Sciences, Governance, Technology.')])
 proj('metax-pillars', 'MetaX pillars', 'Nine cross-cutting pillars of the organisation.', 'columns-3', 'live',
@@ -79,7 +79,7 @@ proj('weekly-work-engine', 'Weekly work engine', 'Directives, reports, approvals
  ['official-stats', 'research-data', 'it-governance'], 'Implemented in the platform scripts; no production cohort yet.',
  [('2026-11-15', 'Implemented in code', 'Rollup and archive scripts exist.')])
 proj('admin-dashboard', 'W5D Admin Dashboard', 'The owner portal, licensed at {{ money.license_hour }} {{ money.currency }} per hour of work.', 'layout-dashboard', 'building',
- ['The owner portal brings together 28 menus under eight roles: command center, pricing, investors, managers, subscriptions and the inbox.',
+ ['The owner portal brings together 28 menus under eight roles: command center, pricing, contributors, managers, subscriptions and the inbox.',
   'It is licensed at {{ money.license_hour }} {{ money.currency }} per hour of work. The promotional offer is valid before {{ dates.offer_year }}.'],
  ['software-eng', 'platform-eng', 'it-governance'], 'First menus live in this build: command center, pricing, subscriptions, managers, inbox.',
  [('2026-11-15', 'First menus live', 'Others show a read-only preview.')], needs='Product engineers, UX reviewers.')

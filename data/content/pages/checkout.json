@@ -29,9 +29,9 @@
    "ctas": [
     {
      "label": {
-      "en": "Start",
-      "fr": "Commencer",
-      "ar": "ابدأ"
+      "en": "Start the order steps",
+      "fr": "Commencer les étapes de la commande",
+      "ar": "ابدأ خطوات الطلب"
      },
      "href": "#chk-wizard",
      "style": "peak",

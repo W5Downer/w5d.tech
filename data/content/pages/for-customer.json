@@ -53,9 +53,9 @@
         }
       ],
       "note": {
-        "en": "A part is an investment in a path, not a job. W5D does not promise employment, returns or resale value.",
-        "fr": "Une part est un investissement dans un parcours, pas un emploi. W5D ne promet ni emploi, ni rendement, ni valeur de revente.",
-        "ar": "الحصة مساهمة في مسار وليست وظيفة. لا تَعِد W5D بعمل أو عائد أو قيمة إعادة بيع."
+        "en": "Ordering work is a commercial request. A quote or a date is never a guarantee before a contract is signed.",
+        "fr": "Commander un travail est une demande commerciale. Un devis ou une date n’est jamais une garantie avant la signature d’un contrat.",
+        "ar": "طلب العمل طلب تجاري. ولا يكون عرض السعر أو الموعد ضمانًا قبل توقيع عقد."
       }
     },
     {
@@ -70,9 +70,9 @@
         "ar": "لوحتك مسبقا"
       },
       "lead": {
-        "en": "This is what you find the day you sign in. Nothing here is a promise of outcome; it is a list of tools.",
-        "fr": "Voici ce que vous trouvez le jour où vous vous connectez. Rien ici n’est une promesse de résultat ; c’est une liste d’outils.",
-        "ar": "هذا ما تجده يوم تسجّل الدخول. لا شيء هنا وعد بنتيجة؛ إنها قائمة أدوات."
+        "en": "Your orders, milestones and invoices.",
+        "fr": "Vos commandes, jalons et factures.",
+        "ar": "طلباتك ومراحلها وفواتيرك."
       }
     },
     {
@@ -218,9 +218,9 @@
         "ar": "أخبرنا بما تريد بناءه."
       },
       "body": {
-        "en": "A part is an investment in a path, not a job. W5D does not promise employment, returns or resale value.",
-        "fr": "Une part est un investissement dans un parcours, pas un emploi. W5D ne promet ni emploi, ni rendement, ni valeur de revente.",
-        "ar": "الحصة مساهمة في مسار وليست وظيفة. لا تَعِد W5D بعمل أو عائد أو قيمة إعادة بيع."
+        "en": "Describe what you need and we reply with a reviewable plan.",
+        "fr": "Décrivez votre besoin et nous répondons par un plan vérifiable.",
+        "ar": "صِف ما تحتاجه فنردّ بخطة قابلة للمراجعة."
       },
       "ctas": [
         {
