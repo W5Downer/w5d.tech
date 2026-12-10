@@ -43,7 +43,7 @@
     </td></tr>
     <tr><td class="px" style="padding:8px 32px 28px;text-align:{{ $al }};">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="bg-box" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.6;color:#64748b;text-align:{{ $al }};">
-        <span class="t-muted" style="color:#64748b;">{{ __('limits.jobs') }} {{ __('limits.returns') }}</span>
+        <span class="t-muted" style="color:#64748b;">{{ \W5D\SiteMessages::mail('email_footer') }}</span>
       </td></tr></table>
     </td></tr>
     <tr><td class="px bg-foot" style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:22px 32px;font-size:12px;line-height:1.7;color:#64748b;text-align:{{ $al }};">

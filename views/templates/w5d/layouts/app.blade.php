@@ -13,7 +13,9 @@
   if (mb_strlen($seoDesc) > 165) { $cut = mb_substr($seoDesc, 0, 160); $sp = mb_strrpos($cut, ' '); $seoDesc = rtrim(mb_substr($cut, 0, $sp > 100 ? $sp : 160), ' ,;:.—-') . '…'; }
   $seoRobots = $__env->yieldContent('robots', 'index,follow');
   $seoPath = $canonicalPath ?? '/';
-  $seoUrl = \W5D\Env::baseUrl() . url($seoPath);
+  $seoUrl = \W5D\Seo::langUrl($seoPath, lang());
+  $seoAlt = \W5D\Seo::alternates($seoPath);
+  $seoMod = \W5D\Seo::modified($seoPath);
   $seoImg = \W5D\Social::imageUrl($seoPath, $__env->hasSection('og_image') ? $__env->yieldContent('og_image') : null);
   $ogLocale = ['en' => 'en_US', 'fr' => 'fr_FR', 'ar' => 'ar_TN'];
   $seoPublic = !str_contains($seoRobots, 'noindex');
@@ -22,10 +24,13 @@
   <meta name="description" content="{{ $seoDesc }}">
   <meta name="theme-color" content="#070711">
   <meta name="color-scheme" content="dark light">
-  <meta name="robots" content="{{ $seoRobots . ($seoPublic ? ',max-image-preview:large,max-snippet:-1' : '') }}">
+  <meta name="robots" content="{{ $seoRobots . ($seoPublic ? ',max-image-preview:large,max-snippet:-1,max-video-preview:-1' : '') }}">
   <link rel="canonical" href="{{ $seoUrl }}">
-  <link rel="alternate" hreflang="x-default" href="{{ $seoUrl }}">
-  <link rel="alternate" hreflang="{{ lang() }}" href="{{ $seoUrl }}">
+  @if($seoPublic)
+  @foreach($seoAlt as $__hl => $__hu)
+  <link rel="alternate" hreflang="{{ $__hl }}" href="{{ $__hu }}">
+  @endforeach
+  @endif
   <meta property="og:site_name" content="W5D">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ $seoUrl }}">
@@ -37,6 +42,14 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ $seoTitle }}">
+  @if($seoMod)
+  <meta property="og:updated_time" content="{{ gmdate('c', min($seoMod, time())) }}">
+  <meta name="revised" content="{{ gmdate('Y-m-d', min($seoMod, time())) }}">
+  @endif
+  <meta name="author" content="{{ \W5D\Seo::orgName() }}">
+  <meta name="application-name" content="W5D">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="twitter:image:alt" content="{{ $seoTitle }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ $seoTitle }}">
   <meta name="twitter:description" content="{{ $seoDesc }}">
@@ -63,9 +76,11 @@
   @foreach(\W5D\Integrations::verificationTags() as $__vn => $__vc)
   <meta name="{{ $__vn }}" content="{{ $__vc }}">
   @endforeach
+  @include('partials.tags-head')
   @stack('head')
 </head>
 <body class="bg-white text-slate-800 dark:bg-ink-950 dark:text-slate-200 transition-colors duration-300 antialiased">
+  @if(empty($round)){!! \W5D\Integrations::gtmNoscript() !!}@endif
   @include('partials.loader')
   <a class="skip-link" href="#main">{{ __('nav.skip') }}</a>
   @php $chromeless = $__env->hasSection('chromeless'); @endphp
@@ -78,7 +93,9 @@
     @yield('content')
   </main>
   @yield('sticky')
-  @if($chromeless)
+  @if($chromeless && !empty($round))
+    {{-- an open QCM round: no footer, no language/share panels, no cookie panel (nothing that can leave the page) --}}
+  @elseif($chromeless)
     @include('partials.footer-mini')
     @include('partials.aside')
   @else
@@ -91,8 +108,10 @@
   <script src="{{ asset('js/swal.min.js') }}" defer></script>
   <script src="{{ asset('js/site.min.js') }}" defer></script>
   <script src="{{ asset('js/forms.min.js') }}" defer></script>
+  @if(empty($round))
   @include('partials.cookies')
   @include('partials.integrations')
+  @endif
   @stack('scripts')
 </body>
 </html>

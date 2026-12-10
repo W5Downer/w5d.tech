@@ -71,7 +71,8 @@
                   </div>
                 @endforeach
                 @if(!empty($item['promo']))
-                  <a href="{{ link_to($item['promo']['href']) }}" class="rounded-xl p-4 text-white on-grad block self-stretch" style="--grad: var(--g-{{ $item['promo']['gradient'] ?? 'technology' }})">
+                  @php $pon = $navLinkOn($item['promo']['href']); @endphp
+                  <a href="{{ link_to($item['promo']['href']) }}" @if($pon !== '') data-active-link aria-current="{{ $pon }}" @endif class="rounded-xl p-4 text-white on-grad block self-stretch" style="--grad: var(--g-{{ $item['promo']['gradient'] ?? 'technology' }})">
                     <span class="tier-badge">{{ t($item['promo']['tag']) }}</span>
                     <span class="block font-display font-bold text-lg mt-2">{{ t($item['promo']['title']) }}</span>
                     <span class="block text-sm mt-1 opacity-90">{{ t($item['promo']['body']) }}</span>
@@ -112,24 +113,44 @@
       </div>
     </nav>
 
-    <div id="mobileMenu" class="menu-panel xl:hidden nav-solid rounded-2xl mt-2 p-4 max-h-[75vh] overflow-y-auto" aria-hidden="true">
-      @if(!$signedIn)<div class="grid grid-cols-2 gap-2 mb-2"><a class="btn-ghost justify-center" href="{{ url('/account/login/') }}" data-auth-open="login">{{ __('ux.sign_in') }}</a><a class="btn-ghost justify-center" href="{{ url('/account/register/') }}" data-auth-open="register">{{ __('ux.sign_up') }}</a></div>@endif
-      @foreach($nav['items'] as $ni => $item)
-        <p class="text-[0.68rem] uppercase tracking-[0.18em] mt-3 mb-1 font-semibold {{ $ni === $navBest ? 'text-brand-500' : 'text-slate-600 dark:text-slate-400' }}">{{ t($item['label']) }}</p>
-        @foreach($item['groups'] as $g)
+    <div id="mobileMenu" class="menu-panel xl:hidden nav-solid rounded-2xl mt-2" aria-hidden="true">
+      <div class="mm-inner p-3 max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain">
+        @if(!$signedIn)<div class="grid grid-cols-2 gap-2 mb-3"><a class="btn-ghost justify-center" href="{{ url('/account/login/') }}" data-auth-open="login">{{ __('ux.sign_in') }}</a><a class="btn-ghost justify-center" href="{{ url('/account/register/') }}" data-auth-open="register">{{ __('ux.sign_up') }}</a></div>@endif
+        @foreach($nav['items'] as $ni => $item)
           @php
-            $links = $g['items'] ?? [];
-            if (($g['each'] ?? '') === 'macros') { $links = []; foreach ($macros as $m) $links[] = ['icon' => $m['icon'], 'label' => $m['name'], 'href' => '/macro-works/' . $m['slug'] . '/']; }
-            // the drawer always ends with the page button (always visible here): do not list the same destination twice
-            $links = array_values(array_filter($links, fn($x) => ($x['href'] ?? '') !== $hc['href']));
+            $secLinks = [];
+            foreach ($item['groups'] as $g) {
+              $links = $g['items'] ?? [];
+              if (($g['each'] ?? '') === 'macros') { $links = []; foreach ($macros as $m) $links[] = ['icon' => $m['icon'], 'label' => $m['name'], 'desc' => $m['tagline'] ?? null, 'href' => '/macro-works/' . $m['slug'] . '/']; }
+              // the drawer always ends with the page button: do not list the same destination twice
+              $links = array_values(array_filter($links, fn($x) => ($x['href'] ?? '') !== $hc['href']));
+              if ($links) $secLinks[] = ['heading' => $g['heading'], 'links' => $links];
+            }
+            $secOpen = $ni === $navBest;
           @endphp
-          @foreach($links as $l)
-            @php $lon = $navLinkOn($l['href']); @endphp
-            <a href="{{ link_to($l['href']) }}" @if($lon !== '') data-active-link aria-current="{{ $lon }}" @endif class="flex items-center gap-2 py-1.5 text-sm">{{ icon($l['icon'], 'w-4 h-4 text-brand-500') }} {{ t($l['label']) }}</a>
-          @endforeach
+          <section class="mm-sec {{ $secOpen ? 'is-current' : '' }}" data-mm-sec>
+            <button type="button" class="mm-head" data-mm-head aria-expanded="{{ $secOpen ? 'true' : 'false' }}" aria-controls="mm-body-{{ $ni }}" @if($ni === $navBest) aria-current="{{ $navExact === $ni ? 'page' : 'true' }}" @endif>
+              <span class="mm-title">{{ t($item['label']) }}</span>
+              {{ icon('chevron-down', 'mm-chev w-5 h-5') }}
+            </button>
+            <div id="mm-body-{{ $ni }}" class="mm-body {{ $secOpen ? 'is-open' : '' }}" data-mm-body>
+              <div class="mm-body-in">
+                @foreach($secLinks as $sg)
+                  @if(count($secLinks) > 1)<p class="mm-group">{{ t($sg['heading']) }}</p>@endif
+                  @foreach($sg['links'] as $l)
+                    @php $lon = $navLinkOn($l['href']); @endphp
+                    <a href="{{ link_to($l['href']) }}" @if($lon !== '') data-active-link aria-current="{{ $lon }}" @endif class="mm-link">
+                      <span class="mm-ico">{{ icon($l['icon'], 'w-5 h-5') }}</span>
+                      <span class="mm-txt"><span class="mm-lbl">{{ t($l['label']) }}</span>@if(!empty($l['desc']))<span class="mm-desc">{{ t($l['desc']) }}</span>@endif</span>
+                    </a>
+                  @endforeach
+                @endforeach
+              </div>
+            </div>
+          </section>
         @endforeach
-      @endforeach
-      <a href="{{ link_to($hc['href']) }}" data-cta="{{ $hc['key'] }}" class="btn-focus mt-4 w-full">{{ $hc['label'] }}</a>
+        <a href="{{ link_to($hc['href']) }}" data-cta="{{ $hc['key'] }}" class="btn-focus mt-3 w-full justify-center">{{ $hc['label'] }}</a>
+      </div>
     </div>
   </div>
 </header>

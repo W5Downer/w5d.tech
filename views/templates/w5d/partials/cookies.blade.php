@@ -8,6 +8,7 @@
       <li class="flex items-start justify-between gap-3"><span><strong>{{ __('consent.necessary_t') }}</strong><br><span class="opacity-80">{{ __('consent.necessary_d') }}</span></span><span class="shrink-0 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 font-semibold">{{ __('consent.always') }}</span></li>
       <li class="flex items-start justify-between gap-3"><span><strong>{{ __('consent.prefs_t') }}</strong><br><span class="opacity-80">{{ __('consent.prefs_d') }}</span></span><span class="shrink-0 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 font-semibold">{{ __('consent.always') }}</span></li>
       <li class="flex items-start justify-between gap-3"><span><strong>{{ __('consent.referral_t') }}</strong><br><span class="opacity-80">{{ __('consent.referral_d') }}</span></span><span class="shrink-0 rounded-full bg-slate-500/15 px-2 py-0.5 font-semibold">{{ __('consent.link_only') }}</span></li>
+      <li class="flex items-start justify-between gap-3"><span><strong>{{ __('consent.counter_t') }}</strong><br><span class="opacity-80">{{ __('consent.counter_d') }}</span></span><span class="shrink-0 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 font-semibold">{{ __('consent.counter_badge') }}</span></li>
       @if($__track)
       <li class="flex items-start justify-between gap-3"><span><strong>{{ __('consent.measure_t') }}</strong><br><span class="opacity-80">{{ __('consent.measure_d') }}</span></span>
         <label class="shrink-0 inline-flex items-center gap-2 font-semibold cursor-pointer"><input type="checkbox" data-cookie-measure class="w-4 h-4 accent-violet-600"> <span>{{ __('consent.optional') }}</span></label></li>
@@ -21,7 +22,7 @@
   <div class="mt-3 flex flex-wrap gap-2">
     @if($__track)
       <button type="button" class="btn-focus text-sm" data-cookie-all>{{ __('consent.accept') }}</button>
-      <button type="button" class="btn-ghost text-sm" data-cookie-essential>{{ __('consent.refuse') }}</button>
+      <button type="button" class="btn-focus text-sm" data-cookie-essential>{{ __('consent.refuse') }}</button>
     @else
       <button type="button" class="btn-focus text-sm" data-cookie-essential>{{ __('consent.ok') }}</button>
     @endif

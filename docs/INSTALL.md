@@ -121,7 +121,7 @@ nginx ignores `.htaccess`, so the security headers (CSP, `X-Frame-Options`, …)
 
 ### 1.4 HTTPS
 
-Install a certificate (host panel or Let's Encrypt) and redirect http → https. In production the session cookies are `Secure`, so sign-in does not work over plain http. If a proxy terminates TLS it must send `X-Forwarded-Proto: https`.
+Install a certificate (host panel or Let's Encrypt). W5D then **redirects http → https and www → the bare domain by itself** (301 for page loads, 308 for form posts), twice over: in `htdocs/.htaccess` and in PHP (`App::httpsRedirect`, which also works on hosts that ignore `.htaccess`). It only runs in production with an `https://` `APP_URL`, never on localhost or IP hosts, and leaves `/.well-known/acme-challenge/` on http so certificates can renew. If the host cannot pass the TLS information on (redirect loop), set `FORCE_HTTPS=false` in `.env` and delete the block at the top of `.htaccess`. In production the session cookies are `Secure`, so sign-in does not work over plain http. If a proxy terminates TLS it must send `X-Forwarded-Proto: https`.
 
 ### 1.5 Make e-mail send
 
@@ -224,7 +224,7 @@ Open `https://your-domain/<portal-path>/`, enter the owner e-mail and your passw
 | 6 | Revenue streams | `/<portal>/milestones/`, `/plans/`, `/cert-fees/`, `/placements/` | Each starts off or empty. Open **one at a time**: fill, switch on, test-purchase with a test account, check the invoice, then the next |
 | 7 | Invoices & payments | `/<portal>/invoices/`, `/payments-d17/` | A manual payment is marked received only after a person checks it against your own bank/wallet statement |
 | 8 | Affiliates | `/<portal>/affiliates/` | Approve or suspend (or set automatic approval in Variables) |
-| 9 | Pictures, pages, integrations | `/<portal>/images/`, `/content/`, `/integrations/` | Image library turns pictures/ZIP into uniform `.webp`; analytics/ads load only after the visitor accepts the matching cookies |
+| 9 | Pictures, pages, integrations | `/<portal>/images/`, `/content/`, `/integrations/` | Image library turns pictures/ZIP into uniform `.webp`; analytics/ads tags sit in the page HTML in Consent Mode "denied" and store nothing until the visitor accepts the matching cookies |
 | 10 | Go-live check | `/<portal>/system/` | See the checklist below |
 
 ### Affiliate share links

@@ -1,7 +1,7 @@
 @php
   $mode = $d['mode'] ?? 'checkout';
   $snap = \W5D\Variables::get('price');
-  $v = \W5D\Variables::get('investor');
+  $v = \W5D\Variables::get('contributor');
   $macros = \W5D\Content::all('macros');
   $errors = $_SESSION['_errors'] ?? [];
   $tomorrow = (new DateTimeImmutable('tomorrow', new DateTimeZone('Africa/Tunis')))->format('Y-m-d');
@@ -106,7 +106,15 @@
           <details class="rounded-2xl border border-slate-200 dark:border-white/10"><summary class="cursor-pointer px-4 py-3 text-sm font-semibold">{{ __('lbl.schedule') }}</summary>
             <div class="overflow-x-auto max-h-72"><table class="w5-table"><caption class="sr-only">{{ __('lbl.schedule') }}</caption><thead><tr><th>{{ __('lbl.date') }}</th><th class="text-end">{{ __('lbl.unit') }}</th><th class="text-end">{{ __('lbl.amount') }}</th></tr></thead><tbody data-q-rows><tr><td colspan="3">…</td></tr></tbody></table></div>
           </details>
-          <aside class="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm space-y-1" role="note"><p>{{ __('limits.jobs') }}</p><p>{{ __('limits.returns') }}</p></aside>
+          @php $bens = \W5D\Benefits::active(); @endphp
+          @if($bens)
+            <section class="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm space-y-2" data-benefits aria-label="{{ tr3('What every part gives you', 'Ce que chaque part vous donne', 'ما تمنحك كل حصة') }}">
+              <p class="font-semibold">{{ tr3('What every part gives you', 'Ce que chaque part vous donne', 'ما تمنحك كل حصة') }}</p>
+              <ul class="space-y-1">@foreach($bens as $b)<li><strong>{{ col3($b, 'name') }}</strong> · {{ rtrim(rtrim(number_format((float)$b['units_per_part'], 1), '0'), '.') }} {{ tr3('per part', 'par part', 'لكل حصة') }}<span class="block text-xs text-slate-700 dark:text-slate-300">{{ col3($b, 'body') }}</span></li>@endforeach</ul>
+              <p class="text-xs text-slate-700 dark:text-slate-300">{{ tr3('Granted when the payment is verified. Personal, never cash.', 'Accordé quand le paiement est vérifié. Personnel, jamais en espèces.', 'يُمنح عند التحقق من الدفع. شخصي وليس نقدا أبدا.') }}</p>
+            </section>
+          @endif
+          <aside class="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm space-y-1" role="note">@foreach(\W5D\SiteMessages::items('checkout_note') as $__it)<p>{{ $__it }}</p>@endforeach</aside>
           <x-form-field name="accept" type="checkbox" :label="'[' . __('lbl.accept') . '](' . __('limits.link') . ')'" :required="true" :errors="$errors" />
           <div class="wz-foot"><button type="button" class="btn-ghost" data-wz-prev>{{ icon('arrow-left', 'w-4 h-4 rtl:rotate-180') }} {{ __('cta.back') }}</button><button type="submit" class="btn-peak">{{ __('cta.confirm') }}</button></div>
         </div>

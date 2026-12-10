@@ -1,0 +1,131 @@
+service_id,slug,title_en,macro,primary_category_id,primary_category_name,secondary_category_ids,regulated_profession_flag,delivery_status_default,evidence_ref,review_date,mapping_status
+1,heritage-digitisation,Heritage Digitisation,cultures,K11,Creative Arts and Cultural Production,J07;O06,no,planned,,,declared-by-w5d
+2,language-preservation,Language Preservation,cultures,J07,Research and Development Services,D16;K11,no,planned,,,declared-by-w5d
+3,cultural-tourism,Cultural Tourism Design,cultures,L03,Tourism Services and Experiences,L02;K11,no,planned,,,declared-by-w5d
+4,museum-experience,Museum Experience Engineering,cultures,K11,Creative Arts and Cultural Production,C01;L08,no,planned,,,declared-by-w5d
+5,oral-history,Oral History Programs,cultures,K11,Creative Arts and Cultural Production,K02;J07,no,planned,,,declared-by-w5d
+6,translation-hubs,Translation & Localisation Hubs,cultures,D16,Translation and Language Services,C04,no,planned,,,declared-by-w5d
+7,digital-humanities,Digital Humanities Labs,cultures,J07,Research and Development Services,C09,no,planned,,,declared-by-w5d
+8,arts-economy,Arts & Creative Economy,cultures,K11,Creative Arts and Cultural Production,D01,no,planned,,,declared-by-w5d
+9,publishing,Publishing & WebBooks,cultures,K05,Publishing and Media,K04;J10,no,planned,,,declared-by-w5d
+10,film-heritage,Film & Audiovisual Heritage,cultures,K01,Film and Television Production,K11,no,planned,,,declared-by-w5d
+11,music-archives,Music & Sound Archives,cultures,K02,Music and Audio Production,K11,no,planned,,,declared-by-w5d
+12,cultural-policy,Cultural Policy Advisory,cultures,D01,Management Consulting,M01,no,planned,,,declared-by-w5d
+13,interfaith,Interfaith & Dialogue Studies,cultures,J07,Research and Development Services,M09,no,planned,,,declared-by-w5d
+14,philosophy-ethics,Philosophy & Ethics Clinics,cultures,O01,Scientific and Technical Consulting,J09,no,planned,,,declared-by-w5d
+15,history-science,History of Science & Technology,cultures,J07,Research and Development Services,J10,no,planned,,,declared-by-w5d
+16,archival-science,Archival Science & Records,cultures,O01,Scientific and Technical Consulting,C04,no,planned,,,declared-by-w5d
+17,library-modernisation,Library Modernisation,cultures,J10,Learning Content and Educational Publishing,C04,no,planned,,,declared-by-w5d
+18,cultural-diplomacy,Cultural Diplomacy Programs,cultures,M01,Public Administration Services,K11,no,planned,,,declared-by-w5d
+19,indigenous-studies,Indigenous & Minority Studies,cultures,J07,Research and Development Services,M09,no,planned,,,declared-by-w5d
+20,manuscript-studies,Manuscript Studies,cultures,J07,Research and Development Services,K05,no,planned,,,declared-by-w5d
+21,theatre-archives,Performance & Theatre Archives,cultures,K11,Creative Arts and Cultural Production,K12,no,planned,,,declared-by-w5d
+22,cultural-impact,Cultural Impact Assessment,cultures,O01,Scientific and Technical Consulting,D01,no,planned,,,declared-by-w5d
+23,education-culture,Education through Culture,cultures,J09,Educational Consulting and Assessment,K11,no,planned,,,declared-by-w5d
+24,digital-storytelling,Digital Storytelling Studios,cultures,K04,Digital Media and Online Publishing,K07,no,planned,,,declared-by-w5d
+25,heritage-conservation,Heritage Conservation Science,cultures,O09,Specialized Industrial and Technical Services,K11,no,planned,,,declared-by-w5d
+26,cultural-data,Cultural Data Governance,cultures,C09,Data Science and Analytics,M01,no,planned,,,declared-by-w5d
+27,affordable-housing,Affordable Housing Delivery,built,B12,Construction and Civil Engineering,E11,yes,referral_or_coordination_only,,,declared-by-w5d
+28,urban-planning,Urban Planning & Zoning,built,M07,Urban Development and Smart Cities,B13,no,planned,,,declared-by-w5d
+29,infrastructure-rehab,Infrastructure Rehabilitation,built,M02,Infrastructure Development and Management,B12,no,planned,,,declared-by-w5d
+30,smart-buildings,Smart Buildings & IoT,built,C12,Internet of Things and Embedded Systems,B14,no,planned,,,declared-by-w5d
+31,construction-tech,Construction Tech & Modular,built,B12,Construction and Civil Engineering,B11,no,planned,,,declared-by-w5d
+32,green-building,Green Building Certification,built,D15,Quality Management and Certification Services,B13,no,planned,,,declared-by-w5d
+33,heritage-built,Heritage Built Environment,built,B13,"Architecture, Building Design and Design Consulting",B12,no,planned,,,declared-by-w5d
+34,land-governance,Land-Use & Property Governance,built,E11,Real Estate and Property Management,M01,no,planned,,,declared-by-w5d
+35,water-sanitation,Water & Sanitation Infrastructure,built,H07,Water Supply and Treatment,M02,no,planned,,,declared-by-w5d
+36,energy-retrofits,Energy-Efficient Retrofits,built,H04,Energy Efficiency and Management,B12,no,planned,,,declared-by-w5d
+37,mobility-planning,Transport & Mobility Planning,built,G10,Mobility and Transport Technology,M07,no,planned,,,declared-by-w5d
+38,disaster-construction,Disaster-Resilient Construction,built,B12,Construction and Civil Engineering,M06,no,planned,,,declared-by-w5d
+39,construction-training,Construction Workforce Training,built,D06,Professional and Corporate Training,J04,no,planned,,,declared-by-w5d
+40,bim,Building Information Modelling,built,B13,"Architecture, Building Design and Design Consulting",C01,no,planned,,,declared-by-w5d
+41,public-space,Public Space Design,built,B13,"Architecture, Building Design and Design Consulting",M07,no,planned,,,declared-by-w5d
+42,circular-construction,Waste & Circular Construction,built,H06,Waste Management and Recycling,B12,no,planned,,,declared-by-w5d
+43,rural-settlements,Rural Settlements & Housing,built,B12,Construction and Civil Engineering,M07,no,planned,,,declared-by-w5d
+44,facilities-mgmt,Facilities Management,built,M03,Facility Management,E11,no,planned,,,declared-by-w5d
+45,real-estate,Real Estate Market Analysis,built,E11,Real Estate and Property Management,C09,no,planned,,,declared-by-w5d
+46,procurement,Construction Procurement,built,D14,Procurement and Supply Chain Consulting,B12,no,planned,,,declared-by-w5d
+47,structural-monitoring,Structural Health Monitoring,built,C12,Internet of Things and Embedded Systems,D10,no,planned,,,declared-by-w5d
+48,flood-defence,Coastal & Flood Defence,built,B12,Construction and Civil Engineering,H05,no,planned,,,declared-by-w5d
+49,school-clinic,School & Clinic Building Programs,built,B12,Construction and Civil Engineering,M02,no,planned,,,declared-by-w5d
+50,construction-waste,Construction Waste Logistics,built,H06,Waste Management and Recycling,G06,no,planned,,,declared-by-w5d
+51,urban-heat,Urban Heat Island Mitigation,built,H05,Environmental Consulting,M07,no,planned,,,declared-by-w5d
+52,neighbourhood-upgrading,Participatory Neighbourhood Upgrading,built,M07,Urban Development and Smart Cities,M09,no,planned,,,declared-by-w5d
+53,clinical-research,Clinical Research Coordination,sciences,I07,Biotechnology and Life Sciences,J07,yes,referral_or_coordination_only,,,declared-by-w5d
+54,public-health,Public Health Surveillance,sciences,M01,Public Administration Services,I08,yes,referral_or_coordination_only,,,declared-by-w5d
+55,water-soil-labs,Water & Soil Quality Labs,sciences,O02,Laboratory and Testing Services,H05,no,planned,,,declared-by-w5d
+56,agri-science,Agricultural Science & Extension,sciences,A08,Agricultural Services,J07,no,planned,,,declared-by-w5d
+57,marine-science,Marine & Coastal Science,sciences,O05,Marine and Ocean Technology,J07,no,planned,,,declared-by-w5d
+58,climate-modelling,Climate Modelling & Adaptation,sciences,H10,Carbon Management and Climate Services,C09,no,planned,,,declared-by-w5d
+59,materials-science,Materials Science & Testing,sciences,O03,Nanotechnology and Advanced Materials,O02,no,planned,,,declared-by-w5d
+60,bioinformatics,Bioinformatics & Genomics,sciences,I07,Biotechnology and Life Sciences,C09,no,planned,,,declared-by-w5d
+61,neuroscience,Neuroscience & Cognition Labs,sciences,J07,Research and Development Services,I07,no,planned,,,declared-by-w5d
+62,science-comm,Science Communication,sciences,K04,Digital Media and Online Publishing,J10,no,planned,,,declared-by-w5d
+63,research-data,Research Data Management,sciences,C09,Data Science and Analytics,J07,no,planned,,,declared-by-w5d
+64,metrology,Metrology & Standards,sciences,O02,Laboratory and Testing Services,D15,no,planned,,,declared-by-w5d
+65,chemical-safety,Chemical Safety & Toxicology,sciences,O02,Laboratory and Testing Services,M05,yes,referral_or_coordination_only,,,declared-by-w5d
+66,astronomy,Astronomy & Space Science Outreach,sciences,O04,Space Technology and Services,J05,no,planned,,,declared-by-w5d
+67,biodiversity,Biodiversity & Conservation Science,sciences,H05,Environmental Consulting,J07,no,planned,,,declared-by-w5d
+68,renewable-science,Renewable Energy Science,sciences,H02,Renewable Energy,J07,no,planned,,,declared-by-w5d
+69,food-safety,Food Safety & Nutrition Science,sciences,O02,Laboratory and Testing Services,A05,no,planned,,,declared-by-w5d
+70,forensics,Forensic Science Support,sciences,O07,Forensic and Specialized Analysis,,yes,referral_or_coordination_only,,,declared-by-w5d
+71,ocean-monitoring,Ocean & Atmospheric Monitoring,sciences,O05,Marine and Ocean Technology,H05,no,planned,,,declared-by-w5d
+72,math-modelling,Mathematical Modelling & Simulation,sciences,C09,Data Science and Analytics,J07,no,planned,,,declared-by-w5d
+73,social-methods,Social Science Research Methods,sciences,J07,Research and Development Services,D01,no,planned,,,declared-by-w5d
+74,science-policy,Science Policy & Foresight,sciences,O08,Innovation and Technology Transfer,D01,no,planned,,,declared-by-w5d
+75,lab-accreditation,Laboratory Accreditation Support,sciences,D15,Quality Management and Certification Services,O02,no,planned,,,declared-by-w5d
+76,stem-education,STEM Education & Teacher Training,sciences,J09,Educational Consulting and Assessment,J04,no,planned,,,declared-by-w5d
+77,trial-data,Clinical Trials Data Management,sciences,I07,Biotechnology and Life Sciences,C09,yes,referral_or_coordination_only,,,declared-by-w5d
+78,eia,Environmental Impact Assessment,sciences,H05,Environmental Consulting,D10,yes,referral_or_coordination_only,,,declared-by-w5d
+79,regulatory-impact,Regulatory Impact Assessment,governance,D01,Management Consulting,M01,no,planned,,,declared-by-w5d
+80,legal-drafting,Legal Drafting & Legislative Review,governance,D09,Legal Services,,yes,referral_or_coordination_only,,,declared-by-w5d
+81,anti-corruption,Anti-Corruption & Integrity,governance,D01,Management Consulting,M01,no,planned,,,declared-by-w5d
+82,procurement-reform,Public Procurement Reform,governance,D14,Procurement and Supply Chain Consulting,M01,no,planned,,,declared-by-w5d
+83,digital-governance,Digital Governance & e-Services,governance,C04,IT Services and Consulting,M01,no,planned,,,declared-by-w5d
+84,data-protection,Data Protection & Privacy,governance,D01,Management Consulting,C07,no,planned,,,declared-by-w5d
+85,municipal-capacity,Municipal Capacity Building,governance,M01,Public Administration Services,D06,no,planned,,,declared-by-w5d
+86,rule-of-law,Rule of Law & Access to Justice,governance,D09,Legal Services,M01,yes,referral_or_coordination_only,,,declared-by-w5d
+87,tax-admin,Tax Administration Modernisation,governance,D08,Tax Advisory Services,M01,yes,referral_or_coordination_only,,,declared-by-w5d
+88,social-protection,Social Protection Delivery,governance,M09,Social Services and NGO Activities,M01,no,planned,,,declared-by-w5d
+89,border-migration,Border & Migration Governance,governance,M01,Public Administration Services,,yes,referral_or_coordination_only,,,declared-by-w5d
+90,climate-governance,Climate Governance & NDCs,governance,H10,Carbon Management and Climate Services,M01,no,planned,,,declared-by-w5d
+91,pfm,Public Financial Management,governance,D07,Accounting and Bookkeeping,M01,yes,referral_or_coordination_only,,,declared-by-w5d
+92,elections,Elections & Civic Participation,governance,M01,Public Administration Services,M09,no,planned,,,declared-by-w5d
+93,platform-ai-governance,Platform & AI Governance,governance,C08,Artificial Intelligence and Machine Learning,D01,no,planned,,,declared-by-w5d
+94,labour-governance,Labour Market Governance,governance,D05,Human Resources and Recruitment,M01,no,planned,,,declared-by-w5d
+95,land-cadastre,Land Governance & Cadastre,governance,O06,Geospatial and Mapping Services,M01,no,planned,,,declared-by-w5d
+96,security-governance,Security Sector Governance,governance,M04,Private Security Services,M01,yes,referral_or_coordination_only,,,declared-by-w5d
+97,health-governance,Health Governance,governance,I08,Healthcare Technology and Digital Health,M01,yes,referral_or_coordination_only,,,declared-by-w5d
+98,education-governance,Education Governance,governance,J09,Educational Consulting and Assessment,M01,no,planned,,,declared-by-w5d
+99,utility-regulation,Water & Energy Regulation,governance,H03,Electricity Generation and Distribution,M08,no,planned,,,declared-by-w5d
+100,official-stats,Statistics & Official Data,governance,C09,Data Science and Analytics,M01,no,planned,,,declared-by-w5d
+101,crisis-governance,Crisis & Emergency Governance,governance,M06,Emergency and Disaster Management,M05,no,planned,,,declared-by-w5d
+102,soe-oversight,State-Owned Enterprise Oversight,governance,D01,Management Consulting,M01,no,planned,,,declared-by-w5d
+103,decentralisation,Decentralisation & Local Finance,governance,M01,Public Administration Services,E07,no,planned,,,declared-by-w5d
+104,treaty-cooperation,Treaty & International Cooperation,governance,D09,Legal Services,M01,yes,referral_or_coordination_only,,,declared-by-w5d
+105,software-eng,Software Engineering Teams,technology,C01,Software Development,C02;C03,no,planned,,,declared-by-w5d
+106,cybersecurity,Cybersecurity Operations,technology,C07,Cybersecurity,C04,no,planned,,,declared-by-w5d
+107,cloud-infra,Cloud & Infrastructure,technology,C05,"Cloud Computing, Hosting and Domain Services",C04,no,planned,,,declared-by-w5d
+108,data-engineering,Data Engineering & Analytics,technology,C09,Data Science and Analytics,C10,no,planned,,,declared-by-w5d
+109,ai-ml,AI & Machine Learning,technology,C08,Artificial Intelligence and Machine Learning,C09,no,planned,,,declared-by-w5d
+110,networking,Network Engineering,technology,C11,Telecommunications Technology,C04,no,planned,,,declared-by-w5d
+111,digital-identity,Digital Identity & Authentication,technology,C07,Cybersecurity,C01,no,planned,,,declared-by-w5d
+112,platform-eng,Platform Engineering,technology,C01,Software Development,C05,no,planned,,,declared-by-w5d
+113,geospatial,Geospatial & Remote Sensing,technology,O06,Geospatial and Mapping Services,C09,no,planned,,,declared-by-w5d
+114,quantum,Quantum & Advanced Computing,technology,C01,Software Development,O03,no,planned,,,declared-by-w5d
+115,blockchain,Blockchain & Distributed Systems,technology,C16,Blockchain and Distributed Ledger Technology,C01,no,planned,,,declared-by-w5d
+116,robotics,Robotics Software,technology,C13,Robotics and Automation Technology,C01,no,planned,,,declared-by-w5d
+117,it-governance,IT Governance & Compliance,technology,C04,IT Services and Consulting,D15,no,planned,,,declared-by-w5d
+118,construction-tech-deploy,Construction Technology Deployment,technology,B12,Construction and Civil Engineering,C12,no,planned,,,declared-by-w5d
+119,renewable-systems,Renewable Energy Systems,technology,H02,Renewable Energy,B14,no,planned,,,declared-by-w5d
+120,water-treatment,Water Treatment Technology,technology,H07,Water Supply and Treatment,B14,no,planned,,,declared-by-w5d
+121,biotech,Biotech & Lab Automation,technology,I07,Biotechnology and Life Sciences,B14,no,planned,,,declared-by-w5d
+122,manufacturing,Advanced Manufacturing,technology,B04,Machinery and Industrial Equipment,B14,no,planned,,,declared-by-w5d
+123,agri-tech,Agricultural Technology,technology,A07,Agricultural Equipment and Technology,C12,no,planned,,,declared-by-w5d
+124,energy-audits,Energy Efficiency Audits,technology,H04,Energy Efficiency and Management,D10,no,planned,,,declared-by-w5d
+125,waste-to-resource,Waste-to-Resource Technology,technology,H06,Waste Management and Recycling,B14,no,planned,,,declared-by-w5d
+126,medical-devices,Medical Device & Diagnostics Tech,technology,I05,Medical Devices and Equipment,,yes,referral_or_coordination_only,,,declared-by-w5d
+127,mining-tech,Mining & Materials Processing Tech,technology,A09,Natural Resource Extraction,B06,no,planned,,,declared-by-w5d
+128,transport-tech,Transportation Technology,technology,G10,Mobility and Transport Technology,C12,no,planned,,,declared-by-w5d
+129,cold-chain,Cold Chain & Logistics Tech,technology,G06,Logistics and Supply Chain Operations,C12,no,planned,,,declared-by-w5d
+130,disaster-tech,Disaster Response Technology,technology,M06,Emergency and Disaster Management,C12,no,planned,,,declared-by-w5d

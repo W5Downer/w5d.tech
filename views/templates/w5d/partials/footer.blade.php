@@ -9,7 +9,7 @@
           <span class="font-display font-bold text-lg text-slate-900 dark:text-white">W5D</span>
         </a>
         <p class="text-sm text-slate-600 dark:text-slate-400 mt-3">{{ __('brand.tagline') }}</p>
-        <p class="text-xs text-slate-600 dark:text-slate-400 mt-3">{{ \W5D\Variables::get('investor.contact') }}</p>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mt-3">{{ \W5D\Variables::get('contributor.contact') }}</p>
       </div>
       @foreach($nav['columns'] as $col)
         <div>
@@ -23,20 +23,17 @@
       @endforeach
     </div>
     @php
-      $lf = (string)\W5D\Variables::get('company.legal_form');
-      $lf = in_array($lf, ['pending', 'auto_entrepreneur', 'company'], true) ? $lf : 'pending';
       $mail = (string)\W5D\Variables::get('company.privacy_contact');
       $legal = [
         ['/trust/privacy/', 'footer.privacy'], ['/trust/terms/', 'footer.terms'], ['/trust/cookies/', 'footer.cookies'], ['/trust/data-rights/', 'footer.data_rights'],
         ['/trust/refunds/', 'footer.refunds'], ['/trust/security/', 'footer.security'], ['/trust/accessibility/', 'footer.accessibility'], ['/trust/editorial/', 'footer.editorial'],
-        ['/trust/ads-policy/', 'footer.ads'], ['/trust/imprint/', 'footer.imprint'], ['/sitemap/', 'footer.sitemap'],
+        ['/trust/ads-policy/', 'footer.ads'], ['/trust/imprint/', 'footer.imprint'], ['/businesses-group/', 'bg.footer'], ['/ecosystem/', 'bg.footer_eco'], ['/sitemap/', 'footer.sitemap'],
       ];
     @endphp
     <div class="mt-12 pt-8 border-t border-slate-200/60 dark:border-white/5 grid gap-8 lg:grid-cols-12 text-sm" data-rvi="up">
       <div class="lg:col-span-5">
         <p class="font-display font-semibold text-slate-900 dark:text-white">{{ \W5D\Variables::get('company.brand') }}</p>
         <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-prose">{{ __('footer.about') }}</p>
-        <p class="mt-3 text-xs text-slate-600 dark:text-slate-400 max-w-prose">{{ rich(__('footer.status_' . $lf)) }}</p>
       </div>
       <div class="lg:col-span-3">
         <p class="font-display font-semibold text-slate-900 dark:text-white">{{ __('footer.contact') }}</p>

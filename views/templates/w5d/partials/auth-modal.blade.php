@@ -39,7 +39,7 @@
       {!! $F('name', __('acct.name'), 'text', 'name') !!}
       {!! $F('email', __('acct.email'), 'email', 'email') !!}
       <div data-field="role"><label for="am-role" class="block text-sm font-medium mb-1">{{ __('acct.role') }}</label>
-        <select class="field" id="am-role" name="role"><option value="user">{{ __('acct.role_user') }}</option><option value="investor">{{ __('acct.role_investor') }}</option><option value="customer">{{ __('acct.role_customer') }}</option></select></div>
+        <select class="field" id="am-role" name="role"><option value="user">{{ __('acct.role_user') }}</option><option value="contributor">{{ __('acct.role_contributor') }}</option><option value="customer">{{ __('acct.role_customer') }}</option></select></div>
       {!! $F('password', __('acct.password'), 'password', 'new-password', __('acct.pw_hint')) !!}
       {!! $F('password2', __('acct.password2'), 'password', 'new-password') !!}
       <div data-field="accept"><label class="flex items-start gap-3 text-sm" for="am-accept"><input type="checkbox" id="am-accept" name="accept" value="1" class="mt-1" required><span>{{ __('acct.accept') }} (<a class="btn-link" href="{{ url('/trust/statement/') }}">{{ __('cta.read_limits') }}</a>)</span></label>
