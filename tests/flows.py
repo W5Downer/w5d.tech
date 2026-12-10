@@ -81,7 +81,7 @@ check('weekly quote has 1 charge for 7 days', s == 200 and q['schedule']['charge
 
 # ---------------------------------------------------------------- checkout HTML form
 print('checkout (HTML, PRG, CSRF)')
-c, ACCT = signed_in(BASE, ROOT, 'investor'); tok = csrf(c, '/checkout/')
+c, ACCT = signed_in(BASE, ROOT, 'contributor'); tok = csrf(c, '/checkout/')
 check('checkout form carries a CSRF token and honeypot', bool(tok))
 form = {'_csrf': tok, 'mode': 'checkout', 'full_name': 'Flow Tester', 'email': ACCT, 'kind': 'individual',
         'cadence': 'daily', 'parts_per_day': '2', 'days': '3', 'start_on': '', 'accept': '1', 'website': ''}
@@ -101,7 +101,7 @@ check('honeypot filled -> silently accepted, no reference', s in (302, 303))
 
 # ---------------------------------------------------------------- subscription + management
 print('subscription + management')
-c, _ = signed_in(BASE, ROOT, 'investor'); tok = csrf(c, '/subscription/')
+c, _ = signed_in(BASE, ROOT, 'contributor'); tok = csrf(c, '/subscription/')
 sub = {**form, '_csrf': tok, 'mode': 'subscription', 'email': _, 'days': '30'}
 s, h, t = call(c, 'POST', '/subscription/', sub)
 loc = h.get('Location', '')
@@ -192,7 +192,7 @@ s, h, t = call(c, 'GET', M + '/')
 check('dashboard renders Command Center', s == 200 and 'Command Center' in t, f'{s}')
 tok = (re.search(r'name="_csrf" value="([0-9a-f]+)"', t) or [None, ''])[1]
 ADMIN_MENUS = ['countries', 'regions-hubs', 'campaigns', 'applicants', 'verification', 'services', 'academies', 'teams', 'weekly', 'projects', 'clients', 'quality',
-               'progressive-pricing', 'payroll', 'investors', 'communications', 'support', 'content', 'variables', 'users', 'reports', 'compliance', 'audit', 'system',
+               'progressive-pricing', 'payroll', 'contributors', 'communications', 'support', 'content', 'variables', 'users', 'reports', 'compliance', 'audit', 'system',
                'manager-applications', 'subscriptions', 'payments-d17', 'payment-methods', 'integrations', 'mail-outbox', 'api-docs', 'inbox', 'contracts', 'invoices', 'my-invoices', 'milestones', 'plans', 'plan-subscriptions', 'cert-fees', 'placements', 'images', 'engagements', 'directives']
 for page in ADMIN_MENUS:
     s, h, t2 = call(c, 'GET', f'{M}/{page}/')

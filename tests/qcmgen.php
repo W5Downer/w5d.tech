@@ -6,7 +6,7 @@ use W5D\{QcmGen, Qcm, Content, Variables};
 $ok = $bad = 0;
 function chk(string $n, bool $c, string $x = ''): void { global $ok, $bad; if ($c) { $ok++; echo "  ok   $n\n"; } else { $bad++; echo "  FAIL $n $x\n"; } }
 
-$slugs = array_keys(Content::all('services'));
+$slugs = array_values(array_map(fn($s) => $s['slug'], Content::core()));
 chk('130 services', count($slugs) === 130, (string)count($slugs));
 chk('generated pool enabled with 1000 per level', QcmGen::enabled() && QcmGen::perLevel() >= 1000, (string)QcmGen::perLevel());
 $counts = Qcm::counts();

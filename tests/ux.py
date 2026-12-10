@@ -80,7 +80,7 @@ def audit_session(label, c, seeds, only_prefix=None, max_pages=140):
             nforms += 1
             act = fa.get('action', '')
             if 'name="_csrf"' not in inner and "name='_csrf'" not in inner: nofield.append((path, act))
-            destructive = bool(DESTRUCTIVE.search(act)) or bool(re.search(r'name="do"\s+value="(delete|revoke|remove)"', inner))
+            destructive = bool(DESTRUCTIVE.search(act)) or bool(re.search(r'name="do"\s+value="(delete|revoke|remove|purge|wipe)"', inner))
             if destructive and 'data-confirm' not in fa: unconfirmed.append((path, act))
             if not destructive and 'data-confirm' in fa and not re.search(r'import|issue|pass|publish|send', act): needless.append((path, act, fa['data-confirm'][:40]))
     # redirecting links: link targets that answer 3xx
@@ -107,7 +107,7 @@ check('portal menu lists at least 8 destinations', len(seeds) >= 8, str(len(seed
 seen = audit_session('portal', owner, [MOUNT + '/'] + seeds, only_prefix=MOUNT + '/')
 
 # ---------------------------------------------------------------- public account
-acct, em = signed_in(BASE, ROOT, role='investor', prefix='ux')
+acct, em = signed_in(BASE, ROOT, role='contributor', prefix='ux')
 s, h, b = _call(acct, BASE, 'GET', '/account/')
 check('account home opens when signed in', s == 200, str(s))
 aseeds = sorted({urllib.parse.urlparse(urllib.parse.urljoin(BASE + '/account/', a['href'])).path for a in links(b) if a['href'].startswith(('/account/', BASE + '/account/'))})

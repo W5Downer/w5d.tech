@@ -56,7 +56,7 @@ A = []
 def add(alias, g, kicker, title, pages, scene): A.append(dict(alias=alias, g=g, kicker=kicker, title=title, pages=pages, scene=scene))
 add('og-default', 'peak', 'W5D · World Five Dimensions', 'Five macro works. One path.', 'Fallback for any page without its own image', 'a luminous five-pointed constellation of connected nodes over a deep ink-violet background, subtle grid, cyan and violet light trails')
 add('og-home', 'peak', 'W5D', 'Take a part. Fund a path.', '/', 'five glowing macro-work orbs (violet, indigo, cyan, pink, teal) orbiting one central daily-sunrise disc, deep ink background, premium fintech-meets-education feel')
-add('og-investors', 'focus', 'Investors', 'A part every day', '/investors/', 'a calendar strip of thirty small glowing tiles filling up one by one, a single bright tile for today, calm confident mood, no money piles, no charts promising profit')
+add('og-contribute', 'focus', 'Contribute', 'A part every day', '/contribute/', 'a calendar strip of thirty small glowing tiles filling up one by one, a single bright tile for today, calm confident mood, no money piles, no charts promising profit')
 add('og-pricing', 'warm', 'Pricing', 'One public price function', '/pricing/', 'an elegant smooth curve rising gently to a flat cap line, one marked point labelled today, minimal axes, violet-to-cyan gradient line on ink background')
 add('og-checkout', 'peak', 'Checkout', 'Take a part today', '/checkout/', 'a clean three-step wizard card (details, parts, review) floating over a soft glow, with a small smartphone showing a payment confirmation')
 add('og-subscription', 'focus', 'Subscription', 'A part, every day', '/subscription/', 'a circular arrow loop around a sun icon, daily rhythm, small calendar ticks, glowing indigo')
@@ -67,12 +67,18 @@ add('og-app-register', 'warm', 'Register', 'Register as an applicant', '/app/reg
 add('og-careers', 'focus', 'Careers', 'A path, not a job', '/careers/', 'a branching path of light splitting into five trails, with small briefcase and compass icons, honest and grounded mood')
 add('og-careers-managers', 'peak', 'Managers', 'Lead a macro work', '/careers/managers/', 'a leader silhouette on a hill overlooking five glowing districts connected by bridges')
 add('og-partners', 'built', 'Partners', 'Build with W5D', '/partners/', 'two interlocking rings of light, one violet one cyan, with a handshake silhouette, institutional tone')
+add('og-businesses-group', 'built', 'Businesses.group', 'A pyramid climbed by solving problems', '/businesses-group/ (all sub-pages)', 'two linked rings of light on a platform and a four-step pyramid of small glowing blocks rising behind them, a thin bridge to a distant dim skyline that is not yet open, calm honest mood, no money piles, no profit promise')
+add('og-certification', 'calm', 'Certification', 'Four levels, one public record', '/certification/ and /certification/verify/', 'four stair steps of glowing glass, the first lit, and a certificate outline with an empty record field under a magnifier, calm institutional mood, no real name, no real number')
+add('og-affiliate', 'warm', 'Affiliate', 'Share a link, wait for the hold', '/affiliate/', 'a hand passing a glowing link-chain to another hand across a table, a small hourglass between them showing a waiting period, no money piles, no income promise')
+add('og-ecosystem', 'built', 'Ecosystem', 'Neighbours, described fairly', '/ecosystem/ and /ecosystem/{2030b,metax-academy,metax-expert-path,dyon}/', 'a centre node with four satellite nodes joined by thin bridges, each satellite wearing a small beta flag, calm map-like composition')
+add('og-plans', 'focus', 'Plans', 'Plans, side by side', '/plans/', 'three plain plan cards on a table with a ruler laid across them, no numbers, a pause symbol on one card')
+add('og-documents', 'calm', 'Documents', 'Official documents in three languages', '/documents/ (noindex; used when the page is shared)', 'a tidy shelf of folders with three coloured tabs for English, French and Arabic, a reader lamp, no readable text')
 add('og-team', 'calm', 'Team', 'One owner, one developer, open seats', '/team/', 'a long wooden workbench with one laptop and one chair lit warmly, and several empty chairs waiting in soft shadow')
 add('og-about', 'calm', 'About', 'Who builds W5D', '/about/', 'a workshop table seen from above with blueprint sheets, a compass and a glowing five-sided emblem')
 add('og-ontology', 'sciences', 'Ontology', 'One shared vocabulary', '/ontology/', 'a knowledge graph of labelled nodes forming a brain-like network, cyan and violet edges')
 add('og-countries-tunisia', 'built', 'Tunisia', 'Rooted in Tunisia', '/countries/tunisia/', 'abstract map of Tunisia outlined by glowing dots with a Mediterranean-blue gradient, 24 governorate markers')
 add('og-faq', 'calm', 'FAQ', 'Straight answers', '/faq/', 'stacked speech bubbles with question and answer marks, friendly, glowing indigo')
-add('og-contact', 'focus', 'Contact', 'Write to the right desk', '/contact/', 'an envelope opening into five coloured desks icons (investors, partners, press, support, security)')
+add('og-contact', 'focus', 'Contact', 'Write to the right desk', '/contact/', 'an envelope opening into five coloured desks icons (contributors, partners, press, support, security)')
 add('og-newsletter', 'warm', 'Newsletter', 'The weekly note', '/newsletter/', 'a paper plane leaving a glowing envelope trailing a gentle weekly calendar')
 add('og-status', 'sciences', 'Status', 'Live programme status', '/status/', 'a calm dashboard of five green status lights and a heartbeat line on dark glass')
 add('og-macro-works', 'peak', 'Macro works', 'Five domains', '/macro-works/', 'five tall luminous pillars of different colours standing in a row like a skyline, each topped with a small icon')
@@ -84,9 +90,9 @@ add('og-sitemap', 'calm', 'Sitemap', 'Every page, one list', '/sitemap/', 'a tre
 add('og-for', 'peak', 'Audiences', 'One W5D, seven doors', '/for/', 'seven doors of light in a curved corridor, each a different colour, welcoming')
 for k, t, d in [('owner', 'Owner', 'a captain at the helm of a glowing ship made of five sails'), ('admin', 'Admin', 'a control panel console with toggles, shields and a calm operator silhouette'),
                 ('leader', 'Leader', 'a leader figure holding a lantern guiding a small team across a bridge'), ('member', 'Member', 'a team of people seated around a glowing table, collaborative'),
-                ('investor', 'Investor', 'one bright tile added to a calendar each day, a hand placing it gently'), ('customer', 'Customer', 'a client at a counter receiving a certified work package box with a ribbon'),
+                ('contributor', 'Contributor', 'one bright tile added to a calendar each day, a hand placing it gently'), ('customer', 'Customer', 'a client at a counter receiving a certified work package box with a ribbon'),
                 ('user', 'User', 'a curious visitor with a lantern at a crossroads with five signposts')]:
-    add(f'og-for-{k}', 'peak' if k in ('owner', 'investor') else 'focus', f'For {t.lower()}s' if k != 'staff' else '', f'W5D for the {k}', f'/for/{k}/', d)
+    add(f'og-for-{k}', 'peak' if k in ('owner', 'contributor') else 'focus', f'For {t.lower()}s' if k != 'staff' else '', f'W5D for the {k}', f'/for/{k}/', d)
 for slug, name, g, d in [('built', 'Built Environment', 'built', 'a futuristic yet humble city skyline of bridges and green buildings, cyan glow'),
                          ('cultures', 'Cultures & Humanities', 'cultures', 'an ancient arch and an open book releasing pink-violet light'),
                          ('governance', 'Governance', 'governance', 'balanced scales above a round table, violet-indigo glow'),

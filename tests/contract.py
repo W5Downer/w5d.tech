@@ -61,9 +61,9 @@ for role in ('admin', 'leader', 'manager'):
     i = t.index('Your next step') if 'Your next step' in t else 0
     seg = ' | '.join(t[i:i + 12])
     check(f'{role}: tiles show portal menus, not the applicant file', 'Portal menus' in seg and 'Applicant file' not in seg, seg[:140])
-c, e, u = new_user('investor', 'Tile Investor', 'ht')
+c, e, u = new_user('contributor', 'Tile Contributor', 'ht')
 t = tiles(call(c, 'GET', '/account/')[2])
-check('investor: tiles show parts and price', 'Parts ordered' in t and 'Price today' in t)
+check('contributor: tiles show parts and price', 'Parts ordered' in t and 'Price today' in t)
 c, e, u = new_user('customer', 'Tile Customer', 'ht')
 t = tiles(call(c, 'GET', '/account/')[2])
 check('customer: tiles show requests sent', 'Requests sent' in t)
@@ -91,7 +91,7 @@ b = call(g, 'GET', '/')[2]
 check('home: the logo link is current, no mega-menu trigger is falsely marked', not re.search(r'<li data-mega-trigger[^>]*data-active', b))
 
 section('phone tab bar: the current tab is marked')
-for path, href in (('/', '/'), ('/pricing/', '/checkout/'), ('/investors/', '/checkout/'), ('/services/', None)):
+for path, href in (('/', '/'), ('/pricing/', '/checkout/'), ('/contribute/', '/checkout/'), ('/services/', None)):
     b = call(g, 'GET', path)[2]
     nav = re.search(r'<nav class="w5-tabbar.*?</nav>', b, re.S)
     nav = nav.group(0) if nav else ''
@@ -119,7 +119,7 @@ check('reveal hiding only applies under .js', '.js [data-rv]' in css and '\n[dat
 check('animations are automatic; calm mode is the visitor switch (html[data-motion=calm]), not the OS flag', 'animation-duration: 40s' in css and 'html[data-motion="calm"]' in css and 'html:not([data-motion="full"])' not in css)
 check('footer offers the reduce-animations switch', 'data-motion-toggle' in call(g, 'GET', '/')[2])
 
-section('mega menu: five doors, not one investor funnel')
+section('mega menu: five doors, not one contributor funnel')
 import json as _j
 nav = _j.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data/content/nav/main.json'), encoding='utf-8'))
 labels = [i['label']['en'] for i in nav['items']]
@@ -132,14 +132,14 @@ b = call(g, 'GET', '/')[2]
 check('footer columns mirror the doors', all(w in b for w in ('Learn and certify', 'Lead and partner', 'Company and trust')))
 
 section('header + tab-bar CTA follows the subject of the page')
-want = {'/': 'path', '/about/': 'path', '/for/': 'path', '/investors/': 'invest', '/pricing/': 'invest', '/trust/statement/': 'invest', '/join/': 'learn', '/how-it-works/': 'learn',
+want = {'/': 'path', '/about/': 'path', '/for/': 'path', '/contribute/': 'invest', '/pricing/': 'invest', '/trust/statement/': 'invest', '/join/': 'learn', '/how-it-works/': 'learn',
         '/certification/': 'learn', '/services/': 'learn', '/careers/': 'lead', '/partners/': 'client', '/for/customer/': 'client', '/affiliate/': 'affiliate', '/for/member/': 'learn'}
 for path, door in want.items():
     b = call(g, 'GET', path)[2]
     got = sorted(set(re.findall(r'data-cta="([a-z]+)"', b)))
     check(f'{path}: header button is the "{door}" door', got == [door], got)
 hdr = {'invest': '/checkout/', 'learn': '/join/eligibility/', 'lead': '/careers/managers/', 'client': '/contact/?desk=partners', 'affiliate': '/account/affiliate/', 'path': '/for/'}
-for path in ('/investors/', '/join/', '/careers/', '/partners/', '/affiliate/', '/'):
+for path in ('/contribute/', '/join/', '/careers/', '/partners/', '/affiliate/', '/'):
     b = call(g, 'GET', path)[2]
     door = re.search(r'data-cta="([a-z]+)"', b).group(1)
     nav_ = re.search(r'<nav class="w5-tabbar.*?</nav>', b, re.S).group(0)

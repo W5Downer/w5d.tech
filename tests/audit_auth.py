@@ -3,7 +3,7 @@
 
     python3 tests/audit_auth.py http://127.0.0.1:8080
 
-Per public-account role (user, customer, investor, member, leader, manager, investor): every dashboard panel x en/fr/ar.
+Per public-account role (user, customer, contributor, member, leader, manager, contributor): every dashboard panel x en/fr/ar.
 Per staff role (owner, admin, leader, manager): every portal menu x en/fr/ar, sidebar vs ACL consistency.
 Checks: status, html lang/dir, one <h1>, <title>, active item marked (aria-current) and unique, no template/PHP leaks,
 no password hashes/tokens, no inline scripts, duplicate ids, sidebar links that lead to 403/404, empty states.
@@ -100,7 +100,7 @@ def reset_rl():
 
 # ---------------------------------------------------------------- public accounts
 PANELS = ['', 'orders/', 'payments/', 'applications/', 'notifications/', 'profile/', 'security/', 'api/', 'qcm/', 'certificates/', 'affiliate/']
-for role in ('user', 'customer', 'investor', 'member', 'leader', 'manager'):
+for role in ('user', 'customer', 'contributor', 'member', 'leader', 'manager'):
     reset_rl()
     c, email = signed_in(BASE, ROOT, role=role, prefix='au')
     for lang in ('en', 'fr', 'ar'):

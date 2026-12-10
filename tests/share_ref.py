@@ -30,11 +30,11 @@ def mk_aff(uid, status):
 
 
 def mk_order(email, status, parts=1, days=1):
-    inv = q1('SELECT id FROM investors WHERE lower(email)=lower(?)', (email,))
+    inv = q1('SELECT id FROM contributors WHERE lower(email)=lower(?)', (email,))
     if not inv:
-        inv = run('INSERT INTO investors (country_id,email,full_name) VALUES (?,?,?)', ('tn', email, 'Share Tester'))
+        inv = run('INSERT INTO contributors (country_id,email,full_name) VALUES (?,?,?)', ('tn', email, 'Share Tester'))
         made_inv.append(inv)
-    run('INSERT INTO investor_orders (country_id,ref,investor_id,cadence,parts_per_day,days,start_on,unit_price,total,p,t,payment_mode,status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
+    run('INSERT INTO contributor_orders (country_id,ref,contributor_id,cadence,parts_per_day,days,start_on,unit_price,total,p,t,payment_mode,status) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
         ('tn', 'SR' + uniq(), inv, 'daily', parts, days, '2030-01-01', 1.0, float(parts * days), 1.0, 1.0, 'manual', status))
 
 
@@ -80,7 +80,7 @@ try:
     run("UPDATE affiliates SET status='active' WHERE user_id=?", (uid,))
 
     # Reset: remove paid order, leave only unpaid ones
-    run("DELETE FROM investor_orders WHERE investor_id IN (SELECT id FROM investors WHERE lower(email)=lower(?))", (email,))
+    run("DELETE FROM contributor_orders WHERE contributor_id IN (SELECT id FROM contributors WHERE lower(email)=lower(?))", (email,))
     for st in ('awaiting_payment', 'pledged'):
         mk_order(email, st, parts=3, days=2)
     check('active affiliate but only unpaid / pledged orders: no ref', clean(share(c)))
@@ -116,7 +116,7 @@ try:
     r = share(c2)
     check('second subscriber gets their own code, not the first one', tagged(r, code2) and code not in (r['view'] or ''), r['view'])
 
-    # case-insensitive e-mail match between users.email and investors.email
+    # case-insensitive e-mail match between users.email and contributors.email
     c3, email3, uid3 = new_user('user', 'Case Tester', 'sh')
     made_users.append(uid3)
     code3 = mk_aff(uid3, 'active')
@@ -135,7 +135,7 @@ finally:
     for u in made_users:
         run('DELETE FROM affiliates WHERE user_id=?', (u,))
     for i in made_inv:
-        run('DELETE FROM investor_orders WHERE investor_id=?', (i,))
-        run('DELETE FROM investors WHERE id=?', (i,))
+        run('DELETE FROM contributor_orders WHERE contributor_id=?', (i,))
+        run('DELETE FROM contributors WHERE id=?', (i,))
     reset_rl()
 finish('share_ref')

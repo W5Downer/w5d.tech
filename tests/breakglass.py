@@ -46,7 +46,7 @@ rc, out, err = script(inactive)
 check('inactive team user refused', rc == 1 and not re.search(r'\d{3} \d{3}', out))
 
 pub = f'pub{int(time.time())}@w5d.tech'
-q("INSERT INTO users(country_id,email,name,role_slug,active,email_verified_at,lang) VALUES('tn',?,?,?,1,datetime('now'),'en')", (pub, 'Public on team domain', 'investor'))
+q("INSERT INTO users(country_id,email,name,role_slug,active,email_verified_at,lang) VALUES('tn',?,?,?,1,datetime('now'),'en')", (pub, 'Public on team domain', 'contributor'))
 rc, out, err = script(pub)
 check('public-role account on the team domain refused', rc == 1 and not re.search(r'\d{3} \d{3}', out))
 
@@ -123,7 +123,7 @@ reset_rl()
 o = staff_login(BASE, ROOT)
 team = make_team('manager', 'bgu')
 tid = q("SELECT id FROM users WHERE email = ?", (team,))[0][0]
-acct, pubmail = signed_in(BASE, ROOT, role='investor', prefix='bgu')
+acct, pubmail = signed_in(BASE, ROOT, role='contributor', prefix='bgu')
 pid = q("SELECT id FROM users WHERE email = ?", (pubmail,))[0][0]
 s, h, b = _call(o, BASE, 'GET', MOUNT + '/users/')
 check('users list opens for the owner', s == 200)
@@ -135,7 +135,7 @@ check('team member cannot be opened in the Users screen', s in (302, 403, 404), 
 s, h, b = _call(o, BASE, 'GET', MOUNT + f'/users/{pid}/edit/')
 check('public account opens for edit', s == 200, str(s))
 opts = re.findall(r'<option value="([^"]*)"', b)
-check('role options are public roles only', set(opts) >= {'investor', 'customer', 'user'} and not set(opts) & {'admin', 'leader', 'manager', 'member'}, str(opts))
+check('role options are public roles only', set(opts) >= {'contributor', 'customer', 'user'} and not set(opts) & {'admin', 'leader', 'manager', 'member'}, str(opts))
 t = re.search(r'name="_csrf" value="([0-9a-f]+)"', b).group(1)
 for role in ('admin', 'leader', 'manager', 'member'):
     s2, h2, b2 = _call(o, BASE, 'POST', MOUNT + '/users/save', {'_csrf': t, 'id': str(pid), 'name': 'Promoted', 'role_slug': role, 'active': '1'})

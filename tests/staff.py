@@ -151,8 +151,8 @@ for role, lands_portal in (('admin', True), ('leader', True), ('manager', True),
 em = make_team('admin', 'd'); db("UPDATE users SET active = 0 WHERE email = ?", (em,))
 reset_rl(); c = _client(); request_code(c, BASE, em); time.sleep(0.05)
 check('disabled team user receives no code', last_code(ROOT, em) is None)
-db("INSERT OR IGNORE INTO users(country_id,email,name,role_slug,active,email_verified_at,lang) VALUES('tn',?,?,?,1,datetime('now'),'en')", (f'inv{int(time.time())}@{DOM}', 'Investor on team domain', 'investor'))
-inv = db("SELECT email FROM users WHERE name = 'Investor on team domain' ORDER BY id DESC LIMIT 1")[0][0]
+db("INSERT OR IGNORE INTO users(country_id,email,name,role_slug,active,email_verified_at,lang) VALUES('tn',?,?,?,1,datetime('now'),'en')", (f'inv{int(time.time())}@{DOM}', 'Contributor on team domain', 'contributor'))
+inv = db("SELECT email FROM users WHERE name = 'Contributor on team domain' ORDER BY id DESC LIMIT 1")[0][0]
 reset_rl(); c = _client(); request_code(c, BASE, inv); time.sleep(0.05)
 check('a non-team role on the team domain receives no code', last_code(ROOT, inv) is None)
 

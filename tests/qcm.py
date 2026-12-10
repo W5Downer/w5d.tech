@@ -18,8 +18,8 @@ def items_of(aid):
     return json.loads(attempt_row(aid)['questions'])['items']
 
 
-def start(c, rule_id):
-    s, h, b = post(c, '/account/qcm/start', {'rule': rule_id})
+def start(c, rule_id, svc='networking'):
+    s, h, b = post(c, '/account/qcm/start', {'rule': rule_id, 'service': svc}, token_from='/account/qcm/')
     m = re.search(r'/account/qcm/attempt/(\d+)/', loc(h))
     return s, (int(m.group(1)) if m else None), h
 
@@ -79,8 +79,19 @@ try:
     section('panel: rounds listed with requirement checklist')
     c, email, uid = new_user()
     s, h, b = call(c, 'GET', '/account/qcm/')
-    check('panel renders for a new user', s == 200 and 'Practice L1' in b and 'Certification L1' in b, s)
-    check('graded round shows unmet requirement (practice score)', 'Upgrade to L2' in b and ('60%' in b or '60' in b))
+    check('panel renders for a new user with the service picker and no rounds yet', s == 200 and 'data-qcm-add' in b and 'data-rule=' not in b, s)
+    s, h, b = post(c, '/account/qcm/service', {'service': 'networking'}, token_from='/account/qcm/')
+    check('adding a service stores it', q1('SELECT COUNT(*) FROM qcm_user_services WHERE user_id=?', (uid,)) == 1)
+    s, h, b = call(c, 'GET', '/account/qcm/')
+    check('chosen service shows its own rounds and a per-level scoreboard', 'data-service="networking"' in b and 'Practice L1' in b and 'Certification L1' in b and b.count('data-level=') == 4, s)
+    check('later levels show the minimum score of the previous level', 'Needs' in b and '60%' in b)
+    check('first practice rounds are free (price shown as Free)', 'data-price>Free' in b)
+    s, h, b = post(c, '/account/qcm/service', {'service': 'not-a-service'}, token_from='/account/qcm/')
+    check('an unknown service cannot be added', q1('SELECT COUNT(*) FROM qcm_user_services WHERE user_id=?', (uid,)) == 1)
+    s, h, b = call(c, 'POST', '/account/qcm/service', {'service': 'networking', 'do': 'remove'})
+    check('service remove without CSRF does nothing', q1('SELECT COUNT(*) FROM qcm_user_services WHERE user_id=?', (uid,)) == 1)
+    s, aid0, h = start(c, 1, '')
+    check('a round cannot start without choosing a service', aid0 is None)
 
     section('start, one open round at a time, autosave contract')
     s, aid, h = start(c, 1)
@@ -224,7 +235,7 @@ try:
     check('leader cannot open the question bank -> 403', s == 403, s)
 
     section('fee pass: buy -> D17 reference -> owner verifies -> start consumes it')
-    rid = mk_rule(name='TEST fee round', fee=5.0); rules_made.append(rid)
+    rid = mk_rule(name='TEST fee round', fee=5.0, purpose='certification'); rules_made.append(rid)
     c6, e6, u6 = new_user()
     s, aid, h = start(c6, rid)
     check('fee round refused before payment', aid is None)

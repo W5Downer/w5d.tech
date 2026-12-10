@@ -60,7 +60,7 @@ print('registration keeps next; verify; login lands on the form')
 c = _client(); RUN = str(abs(hash(os.urandom(4))))[:8]
 email = f'gate{RUN}@mail.test'; pw = 'Str0ngPass-' + RUN
 t = _csrf(c, BASE, '/account/register/?next=%2Fcheckout%2F%3Fmacro%3Dbuilt')
-s, h, b = call(c, 'POST', '/account/register/?next=%2Fcheckout%2F%3Fmacro%3Dbuilt', {'_csrf': t, 'name': 'Gate Person', 'email': email, 'password': pw, 'password2': pw, 'role': 'investor', 'accept': '1'})
+s, h, b = call(c, 'POST', '/account/register/?next=%2Fcheckout%2F%3Fmacro%3Dbuilt', {'_csrf': t, 'name': 'Gate Person', 'email': email, 'password': pw, 'password2': pw, 'role': 'contributor', 'accept': '1'})
 check('register redirects to login keeping next', s == 302 and nxt(h)[1] == '/checkout/?macro=built', (s, h.get('Location')))
 tok = verify_token(ROOT, email)
 logs = ''

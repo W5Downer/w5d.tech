@@ -10,7 +10,7 @@ import json, os, sys, collections
 from playwright.sync_api import sync_playwright
 
 BASE = (next((a for a in sys.argv[1:] if a.startswith('http')), 'http://127.0.0.1:8080')).rstrip('/')
-PAGES = ['/', '/pricing/', '/investors/', '/services/', '/services/networking/', '/macro-works/', '/macro-works/built/', '/projects/', '/projects/kernid/',
+PAGES = ['/', '/pricing/', '/contribute/', '/services/', '/services/networking/', '/macro-works/', '/macro-works/built/', '/projects/', '/projects/kernid/',
          '/team/', '/faq/', '/contact/', '/about/', '/how-it-works/', '/join/', '/join/eligibility/', '/certification/', '/certification/verify/', '/affiliate/',
          '/trust/statement/', '/trust/terms/', '/tn/tunis/', '/account/login/', '/account/register/', '/sitemap/']
 F = []
@@ -82,7 +82,7 @@ with sync_playwright() as pw:
                         add('warn', 'tabbar-current', path, vpn, lang, 'no current tab')
                 else:
                     ac = pg.evaluate(JS_ACTIVE)
-                    in_menu = path.split('/')[1] in ('macro-works', 'services', 'projects', 'investors', 'pricing', 'join', 'about', 'team', 'faq', 'contact', 'trust', 'how-it-works', 'certification', 'affiliate') if path != '/' else False
+                    in_menu = path.split('/')[1] in ('macro-works', 'services', 'projects', 'contribute', 'pricing', 'join', 'about', 'team', 'faq', 'contact', 'trust', 'how-it-works', 'certification', 'affiliate') if path != '/' else False
                     if in_menu and ac is None and path not in ('/projects/kernid/', '/certification/', '/certification/verify/', '/affiliate/', '/trust/terms/'):
                         add('error', 'menu-active-none', path, vpn, lang, 'no active top-level item on a menu page')
                     if ac and ac['color'] == ac['other'] and ac['weight'] in ('400', '500'):

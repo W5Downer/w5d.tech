@@ -90,6 +90,25 @@ def wipe():
     finally: cx.close()
 
 
+REG_BACKUP = None
+
+
+def registry(on):
+    """Round 10: ONLINE methods need a recorded registration milestone; manual ones (D17, bank...) never do. Test helper only."""
+    global REG_BACKUP
+    cx = sqlite3.connect(DB, timeout=10)
+    try:
+        if REG_BACKUP is None:
+            REG_BACKUP = cx.execute("SELECT task_key, done, ref, ref_date, done_by, done_at FROM company_tasks WHERE task_key IN ('ae_registration','co_registration')").fetchall()
+        if on:
+            cx.execute("INSERT OR REPLACE INTO company_tasks (task_key, done, ref, ref_date, done_by, done_at) VALUES ('ae_registration', 1, 'TEST-REF', '2026-01-01', 'tests/gateways.py', CURRENT_TIMESTAMP)")
+        else:
+            cx.execute("DELETE FROM company_tasks WHERE task_key IN ('ae_registration','co_registration')")
+            for r in REG_BACKUP: cx.execute('INSERT OR REPLACE INTO company_tasks (task_key, done, ref, ref_date, done_by, done_at) VALUES (?,?,?,?,?,?)', r)
+        cx.commit()
+    finally: cx.close()
+
+
 if not PROD: wipe()
 
 # ---------------------------------------------------------------- owner
@@ -147,6 +166,19 @@ try:
         d.update(CFG[pid]); d.update(extra or {})
         if on: d['on[' + pid + ']'] = '1'
         call(a, 'POST', M + '/payment-methods/save', d)
+
+    # round 10: an ONLINE method that is fully configured stays held until a registration milestone is recorded; manual D17 is never held
+    registry(False)
+    configure('flouci', True)
+    gc, _gm = signed_in(BASE, ROOT, 'customer', 'Gate Buyer', 'gwg')
+    s, h, t = call(gc, 'GET', '/checkout/')
+    check('registry gate: the wizard renders for a signed-in buyer', s == 200 and 'data-wizard' in t, s)
+    check('registry gate: a configured online method is NOT offered while no registration is recorded', 'value="flouci"' not in t, s)
+    check('registry gate: manual D17 stays offered without any registration', 'value="d17"' in t, s)
+    s, h, t = call(a, 'GET', M + '/payment-methods/')
+    check('owner screen says the online method is held for the recorded registration', 'held' in t.lower() or 'registr' in t.lower(), s)
+    configure('flouci', False)
+    registry(True)
 
     # the owner screen may not enable an incomplete method
     tk = csrf(a, M + '/payment-methods/')
@@ -231,7 +263,7 @@ try:
         check(f'{pid}: signed webhook with a paid payment is acknowledged', s == 200, s)
         r = row('SELECT status FROM payments WHERE id = ?', p['id'])
         check(f'{pid}: payment is verified', r['status'] == 'verified', r)
-        check(f'{pid}: order is no longer awaiting payment', row('SELECT status FROM investor_orders WHERE ref = ?', ref)['status'] != 'awaiting_payment')
+        check(f'{pid}: order is no longer awaiting payment', row('SELECT status FROM contributor_orders WHERE ref = ?', ref)['status'] != 'awaiting_payment')
         s, h, t = hook(pid, p)
         check(f'{pid}: a repeated webhook is acknowledged and idempotent', s == 200 and row('SELECT status FROM payments WHERE id = ?', p['id'])['status'] == 'verified')
         mails = ''.join(open(f, encoding='utf-8', errors='replace').read() for f in sorted(glob.glob(os.path.join(ROOT, 'storage/logs/mail-*.log'))))
@@ -312,6 +344,8 @@ try:
     for pid in CFG: configure(pid, False)
     wipe()
 finally:
+    try: registry(False)
+    except Exception: pass
     stub.terminate()
     try: stub.wait(timeout=3)
     except Exception: stub.kill()

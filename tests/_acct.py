@@ -1,7 +1,7 @@
 """Shared helper for the stdlib test suites: returns a signed-in public-account client.
 
     from _acct import signed_in
-    c, email = signed_in(BASE, ROOT, role='investor')   # c == (opener, jar), same as each suite's client()
+    c, email = signed_in(BASE, ROOT, role='contributor')   # c == (opener, jar), same as each suite's client()
 
 Registers a throw-away account, confirms the e-mail from the mail log (MAIL_DRIVER=log) and signs in.
 Dev/demo database only.
@@ -57,6 +57,9 @@ def signed_in(base, root, role='user', name='Gate Tester', prefix='g'):
     t = _csrf(c, base, '/account/register/')
     _call(c, base, 'POST', '/account/register/', {'_csrf': t, 'name': name, 'email': email, 'password': pw, 'password2': pw, 'role': role, 'accept': '1'})
     tok = verify_token(root, email)
+    for _ in range(25):  # the mail is written right after the response is sent: give it a moment
+        if tok: break
+        time.sleep(0.2); tok = verify_token(root, email)
     if not tok:
         raise RuntimeError('verification link not found in mail log (is MAIL_DRIVER=log?)')
     _call(c, base, 'GET', f'/account/verify/{tok}/')

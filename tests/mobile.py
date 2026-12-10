@@ -9,8 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 shutil.rmtree(os.path.join(ROOT, 'storage/cache/rl'), ignore_errors=True)
 OWNER_USER = os.environ.get('W5D_OWNER_USER', 'owner'); OWNER_PASS = os.environ.get('W5D_OWNER_PASS', 'w5d-demo-owner')
 ADMIN = '/' + (os.environ.get('W5D_ADMIN_PATH', 'panel-x9z')).strip('/')
-PUBLIC = ['/', '/for/', '/for/investor/', '/join/', '/pricing/', '/investors/', '/checkout/', '/subscription/', '/careers/', '/contact/', '/faq/', '/macro-works/', '/services/', '/projects/', '/account/login/', '/account/register/', '/account/forgot/', '/trust/', '/join/eligibility/', '/countries/tunisia/', '/how-it-works/', '/about/', '/newsletter/', '/certification/', '/affiliate/', '/certification/verify/']
-ADMIN_PAGES = ['/', '/contracts/', '/invoices/', '/my-invoices/', '/milestones/', '/plans/', '/plan-subscriptions/', '/cert-fees/', '/placements/', '/images/', '/engagements/', '/directives/', '/applicants/', '/services/', '/progressive-pricing/', '/investors/', '/variables/', '/payments-d17/', '/subscriptions/', '/inbox/', '/audit/', '/system/', '/quality/', '/manager-applications/', '/campaigns/', '/campaigns/new/', '/teams/', '/teams/new/', '/clients/', '/clients/new/', '/support/', '/payroll/', '/users/', '/academies/', '/verification/', '/weekly/', '/api-docs/', '/setup-guide/', '/team/', '/team/new/', '/funding/', '/integrations/', '/payment-methods/', '/offline/']
+PUBLIC = ['/', '/for/', '/for/contributor/', '/join/', '/pricing/', '/contribute/', '/checkout/', '/subscription/', '/careers/', '/contact/', '/faq/', '/macro-works/', '/services/', '/projects/', '/account/login/', '/account/register/', '/account/forgot/', '/trust/', '/join/eligibility/', '/countries/tunisia/', '/how-it-works/', '/about/', '/newsletter/', '/certification/', '/affiliate/', '/certification/verify/']
+ADMIN_PAGES = ['/', '/contracts/', '/invoices/', '/my-invoices/', '/milestones/', '/plans/', '/plan-subscriptions/', '/cert-fees/', '/placements/', '/images/', '/engagements/', '/directives/', '/applicants/', '/services/', '/progressive-pricing/', '/contributors/', '/variables/', '/payments-d17/', '/subscriptions/', '/inbox/', '/audit/', '/system/', '/quality/', '/manager-applications/', '/campaigns/', '/campaigns/new/', '/teams/', '/teams/new/', '/clients/', '/clients/new/', '/support/', '/payroll/', '/users/', '/academies/', '/verification/', '/weekly/', '/api-docs/', '/setup-guide/', '/team/', '/team/new/', '/funding/', '/integrations/', '/payment-methods/', '/offline/']
 ok = bad = 0
 JS = """() => {
   const vw = document.documentElement.clientWidth, out = [];
@@ -34,6 +34,8 @@ def check(name, cond, extra=''):
 def audit(p, path, label):
     r = p.goto(BASE + path, wait_until='load')
     p.wait_for_timeout(250)
+    if p.query_selector('.w5-toast'):
+        p.wait_for_timeout(700)   # a toast slides in from the side: judge it once the animation has settled
     res = p.evaluate(JS)
     check(f'{label} {path} status<400', r is not None and r.status < 400, str(r and r.status))
     check(f'{label} {path} no horizontal scroll', not res['over'], f"scrollWidth {res['sw']} > {res['vw']}")

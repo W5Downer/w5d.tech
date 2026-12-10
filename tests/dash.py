@@ -3,7 +3,7 @@
 Usage: python3 tests/dash.py [base_url]     Needs MAIL_DRIVER=log and the sqlite3 CLI. Dev/demo database only.
 
 Checks: /for/ hub (7 cards + developer link, 3 languages), /for/{aud}/ dashboard preview, account dashboards per role
-(investor / customer / user / member), staff desks in the portal (admin / leader / manager / owner), API & Docs page per
+(contributor / customer / user / member), staff desks in the portal (admin / leader / manager / owner), API & Docs page per
 role inside each dashboard, no admin mount leaking into account pages, permission marks, owner sees every guide."""
 import os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +16,7 @@ shutil.rmtree(os.path.join(ROOT, 'storage/cache/rl'), ignore_errors=True)
 env = dict(l.split('=', 1) for l in open(os.path.join(ROOT, '.env')).read().splitlines() if '=' in l and not l.startswith('#'))
 M = '/' + env.get('ADMIN_URL_PATH', 'panel-x9z').strip('/')
 ok = bad = 0
-AUD = ['owner', 'admin', 'leader', 'member', 'investor', 'customer', 'user']
+AUD = ['owner', 'admin', 'leader', 'member', 'contributor', 'customer', 'user']
 
 
 def check(name, cond, extra=''):
@@ -53,7 +53,7 @@ for a in AUD:
         check(f'/for/{a}/ renders a dashboard preview', s == 200 and f'data-dash-preview="{a}"' in b, s)
 _oc = staff_login(BASE, ROOT, None, M)
 check('owner preview says portal (owner only)', 'admin portal' in call(_oc, 'GET', '/for/owner/')[2].lower())
-check('investor preview says account', 'inside your account' in call(g, 'GET', '/for/investor/')[2].lower())
+check('contributor preview says account', 'inside your account' in call(g, 'GET', '/for/contributor/')[2].lower())
 check('admin mount never appears on public pages', M.strip('/') not in call(g, 'GET', '/for/member/')[2] and M.strip('/') not in call(g, 'GET', '/developers/')[2])
 _s, _h, _b = call(g, 'GET', '/developers/')
 check('guest: /developers/ is private (302 to sign-in, noindex)', _s == 302 and '/account/login/' in _h.get('Location', '') and 'noindex' in _h.get('X-Robots-Tag', ''), (_s, _h.get('Location')))
@@ -83,7 +83,7 @@ def account_as(role, label, prefix):
     c = _client()
     t = _csrf(c, BASE, '/account/register/')
     call(c, 'POST', '/account/register/', {'_csrf': t, 'name': label, 'email': email, 'password': pw, 'password2': pw,
-                                          'role': role if role in ('user', 'investor', 'customer') else 'user', 'accept': '1'})
+                                          'role': role if role in ('user', 'contributor', 'customer') else 'user', 'accept': '1'})
     tok = verify_token(ROOT, email); call(c, 'GET', f'/account/verify/{tok}/')
     set_role(email, role)
     t = _csrf(c, BASE, '/account/login/')
@@ -91,8 +91,8 @@ def account_as(role, label, prefix):
     return c, email, s, h
 
 
-print('account dashboards (investor / customer / user / member)')
-for role, marker in (('investor', 'Parts ordered'), ('customer', 'Requests sent'), ('user', 'Applicant file'), ('member', 'Applicant file')):
+print('account dashboards (contributor / customer / user / member)')
+for role, marker in (('contributor', 'Parts ordered'), ('customer', 'Requests sent'), ('user', 'Applicant file'), ('member', 'Applicant file')):
     c, email, s, h = account_as(role, f'{role.title()} Test', 'd' + role[:2])
     check(f'{role}: signs in to /account/', s == 302 and h.get('Location', '').rstrip('/').endswith('/account'), (s, h.get('Location')))
     s, h, b = call(c, 'GET', '/account/')

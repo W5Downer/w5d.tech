@@ -177,7 +177,7 @@ try:
     check('affiliate panel: clicks 2, confirmed sign-ups 1, pending 2.00', re.search(r'>\s*2\s*</p>', b) is not None and '2.00' in b, '')
 
     section('payment commission from a verified QCM fee (5%)')
-    rid = mk_rule(name='TEST aff fee', fee=100.0); made_rules.append(rid)
+    rid = mk_rule(name='TEST aff fee', fee=100.0, purpose='certification'); made_rules.append(rid)
     s, h, b = post(v1, '/account/qcm/buy', {'rule': rid}, token_from='/account/qcm/')
     pay = re.search(r'(/pay/INV-\d{4}-\d{5}/\?s=[0-9a-f]+)', loc(h)).group(1)
     ref = q1("SELECT ref FROM qcm_passes WHERE rule_id=? ORDER BY id DESC", (rid,))

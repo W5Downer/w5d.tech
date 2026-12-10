@@ -31,7 +31,7 @@ def make_invoice(email, status='sent'):
 
 
 print('account dashboard')
-c, email = signed_in(BASE, ROOT, 'investor', 'Invoice Tester', 'di')
+c, email = signed_in(BASE, ROOT, 'contributor', 'Invoice Tester', 'di')
 s, h, b = call(c, 'GET', '/account/')
 check('no open invoices: no prompt', s == 200 and 'data-open-invoices' not in b, s)
 n1 = make_invoice(email)

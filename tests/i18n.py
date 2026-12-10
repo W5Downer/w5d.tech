@@ -60,7 +60,9 @@ def code_tokens(s, strict=True):
     return toks
 
 def holders(s):
-    return sorted(set(re.findall(r':[a-z_]{2,}\b', s)) | set(re.findall(r'\{\{\s*[\w.]+\s*\}\}', s)) | set(re.findall(r'%[sd]', s)))
+    # a token with a display filter ({{ a.b|expert }}) is the same token as {{ a.b }}: the filter only changes the Arabic noun form
+    toks = {'{{ ' + m + ' }}' for m in re.findall(r'\{\{\s*([\w.]+)\s*(?:\|\s*\w+\s*)?\}\}', s)}
+    return sorted(set(re.findall(r':[a-z_]{2,}\b', s)) | toks | set(re.findall(r'%[sd]', s)))
 
 def words(s):
     return re.findall(r"[A-Za-zÀ-ÿ']+", s.lower())

@@ -162,7 +162,7 @@ with sync_playwright() as pw:
     # ---------------- audience pages, head ----------------
     print('audience pages + head')
     c, p = newctx(viewport={'width': 1280, 'height': 800})
-    for aud in ('owner', 'admin', 'leader', 'member', 'investor', 'customer', 'user'):
+    for aud in ('owner', 'admin', 'leader', 'member', 'contributor', 'customer', 'user'):
         r = p.goto(BASE + f'/for/{aud}/')
         if aud in ('owner', 'admin', 'leader'):   # team doors: 404 for a guest (see tests/staff.py for the signed-in side)
             check(f'/for/{aud}/ is 404 for a guest', r.status == 404)

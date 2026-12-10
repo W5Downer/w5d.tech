@@ -131,7 +131,7 @@ try:
             for p in PRIVATE:
                 check(f'{l} {path}: chrome has no link to {p}', 'href="' + p + '"' not in hd + ft)
     ft = re.search(r'<footer.*?</footer>', get(guest, '/')[2], re.S).group(0)
-    check('footer legal sentence is plain text (no link to a private page)', 'Legal status:' in ft)
+    check('footer prints no legal-status sentence (company details are private)', 'Legal status:' not in ft and 'registration pending' not in ft and 'auto-entrepreneur' not in ft)
 
     print('quick-find does not offer them')
     s, h, b = get(guest, '/')
@@ -193,9 +193,9 @@ try:
     check('registration ticked with reference, date, who and when', r and r['done'] == 1 and r['ref'] == 'AE-TEST-001' and r['ref_date'] == '2024-05-01' and r['done_by'] and r['done_at'], dict(r) if r else None)
     check('legal_form is now auto_entrepreneur', var('company.legal_form') == 'auto_entrepreneur', var('company.legal_form'))
     ftx = re.sub(r'<[^>]+>', ' ', re.search(r'<footer.*?</footer>', get(guest, '/')[2], re.S).group(0))
-    check('footer sentence follows (en)', 'auto-entrepreneur' in ftx and 'registration pending' not in ftx)
+    check('footer stays silent about the private legal form (en)', 'auto-entrepreneur' not in ftx and 'registration pending' not in ftx and 'registered company' not in ftx)
     ftx = re.sub(r'<[^>]+>', ' ', re.search(r'<footer.*?</footer>', get(guest, '/', 'fr')[2], re.S).group(0))
-    check('footer sentence follows (fr)', 'auto-entrepreneur' in ftx)
+    check('footer stays silent about the private legal form (fr)', 'auto-entrepreneur' not in ftx and 'enregistrement en cours' not in ftx)
     s, h, b = get(owner, M)
     check('screen shows the task done and the form', 'data-task="ae_registration" data-done="1"' in b and 'data-form="auto_entrepreneur"' in b)
     d = db(); a = d.execute("SELECT * FROM variable_audit WHERE path='company.legal_form' ORDER BY id DESC LIMIT 1").fetchone(); d.close()
@@ -206,13 +206,13 @@ try:
     post({'task': 'co_registration', 'do': 'tick', 'ref': 'RNE-TEST-777', 'ref_date': '2024-09-10'})
     check('company registration outranks auto-entrepreneur', var('company.legal_form') == 'company', var('company.legal_form'))
     ftx = re.sub(r'<[^>]+>', ' ', re.search(r'<footer.*?</footer>', get(guest, '/')[2], re.S).group(0))
-    check('footer says registered company', 'registered company' in ftx)
+    check('footer still says nothing once the company is registered', 'registered company' not in ftx and 'RNE-TEST-777' not in ftx)
     post({'task': 'co_registration', 'do': 'untick'})
     check('reopening the company step falls back to auto_entrepreneur', var('company.legal_form') == 'auto_entrepreneur', var('company.legal_form'))
     post({'task': 'ae_registration', 'do': 'untick'})
     check('reopening every step returns to pending', var('company.legal_form') == 'pending', var('company.legal_form'))
     ftx = re.sub(r'<[^>]+>', ' ', re.search(r'<footer.*?</footer>', get(guest, '/')[2], re.S).group(0))
-    check('footer says registration pending again', 'registration pending' in ftx)
+    check('footer says nothing when the steps are reopened', 'registration pending' not in ftx and 'AE-TEST-001' not in ftx)
 
     for key, val, p in (('contact_mailbox', 'hello@w5d.tech', 'company.privacy_contact'), ('opening_hours', 'Mon-Thu 10:00-16:00 (Africa/Tunis)', 'company.hours'),
                         ('reply_days', '3', 'company.response_days'), ('brand_name', 'W5D TECH Test Name', 'company.brand'), ('figures_reviewed', '2024-06-01', 'dates.as_of')):

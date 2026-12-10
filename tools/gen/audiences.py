@@ -4,8 +4,8 @@ import json, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = f'{ROOT}/data/content/pages'
 L = lambda en, fr, ar: {'en': en, 'fr': fr, 'ar': ar}
-LIMIT = L('A part is an investment in a path, not a job. W5D does not promise employment, returns or resale value.',
-          'Une part est un investissement dans un parcours, pas un emploi. W5D ne promet ni emploi, ni rendement, ni valeur de revente.',
+LIMIT = L('A part is a contribution to a path, not a job. W5D does not promise employment, returns or resale value.',
+          'Une part est une contribution à un parcours, pas un emploi. W5D ne promet ni emploi, ni rendement, ni valeur de revente.',
           'الحصة مساهمة في مسار وليست وظيفة. لا تَعِد W5D بعمل أو عائد أو قيمة إعادة بيع.')
 def cta(label, href, style='ghost', arrow=False):
     d = {'label': label, 'href': href, 'style': style}
@@ -39,7 +39,7 @@ A['admin'] = dict(icon='shield-check', grad='focus',
          'يعيّن المالك المسؤولين. يتحققون من الدفعات ويقرؤون الطلبات ويردّون على المكاتب ويبقون الوقائع المؤرخة دقيقة.'),
   primary=cta(SIGNIN, '/account/login/', 'peak', True),
   second=cta(L('Developer & API docs', 'Documentation développeurs et API', 'وثائق المطورين وواجهة API'), '/developers/'),
-  cards=[('smartphone', L('Payments queue', 'File des paiements', 'قائمة الدفعات'), L('Check the D17 transaction reference, then verify or reject with a note. The investor is notified by e-mail.', 'Vérifiez la référence de transaction D17, puis validez ou rejetez avec une note. L’investisseur est notifié par e-mail.', 'تحقق من مرجع عملية D17 ثم أكّد أو ارفض مع ملاحظة. يصل إشعار بالبريد للمستثمر.')),
+  cards=[('smartphone', L('Payments queue', 'File des paiements', 'قائمة الدفعات'), L('Check the D17 transaction reference, then verify or reject with a note. The contributor is notified by e-mail.', 'Vérifiez la référence de transaction D17, puis validez ou rejetez avec une note. L’contributeur est notifié par e-mail.', 'تحقق من مرجع عملية D17 ثم أكّد أو ارفض مع ملاحظة. يصل إشعار بالبريد للمساهم.')),
          ('badge-check', L('Applications', 'Candidatures', 'الطلبات'), L('Applications are read by people. Ranking only sets the reading order; nothing is rejected automatically.', 'Les candidatures sont lues par des personnes. Le classement fixe seulement l’ordre de lecture ; rien n’est rejeté automatiquement.', 'يقرأ الطلبات أشخاص. الترتيب لتحديد أولوية القراءة فقط ولا رفض آلي.')),
          ('mail', L('Desks & mail', 'Bureaux et courriers', 'المكاتب والبريد'), L('Messages arrive by desk. The outbox shows what was sent, logged or failed.', 'Les messages arrivent par bureau. La boîte d’envoi montre ce qui est envoyé, journalisé ou en échec.', 'تصل الرسائل حسب المكتب. يعرض الصندوق ما أُرسل أو سُجّل أو فشل.'))],
   steps=[(L('Sign in', 'Se connecter', 'سجّل الدخول'), L('Your administrator account is created by the owner.', 'Votre compte administrateur est créé par le propriétaire.', 'ينشئ المالك حساب المسؤول.')),
@@ -62,7 +62,7 @@ A['leader'] = dict(icon='compass', grad='technology',
          (L('Be read', 'Être lu', 'يُقرأ طلبك'), L('A human reader reviews your file and may write back.', 'Un lecteur humain examine votre dossier et peut vous répondre.', 'يراجع قارئ بشري ملفك وقد يراسلك.')),
          (L('Start with a sample', 'Commencer par un échantillon', 'ابدأ بعينة'), L('You review a small, dated sample before anything else.', 'Vous relisez d’abord un petit échantillon daté.', 'تراجع عينة صغيرة مؤرخة قبل أي شيء.'))],
   final=L('Lead with evidence.', 'Dirigez avec des preuves.', 'قُد بالأدلة.'),
-  faq=[(L('Is this a job offer?', 'Est-ce une offre d’emploi ?', 'هل هذا عرض عمل؟'), L('No. A part is an investment in a path, not a job. W5D does not promise employment.', 'Non. Une part est un investissement dans un parcours, pas un emploi.', 'لا. الحصة مساهمة في مسار وليست وظيفة.'))])
+  faq=[(L('Is this a job offer?', 'Est-ce une offre d’emploi ?', 'هل هذا عرض عمل؟'), L('No. A part is a contribution to a path, not a job. W5D does not promise employment.', 'Non. Une part est une contribution à un parcours, pas un emploi.', 'لا. الحصة مساهمة في مسار وليست وظيفة.'))])
 A['member'] = dict(icon='users', grad='cultures',
   title=L('For members', 'Pour les membres', 'للأعضاء'), eyebrow=L('Member', 'Membre', 'العضو'),
   h=L('Certify first. **Then deliver weekly.**', 'Certifiez d’abord. **Livrez ensuite chaque semaine.**', 'اعتمد أولا. **ثم سلّم أسبوعيا.**'),
@@ -79,14 +79,14 @@ A['member'] = dict(icon='users', grad='cultures',
          (L('Certify, then deliver', 'Certifier puis livrer', 'اعتمد ثم سلّم'), L('Complete the tasks, then deliver weekly, reviewed by a leader.', 'Accomplissez les tâches, puis livrez chaque semaine, relu par un leader.', 'أكمل المهام ثم سلّم أسبوعيا بمراجعة قائد.'))],
   final=L('Start with a thirty-second check.', 'Commencez par une vérification de trente secondes.', 'ابدأ بفحص مدته ثلاثون ثانية.'),
   faq=[(L('How many experts are certified today?', 'Combien d’experts sont certifiés aujourd’hui ?', 'كم خبيرا معتمدا اليوم؟'), L('{{ d.experts_current }}. The figure {{ d.experts_target }} is a design equation, not a headcount.', '{{ d.experts_current }}. Le chiffre {{ d.experts_target }} est une équation de conception, pas un effectif.', '{{ d.experts_current }}. الرقم {{ d.experts_target }} معادلة تصميم وليس عدد موظفين.'))])
-A['investor'] = dict(icon='coins', grad='peak',
-  title=L('For investors', 'Pour les investisseurs', 'للمستثمرين'), eyebrow=L('Investor', 'Investisseur', 'المستثمر'),
+A['contributor'] = dict(icon='coins', grad='peak',
+  title=L('For contributors', 'Pour les contributeurs', 'للمساهمين'), eyebrow=L('Contributor', 'Contributeur', 'المساهم'),
   h=L('A part every day. **A path, not a promise.**', 'Une part chaque jour. **Un parcours, pas une promesse.**', 'حصة كل يوم. **مسار لا وعد.**'),
   lead=L('Today one part costs {{ price.day }} {{ money.currency }}. The price comes from a public function, so you can check it before you commit. No return is promised.',
          'Aujourd’hui une part coûte {{ price.day }} {{ money.currency }}. Le prix provient d’une fonction publique : vous pouvez le vérifier avant de vous engager. Aucun rendement n’est promis.',
          'تكلفة الحصة اليوم {{ price.day }} {{ money.currency }}. يأتي السعر من دالة عامة فيمكنك التحقق منه قبل الالتزام. لا عائد موعود.'),
   primary=cta(L('Take a part today', 'Prendre une part', 'اشتر حصة اليوم'), '/checkout/', 'peak', True),
-  second=cta(L('Read the investor dossier', 'Lire le dossier investisseur', 'اقرأ ملف المستثمر'), '/investors/'),
+  second=cta(L('Read the contributor dossier', 'Lire le dossier contributeur', 'اقرأ ملف المساهم'), '/contribute/'),
   cards=[('line-chart', L('A public price', 'Un prix public', 'سعر عام'), L('The formula, the cap and today’s value are published. Compare before you pledge.', 'La formule, le plafond et la valeur du jour sont publiés. Comparez avant de vous engager.', 'الصيغة والسقف وقيمة اليوم منشورة. قارن قبل الالتزام.')),
          ('smartphone', L('Pay with D17 in Tunisia', 'Payer avec D17 en Tunisie', 'ادفع عبر D17 في تونس'), L('Send the D17 transfer, enter the reference, and an administrator verifies it by hand.', 'Envoyez le virement D17, saisissez la référence, un administrateur la vérifie à la main.', 'أرسل حوالة D17 وأدخل المرجع ويتحقق مسؤول يدويا.')),
          ('repeat', L('Daily or one-off', 'Quotidien ou ponctuel', 'يومي أو مرة واحدة'), L('Pledge a schedule of daily parts, or take a single part. You can manage it with your key.', 'Engagez un calendrier de parts quotidiennes, ou prenez une seule part. Gérez-le avec votre clé.', 'التزم بجدول حصص يومية أو بحصة واحدة وأدِره بمفتاحك.'))],
@@ -120,7 +120,7 @@ A['user'] = dict(icon='user-round', grad='sciences',
   primary=cta(ACC, '/account/register/', 'peak', True),
   second=cta(L('How it works', 'Comment ça marche', 'كيف يعمل'), '/how-it-works/'),
   cards=[('book-open', L('Understand', 'Comprendre', 'افهم'), L('How a part becomes a certified path, in plain words.', 'Comment une part devient un parcours certifié, en mots simples.', 'كيف تصبح الحصة مسارا معتمدا بكلمات بسيطة.')),
-         ('user-round', L('One account, three roles', 'Un compte, trois rôles', 'حساب واحد وثلاثة أدوار'), L('Choose investor, customer or learner when you register. You can follow everything in one dashboard.', 'Choisissez investisseur, client ou apprenant à l’inscription. Tout se suit dans un seul tableau de bord.', 'اختر مستثمرا أو عميلا أو متعلما عند التسجيل وتابع كل شيء في لوحة واحدة.')),
+         ('user-round', L('One account, three roles', 'Un compte, trois rôles', 'حساب واحد وثلاثة أدوار'), L('Choose contributor, customer or learner when you register. You can follow everything in one dashboard.', 'Choisissez contributeur, client ou apprenant à l’inscription. Tout se suit dans un seul tableau de bord.', 'اختر مساهما أو عميلا أو متعلما عند التسجيل وتابع كل شيء في لوحة واحدة.')),
          ('shield-check', L('Your data, your choice', 'Vos données, votre choix', 'بياناتك واختيارك'), L('Sign in with e-mail or a social account, and unsubscribe from non-essential mail at any time.', 'Connectez-vous par e-mail ou compte social, et désinscrivez-vous des e-mails non essentiels à tout moment.', 'سجّل الدخول بالبريد أو حساب اجتماعي وألغِ الاشتراك في الرسائل غير الأساسية متى شئت.'))],
   steps=[(L('Look around', 'Explorer', 'تجوّل'), L('Read how it works and the declared limits.', 'Lisez le fonctionnement et les limites déclarées.', 'اقرأ طريقة العمل والحدود المعلنة.')),
          (L('Create an account', 'Créer un compte', 'أنشئ حسابا'), L('Confirm your e-mail to activate it.', 'Confirmez votre e-mail pour l’activer.', 'أكّد بريدك لتفعيله.')),
@@ -151,15 +151,15 @@ def page(k, a):
 for k, a in A.items():
     json.dump(page(k, a), open(f'{OUT}/for-{k}.json', 'w', encoding='utf8'), ensure_ascii=False, indent=2)
 
-order = ['investor', 'customer', 'member', 'leader', 'admin', 'owner', 'user']
+order = ['contributor', 'customer', 'member', 'leader', 'admin', 'owner', 'user']
 idx = {'slug': 'for', 'title': L('Choose your door — W5D', 'Choisissez votre porte — W5D', 'اختر بابك — W5D'),
-  'description': L('Investors take a part. Managers apply. Graduates check eligibility. Everyone sees the limits first. One dashboard per audience, each with its own API documentation.',
-                   'Les investisseurs prennent une part. Les managers postulent. Les diplômés vérifient leur admissibilité. Tout le monde voit d’abord les limites. Un tableau de bord par public, chacun avec sa documentation API.',
-                   'المستثمرون يقتنون حصة. المديرون يتقدمون. الخريجون يفحصون أهليتهم. والجميع يرى الحدود أولا. لوحة لكل جمهور ولكل منها وثائق API خاصة بها.'),
+  'description': L('Contributors take a part. Managers apply. Graduates check eligibility. Everyone sees the limits first. One dashboard per audience, each with its own API documentation.',
+                   'Les contributeurs prennent une part. Les managers postulent. Les diplômés vérifient leur admissibilité. Tout le monde voit d’abord les limites. Un tableau de bord par public, chacun avec sa documentation API.',
+                   'المساهمون يقتنون حصة. المديرون يتقدمون. الخريجون يفحصون أهليتهم. والجميع يرى الحدود أولا. لوحة لكل جمهور ولكل منها وثائق API خاصة بها.'),
   'sections': [
     {'type': 'hero', 'id': 'for-hero', 'variant': 'editorial', 'gradient': 'peak', 'eyebrow': L('Audiences', 'Publics', 'الجماهير'),
      'title': L('One W5D. **One door for each of you.**', 'Un seul W5D. **Une porte pour chacun.**', 'W5D واحدة. **باب لكل واحد منكم.**'),
-     'lead': L('Investors take a part. Managers apply. Graduates check eligibility. Everyone sees the limits first.', 'Les investisseurs prennent une part. Les managers postulent. Les diplômés vérifient leur admissibilité. Tout le monde voit d’abord les limites.', 'المستثمرون يقتنون حصة. المديرون يتقدمون. الخريجون يفحصون أهليتهم. والجميع يرى الحدود أولا.'),
+     'lead': L('Contributors take a part. Managers apply. Graduates check eligibility. Everyone sees the limits first.', 'Les contributeurs prennent une part. Les managers postulent. Les diplômés vérifient leur admissibilité. Tout le monde voit d’abord les limites.', 'المساهمون يقتنون حصة. المديرون يتقدمون. الخريجون يفحصون أهليتهم. والجميع يرى الحدود أولا.'),
      'ctas': [cta(L('Check my eligibility', 'Vérifier mon admissibilité', 'تحقق من أهليتي'), '/join/eligibility/', 'peak', True), cta(SIGNIN, '/account/login/')], 'note': LIMIT},
     {'type': 'dash-hub', 'id': 'for-hub', 'tier': 'e', 'focus': 3, 'title': L('Who are you?', 'Qui êtes-vous ?', 'من أنت؟'),
      'lead': L('Each door opens a dashboard built for that role, with API documentation written for it.', 'Chaque porte ouvre un tableau de bord conçu pour ce rôle, avec une documentation API écrite pour lui.', 'كل باب يفتح لوحة مصممة لذلك الدور مع وثائق API مكتوبة له.')},

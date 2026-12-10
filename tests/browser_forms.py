@@ -46,7 +46,7 @@ with sync_playwright() as pw:
         return p
 
     # ------------------------------------------------------------------ checkout wizard + smart inputs
-    c, email = signed_in(BASE, ROOT, role='investor')
+    c, email = signed_in(BASE, ROOT, role='contributor')
     x = ctx(cookies_of(c), viewport={'width': 390, 'height': 800}, locale='en-US', timezone_id='Africa/Tunis')
     p = page_of(x)
     p.goto(BASE + '/checkout/'); p.wait_for_load_state('load')

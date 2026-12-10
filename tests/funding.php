@@ -141,7 +141,7 @@ chk('required vs achieved vs gap and a progress bar are shown', str_contains($ht
 chk('every channel shows open/closed with a reason', substr_count($html, 'data-channel="F') === 5);
 chk('F1 is closed (registration not recorded)', (bool)preg_match('/data-channel="F1" data-available="0"/', $html));
 foreach (['fr' => 'Fonds d’activation du registre : 0 TND affectés (parrainage)', 'ar' => 'صندوق تفعيل السجل: 0 TND مقيّدة (رعاية)'] as $l => $s)
-    chk("status in $l carries the translated fund line", str_contains(main_text(explode('|', page('/status/', $l), 2)[1]), $s));
+    chk("status in $l carries the translated fund line", str_contains(preg_replace('/[\x{2066}-\x{2069}\x{200E}\x{200F}]/u', '', main_text(explode('|', page('/status/', $l), 2)[1])), $s));
 
 echo "test 7: salary tile\n";
 $s = Funding::salary();
