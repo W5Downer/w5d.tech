@@ -1,0 +1,2 @@
+Country flag artwork: flag-icons 7.6.0 (https://github.com/lipis/flag-icons), MIT License, Copyright (c) 2013 Panayiotis Lipiridis.
+The flags of es, om, sa, eg, pt and br are simplified redrawings made for W5D (no emblems), to keep the files small.
