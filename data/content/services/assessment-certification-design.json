@@ -1,0 +1,119 @@
+{
+ "slug": "assessment-certification-design",
+ "id": 134,
+ "macro": "governance",
+ "tier": "extension",
+ "status": "draft",
+ "status_label": {
+  "en": "Draft",
+  "fr": "Brouillon",
+  "ar": "مسودة"
+ },
+ "draft_code": "X04",
+ "icon": "award",
+ "bg": {
+  "primary": "J09",
+  "secondary": [
+   "J06"
+  ]
+ },
+ "placement": "Draft",
+ "placement_note": {
+  "en": "Draft extension service. A proposal only: it is not offered, not counted in the design ceiling and takes no applications. It becomes a core service only after a pilot rubric is written and the owner approves it.",
+  "fr": "Service d’extension à l’état de brouillon. Une simple proposition : il n’est pas proposé, n’entre pas dans le plafond de conception et n’accepte aucune candidature. Il ne devient service de base qu’après la rédaction d’une grille pilote et l’approbation du propriétaire.",
+  "ar": "خدمة امتداد في طور المسودة. مجرد مقترح: لا تُعرض ولا تدخل في السقف التصميمي ولا تقبل طلبات. لا تصبح خدمة أساسية إلا بعد كتابة معيار تجريبي وموافقة المالك."
+ },
+ "title": {
+  "en": "Assessment and Certification Design",
+  "fr": "Conception d’évaluations et de certifications",
+  "ar": "تصميم التقييمات والاعتمادات"
+ },
+ "short": {
+  "en": "Design item banks, rubrics and validity reports for assessments.",
+  "fr": "Concevoir des banques de questions, des grilles et des rapports de validité pour des évaluations.",
+  "ar": "تصميم بنوك الأسئلة وسلالم التقدير وتقارير الصدق للتقييمات."
+ },
+ "abstract": {
+  "en": "Item banks, scoring rubrics and validity reports for assessments and certificates, with the limits of each stated.",
+  "fr": "Banques de questions, grilles de notation et rapports de validité pour évaluations et certificats, avec les limites de chacun.",
+  "ar": "بنوك أسئلة وسلالم تصحيح وتقارير صدق للتقييمات والشهادات، مع بيان حدود كل منها."
+ },
+ "long": [
+  {
+   "en": "A weekly package is a set of reviewed items, rubrics and validity notes. Items are written, reviewed by a second person, trialled where possible and retired when they stop telling people apart.",
+   "fr": "Un lot hebdomadaire est un ensemble de questions relues, de grilles et de notes de validité. Les questions sont rédigées, relues par une seconde personne, mises à l’essai si possible et retirées quand elles ne distinguent plus les personnes.",
+   "ar": "الحزمة الأسبوعية مجموعة أسئلة مراجَعة وسلالم تقدير وملاحظات صدق. تُكتب الأسئلة ويراجعها شخص ثانٍ وتُجرَّب حيث أمكن وتُسحب حين تفقد قدرتها على التمييز."
+  },
+  {
+   "en": "Evidence today: W5D runs its own question banks, timed rounds and certificate verification, and publishes how they work. That is a working system, not an accreditation: no external body has recognised these assessments.",
+   "fr": "Preuve aujourd’hui : W5D exploite ses propres banques de questions, séries chronométrées et vérification de certificats, et publie leur fonctionnement. C’est un système qui fonctionne, pas une accréditation : aucun organisme externe n’a reconnu ces évaluations.",
+   "ar": "الدليل اليوم: تدير W5D بنوك أسئلتها وجولاتها الموقوتة والتحقق من الشهادات، وتنشر طريقة عملها. هذا نظام يعمل لا اعتماد: لم تعترف أي جهة خارجية بهذه التقييمات."
+  }
+ ],
+ "fields": {
+  "en": "psychometrics, assessment design, item writing, certification schemes",
+  "fr": "psychométrie, conception d’évaluations, rédaction de questions, schémas de certification",
+  "ar": "القياس النفسي، تصميم التقييم، كتابة الأسئلة، أنظمة الاعتماد"
+ },
+ "diploma": "",
+ "cohort": "—",
+ "region": {
+  "en": "No regional commitment before approval; work would be remote.",
+  "fr": "Aucun engagement régional avant approbation ; le travail se ferait à distance.",
+  "ar": "لا التزام إقليمي قبل الموافقة؛ ويكون العمل عن بُعد."
+ },
+ "deliverables": [
+  {
+   "name": {
+    "en": "Item banks, rubrics and validity reports",
+    "fr": "Banques de questions, grilles et rapports de validité",
+    "ar": "بنوك أسئلة وسلالم تقدير وتقارير صدق"
+   },
+   "unit": {
+    "en": "Item banks, rubrics and validity reports",
+    "fr": "Banques de questions, grilles et rapports de validité",
+    "ar": "بنوك أسئلة وسلالم تقدير وتقارير صدق"
+   },
+   "target": 0
+  }
+ ],
+ "evidence": {
+  "en": "Source of record: item list with review history, rubric, trial data where it exists and the validity note.",
+  "fr": "Pièces de référence : liste de questions avec historique de relecture, grille, données d’essai si elles existent et note de validité.",
+  "ar": "مستندات مرجعية: قائمة الأسئلة مع سجل المراجعة والسلم وبيانات التجريب إن وُجدت وملاحظة الصدق."
+ },
+ "kpi": {
+  "en": "No threshold is claimed. The acceptance thresholds are set in the pilot rubric before approval; until then this service has no target and no result.",
+  "fr": "Aucun seuil n’est annoncé. Les seuils d’acceptation sont fixés dans la grille pilote avant approbation ; d’ici là, ce service n’a ni cible ni résultat.",
+  "ar": "لا يُعلَن أي حد. تُحدَّد حدود القبول في المعيار التجريبي قبل الموافقة؛ وإلى ذلك الحين لا هدف لهذه الخدمة ولا نتيجة."
+ },
+ "boundary": {
+  "en": "an assessment is not a licence",
+  "fr": "une évaluation n’est pas une autorisation d’exercer",
+  "ar": "التقييم ليس ترخيصاً"
+ },
+ "depends": [
+  {
+   "slug": "education-governance",
+   "id": 98
+  },
+  {
+   "slug": "stem-education",
+   "id": 76
+  }
+ ],
+ "feeds": [],
+ "sdg": [
+  {
+   "goal": "4",
+   "target": "4.4"
+  }
+ ],
+ "risks": [
+  {
+   "en": "A certificate is presented as a licence to practise → state on every deliverable what the certificate does and does not allow.",
+   "fr": "Un certificat est présenté comme une autorisation d’exercer → indiquer sur chaque livrable ce que le certificat permet et ne permet pas.",
+   "ar": "تُقدَّم الشهادة كترخيص بمزاولة المهنة ← اذكر في كل مخرج ما تتيحه الشهادة وما لا تتيحه."
+  }
+ ]
+}

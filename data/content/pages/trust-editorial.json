@@ -151,9 +151,9 @@
             "ar": "الأدلة: الحالة والأعداد وأخذ العينات"
           },
           {
-            "en": "Live counts from the database; never typed in",
-            "fr": "Comptes en direct depuis la base ; jamais saisis",
-            "ar": "أعداد حية من قاعدة البيانات؛ لا تُكتب يدويًا"
+            "en": "Live counts from the platform; never typed in",
+            "fr": "Comptes en direct issus de la plateforme ; jamais saisis",
+            "ar": "أعداد حية من المنصة؛ لا تُكتب يدويًا"
           },
           {
             "en": "Every figure shows its as-of date",
@@ -212,8 +212,8 @@
           "ar": "لا تدخل العبارة صفحةً إلا إذا استطاعت الصفحة أن تبيّن أين تنتهي. فعبارة «خبراء معتمدون» يتبعها عددهم اليوم وكيف تُنال الشهادة. وعبارة «برنامج للتوظيف» تتبعها جملة أنه لا يُوعَد بوظيفة. ولا نكتب أن شيئًا هو الأفضل أو الأول أو الوحيد لأننا لا نستطيع قياسه. ولا ننشر شهادات لا نستطيع التحقق منها، ولا نخترع اقتباسات أو إحصاءات أو دراسات حالة لنجعل الصفحة أكثر إقناعًا."
         },
         {
-          "en": "We also separate what is fact, what is estimate and what is intention. A count from the database is a fact. A design figure such as {{ experts.per_service }} posts per service is an estimate, and it is labelled as one on every page that uses it. A date in the future is an intention, and it is written as a plan. Mixing the three is the commonest way a young organisation misleads its readers without lying, and the rule exists to stop us from doing it.",
-          "fr": "Nous séparons aussi ce qui est fait, ce qui est estimation et ce qui est intention. Un compte issu de la base est un fait. Un chiffre de conception comme {{ experts.per_service }} postes par service est une estimation, et il est présenté comme telle sur chaque page qui l’utilise. Une date future est une intention, écrite comme un plan. Mélanger les trois est la manière la plus courante dont une jeune organisation égare ses lecteurs sans mentir, et la règle existe pour nous en empêcher.",
+          "en": "We also separate what is fact, what is estimate and what is intention. A live count from the platform is a fact. A design figure such as {{ experts.per_service }} posts per service is an estimate, and it is labelled as one on every page that uses it. A date in the future is an intention, and it is written as a plan. Mixing the three is the commonest way a young organisation misleads its readers without lying, and the rule exists to stop us from doing it.",
+          "fr": "Nous séparons aussi ce qui est fait, ce qui est estimation et ce qui est intention. Un compte en direct issu de la plateforme est un fait. Un chiffre de conception comme {{ experts.per_service }} postes par service est une estimation, et il est présenté comme telle sur chaque page qui l’utilise. Une date future est une intention, écrite comme un plan. Mélanger les trois est la manière la plus courante dont une jeune organisation égare ses lecteurs sans mentir, et la règle existe pour nous en empêcher.",
           "ar": "ونفرّق أيضًا بين الواقع والتقدير والنية. فالعدد المأخوذ من قاعدة البيانات واقع. والرقم التصميمي مثل {{ experts.per_service }} وظيفة لكل خدمة تقدير، ويُوسم كذلك في كل صفحة تستخدمه. والتاريخ المستقبلي نية وتُكتب خطةً. وخلط الثلاثة أكثر الطرق شيوعًا التي تضلل بها منظمة ناشئة قراءها دون أن تكذب، والقاعدة وُضعت لتمنعنا من ذلك."
         }
       ]
@@ -259,9 +259,9 @@
             "ar": "مسودة من المصادر"
           },
           "body": {
-            "en": "A draft is written from the settings file, the database or a named source. Figures are tokens, never typed.",
-            "fr": "Un brouillon est rédigé à partir du fichier de paramètres, de la base ou d’une source nommée. Les chiffres sont des jetons, jamais saisis.",
-            "ar": "تُكتب المسودة من ملف الإعدادات أو قاعدة البيانات أو مصدر مسمّى. والأرقام رموز لا تُكتب يدويًا."
+            "en": "A draft is written from the settings, the platform’s records or a named source. Figures are tokens, never typed.",
+            "fr": "Un brouillon est rédigé à partir des réglages, des enregistrements de la plateforme ou d’une source nommée. Les chiffres sont des jetons, jamais saisis.",
+            "ar": "تُكتب المسودة من الإعدادات أو سجلات المنصة أو مصدر مسمّى. والأرقام رموز لا تُكتب يدويًا."
           }
         },
         {
@@ -326,9 +326,9 @@
       },
       "paragraphs": [
         {
-          "en": "Money can fund the programme; it cannot buy a verdict. A sponsor of the registry activation is named only if the agreement says so, and the sponsorship does not give a say over a certification result, a sampling result or a statement on the evidence pages. An advertiser, if there is ever one, has no access to editorial decisions, and advertising is kept off the pages where evidence is presented, as the [advertising policy](/trust/ads-policy/) states. A certified expert cannot pay to be ranked higher or to have a review changed, and an expert’s results are those the sampling method produced.",
-          "fr": "L’argent peut financer le programme ; il ne peut pas acheter un verdict. Un parrain de l’activation du registre n’est nommé que si la convention le prévoit, et le parrainage ne donne aucun droit de regard sur un résultat de certification, un résultat d’échantillonnage ou une déclaration sur les pages de preuves. Un annonceur, s’il y en a un jour, n’a aucun accès aux décisions éditoriales, et la publicité est tenue à l’écart des pages où les preuves sont présentées, comme l’énonce la [politique publicitaire](/trust/ads-policy/). Un expert certifié ne peut pas payer pour être mieux classé ou pour faire modifier une revue, et ses résultats sont ceux que la méthode d’échantillonnage a produits.",
-          "ar": "يستطيع المال تمويل البرنامج ولا يستطيع شراء حكم. فالراعي لتفعيل السجل لا يُسمّى إلا إذا نصّ الاتفاق على ذلك، ولا تمنحه الرعاية رأيًا في نتيجة اعتماد أو نتيجة عينة أو بيان على صفحات الأدلة. والمعلن، إن وُجد يومًا، لا وصول له إلى القرارات التحريرية، وتُبعَد الإعلانات عن الصفحات التي تُعرض فيها الأدلة كما تنص [سياسة الإعلانات](/trust/ads-policy/). ولا يستطيع الخبير المعتمد أن يدفع ليُرتَّب أعلى أو ليُعدَّل تقييم، ونتائجه هي ما أنتجته منهجية أخذ العينات."
+          "en": "Money can fund the programme; it cannot buy a verdict. A sponsor of the programme’s launch is named only if the agreement says so, and the sponsorship does not give a say over a certification result, a sampling result or a statement on the evidence pages. An advertiser, if there is ever one, has no access to editorial decisions, and advertising is kept off the pages where evidence is presented, as the [advertising policy](/trust/ads-policy/) states. A certified expert cannot pay to be ranked higher or to have a review changed, and an expert’s results are those the sampling method produced.",
+          "fr": "L’argent peut financer le programme ; il ne peut pas acheter un verdict. Un parrain du lancement du programme n’est nommé que si la convention le prévoit, et le parrainage ne donne aucun droit de regard sur un résultat de certification, un résultat d’échantillonnage ou une déclaration sur les pages de preuves. Un annonceur, s’il y en a un jour, n’a aucun accès aux décisions éditoriales, et la publicité est tenue à l’écart des pages où les preuves sont présentées, comme l’énonce la [politique publicitaire](/trust/ads-policy/). Un expert certifié ne peut pas payer pour être mieux classé ou pour faire modifier une revue, et ses résultats sont ceux que la méthode d’échantillonnage a produits.",
+          "ar": "يستطيع المال تمويل البرنامج ولا يستطيع شراء حكم. فالراعي لإطلاق البرنامج لا يُسمّى إلا إذا نصّ الاتفاق على ذلك، ولا تمنحه الرعاية رأيًا في نتيجة اعتماد أو نتيجة عينة أو بيان على صفحات الأدلة. والمعلن، إن وُجد يومًا، لا وصول له إلى القرارات التحريرية، وتُبعَد الإعلانات عن الصفحات التي تُعرض فيها الأدلة كما تنص [سياسة الإعلانات](/trust/ads-policy/). ولا يستطيع الخبير المعتمد أن يدفع ليُرتَّب أعلى أو ليُعدَّل تقييم، ونتائجه هي ما أنتجته منهجية أخذ العينات."
         },
         {
           "en": "Conflicts of interest are declared where they exist. The owner is both the publisher and, today, the only delivery developer; the [statement of limits](/trust/statement/) says so in plain words. If a person who writes about a topic also has a financial interest in it, the page says that. A conflict that is declared can be judged by the reader, and one that is hidden cannot.",
@@ -355,9 +355,9 @@
             "ar": "كيف أعرف أن الرقم حديث؟"
           },
           "a": {
-            "en": "Live figures come straight from the database and show the date they were read. Design figures show the date of the last review ({{ dates.as_of }}). A figure with no date is a defect; please report it.",
-            "fr": "Les chiffres en direct viennent de la base et montrent la date de leur lecture. Les chiffres de conception montrent la date de la dernière revue ({{ dates.as_of }}). Un chiffre sans date est un défaut ; merci de le signaler.",
-            "ar": "تأتي الأرقام الحية من قاعدة البيانات وتعرض تاريخ قراءتها. وتعرض الأرقام التصميمية تاريخ آخر مراجعة ({{ dates.as_of }}). والرقم بلا تاريخ عيب، فنرجو الإبلاغ عنه."
+            "en": "Live figures come straight from the platform and show the date they were read. Design figures show the date of the last review ({{ dates.as_of }}). A figure with no date is a defect; please report it.",
+            "fr": "Les chiffres en direct viennent de la plateforme et montrent la date de leur lecture. Les chiffres de conception montrent la date de la dernière revue ({{ dates.as_of }}). Un chiffre sans date est un défaut ; merci de le signaler.",
+            "ar": "تأتي الأرقام الحية من المنصة مباشرة وتعرض تاريخ قراءتها. وتعرض الأرقام التصميمية تاريخ آخر مراجعة ({{ dates.as_of }}). والرقم بلا تاريخ عيب، فنرجو الإبلاغ عنه."
           }
         },
         {

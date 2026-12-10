@@ -29,9 +29,9 @@
    "ctas": [
     {
      "label": {
-      "en": "Start",
-      "fr": "Commencer",
-      "ar": "ابدأ"
+      "en": "Start the eligibility check",
+      "fr": "Commencer la vérification d’éligibilité",
+      "ar": "ابدأ فحص الأهلية"
      },
      "href": "#elig-form",
      "style": "peak",

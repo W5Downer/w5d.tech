@@ -6,9 +6,9 @@
     "ar": "W5D — احصل على حصة اليوم، وقُد فريقًا من الخبراء"
   },
   "description": {
-    "en": "W5D is a company and a working ontology: five macro works, {{ counts.services }} services. Investors take a part every day; expert team managers are recruited first.",
-    "fr": "W5D est une entreprise et une ontologie opérationnelle : cinq macro-œuvres, {{ counts.services }} services. Les investisseurs prennent une part chaque jour ; les responsables d’équipes d’experts sont recrutés en premier.",
-    "ar": "W5D شركة وأنطولوجيا عملية: خمسة أعمال كبرى و{{ counts.services }} خدمة. يشتري المستثمرون حصة يوميًا؛ ويجري أولًا استقطاب مديري فرق الخبراء."
+    "en": "W5D is a company and a working ontology: five macro works, {{ counts.services }} services. Contributors take a part every day; expert team managers are recruited first.",
+    "fr": "W5D est une entreprise et une ontologie opérationnelle : cinq macro-œuvres, {{ counts.services }} services. Les contributeurs prennent une part chaque jour ; les responsables d’équipes d’experts sont recrutés en premier.",
+    "ar": "W5D شركة وأنطولوجيا عملية: خمسة أعمال كبرى و{{ counts.services }} خدمة. يشتري المساهمون حصة يوميًا؛ ويجري أولًا استقطاب مديري فرق الخبراء."
   },
   "sections": [
     {
@@ -107,14 +107,14 @@
       ]
     },
     {
-      "type": "investor-strip",
-      "id": "home-investors",
+      "type": "contributor-strip",
+      "id": "home-contributors",
       "tier": "e",
       "focus": 4,
       "eyebrow": {
-        "en": "Investors",
-        "fr": "Investisseurs",
-        "ar": "المستثمرون"
+        "en": "Contributors",
+        "fr": "Contributeurs",
+        "ar": "المساهمون"
       },
       "title": {
         "en": "One part a day is a **position in the path**, not a promise.",
@@ -172,7 +172,7 @@
         {
           "en": "The path is funded in parts, and led by managers who each answer for about {{ experts.team_size }} experts. That is why managers are recruited first.",
           "fr": "Le parcours est financé en parts et dirigé par des responsables qui répondent chacun d’environ {{ experts.team_size }} experts. C’est pourquoi les responsables sont recrutés en premier.",
-          "ar": "يُموّل المسار على شكل حصص، ويقوده مديرون يتحمل كل منهم مسؤولية نحو {{ experts.team_size }} خبيرًا. ولهذا يجري استقطاب المديرين أولًا."
+          "ar": "يُموّل المسار على شكل حصص، ويقوده مديرون يتحمل كل منهم مسؤولية نحو {{ experts.team_size|expert }}. ولهذا يجري استقطاب المديرين أولًا."
         }
       ],
       "ctas": [
@@ -203,9 +203,9 @@
         {
           "icon": "coins",
           "title": {
-            "en": "I want to invest",
-            "fr": "Je souhaite investir",
-            "ar": "أريد الاستثمار"
+            "en": "I want to contribute",
+            "fr": "Je souhaite contribuer",
+            "ar": "أريد المساهمة"
           },
           "body": {
             "en": "Take one part today or commit to one every day. See the price function and the full schedule first.",
@@ -229,7 +229,7 @@
           "body": {
             "en": "Apply as an expert team manager: about {{ experts.team_size }} experts, a weekly rubric, a report you sign.",
             "fr": "Candidatez comme responsable d’une équipe d’experts : environ {{ experts.team_size }} experts, une grille d’évaluation hebdomadaire et un rapport que vous signez.",
-            "ar": "تقدّم بطلب لتصبح مدير فريق خبراء: نحو {{ experts.team_size }} خبيرًا، ومعايير تقييم أسبوعية، وتقرير توقّعه."
+            "ar": "تقدّم بطلب لتصبح مدير فريق خبراء: نحو {{ experts.team_size|expert }}، ومعايير تقييم أسبوعية، وتقرير توقّعه."
           },
           "href": "/careers/managers/",
           "cta": {
@@ -337,7 +337,7 @@
           "body": {
             "en": "About {{ experts.team_size }} experts per manager; reports are due Friday 12:00.",
             "fr": "Environ {{ experts.team_size }} experts par responsable ; les rapports sont attendus le vendredi à 12:00.",
-            "ar": "نحو {{ experts.team_size }} خبيرًا لكل مدير؛ والتقارير مستحقة يوم الجمعة الساعة 12:00."
+            "ar": "نحو {{ experts.team_size|expert }} لكل مدير؛ والتقارير مستحقة يوم الجمعة الساعة 12:00."
           },
           "meta": {
             "en": "Weekly",
@@ -445,9 +445,9 @@
         }
       ],
       "note": {
-        "en": "A part is an investment in a path, not a job. No return is promised.",
-        "fr": "Une part est un investissement dans une trajectoire, pas un emploi. Aucun rendement n’est garanti.",
-        "ar": "الحصة استثمار في مسار، وليست وظيفة. ولا يُضمن أي عائد."
+        "en": "A part is a contribution to a path, not a job. No return is promised.",
+        "fr": "Une part est une contribution à une trajectoire, pas un emploi. Aucun rendement n’est garanti.",
+        "ar": "الحصة مساهمة في مسار، وليست وظيفة. ولا يُضمن أي عائد."
       }
     },
     {
@@ -625,9 +625,9 @@
       "tier": "e",
       "focus": 2,
       "title": {
-        "en": "Questions investors and managers ask first",
-        "fr": "Les questions que les investisseurs et les dirigeants posent en premier",
-        "ar": "أسئلة يطرحها المستثمرون والمديرون أولاً"
+        "en": "Questions contributors and managers ask first",
+        "fr": "Les questions que les contributeurs et les dirigeants posent en premier",
+        "ar": "أسئلة يطرحها المساهمون والمديرون أولاً"
       },
       "items": [
         {
@@ -714,9 +714,9 @@
         "ar": "ابدأ بحصة واحدة. **أو تولَّ قيادة فريق.**"
       },
       "body": {
-        "en": "Investors take a part. Managers apply. Graduates check eligibility. Everyone sees the limits first.",
-        "fr": "Les investisseurs prennent une part. Les responsables postulent. Les diplômés vérifient leur admissibilité. Tout le monde connaît d’abord les limites.",
-        "ar": "يشتري المستثمرون حصة. ويتقدم المديرون بطلب. ويتحقق الخريجون من استيفاء شروط الأهلية. ويطّلع الجميع على الحدود أولًا."
+        "en": "Contributors take a part. Managers apply. Graduates check eligibility. Everyone sees the limits first.",
+        "fr": "Les contributeurs prennent une part. Les responsables postulent. Les diplômés vérifient leur admissibilité. Tout le monde connaît d’abord les limites.",
+        "ar": "يشتري المساهمون حصة. ويتقدم المديرون بطلب. ويتحقق الخريجون من استيفاء شروط الأهلية. ويطّلع الجميع على الحدود أولًا."
       },
       "ctas": [
         {

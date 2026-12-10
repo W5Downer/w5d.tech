@@ -3,13 +3,13 @@
  "id": 2,
  "order": 2,
  "icon": "graduation-cap",
- "status": "live",
+ "status": "building",
  "status_label": {
-  "en": "Live",
-  "fr": "En service",
-  "ar": "قائم"
+  "en": "Beta",
+  "fr": "Bêta",
+  "ar": "تجريبي"
  },
- "status_date": "2026-11-15",
+ "status_date": "2026-12-05",
  "name": {
   "en": "MetaX Academy",
   "fr": "MetaX Academy",
@@ -33,9 +33,9 @@
   }
  ],
  "evidence": {
-  "en": "Public preview lists MetaX Academy as live; nine MetaX pillars are registered.",
-  "fr": "L’aperçu public indique que MetaX Academy est actif ; neuf piliers MetaX sont enregistrés.",
-  "ar": "تعرض المعاينة العامة MetaX Academy بوصفها نشطة؛ وقد سُجّلت تسع ركائز لـ MetaX."
+  "en": "Read on metax.academy on 2026-12-05: nine pillars and shared principles are published; the placement diagnostic is described as being written. Earlier “live” wording is withdrawn.",
+  "fr": "Lu sur metax.academy le 2026-12-05 : neuf piliers et des principes communs sont publiés ; le diagnostic de placement est décrit comme en cours de rédaction. L’ancienne mention « en service » est retirée.",
+  "ar": "قُرئ على metax.academy بتاريخ 2026-12-05: تسع ركائز ومبادئ مشتركة منشورة، واختبار التحديد قيد الكتابة. وسُحبت صياغة «قائم» السابقة."
  },
  "services": [
   "stem-education",
@@ -78,6 +78,23 @@
     "fr": "Clôture de la période de tarification et de recrutement.",
     "ar": "تُغلق نافذة التسعير والتوظيف."
    }
+  },
+  {
+   "when": {
+    "en": "2026-12-05",
+    "fr": "2026-12-05",
+    "ar": "2026-12-05"
+   },
+   "title": {
+    "en": "Status corrected to beta",
+    "fr": "Statut corrigé en bêta",
+    "ar": "صُحّحت الحالة إلى تجريبي"
+   },
+   "body": {
+    "en": "After a fresh reading of the site.",
+    "fr": "Après une relecture du site.",
+    "ar": "بعد قراءة جديدة للموقع."
+   }
   }
  ],
  "gradient": "sciences",
@@ -85,5 +102,7 @@
   "en": "Course authors, reviewers, pilot cohorts.",
   "fr": "Auteurs de cours, évaluateurs, cohortes pilotes.",
   "ar": "مؤلفو المقررات، والمراجعون، والدفعات التجريبية."
- }
+ },
+ "site": "https://metax.academy",
+ "eco": "/ecosystem/metax-academy/"
 }

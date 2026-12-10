@@ -16,9 +16,9 @@
   "ar": "KernID"
  },
  "tagline": {
-  "en": "Identity and credential layer, closest to the Dyon account system.",
-  "fr": "Couche d’identité et d’attestations, la plus proche du système de comptes Dyon.",
-  "ar": "طبقة الهوية وبيانات الاعتماد، وهي الأقرب إلى نظام حسابات Dyon."
+  "en": "A concept for an identity and credential layer. Not linked to Dyon.",
+  "fr": "Un concept de couche d’identité et d’attestations. Sans lien avec Dyon.",
+  "ar": "مفهوم لطبقة الهوية وبيانات الاعتماد. لا صلة له بـ Dyon."
  },
  "outcome": [
   {
@@ -27,9 +27,9 @@
    "ar": "KernID مفهوم لطبقة الهوية وبيانات الاعتماد، تتيح تتبع كل مساهم ومراجع وشهادة إلى شخص واحد محدد المسؤولية."
   },
   {
-   "en": "It is the nearest relative of the Dyon-linked accounts that the platform uses today. Nothing here is live yet; the page exists so the concept is dated and inspectable.",
-   "fr": "C’est le concept le plus proche des comptes liés à Dyon que la plateforme utilise aujourd’hui. Rien n’est encore opérationnel ; cette page existe pour que le concept soit daté et consultable.",
-   "ar": "وهو الأقرب إلى الحسابات المرتبطة بـ Dyon التي تستخدمها المنصة اليوم. لا شيء هنا قيد التشغيل بعد؛ أُنشئت هذه الصفحة لتوثيق المفهوم بتاريخ محدد وإتاحة الاطلاع عليه."
+   "en": "It would sit beside the named W5D accounts. Nothing here is live yet; the page exists so the concept is dated and inspectable. It is not part of Dyon, which is a separate local-first ledger.",
+   "fr": "Il se placerait à côté des comptes W5D nominatifs. Rien n’est encore opérationnel ; cette page existe pour que le concept soit daté et consultable. Il ne fait pas partie de Dyon, registre local distinct.",
+   "ar": "سيوضع بجانب حسابات W5D الاسمية. لا شيء قيد التشغيل بعد؛ وُجدت الصفحة ليكون المفهوم مؤرخًا وقابلًا للفحص. وليس جزءًا من Dyon وهو دفتر محلي مستقل."
   }
  ],
  "evidence": {

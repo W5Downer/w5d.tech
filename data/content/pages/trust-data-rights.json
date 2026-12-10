@@ -345,9 +345,9 @@
           "ar": "المتقدمون وحاملو الشهادات. إجابات الأهلية ومحاولات الاختبار وملاحظات المراجعة معطيات شخصية، ويمكنك الاطلاع عليها وتصحيحها كأي بيانات أخرى. ويمكن الطعن في نتيجة صدرت عن التصحيح الآلي؛ فيعيد شخص قراءة الإجابات المطعون فيها ويبلغك النتيجة كتابةً. ويُحفظ سجل الاعتماد طيلة مدة الشهادة حتى يظل التحقق ممكنًا، ويمكنك أن تطلب إلغاء الشهادة إن لم ترغب في بقائها."
         },
         {
-          "en": "Investors, sponsors and referrers. Payment and sponsorship records are accounting records and follow the retention rule above. Referral earnings and payout requests are kept as long as a payout may still be claimed. If you sponsor the registry activation, the sponsorship agreement records your name and amount; that record is a contract document and is kept for the period the law requires, even if you later close your account.",
-          "fr": "Investisseurs, parrains financiers et parrains. Les enregistrements de paiement et de parrainage financier sont des pièces comptables et suivent la règle de conservation ci-dessus. Les gains de parrainage et les demandes de versement sont conservés tant qu’un versement peut encore être réclamé. Si vous soutenez l’activation du registre, la convention de parrainage consigne votre nom et le montant ; ce document contractuel est conservé pendant la durée exigée par la loi, même si vous fermez ensuite votre compte.",
-          "ar": "المستثمرون والرعاة والمُحيلون. سجلات الدفع والرعاية سجلات محاسبية وتخضع لقاعدة الحفظ المذكورة أعلاه. وتُحفظ أرباح الإحالة وطلبات الصرف ما دام الصرف قابلًا للمطالبة. وإذا رعيت تفعيل السجل فإن اتفاقية الرعاية تدوّن اسمك والمبلغ؛ وهذه وثيقة تعاقدية تُحفظ المدة التي يشترطها القانون ولو أغلقت حسابك لاحقًا."
+          "en": "Contributors, sponsors and referrers. Payment and sponsorship records are accounting records and follow the retention rule above. Referral earnings and payout requests are kept as long as a payout may still be claimed. If you sponsor the registry activation, the sponsorship agreement records your name and amount; that record is a contract document and is kept for the period the law requires, even if you later close your account.",
+          "fr": "Contributeurs, parrains financiers et parrains. Les enregistrements de paiement et de parrainage financier sont des pièces comptables et suivent la règle de conservation ci-dessus. Les gains de parrainage et les demandes de versement sont conservés tant qu’un versement peut encore être réclamé. Si vous soutenez l’activation du registre, la convention de parrainage consigne votre nom et le montant ; ce document contractuel est conservé pendant la durée exigée par la loi, même si vous fermez ensuite votre compte.",
+          "ar": "المساهمون والرعاة والمُحيلون. سجلات الدفع والرعاية سجلات محاسبية وتخضع لقاعدة الحفظ المذكورة أعلاه. وتُحفظ أرباح الإحالة وطلبات الصرف ما دام الصرف قابلًا للمطالبة. وإذا رعيت تفعيل السجل فإن اتفاقية الرعاية تدوّن اسمك والمبلغ؛ وهذه وثيقة تعاقدية تُحفظ المدة التي يشترطها القانون ولو أغلقت حسابك لاحقًا."
         },
         {
           "en": "People who are not our users. If someone gave us your details, for example by naming you in a message, you have the same rights even though you never visited the site. Write to us and we will tell you what we hold and where it came from. If you are acting for someone else, such as a parent for a minor or a person with a power of attorney, we will ask for written proof of your authority before we release anything.",
@@ -445,8 +445,8 @@
             "ar": "هل تسري هذه الحقوق على بيانات الإحالة؟"
           },
           "a": {
-            "en": "Yes. Referral clicks are stored as a hashed marker that cannot be traced back to you by name, and referral accounts can be closed on request.",
-            "fr": "Oui. Les clics de parrainage sont stockés sous forme de marqueur haché qui ne permet pas de remonter à vous par votre nom, et les comptes de parrainage peuvent être fermés sur demande.",
+            "en": "Yes. Referral clicks are stored as a scrambled marker that cannot be traced back to you by name, and referral accounts can be closed on request.",
+            "fr": "Oui. Les clics de parrainage sont stockés sous forme de marqueur brouillé qui ne permet pas de remonter à vous par votre nom, et les comptes de parrainage peuvent être fermés sur demande.",
             "ar": "نعم. تُخزَّن نقرات الإحالة علامةً مشفّرة لا يمكن ردّها إلى اسمك، ويمكن إغلاق حسابات الإحالة بطلب."
           }
         }

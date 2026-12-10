@@ -233,9 +233,9 @@
      "ar": "ولا يُعدّ ذلك وعدًا بأن قيمة الوحدة سترتفع لاحقًا. لا تمنح الوحدات أي عائد أو توزيعات أرباح أو قيمة لإعادة البيع."
     },
     {
-     "en": "The same function is available as JSON at `/api/price.json`, so you can verify any quote independently.",
-     "fr": "La même fonction est disponible au format JSON à l’adresse `/api/price.json`, afin que vous puissiez vérifier chaque prix indicatif de manière indépendante.",
-     "ar": "تتوفر الدالة نفسها بصيغة JSON على `/api/price.json`، حتى تتمكن من التحقق من أي عرض سعر بشكل مستقل."
+     "en": "The same calculation is documented for developers on the [developers page](/developers/), so any quote can be checked independently.",
+     "fr": "Le même calcul est documenté pour les développeurs sur la [page développeurs](/developers/), afin que chaque prix indicatif puisse être vérifié de manière indépendante.",
+     "ar": "الحساب نفسه موثَّق للمطورين في [صفحة المطورين](/developers/)، فيمكن التحقق من أي عرض سعر بشكل مستقل."
     }
    ],
    "ctas": [

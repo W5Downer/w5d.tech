@@ -1,0 +1,119 @@
+{
+ "slug": "digital-presence-search",
+ "id": 135,
+ "macro": "technology",
+ "tier": "extension",
+ "status": "draft",
+ "status_label": {
+  "en": "Draft",
+  "fr": "Brouillon",
+  "ar": "مسودة"
+ },
+ "draft_code": "X05",
+ "icon": "search",
+ "bg": {
+  "primary": "C14",
+  "secondary": [
+   "C02"
+  ]
+ },
+ "placement": "Draft",
+ "placement_note": {
+  "en": "Draft extension service. A proposal only: it is not offered, not counted in the design ceiling and takes no applications. It becomes a core service only after a pilot rubric is written and the owner approves it.",
+  "fr": "Service d’extension à l’état de brouillon. Une simple proposition : il n’est pas proposé, n’entre pas dans le plafond de conception et n’accepte aucune candidature. Il ne devient service de base qu’après la rédaction d’une grille pilote et l’approbation du propriétaire.",
+  "ar": "خدمة امتداد في طور المسودة. مجرد مقترح: لا تُعرض ولا تدخل في السقف التصميمي ولا تقبل طلبات. لا تصبح خدمة أساسية إلا بعد كتابة معيار تجريبي وموافقة المالك."
+ },
+ "title": {
+  "en": "Digital Presence and Search Visibility",
+  "fr": "Présence numérique et visibilité dans les moteurs de recherche",
+  "ar": "الحضور الرقمي والظهور في محركات البحث"
+ },
+ "short": {
+  "en": "Audit sites and fix structured data, speed and crawlability, with no ranking promise.",
+  "fr": "Auditer des sites et corriger données structurées, vitesse et indexabilité, sans promesse de classement.",
+  "ar": "تدقيق المواقع وإصلاح البيانات المنظمة والسرعة وقابلية الفهرسة، دون وعود بالترتيب."
+ },
+ "abstract": {
+  "en": "Audited sites and structured-data packages: metadata, sitemaps, language alternates, page speed and accessibility checks.",
+  "fr": "Sites audités et lots de données structurées : métadonnées, plans de site, alternatives linguistiques, vitesse et contrôles d’accessibilité.",
+  "ar": "مواقع مدقَّقة وحزم بيانات منظمة: وصف تعريفي وخرائط مواقع وبدائل لغوية وسرعة الصفحات وفحوص إمكانية الوصول."
+ },
+ "long": [
+  {
+   "en": "A weekly package is a set of audited sites and structured-data packages. Each audit lists what was found, what was changed and how to check it again.",
+   "fr": "Un lot hebdomadaire est un ensemble de sites audités et de lots de données structurées. Chaque audit indique ce qui a été trouvé, ce qui a été changé et comment le vérifier à nouveau.",
+   "ar": "الحزمة الأسبوعية مجموعة مواقع مدقَّقة وحزم بيانات منظمة. يذكر كل تدقيق ما وُجد وما تغيّر وكيف يُعاد فحصه."
+  },
+  {
+   "en": "Evidence today: W5D’s own site publishes language URLs, hreflang alternates, a typed structured-data graph and a sitemap, each covered by an automated test. That shows the technique; it says nothing about where any site ranks, and no ranking is promised.",
+   "fr": "Preuve aujourd’hui : le site de W5D publie des URL par langue, des alternatives hreflang, un graphe de données structurées typé et un plan de site, chacun couvert par un test automatique. Cela montre la technique ; cela ne dit rien du classement d’un site, et aucun classement n’est promis.",
+   "ar": "الدليل اليوم: يعرض موقع W5D روابط بحسب اللغة وبدائل hreflang ورسماً بيانياً منظماً مصنّفاً وخريطة موقع، ولكل منها اختبار آلي. هذا يُظهر التقنية ولا يقول شيئاً عن ترتيب أي موقع، ولا يُوعد بأي ترتيب."
+  }
+ ],
+ "fields": {
+  "en": "technical SEO, structured data, web performance, accessibility",
+  "fr": "référencement technique, données structurées, performance web, accessibilité",
+  "ar": "تحسين محركات البحث التقني، البيانات المنظمة، أداء الويب، إمكانية الوصول"
+ },
+ "diploma": "",
+ "cohort": "—",
+ "region": {
+  "en": "No regional commitment before approval; work would be remote.",
+  "fr": "Aucun engagement régional avant approbation ; le travail se ferait à distance.",
+  "ar": "لا التزام إقليمي قبل الموافقة؛ ويكون العمل عن بُعد."
+ },
+ "deliverables": [
+  {
+   "name": {
+    "en": "Audited sites and structured-data packages",
+    "fr": "Sites audités et lots de données structurées",
+    "ar": "مواقع مدقَّقة وحزم بيانات منظمة"
+   },
+   "unit": {
+    "en": "Audited sites and structured-data packages",
+    "fr": "Sites audités et lots de données structurées",
+    "ar": "مواقع مدقَّقة وحزم بيانات منظمة"
+   },
+   "target": 0
+  }
+ ],
+ "evidence": {
+  "en": "Source of record: audit report, before and after checks, validator output and reviewer sign-off.",
+  "fr": "Pièces de référence : rapport d’audit, contrôles avant et après, résultats des validateurs et validation du relecteur.",
+  "ar": "مستندات مرجعية: تقرير التدقيق وفحوص قبل وبعد ومخرجات أدوات التحقق وتوقيع المراجع."
+ },
+ "kpi": {
+  "en": "No threshold is claimed. The acceptance thresholds are set in the pilot rubric before approval; until then this service has no target and no result.",
+  "fr": "Aucun seuil n’est annoncé. Les seuils d’acceptation sont fixés dans la grille pilote avant approbation ; d’ici là, ce service n’a ni cible ni résultat.",
+  "ar": "لا يُعلَن أي حد. تُحدَّد حدود القبول في المعيار التجريبي قبل الموافقة؛ وإلى ذلك الحين لا هدف لهذه الخدمة ولا نتيجة."
+ },
+ "boundary": {
+  "en": "no ranking guarantee",
+  "fr": "aucune garantie de classement",
+  "ar": "لا ضمان للترتيب"
+ },
+ "depends": [
+  {
+   "slug": "software-eng",
+   "id": 105
+  },
+  {
+   "slug": "data-engineering",
+   "id": 108
+  }
+ ],
+ "feeds": [],
+ "sdg": [
+  {
+   "goal": "9",
+   "target": "9.c"
+  }
+ ],
+ "risks": [
+  {
+   "en": "A client reads an audit as a ranking promise → put the no-guarantee sentence on the first page of every audit.",
+   "fr": "Un client lit un audit comme une promesse de classement → placer la phrase « sans garantie » en première page de chaque audit.",
+   "ar": "يقرأ العميل التدقيق كوعد بالترتيب ← ضع عبارة «بلا ضمان» في الصفحة الأولى من كل تدقيق."
+  }
+ ]
+}

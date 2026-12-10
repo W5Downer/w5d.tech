@@ -56,14 +56,14 @@
       },
       "paragraphs": [
         {
-          "en": "These terms are an agreement between you and {{ company.brand }}, operated from {{ company.country }}. They cover the public site, the accounts, forms and tools on it, the investor pledges and daily subscriptions, the certification and QCM rounds, the referral programme and the sponsorship and pre-sale channels. Where a specific page, for example the [refund policy](/trust/refunds/) or the [advertising policy](/trust/ads-policy/), says more about one topic, the specific page governs that topic.",
-          "fr": "Les présentes conditions forment un accord entre vous et {{ company.brand }}, exploitée depuis la {{ company.country }}. Elles couvrent le site public, les comptes, formulaires et outils qu’il propose, les engagements d’investisseurs et abonnements quotidiens, les parcours de certification et de QCM, le programme de parrainage et les canaux de parrainage financier et de prévente. Lorsqu’une page spécifique, par exemple la [politique de remboursement](/trust/refunds/) ou la [politique publicitaire](/trust/ads-policy/), en dit davantage sur un sujet, c’est elle qui prévaut pour ce sujet.",
-          "ar": "هذه الشروط اتفاق بينك وبين {{ company.brand }} التي تُدار من {{ company.country }}. وتغطي الموقع العام وما فيه من حسابات ونماذج وأدوات، وتعهدات المستثمرين والاشتراكات اليومية، وجولات الاعتماد والاختبارات، وبرنامج الإحالة، وقناتي الرعاية والبيع المسبق. وحيث تقول صفحة محددة، مثل [سياسة الاسترداد](/trust/refunds/) أو [سياسة الإعلانات](/trust/ads-policy/)، أكثر عن موضوع بعينه فالصفحة المحددة هي المرجع في ذلك الموضوع."
+          "en": "These terms are an agreement between you and {{ company.brand }}, operated from {{ company.country }}. They cover the public site, the accounts, forms and tools on it, the contributor pledges and daily subscriptions, the certification and QCM rounds, the referral programme and the sponsorship and pre-sale channels. Where a specific page, for example the [refund policy](/trust/refunds/) or the [advertising policy](/trust/ads-policy/), says more about one topic, the specific page governs that topic.",
+          "fr": "Les présentes conditions forment un accord entre vous et {{ company.brand }}, exploitée depuis la {{ company.country }}. Elles couvrent le site public, les comptes, formulaires et outils qu’il propose, les engagements de contributeurs et abonnements quotidiens, les parcours de certification et de QCM, le programme de parrainage et les canaux de parrainage financier et de prévente. Lorsqu’une page spécifique, par exemple la [politique de remboursement](/trust/refunds/) ou la [politique publicitaire](/trust/ads-policy/), en dit davantage sur un sujet, c’est elle qui prévaut pour ce sujet.",
+          "ar": "هذه الشروط اتفاق بينك وبين {{ company.brand }} التي تُدار من {{ company.country }}. وتغطي الموقع العام وما فيه من حسابات ونماذج وأدوات، وتعهدات المساهمين والاشتراكات اليومية، وجولات الاعتماد والاختبارات، وبرنامج الإحالة، وقناتي الرعاية والبيع المسبق. وحيث تقول صفحة محددة، مثل [سياسة الاسترداد](/trust/refunds/) أو [سياسة الإعلانات](/trust/ads-policy/)، أكثر عن موضوع بعينه فالصفحة المحددة هي المرجع في ذلك الموضوع."
         },
         {
-          "en": "Who we are is stated on the [imprint](/trust/imprint/). The present legal form of the business is shown in the footer of every page; W5D does not state a registration number until the owner holds one, and does not describe itself as a company before it is one. By creating an account, placing a pledge or using a tool, you accept these terms. If you do not accept them, please do not use those parts of the site; browsing and reading remain open to everyone.",
-          "fr": "Qui nous sommes est indiqué dans les [mentions légales](/trust/imprint/). La forme juridique actuelle de l’activité figure dans le pied de page de chaque page ; W5D n’indique pas de numéro d’immatriculation tant que le propriétaire n’en détient pas et ne se présente pas comme une société avant de l’être. En créant un compte, en passant un engagement ou en utilisant un outil, vous acceptez ces conditions. Si vous ne les acceptez pas, merci de ne pas utiliser ces parties du site ; la navigation et la lecture restent ouvertes à tous.",
-          "ar": "من نحن مذكور في [الإشعار القانوني](/trust/imprint/). وتظهر الصيغة القانونية الحالية للنشاط في أسفل كل صفحة؛ ولا تذكر W5D رقم تسجيل ما دام المالك لا يملكه، ولا تصف نفسها شركةً قبل أن تكون كذلك. وبإنشاء حساب أو إجراء تعهد أو استخدام أداة تقبل هذه الشروط. وإن لم تقبلها فلا تستخدم تلك الأجزاء من الموقع؛ فالتصفح والقراءة متاحان للجميع."
+          "en": "Who we are is stated on the [imprint](/trust/imprint/). By creating an account, placing a pledge or using a tool, you accept these terms. If you do not accept them, please do not use those parts of the site; browsing and reading remain open to everyone.",
+          "fr": "Qui nous sommes est indiqué dans les [mentions légales](/trust/imprint/). En créant un compte, en passant un engagement ou en utilisant un outil, vous acceptez ces conditions. Si vous ne les acceptez pas, merci de ne pas utiliser ces parties du site ; la navigation et la lecture restent ouvertes à tous.",
+          "ar": "من نحن مذكور في [الإشعار القانوني](/trust/imprint/). وبإنشاء حساب أو إجراء تعهد أو استخدام أداة تقبل هذه الشروط. وإن لم تقبلها فلا تستخدم تلك الأجزاء من الموقع؛ فالتصفح والقراءة متاحان للجميع."
         }
       ]
     },
@@ -315,9 +315,9 @@
         },
         {
           "q": {
-            "en": "Is a part an investment in a company?",
-            "fr": "Une part est-elle un investissement dans une société ?",
-            "ar": "هل الحصة استثمار في شركة؟"
+            "en": "Is a part a stake in a company?",
+            "fr": "Une part est-elle une participation dans une société ?",
+            "ar": "هل الحصة سهم في شركة؟"
           },
           "a": {
             "en": "No. It funds a certification programme at a published price. It gives no ownership, vote, dividend or claim on assets.",

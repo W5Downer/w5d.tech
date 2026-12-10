@@ -240,9 +240,9 @@
             "ar": "وجود موافقة الكوكيز"
           },
           "body": {
-            "en": "Advertising scripts set third-party cookies. They load only after you choose to allow them in the [cookie notice](/trust/cookies/), and never before.",
-            "fr": "Les scripts publicitaires déposent des cookies tiers. Ils ne se chargent qu’après votre choix de les autoriser dans l’[avis cookies](/trust/cookies/), jamais avant.",
-            "ar": "تضع النصوص الإعلانية كوكيز من طرف ثالث. ولا تُحمَّل إلا بعد اختيارك السماح بها في [إشعار الكوكيز](/trust/cookies/)، لا قبله أبدًا."
+            "en": "Advertising scripts can set third-party cookies. Until you allow them in the [cookie notice](/trust/cookies/) they run in a restricted mode that stores no cookie and no advertising identifier.",
+            "fr": "Les scripts publicitaires peuvent déposer des cookies tiers. Tant que vous ne les autorisez pas dans l’[avis cookies](/trust/cookies/), ils fonctionnent en mode restreint qui n’enregistre ni cookie ni identifiant publicitaire.",
+            "ar": "قد تضع النصوص الإعلانية كوكيز من طرف ثالث. وإلى أن تسمح بها في [إشعار الكوكيز](/trust/cookies/) تعمل في وضع مقيّد لا يحفظ أي كوكي ولا معرّفًا إعلانيًا."
           }
         },
         {
@@ -295,9 +295,9 @@
       },
       "paragraphs": [
         {
-          "en": "Advertising networks pay the account holder only after a threshold and only to a bank account whose holder matches the tax identity on file. For a business in Tunisia that means a valid tax registration number, called the matricule fiscal, and a legal status that allows receiving foreign currency. Until the business has both, W5D treats any advertising earnings as accrued, not received: the amount is shown as a number in the funding settings, it is declared when it is actually paid, and it is never withdrawn, spent or counted in the funding plan before then.",
-          "fr": "Les réseaux publicitaires ne paient le titulaire du compte qu’après un seuil et uniquement sur un compte bancaire dont le titulaire correspond à l’identité fiscale déclarée. Pour une entreprise en Tunisie, cela suppose un matricule fiscal valide et un statut juridique permettant de recevoir des devises. Tant que l’entreprise n’a pas les deux, W5D traite tout gain publicitaire comme constaté, non perçu : le montant figure comme un nombre dans les paramètres de financement, il est déclaré lorsqu’il est effectivement payé, et il n’est jamais retiré, dépensé ni compté dans le plan de financement avant cela.",
-          "ar": "لا تدفع الشبكات الإعلانية لصاحب الحساب إلا بعد بلوغ حدّ معين، ولا تدفع إلا إلى حساب بنكي يطابق صاحبه الهوية الضريبية المسجلة. وللنشاط في تونس يعني ذلك معرّفًا جبائيًا صالحًا يُسمى المعرّف الجبائي، ووضعًا قانونيًا يسمح باستلام العملة الأجنبية. وإلى أن يتوفر الأمران تعامل W5D أي أرباح إعلانية على أنها مستحقة لا مقبوضة: يظهر المبلغ رقمًا في إعدادات التمويل، ويُصرَّح به حين يُدفع فعلًا، ولا يُسحب ولا يُنفق ولا يُحتسب في خطة التمويل قبل ذلك."
+          "en": "Advertising networks pay the account holder only after a threshold and only to a bank account whose holder matches the identity declared to the network. Until the owner has met everything a network requires, W5D treats any advertising earnings as accrued, not received: the amount is shown as a number in the funding settings, it is declared when it is actually paid, and it is never withdrawn, spent or counted in the funding plan before then.",
+          "fr": "Les réseaux publicitaires ne paient le titulaire du compte qu’après un seuil et uniquement sur un compte bancaire dont le titulaire correspond à l’identité déclarée au réseau. Tant que le propriétaire n’a pas rempli tout ce qu’un réseau exige, W5D traite tout gain publicitaire comme constaté, non perçu : le montant figure comme un nombre dans les paramètres de financement, il est déclaré lorsqu’il est effectivement payé, et il n’est jamais retiré, dépensé ni compté dans le plan de financement avant cela.",
+          "ar": "لا تدفع الشبكات الإعلانية لصاحب الحساب إلا بعد بلوغ حدّ معين، ولا تدفع إلا إلى حساب بنكي يطابق صاحبه الهوية المصرَّح بها للشبكة. وإلى أن يستوفي المالك كل ما تشترطه شبكة تعامل W5D أي أرباح إعلانية على أنها مستحقة لا مقبوضة: يظهر المبلغ رقمًا في إعدادات التمويل، ويُصرَّح به حين يُدفع فعلًا، ولا يُسحب ولا يُنفق ولا يُحتسب في خطة التمويل قبل ذلك."
         },
         {
           "en": "In practice this is two switches kept apart on purpose: whether an advertising application may be filed, and whether any withdrawal may be made. The second one stays off until a valid tax number exists and a Tunisian accountant has confirmed the treatment. This is a point of law and of tax; we do not guess at it and we do not pre-book a figure that has not arrived.",
@@ -341,9 +341,9 @@
       },
       "paragraphs": [
         {
-          "en": "Advertising is the most data-hungry use of a web page, so it is also where your control matters most. If advertising is ever enabled, the scripts will load only after you accept the “all cookies” choice, and your choice can be changed at any time from the footer. Declining costs you nothing: the site works the same, and no advertising request is made to a third party. How we handle every cookie is listed in the [cookie policy](/trust/cookies/), and your rights over data, including the right to object, are in the [data rights page](/trust/data-rights/).",
-          "fr": "La publicité est l’usage le plus gourmand en données d’une page web ; c’est donc aussi là que votre contrôle compte le plus. Si la publicité est un jour activée, les scripts ne se chargeront qu’après votre choix « tous les cookies », et votre choix peut être modifié à tout moment depuis le pied de page. Refuser ne vous coûte rien : le site fonctionne de la même façon, et aucune requête publicitaire n’est envoyée à un tiers. La façon dont nous traitons chaque cookie est détaillée dans la [politique de cookies](/trust/cookies/), et vos droits sur les données, dont le droit d’opposition, figurent sur la page [vos droits](/trust/data-rights/).",
-          "ar": "الإعلان أكثر استخدامات صفحات الويب نهمًا للبيانات، ولذلك فهو أيضًا الموضع الذي تهمّ فيه سيطرتك أكثر. فإذا فُعّل يومًا فلن تُحمَّل نصوصه إلا بعد اختيارك «قبول كل الكوكيز»، ويمكنك تغيير اختيارك في أي وقت من التذييل. والرفض لا يكلفك شيئًا: يعمل الموقع بالطريقة نفسها ولا يُرسَل أي طلب إعلاني إلى طرف ثالث. وطريقة معالجتنا لكل كوكي مفصلة في [سياسة الكوكيز](/trust/cookies/)، وحقوقك في البيانات، ومنها حق الاعتراض، في صفحة [حقوقك](/trust/data-rights/)."
+          "en": "Advertising is the most data-hungry use of a web page, so it is also where your control matters most. If advertising is ever enabled, its tags start in a restricted mode (Google Consent Mode set to “denied”: no advertising cookie, no advertising identifier, no personalisation) and are granted storage only after you accept the “all cookies” choice; your choice can be changed at any time from the footer. Declining costs you nothing: the site works the same, and no personalised advertising is built from your visit. How we handle every cookie is listed in the [cookie policy](/trust/cookies/), and your rights over data, including the right to object, are in the [data rights page](/trust/data-rights/).",
+          "fr": "La publicité est l’usage le plus gourmand en données d’une page web ; c’est donc aussi là que votre contrôle compte le plus. Si la publicité est un jour activée, ses balises démarrent en mode restreint (Google Consent Mode sur « denied » : ni cookie publicitaire, ni identifiant publicitaire, ni personnalisation) et n’obtiennent le droit de stocker qu’après votre choix « tous les cookies » ; votre choix peut être modifié à tout moment depuis le pied de page. Refuser ne vous coûte rien : le site fonctionne de la même façon, et aucune publicité personnalisée n’est construite à partir de votre visite. La façon dont nous traitons chaque cookie est détaillée dans la [politique de cookies](/trust/cookies/), et vos droits sur les données, dont le droit d’opposition, figurent sur la page [vos droits](/trust/data-rights/).",
+          "ar": "الإعلان أكثر استخدامات صفحات الويب نهمًا للبيانات، ولذلك فهو أيضًا الموضع الذي تهمّ فيه سيطرتك أكثر. فإذا فُعّل يومًا فإن وسومه تبدأ في وضع مقيّد (وضع الموافقة من Google على «denied»: لا كوكي إعلاني ولا معرّف إعلاني ولا تخصيص) ولا يُسمح لها بالتخزين إلا بعد اختيارك «قبول كل الكوكيز»، ويمكنك تغيير اختيارك في أي وقت من التذييل. والرفض لا يكلفك شيئًا: يعمل الموقع بالطريقة نفسها ولا يُبنى إعلان مخصّص من زيارتك. وطريقة معالجتنا لكل كوكي مفصلة في [سياسة الكوكيز](/trust/cookies/)، وحقوقك في البيانات، ومنها حق الاعتراض، في صفحة [حقوقك](/trust/data-rights/)."
         }
       ]
     },
@@ -401,9 +401,9 @@
             "ar": "ما الفرق بين الإعلان والرعاية؟"
           },
           "a": {
-            "en": "An advertisement is chosen by a network and shown to anonymous readers. A sponsorship of the registry activation is a written agreement between named parties, governed by a contract and by the [refund rules](/trust/refunds/). See the [sponsor page](/sponsor/).",
-            "fr": "Une publicité est choisie par un réseau et montrée à des lecteurs anonymes. Un parrainage de l’activation du registre est une convention écrite entre parties nommées, régie par un contrat et par les [règles de remboursement](/trust/refunds/). Voir la [page parrainage](/sponsor/).",
-            "ar": "الإعلان تختاره شبكة ويُعرض على قراء مجهولين. أما رعاية تفعيل السجل فاتفاق مكتوب بين أطراف مسماة، يحكمه عقد و[قواعد الاسترداد](/trust/refunds/). انظر [صفحة الرعاية](/sponsor/)."
+            "en": "An advertisement is chosen by a network and shown to anonymous readers. A sponsorship is a written agreement between named parties, governed by a contract and by the [refund rules](/trust/refunds/). See the [sponsor page](/sponsor/).",
+            "fr": "Une publicité est choisie par un réseau et montrée à des lecteurs anonymes. Un parrainage est une convention écrite entre parties nommées, régie par un contrat et par les [règles de remboursement](/trust/refunds/). Voir la [page parrainage](/sponsor/).",
+            "ar": "الإعلان تختاره شبكة ويُعرض على قراء مجهولين. أما الرعاية فاتفاق مكتوب بين أطراف مسماة، يحكمه عقد و[قواعد الاسترداد](/trust/refunds/). انظر [صفحة الرعاية](/sponsor/)."
           }
         },
         {

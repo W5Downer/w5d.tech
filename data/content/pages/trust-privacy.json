@@ -22,9 +22,9 @@
         "ar": "الخصوصية، **بعبارات واضحة.**"
       },
       "lead": {
-        "en": "We collect what a form asks for, and nothing else. No data is sold, no advertising profile is built, and optional tracking stays off until you agree.",
-        "fr": "Nous collectons les données demandées dans un formulaire, et rien de plus. Aucune donnée n’est vendue, aucun profil publicitaire n’est constitué, et le suivi facultatif reste désactivé tant que vous n’avez pas donné votre accord.",
-        "ar": "نجمع ما يطلبه النموذج ولا شيء سواه. لا نبيع البيانات ولا نبني ملفًا إعلانيًا، ويبقى التتبع الاختياري معطّلًا حتى توافق عليه."
+        "en": "We collect what a form asks for, and nothing else. No data is sold, no advertising profile is built, and optional tracking stays restricted until you agree. The only thing counted without a click is an anonymous page-view total.",
+        "fr": "Nous collectons les données demandées dans un formulaire, et rien de plus. Aucune donnée n’est vendue, aucun profil publicitaire n’est constitué, et le suivi facultatif reste restreint tant que vous n’avez pas donné votre accord. La seule chose comptée sans clic est un total anonyme de pages vues.",
+        "ar": "نجمع ما يطلبه النموذج ولا شيء سواه. لا نبيع البيانات ولا نبني ملفًا إعلانيًا، ويبقى التتبع الاختياري مقيّدًا حتى توافق عليه. الشيء الوحيد المحسوب دون نقرة هو مجموع مجهول لمشاهدات الصفحات."
       },
       "ctas": [
         {
@@ -56,14 +56,14 @@
       },
       "paragraphs": [
         {
-          "en": "The data controller is {{ company.brand }}, a Tunisian initiative operated from {{ company.country }}. Its present legal form is shown in the footer of every page and on the [imprint](/trust/imprint/); we do not state a registration number here until the owner has one to show, and we do not invent one. For any question about personal data, write to {{ company.privacy_contact }}. A person reads that mailbox, during {{ company.hours }}, and answers within {{ company.response_days }} working days.",
-          "fr": "Le responsable du traitement est {{ company.brand }}, une initiative tunisienne exploitée depuis la {{ company.country }}. Sa forme juridique actuelle figure dans le pied de page de chaque page et sur les [mentions légales](/trust/imprint/) ; nous n’indiquons pas de numéro d’immatriculation ici tant que le propriétaire n’en possède pas, et nous n’en inventons pas. Pour toute question relative aux données personnelles, écrivez à {{ company.privacy_contact }}. Une personne lit cette boîte, pendant {{ company.hours }}, et répond sous {{ company.response_days }} jours ouvrés.",
-          "ar": "المسؤول عن المعالجة هو {{ company.brand }}، مبادرة تونسية تُدار من {{ company.country }}. وتظهر صيغتها القانونية الحالية في أسفل كل صفحة وفي [الإشعار القانوني](/trust/imprint/)؛ ولا نذكر هنا رقم تسجيل ما دام المالك لا يملك رقمًا يعرضه، ولا نختلق رقمًا. لأي سؤال عن المعطيات الشخصية راسلنا على {{ company.privacy_contact }}. يقرأ شخص هذا البريد خلال {{ company.hours }} ويجيب خلال {{ company.response_days }} أيام عمل."
+          "en": "The data controller is {{ company.brand }}, a Tunisian initiative operated from {{ company.country }}. Identification details are on the [imprint](/trust/imprint/). For any question about personal data, write to {{ company.privacy_contact }}. A person reads that mailbox, during {{ company.hours }}, and answers within {{ company.response_days }} working days.",
+          "fr": "Le responsable du traitement est {{ company.brand }}, une initiative tunisienne exploitée depuis la {{ company.country }}. Les éléments d’identification figurent dans les [mentions légales](/trust/imprint/). Pour toute question relative aux données personnelles, écrivez à {{ company.privacy_contact }}. Une personne lit cette boîte, pendant {{ company.hours }}, et répond sous {{ company.response_days }} jours ouvrés.",
+          "ar": "المسؤول عن المعالجة هو {{ company.brand }}، مبادرة تونسية تُدار من {{ company.country }}. تفاصيل التعريف في [الإشعار القانوني](/trust/imprint/). لأي سؤال عن المعطيات الشخصية راسلنا على {{ company.privacy_contact }}. يقرأ شخص هذا البريد خلال {{ company.hours }} ويجيب خلال {{ company.response_days }} أيام عمل."
         },
         {
-          "en": "This policy describes the public site, the accounts you can open on it, the forms, the certification and QCM rounds, the investor checkout, the referral programme and the sponsorship form. It does not cover other websites that you reach through a link, nor the payment providers once you are on their pages: each has its own policy, which you should read.",
-          "fr": "La présente politique décrit le site public, les comptes que vous pouvez y ouvrir, les formulaires, les parcours de certification et de QCM, le paiement des investisseurs, le programme de parrainage et le formulaire de parrainage financier. Elle ne couvre pas les autres sites auxquels vous accédez par un lien, ni les prestataires de paiement une fois sur leurs pages : chacun a sa propre politique, que vous devriez lire.",
-          "ar": "تصف هذه السياسة الموقع العام والحسابات التي يمكنك فتحها فيه والنماذج ومسارات الشهادات والاختبارات وخروج المستثمرين للدفع وبرنامج الإحالة ونموذج الرعاية. ولا تشمل المواقع الأخرى التي تصل إليها عبر رابط، ولا مزوّدي الدفع حين تصبح في صفحاتهم: لكل منهم سياسته التي ينبغي أن تقرأها."
+          "en": "This policy describes the public site, the accounts you can open on it, the forms, the certification and QCM rounds, the contributor checkout, the referral programme and the sponsorship form. It does not cover other websites that you reach through a link, nor the payment providers once you are on their pages: each has its own policy, which you should read.",
+          "fr": "La présente politique décrit le site public, les comptes que vous pouvez y ouvrir, les formulaires, les parcours de certification et de QCM, le paiement des contributeurs, le programme de parrainage et le formulaire de parrainage financier. Elle ne couvre pas les autres sites auxquels vous accédez par un lien, ni les prestataires de paiement une fois sur leurs pages : chacun a sa propre politique, que vous devriez lire.",
+          "ar": "تصف هذه السياسة الموقع العام والحسابات التي يمكنك فتحها فيه والنماذج ومسارات الشهادات والاختبارات وخروج المساهمين للدفع وبرنامج الإحالة ونموذج الرعاية. ولا تشمل المواقع الأخرى التي تصل إليها عبر رابط، ولا مزوّدي الدفع حين تصبح في صفحاتهم: لكل منهم سياسته التي ينبغي أن تقرأها."
         }
       ]
     },
@@ -102,9 +102,9 @@
       "rows": [
         [
           {
-            "en": "Account: name, e-mail, password (stored only as an Argon2id hash), language",
-            "fr": "Compte : nom, e-mail, mot de passe (conservé seulement sous forme de hachage Argon2id), langue",
-            "ar": "الحساب: الاسم والبريد وكلمة المرور (تُخزَّن فقط ببصمة Argon2id) واللغة"
+            "en": "Account: name, e-mail, password (stored only in scrambled form), language",
+            "fr": "Compte : nom, e-mail, mot de passe (conservé seulement sous forme brouillée), langue",
+            "ar": "الحساب: الاسم والبريد وكلمة المرور (تُخزَّن فقط بصورة مشفّرة) واللغة"
           },
           {
             "en": "To let you sign in, verify your address and recover your account",
@@ -212,8 +212,8 @@
         ],
         [
           {
-            "en": "Referral clicks: a hashed marker, never your name or address",
-            "fr": "Clics de parrainage : un marqueur haché, jamais votre nom ni votre adresse",
+            "en": "Referral clicks: a scrambled marker, never your name or address",
+            "fr": "Clics de parrainage : un marqueur brouillé, jamais votre nom ni votre adresse",
             "ar": "نقرات الإحالة: علامة مشفّرة لا اسمك ولا عنوانك"
           },
           {
@@ -252,6 +252,28 @@
             "en": "{{ privacy.retention_logs_days }} days",
             "fr": "{{ privacy.retention_logs_days }} jours",
             "ar": "{{ privacy.retention_logs_days }} يومًا"
+          }
+        ],
+        [
+          {
+            "en": "Visit counter: daily totals per page, language, device type and referring site (no IP address, no cookie, no identifier)",
+            "fr": "Compteur de visites : totaux quotidiens par page, langue, type d’appareil et site d’origine (ni adresse IP, ni cookie, ni identifiant)",
+            "ar": "عدّاد الزيارات: مجاميع يومية لكل صفحة ولغة ونوع جهاز وموقع إحالة (بلا عنوان IP ولا ملف ارتباط ولا معرّف)"
+          },
+          {
+            "en": "To know which pages are read and improve them. It also counts visitors who choose “Essential only”, because it is anonymous",
+            "fr": "Pour savoir quelles pages sont lues et les améliorer. Il compte aussi les visiteurs qui choisissent « Essentiels uniquement », car il est anonyme",
+            "ar": "لمعرفة الصفحات المقروءة وتحسينها. يحسب أيضًا من يختارون «الضرورية فقط» لأنه مجهول"
+          },
+          {
+            "en": "Legitimate interest",
+            "fr": "Intérêt légitime",
+            "ar": "المصلحة المشروعة"
+          },
+          {
+            "en": "{{ privacy.analytics_days }} days",
+            "fr": "{{ privacy.analytics_days }} jours",
+            "ar": "{{ privacy.analytics_days }} يومًا"
           }
         ]
       ],
@@ -372,9 +394,9 @@
             "ar": "ما لا نفعله أبدًا"
           },
           "def": {
-            "en": "Sell data, build advertising profiles, or load third-party trackers before you agree.",
-            "fr": "Vendre des données, constituer des profils publicitaires ou charger des traceurs tiers avant votre accord.",
-            "ar": "بيع البيانات أو بناء ملفات إعلانية أو تحميل متتبعات طرف ثالث قبل موافقتك."
+            "en": "Sell data, build advertising profiles, or store advertising or analytics cookies before you agree. Our own visit counter is the one measurement that runs without a click, because it stores no cookie and no personal data.",
+            "fr": "Vendre des données, constituer des profils publicitaires ou enregistrer des cookies publicitaires ou d’analyse avant votre accord. Notre propre compteur de visites est la seule mesure qui fonctionne sans clic, car il n’enregistre ni cookie ni donnée personnelle.",
+            "ar": "بيع البيانات أو بناء ملفات إعلانية أو حفظ ملفات ارتباط إعلانية أو تحليلية قبل موافقتك. عدّاد زياراتنا الخاص هو القياس الوحيد الذي يعمل دون نقرة، لأنه لا يحفظ ملف ارتباط ولا بيانات شخصية."
           }
         },
         {
@@ -403,9 +425,9 @@
       },
       "paragraphs": [
         {
-          "en": "Passwords are stored only as Argon2id hashes. Every state-changing form carries a CSRF token, sessions are HttpOnly and SameSite, and the site is served over HTTPS in production. Scripts load only from our own domain under a strict Content-Security-Policy, which also limits what an injected script could reach. Access to the owner portal is role-based and every sensitive action is written to an audit log. The full list of controls is on the [security page](/trust/security/).",
-          "fr": "Les mots de passe ne sont conservés que sous forme de hachages Argon2id. Chaque formulaire qui modifie un état porte un jeton CSRF, les sessions sont HttpOnly et SameSite, et le site est servi en HTTPS en production. Les scripts ne se chargent que depuis notre propre domaine sous une politique de sécurité du contenu stricte, qui limite aussi ce qu’un script injecté pourrait atteindre. L’accès au portail du propriétaire est fondé sur les rôles et chaque action sensible est inscrite dans un journal d’audit. La liste complète des contrôles figure sur la [page sécurité](/trust/security/).",
-          "ar": "لا تُخزَّن كلمات المرور إلا ببصمات Argon2id. وكل نموذج يغيّر حالة يحمل رمز CSRF، والجلسات HttpOnly وSameSite، ويُقدَّم الموقع عبر HTTPS في الإنتاج. ولا تُحمَّل النصوص البرمجية إلا من نطاقنا وفق سياسة أمان محتوى صارمة تحدّ أيضًا مما قد يصل إليه نص مُحقَن. والوصول إلى بوابة المالك قائم على الأدوار وكل إجراء حساس يُسجَّل في سجل تدقيق. وقائمة الضوابط الكاملة في [صفحة الأمان](/trust/security/)."
+          "en": "Passwords are stored only in one-way scrambled form. Every form that changes something is protected against forged requests, sessions cannot be read by page scripts, and the site is served over HTTPS in production. Scripts load only from our own domain, which also limits what an injected script could reach. Access to the owner portal is role-based and every sensitive action is written to an audit log. The full list of controls is on the [security page](/trust/security/).",
+          "fr": "Les mots de passe ne sont conservés que sous une forme brouillée à sens unique. Chaque formulaire qui modifie quelque chose est protégé contre les requêtes falsifiées, les sessions ne sont pas lisibles par les scripts des pages, et le site est servi en HTTPS en production. Les scripts ne se chargent que depuis notre propre domaine, ce qui limite aussi ce qu’un script injecté pourrait atteindre. L’accès au portail du propriétaire est fondé sur les rôles et chaque action sensible est inscrite dans un journal d’audit. La liste complète des contrôles figure sur la [page sécurité](/trust/security/).",
+          "ar": "لا تُخزَّن كلمات المرور إلا بصورة مشفّرة أحادية الاتجاه. وكل نموذج يغيّر شيئًا محمي من الطلبات المزوّرة، ولا تستطيع نصوص الصفحات قراءة الجلسات، ويُقدَّم الموقع عبر HTTPS في الإنتاج. ولا تُحمَّل النصوص البرمجية إلا من نطاقنا، وهذا يحدّ أيضًا مما قد يصل إليه نص مُحقَن. والوصول إلى بوابة المالك قائم على الأدوار وكل إجراء حساس يُسجَّل في سجل تدقيق. وقائمة الضوابط الكاملة في [صفحة الأمان](/trust/security/)."
         },
         {
           "en": "If a breach puts your personal data at risk, we will tell the people affected without undue delay and notify the competent authority within {{ legal.ack_hours }} hours of becoming aware where the law requires it, saying what happened, what data was involved and what you can do. No system is perfectly secure, and we do not claim that ours is; we claim that we try, that we log, and that we tell you.",

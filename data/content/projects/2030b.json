@@ -5,11 +5,11 @@
  "icon": "sunrise",
  "status": "building",
  "status_label": {
-  "en": "Building",
-  "fr": "En construction",
-  "ar": "قيد البناء"
+  "en": "Beta",
+  "fr": "Bêta",
+  "ar": "تجريبي"
  },
- "status_date": "2026-11-15",
+ "status_date": "2026-12-05",
  "name": {
   "en": "2030B",
   "fr": "2030B",
@@ -76,7 +76,26 @@
     "fr": "Objectif de convergence, et non promesse de livraison.",
     "ar": "هدف للتلاقي، وليس وعدًا بالتسليم."
    }
+  },
+  {
+   "when": {
+    "en": "2026-12-05",
+    "fr": "2026-12-05",
+    "ar": "2026-12-05"
+   },
+   "title": {
+    "en": "Site read; beta confirmed",
+    "fr": "Site lu ; bêta confirmé",
+    "ar": "قُرئ الموقع وأُكّد أنه تجريبي"
+   },
+   "body": {
+    "en": "Ten projects, thirty books and complementary credits are described; detail pages are not yet published.",
+    "fr": "Dix projets, trente livres et crédits complémentaires sont décrits ; les pages de détail ne sont pas encore publiées.",
+    "ar": "يُوصف عشرة مشاريع وثلاثون كتابًا وأرصدة تكميلية؛ وصفحات التفاصيل لم تُنشر بعد."
+   }
   }
  ],
- "gradient": "built"
+ "gradient": "built",
+ "site": "https://2030b.biz",
+ "eco": "/ecosystem/2030b/"
 }

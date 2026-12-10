@@ -56,9 +56,9 @@
       },
       "paragraphs": [
         {
-          "en": "W5D sells access to a published programme: contributions to certification paths (called parts), daily subscriptions, pre-paid service credits, optional certification and QCM rounds, and, separately, sponsorships of the registry activation. None of them is a loan, a share or a deposit, and none of them carries a promised return. Because the offer is a programme that is still being built, we treat your right to change your mind generously, and we put every condition in front of you before payment, not after.",
-          "fr": "W5D vend l’accès à un programme publié : des contributions à des parcours de certification (appelées parts), des abonnements quotidiens, des crédits de services prépayés, des parcours optionnels de certification et de QCM et, séparément, des parrainages de l’activation du registre. Aucun n’est un prêt, une action ou un dépôt, et aucun ne comporte de rendement promis. Comme l’offre est un programme encore en construction, nous traitons généreusement votre droit de changer d’avis, et nous plaçons chaque condition sous vos yeux avant le paiement, non après.",
-          "ar": "تبيع W5D النفاذ إلى برنامج منشور: مساهمات في مسارات اعتماد (تسمى حصصًا) واشتراكات يومية وأرصدة خدمات مسبقة الدفع وجولات اعتماد واختبارات اختيارية، وبشكل منفصل رعاية تفعيل السجل. ولا شيء منها قرض أو سهم أو وديعة، ولا يحمل أي منها عائدًا موعودًا. ولأن العرض برنامج لا يزال قيد البناء فإننا نتعامل بسخاء مع حقك في تغيير رأيك، ونضع كل شرط أمامك قبل الدفع لا بعده."
+          "en": "W5D sells access to a published programme: contributions to certification paths (called parts), daily subscriptions, pre-paid service credits, optional certification and QCM rounds, and, separately, sponsorships of the programme’s launch. None of them is a loan, a share or a deposit, and none of them carries a promised return. Because the offer is a programme that is still being built, we treat your right to change your mind generously, and we put every condition in front of you before payment, not after.",
+          "fr": "W5D vend l’accès à un programme publié : des contributions à des parcours de certification (appelées parts), des abonnements quotidiens, des crédits de services prépayés, des parcours optionnels de certification et de QCM et, séparément, des parrainages du lancement du programme. Aucun n’est un prêt, une action ou un dépôt, et aucun ne comporte de rendement promis. Comme l’offre est un programme encore en construction, nous traitons généreusement votre droit de changer d’avis, et nous plaçons chaque condition sous vos yeux avant le paiement, non après.",
+          "ar": "تبيع W5D النفاذ إلى برنامج منشور: مساهمات في مسارات اعتماد (تسمى حصصًا) واشتراكات يومية وأرصدة خدمات مسبقة الدفع وجولات اعتماد واختبارات اختيارية، وبشكل منفصل رعاية إطلاق البرنامج. ولا شيء منها قرض أو سهم أو وديعة، ولا يحمل أي منها عائدًا موعودًا. ولأن العرض برنامج لا يزال قيد البناء فإننا نتعامل بسخاء مع حقك في تغيير رأيك، ونضع كل شرط أمامك قبل الدفع لا بعده."
         },
         {
           "en": "Three rules apply to every case. First, a refund goes back by the same channel that carried the payment, so that money is never routed to a third party. Second, we decide in writing and give the reason. Third, we never ask you to give up a statutory right in exchange for a refund. If this page and a mandatory law disagree, the law wins and we apply it.",
@@ -190,9 +190,9 @@
         ],
         [
           {
-            "en": "Sponsorship of the registry activation",
-            "fr": "Parrainage de l’activation du registre",
-            "ar": "رعاية تفعيل السجل"
+            "en": "Sponsorship of the programme’s launch",
+            "fr": "Parrainage du lancement du programme",
+            "ar": "رعاية إطلاق البرنامج"
           },
           {
             "en": "Before the agreement is signed, yes.",
@@ -200,9 +200,9 @@
             "ar": "نعم قبل توقيع الاتفاقية."
           },
           {
-            "en": "Refunded in full if the registry activation does not take place or is abandoned. See the section on sponsorship below.",
-            "fr": "Remboursé intégralement si l’activation du registre n’a pas lieu ou est abandonnée. Voir la section sur le parrainage ci-dessous.",
-            "ar": "يُسترد كاملًا إن لم يتم تفعيل السجل أو تم التخلي عنه. انظر قسم الرعاية أدناه."
+            "en": "Refunded in full if the launch does not take place or is abandoned. See the section on sponsorship below.",
+            "fr": "Remboursé intégralement si le lancement n’a pas lieu ou est abandonné. Voir la section sur le parrainage ci-dessous.",
+            "ar": "يُسترد كاملًا إن لم يتم الإطلاق أو تم التخلي عنه. انظر قسم الرعاية أدناه."
           },
           {
             "en": "As written in the agreement schedule.",
@@ -234,9 +234,9 @@
           "ar": "يمنح قانون حماية المستهلك التونسي المشتري الذي يتعاقد عن بعد مهلة للعدول دون إبداء سبب؛ وهي في كثير من العقود عن بعد {{ legal.withdrawal_days_tn }} أيام عمل من استلام السلعة أو، في الخدمات، من إبرام العقد. ويمنح القانون الأوروبي حقًا مماثلًا مدته {{ legal.withdrawal_days_eu }} يومًا للمستهلكين في الاتحاد. ونمنح الأطول من المهلتين حيث يمكن انطباقهما، ولا نطلب منك إثبات سبب. وثمة استثناءات: فالخدمة التي طلبت بدءها فورًا وسُلّمت كاملة قد تفقد الحق، ويعدّد القانون الحالات. ونؤكد الاستثناءات الدقيقة مع محامٍ ونبيّنها لك بوضوح حين تنطبق."
         },
         {
-          "en": "To withdraw, write to us through the [contact form](/contact/) (desk “investors”) or by e-mail with your order reference. You do not need a special form. A simple sentence such as “I withdraw from order [reference]” is enough, and the date we receive it is the date of withdrawal.",
-          "fr": "Pour vous rétracter, écrivez-nous par le [formulaire de contact](/contact/) (service « investisseurs ») ou par e-mail en indiquant la référence de votre commande. Aucun formulaire particulier n’est requis. Une phrase simple comme « Je me rétracte de la commande [référence] » suffit, et la date de réception de votre message est la date de rétractation.",
-          "ar": "للعدول راسلنا عبر [نموذج الاتصال](/contact/) (مكتب «المستثمرون») أو بالبريد مع مرجع طلبك. لا يلزم نموذج خاص. تكفي جملة بسيطة مثل «أعدل عن الطلب [المرجع]»، وتاريخ استلامنا لها هو تاريخ العدول."
+          "en": "To withdraw, write to us through the [contact form](/contact/) (desk “contributors”) or by e-mail with your order reference. You do not need a special form. A simple sentence such as “I withdraw from order [reference]” is enough, and the date we receive it is the date of withdrawal.",
+          "fr": "Pour vous rétracter, écrivez-nous par le [formulaire de contact](/contact/) (service « contributeurs ») ou par e-mail en indiquant la référence de votre commande. Aucun formulaire particulier n’est requis. Une phrase simple comme « Je me rétracte de la commande [référence] » suffit, et la date de réception de votre message est la date de rétractation.",
+          "ar": "للعدول راسلنا عبر [نموذج الاتصال](/contact/) (مكتب «المساهمون») أو بالبريد مع مرجع طلبك. لا يلزم نموذج خاص. تكفي جملة بسيطة مثل «أعدل عن الطلب [المرجع]»، وتاريخ استلامنا لها هو تاريخ العدول."
         }
       ]
     },
@@ -269,15 +269,15 @@
       "tier": "e",
       "focus": 2,
       "title": {
-        "en": "Sponsorship of the registry activation",
-        "fr": "Parrainage de l’activation du registre",
-        "ar": "رعاية تفعيل السجل"
+        "en": "Sponsorship of the programme’s launch",
+        "fr": "Parrainage du lancement du programme",
+        "ar": "رعاية إطلاق البرنامج"
       },
       "paragraphs": [
         {
-          "en": "A sponsorship is not a loan and not an investment: it earns no interest, no dividend and no share, and nothing is repaid except through the refund condition. The sum is restricted to one purpose, the activation of the company registry file, and is kept apart from other money. If the registry activation does not take place or is abandoned, the full sum is refunded to the sponsor by the same channel within the days written in the agreement. The agreement template states the restriction, the refund and the no-return clause on its first page.",
-          "fr": "Un parrainage n’est ni un prêt ni un investissement : il ne rapporte ni intérêt, ni dividende, ni part, et rien n’est remboursé hors la condition de remboursement. La somme est affectée à un seul objet, l’activation du dossier d’immatriculation, et conservée à part des autres fonds. Si l’activation du registre n’a pas lieu ou est abandonnée, la somme est intégralement remboursée au parrain par le même canal dans les jours inscrits à la convention. Le modèle de convention énonce en première page la restriction, le remboursement et la clause d’absence de rendement.",
-          "ar": "الرعاية ليست قرضًا ولا استثمارًا: لا تدرّ فائدة ولا ربحًا ولا سهمًا، ولا يُسدَّد شيء إلا عبر شرط الاسترداد. والمبلغ مخصص لغرض واحد هو تفعيل ملف السجل، ويُحفظ بمعزل عن بقية الأموال. وإذا لم يتم تفعيل السجل أو تم التخلي عنه يُسترد المبلغ كاملًا للراعي عبر القناة نفسها خلال الأيام المذكورة في الاتفاقية. ويذكر نموذج الاتفاقية في صفحته الأولى التخصيص والاسترداد وبند عدم العائد."
+          "en": "A sponsorship is not a loan and not an investment: it earns no interest, no dividend and no share, and nothing is repaid except through the refund condition. The sum is restricted to one purpose, the set-up of the programme’s operations, and is kept apart from other money. If the launch does not take place or is abandoned, the full sum is refunded to the sponsor by the same channel within the days written in the agreement. The agreement template states the restriction, the refund and the no-return clause on its first page.",
+          "fr": "Un parrainage n’est ni un prêt ni un investissement : il ne rapporte ni intérêt, ni dividende, ni part, et rien n’est remboursé hors la condition de remboursement. La somme est affectée à un seul objet, la mise en place des opérations du programme, et conservée à part des autres fonds. Si le lancement n’a pas lieu ou est abandonné, la somme est intégralement remboursée au parrain par le même canal dans les jours inscrits à la convention. Le modèle de convention énonce en première page la restriction, le remboursement et la clause d’absence de rendement.",
+          "ar": "الرعاية ليست قرضًا ولا استثمارًا: لا تدرّ فائدة ولا ربحًا ولا سهمًا، ولا يُسدَّد شيء إلا عبر شرط الاسترداد. والمبلغ مخصص لغرض واحد هو تهيئة عمليات البرنامج، ويُحفظ بمعزل عن بقية الأموال. وإذا لم يتم الإطلاق أو تم التخلي عنه يُسترد المبلغ كاملًا للراعي عبر القناة نفسها خلال الأيام المذكورة في الاتفاقية. ويذكر نموذج الاتفاقية في صفحته الأولى التخصيص والاسترداد وبند عدم العائد."
         },
         {
           "en": "Like pre-sale, this channel opens only if its template carries the restriction and the refund clause. To sponsor, see the [sponsorship page](/sponsor/) when it is open.",

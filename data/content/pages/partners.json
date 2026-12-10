@@ -147,6 +147,45 @@
    ]
   },
   {
+   "type": "cards",
+   "id": "par-bg",
+   "tier": "i",
+   "focus": 2,
+   "cols": 1,
+   "title": {
+    "en": "On Businesses.group",
+    "fr": "Sur Businesses.group",
+    "ar": "على Businesses.group"
+   },
+   "items": [
+    {
+     "icon": "network",
+     "href": "/businesses-group/partner/",
+     "title": {
+      "en": "Work with W5D through Businesses.group",
+      "fr": "Travailler avec W5D via Businesses.group",
+      "ar": "اعمل مع W5D عبر Businesses.group"
+     },
+     "body": {
+      "en": "W5D is a member of Businesses.group. Partners may propose an exchange there. Only services whose status permits it can be proposed.",
+      "fr": "W5D est membre de Businesses.group. Les partenaires peuvent y proposer un échange. Seuls les services dont le statut le permet peuvent être proposés.",
+      "ar": "W5D عضو في Businesses.group. يمكن للشركاء اقتراح تبادل هناك. لا يُقترح إلا ما تسمح به حالة الخدمة."
+     },
+     "cta": {
+      "en": "Read how",
+      "fr": "Lire comment",
+      "ar": "اقرأ كيف"
+     }
+    }
+   ]
+  },
+  {
+   "type": "bg-disclosure",
+   "id": "par-bg-dis",
+   "tier": "e",
+   "focus": 4
+  },
+  {
    "type": "notice",
    "id": "par-limits",
    "tier": "i",

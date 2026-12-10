@@ -6,9 +6,9 @@
     "ar": "الإشعار القانوني"
   },
   "description": {
-    "en": "Who publishes W5D, how to reach the publisher, what is and is not yet registered, who hosts and processes data, and which law applies.",
-    "fr": "Qui publie W5D, comment joindre l’éditeur, ce qui est et n’est pas encore enregistré, qui héberge et traite les données, et quel droit s’applique.",
-    "ar": "من ينشر W5D، وكيف تتصل بالناشر، وما سُجّل وما لم يُسجَّل بعدُ، ومن يستضيف البيانات ويعالجها، وأي قانون يُطبَّق."
+    "en": "Who publishes W5D, how to reach the publisher, what is kept private and why, who hosts and processes data, and which law applies.",
+    "fr": "Qui publie W5D, comment joindre l’éditeur, ce qui reste privé et pourquoi, qui héberge et traite les données, et quel droit s’applique.",
+    "ar": "من ينشر W5D، وكيف تتصل بالناشر، وما يبقى خاصًا ولماذا، ومن يستضيف البيانات ويعالجها، وأي قانون يُطبَّق."
   },
   "sections": [
     {
@@ -22,9 +22,9 @@
         "ar": "من يقف وراء **هذا الموقع.**"
       },
       "lead": {
-        "en": "A legal notice should tell you who publishes a site, where to reach them and what they are legally. This one also says what does not exist yet, because an empty field that looks complete is worse than a missing one.",
-        "fr": "Des mentions légales doivent dire qui publie un site, où le joindre et ce qu’il est juridiquement. Celles-ci disent aussi ce qui n’existe pas encore, car un champ vide qui paraît complet est pire qu’un champ absent.",
-        "ar": "ينبغي أن يقول الإشعار القانوني من ينشر الموقع وكيف يُتصل به وما صفته القانونية. وهذا الإشعار يقول أيضًا ما لم يوجد بعد، لأن حقلًا فارغًا يبدو مكتملًا أسوأ من حقل غائب."
+        "en": "A legal notice should tell you who publishes a site and where to reach them. This one also says what is kept private and how to ask for it, so that nothing looks complete when it is not.",
+        "fr": "Des mentions légales doivent dire qui publie un site et où le joindre. Celles-ci disent aussi ce qui reste privé et comment le demander, pour que rien ne paraisse complet quand il ne l’est pas.",
+        "ar": "ينبغي أن يقول الإشعار القانوني من ينشر الموقع وكيف يُتصل به. وهذا الإشعار يقول أيضًا ما يبقى خاصًا وكيف يُطلب، حتى لا يبدو شيء مكتملًا وهو غير ذلك."
       },
       "ctas": [
         {
@@ -61,9 +61,9 @@
           "ar": "يُنشر هذا الموقع باسم {{ company.brand }} ويُدار من {{ company.country }} منذ {{ company.since }}. وأسماء W5D وMetaX Academy وشعار W5D أسماء تستخدمها {{ company.brand }}. والمسؤول عن النشر هو المؤسس والمالك المذكور في [صفحة الفريق](/team/)، وهو يتحمل مسؤولية كل صفحة وفق قواعد [السياسة التحريرية](/trust/editorial/)."
         },
         {
-          "en": "W5D is a programme, and a young one. Part of what the site describes, such as the network of certified experts and the registry activation, is a plan with dates, not a finished fact.",
-          "fr": "W5D est un programme, et un jeune programme. Une partie de ce que décrit le site, comme le réseau d’experts certifiés et l’activation du registre, est un plan avec des dates, non un fait accompli.",
-          "ar": "W5D برنامج، وهو برنامج فتيّ. وجزء مما يصفه الموقع، كشبكة الخبراء المعتمدين وتفعيل السجل، خطة بمواعيد لا واقع منجز."
+          "en": "W5D is a programme, and a young one. Part of what the site describes, such as the network of certified experts, is a plan with dates, not a finished fact.",
+          "fr": "W5D est un programme, et un jeune programme. Une partie de ce que décrit le site, comme le réseau d’experts certifiés, est un plan avec des dates, non un fait accompli.",
+          "ar": "W5D برنامج، وهو برنامج فتيّ. وجزء مما يصفه الموقع، كشبكة الخبراء المعتمدين، خطة بمواعيد لا واقع منجز."
         }
       ]
     },
@@ -116,14 +116,14 @@
         ],
         [
           {
-            "en": "Legal form",
-            "fr": "Forme juridique",
-            "ar": "الشكل القانوني"
+            "en": "Legal identification",
+            "fr": "Identification légale",
+            "ar": "التعريف القانوني"
           },
           {
-            "en": "Shown in the footer of every page and kept in step with reality. At the last review ({{ dates.as_of }}) the registration was still pending, and the site is run by its founder.",
-            "fr": "Indiquée en pied de chaque page et tenue en phase avec la réalité. À la dernière revue ({{ dates.as_of }}), l’immatriculation était encore en cours et le site est exploité par son fondateur.",
-            "ar": "تظهر في تذييل كل صفحة وتُبقى مطابقة للواقع. وعند آخر مراجعة ({{ dates.as_of }}) كان التسجيل لا يزال قيد الإنجاز ويديره مؤسسه."
+            "en": "Given in writing on every invoice and on request for a formal notice. Administrative and registration records are held by the owner and are not printed on public pages.",
+            "fr": "Indiquée par écrit sur chaque facture et sur demande pour une notification formelle. Les dossiers administratifs et d’immatriculation sont conservés par le propriétaire et ne sont pas imprimés sur les pages publiques.",
+            "ar": "تُذكر كتابةً في كل فاتورة وعند الطلب لإشعار رسمي. تحتفظ بالسجلات الإدارية وسجلات التسجيل المالك ولا تُطبع على الصفحات العامة."
           }
         ],
         [
@@ -200,9 +200,9 @@
         ]
       ],
       "note": {
-        "en": "This table is deliberately honest about gaps. When a registry number or a tax identifier is issued, this page is updated first and the footer wording changes with it.",
-        "fr": "Ce tableau est volontairement honnête sur ses lacunes. Lorsqu’un numéro de registre ou un identifiant fiscal est délivré, cette page est mise à jour en premier et le libellé du pied de page change avec elle.",
-        "ar": "هذا الجدول صريح عمدًا في شأن الفجوات. وحين يصدر رقم سجل أو معرّف جبائي تُحدَّث هذه الصفحة أولًا ويتغير نص التذييل معها."
+        "en": "Nothing on this page is a placeholder. A detail that is not published here is available in writing to a person or authority entitled to it.",
+        "fr": "Rien sur cette page n’est un faux-semblant. Un détail non publié ici est communiqué par écrit à toute personne ou autorité qui y a droit.",
+        "ar": "لا شيء في هذه الصفحة حشو شكلي. والتفصيل غير المنشور هنا يُقدَّم كتابةً لمن له الحق فيه من أشخاص أو جهات."
       }
     },
     {
@@ -211,20 +211,20 @@
       "tier": "e",
       "focus": 2,
       "title": {
-        "en": "Why we do not fill the gaps with placeholders",
-        "fr": "Pourquoi nous ne comblons pas les vides avec des valeurs fictives",
-        "ar": "لماذا لا نملأ الفجوات بقيم وهمية"
+        "en": "What is kept private, and why",
+        "fr": "Ce qui reste privé, et pourquoi",
+        "ar": "ما يبقى خاصًا ولماذا"
       },
       "paragraphs": [
         {
-          "en": "A typical legal notice lists a registration number, a capital and an address. A site that has none of these yet might be tempted to print something that looks right. We do not, for three reasons. A false identifier can be checked in a registry in seconds, and the moment it is found false everything else on the site is doubted. A false identifier can mislead a buyer about who they are contracting with and what protection they have. And in many legal systems, including Tunisia’s, misrepresenting a legal identity is itself an offence, which is a risk we will not take on behalf of anyone.",
-          "fr": "Des mentions légales typiques énumèrent un numéro d’immatriculation, un capital et une adresse. Un site qui n’a encore rien de tout cela pourrait être tenté d’afficher quelque chose qui a l’air juste. Nous ne le faisons pas, pour trois raisons. Un faux identifiant se vérifie dans un registre en quelques secondes, et dès qu’il est trouvé faux, tout le reste du site est mis en doute. Un faux identifiant peut tromper un acheteur sur la personne avec qui il contracte et sur la protection dont il dispose. Et dans de nombreux systèmes juridiques, dont celui de la Tunisie, présenter une fausse identité juridique est en soi une infraction, risque que nous ne prendrons pour personne.",
-          "ar": "يعدّد الإشعار القانوني المعتاد رقم تسجيل ورأس مال وعنوانًا. وقد يُغري موقعًا لا يملك شيئًا من ذلك بعد أن يطبع ما يبدو صحيحًا. ونحن لا نفعل لثلاثة أسباب. فالمعرّف الزائف يمكن التحقق منه في سجل خلال ثوانٍ، وما إن يُكتشف زيفه حتى يُشكَّ في كل ما سواه. والمعرّف الزائف قد يضلل المشتري في من يتعاقد معه وما الحماية التي يملكها. وفي أنظمة قانونية كثيرة ومنها التونسي يُعدّ انتحال هوية قانونية مخالفة في ذاته، وهو خطر لن نتحمله نيابةً عن أحد."
+          "en": "Some records belong to the owner and not to a public page: administrative and registration files, payment-account details, contracts and internal documents. Publishing them would expose a person and help fraudsters, and it would add nothing for a visitor who only wants to read or practise. They are given in writing to anyone entitled to them, and the identification a buyer needs appears on the invoice.",
+          "fr": "Certains dossiers appartiennent au propriétaire et non à une page publique : dossiers administratifs et d’immatriculation, coordonnées des comptes de paiement, contrats et documents internes. Les publier exposerait une personne et aiderait les fraudeurs, sans rien apporter à un visiteur qui veut seulement lire ou s’entraîner. Ils sont communiqués par écrit à toute personne qui y a droit, et l’identification dont un acheteur a besoin figure sur la facture.",
+          "ar": "بعض السجلات ملك للمالك لا لصفحة عامة: الملفات الإدارية وملفات التسجيل وتفاصيل حسابات الدفع والعقود والوثائق الداخلية. ونشرها يعرّض شخصًا للخطر ويساعد المحتالين ولا يضيف شيئًا لزائر يريد القراءة أو التدرب فقط. وتُقدَّم كتابةً لمن له الحق فيها، ويظهر في الفاتورة ما يحتاجه المشتري من تعريف."
         },
         {
-          "en": "What we do instead is say what is true. The site is run by its founder, the registration is in progress, the money you may be asked to pay is handled by the channels the [terms](/trust/terms/) describe, and every channel that needs a registered business is closed until the business is registered.",
-          "fr": "Ce que nous faisons à la place, c’est dire ce qui est vrai. Le site est exploité par son fondateur, l’immatriculation est en cours, l’argent que l’on peut vous demander est traité par les canaux que décrivent les [conditions](/trust/terms/), et tout canal qui exige une entreprise immatriculée est fermé jusqu’à l’immatriculation.",
-          "ar": "وما نفعله بدلًا من ذلك أن نقول الحقيقة. يديره مؤسسه، والتسجيل قيد الإنجاز، والمال الذي قد يُطلب منك دفعه تعالجه القنوات التي تصفها [الشروط](/trust/terms/)، وكل قناة تتطلب نشاطًا مسجلًا مغلقة حتى يتم التسجيل."
+          "en": "What we do instead is say what is true: the site is run by its founder, the money you may be asked to pay is handled by the channels the [terms](/trust/terms/) describe, and a payment channel opens only when the owner has met everything it requires. We never print an identifier that does not exist.",
+          "fr": "Ce que nous faisons à la place, c’est dire ce qui est vrai : le site est exploité par son fondateur, l’argent que l’on peut vous demander est traité par les canaux que décrivent les [conditions](/trust/terms/), et un canal de paiement ne s’ouvre que lorsque le propriétaire a rempli tout ce qu’il exige. Nous n’imprimons jamais un identifiant qui n’existe pas.",
+          "ar": "وما نفعله بدلًا من ذلك أن نقول الحقيقة: يديره مؤسسه، والمال الذي قد يُطلب منك دفعه تعالجه القنوات التي تصفها [الشروط](/trust/terms/)، ولا تُفتح قناة دفع إلا بعد أن يستوفي المالك كل ما تتطلبه. ولا نطبع أبدًا معرّفًا غير موجود."
         }
       ]
     },
@@ -240,14 +240,14 @@
       },
       "paragraphs": [
         {
-          "en": "The site runs as a PHP application with a local SQLite database. It is served from a hosting provider selected by the owner for the production site, and the name and country of that provider are given on written request through the [contact page](/contact/), because they can change with the hosting plan and we do not want a notice that becomes wrong when the plan changes. The list of the kinds of provider that receive personal data, and what each receives, is in the [privacy policy](/trust/privacy/). The cookies the site sets are listed one by one in the [cookie policy](/trust/cookies/).",
-          "fr": "Le site fonctionne comme une application PHP avec une base de données SQLite locale. Il est servi par un hébergeur choisi par le propriétaire pour le site de production ; le nom et le pays de cet hébergeur sont communiqués sur demande écrite via la [page de contact](/contact/), car ils peuvent changer avec l’offre d’hébergement et nous ne voulons pas de mentions qui deviennent fausses quand l’offre change. La liste des catégories de prestataires qui reçoivent des données personnelles, et ce que chacun reçoit, figure dans la [politique de confidentialité](/trust/privacy/). Les cookies déposés par le site sont listés un par un dans la [politique de cookies](/trust/cookies/).",
-          "ar": "يعمل الموقع تطبيق PHP بقاعدة بيانات SQLite محلية. ويُقدَّم من مزوّد استضافة يختاره المالك للموقع الإنتاجي، ويُعطى اسم هذا المزوّد وبلده عند الطلب الكتابي عبر [صفحة الاتصال](/contact/) لأنهما قد يتغيران بتغير خطة الاستضافة ولا نريد إشعارًا يصبح خاطئًا بتغيرها. وقائمة أصناف المزودين الذين يتلقون بيانات شخصية وما يتلقاه كل منهم في [سياسة الخصوصية](/trust/privacy/). وتُدرج الكوكيز التي يضعها الموقع واحدًا واحدًا في [سياسة الكوكيز](/trust/cookies/)."
+          "en": "The site is served from a hosting provider selected by the owner for the production site, and the name and country of that provider are given on written request through the [contact page](/contact/), because they can change with the hosting plan and we do not want a notice that becomes wrong when the plan changes. The list of the kinds of provider that receive personal data, and what each receives, is in the [privacy policy](/trust/privacy/). The cookies the site sets are listed one by one in the [cookie policy](/trust/cookies/).",
+          "fr": "Le site est servi par un hébergeur choisi par le propriétaire pour le site de production ; le nom et le pays de cet hébergeur sont communiqués sur demande écrite via la [page de contact](/contact/), car ils peuvent changer avec l’offre d’hébergement et nous ne voulons pas de mentions qui deviennent fausses quand l’offre change. La liste des catégories de prestataires qui reçoivent des données personnelles, et ce que chacun reçoit, figure dans la [politique de confidentialité](/trust/privacy/). Les cookies déposés par le site sont listés un par un dans la [politique de cookies](/trust/cookies/).",
+          "ar": "يُقدَّم الموقع من مزوّد استضافة يختاره المالك للموقع الإنتاجي، ويُعطى اسم هذا المزوّد وبلده عند الطلب الكتابي عبر [صفحة الاتصال](/contact/) لأنهما قد يتغيران بتغير خطة الاستضافة ولا نريد إشعارًا يصبح خاطئًا بتغيرها. وقائمة أصناف المزودين الذين يتلقون بيانات شخصية وما يتلقاه كل منهم في [سياسة الخصوصية](/trust/privacy/). وتُدرج الكوكيز التي يضعها الموقع واحدًا واحدًا في [سياسة الكوكيز](/trust/cookies/)."
         },
         {
-          "en": "The site does not load fonts, scripts or images from outside services to display a page. Optional measurement and advertising tools, if the owner ever enables them, load only after you accept them, and the payment providers you choose receive data only when you pay. If you want to know whether a specific provider has your data, use the procedure on the [data rights page](/trust/data-rights/); we answer in writing within {{ privacy.rights_days }} days.",
-          "fr": "Le site ne charge pas de polices, de scripts ou d’images depuis des services extérieurs pour afficher une page. Les outils facultatifs de mesure et de publicité, si le propriétaire les active un jour, ne se chargent qu’après votre acceptation, et les prestataires de paiement que vous choisissez ne reçoivent des données que lorsque vous payez. Si vous voulez savoir si un prestataire précis détient vos données, suivez la procédure de la page [vos droits](/trust/data-rights/) ; nous répondons par écrit sous {{ privacy.rights_days }} jours.",
-          "ar": "لا يحمّل الموقع خطوطًا أو سكربتات أو صورًا من خدمات خارجية لعرض صفحة. وأدوات القياس والإعلان الاختيارية، إن فعّلها المالك يومًا، لا تُحمَّل إلا بعد قبولك، ولا يتلقى مزودو الدفع الذين تختارهم بيانات إلا حين تدفع. وإن أردت معرفة هل لدى مزوّد بعينه بياناتك فاتبع الإجراء في صفحة [حقوقك](/trust/data-rights/)؛ ونجيب كتابةً خلال {{ privacy.rights_days }} يومًا."
+          "en": "The site does not load fonts, scripts or images from outside services to display a page. If the owner enables optional measurement and advertising tools, their tags are present in the page but restricted (no cookie, no advertising identifier) until you accept; the provider still receives your IP address when its script is fetched. The payment providers you choose receive data only when you pay. If you want to know whether a specific provider has your data, use the procedure on the [data rights page](/trust/data-rights/); we answer in writing within {{ privacy.rights_days }} days.",
+          "fr": "Le site ne charge pas de polices, de scripts ou d’images depuis des services extérieurs pour afficher une page. Si le propriétaire active des outils facultatifs de mesure et de publicité, leurs balises sont présentes dans la page mais restreintes (ni cookie, ni identifiant publicitaire) jusqu’à votre acceptation ; le fournisseur reçoit toutefois votre adresse IP lorsque son script est récupéré. Les prestataires de paiement que vous choisissez ne reçoivent des données que lorsque vous payez. Si vous voulez savoir si un prestataire précis détient vos données, suivez la procédure de la page [vos droits](/trust/data-rights/) ; nous répondons par écrit sous {{ privacy.rights_days }} jours.",
+          "ar": "لا يحمّل الموقع خطوطًا أو سكربتات أو صورًا من خدمات خارجية لعرض صفحة. وإن فعّل المالك أدوات القياس والإعلان الاختيارية فإن وسومها تكون موجودة في الصفحة لكنها مقيّدة (لا كوكي ولا معرّف إعلاني) حتى تقبل؛ ومع ذلك يتلقى المزوّد عنوان IP الخاص بك عند جلب سكربته. ولا يتلقى مزودو الدفع الذين تختارهم بيانات إلا حين تدفع. وإن أردت معرفة هل لدى مزوّد بعينه بياناتك فاتبع الإجراء في صفحة [حقوقك](/trust/data-rights/)؛ ونجيب كتابةً خلال {{ privacy.rights_days }} يومًا."
         }
       ]
     },
@@ -310,14 +310,14 @@
       "items": [
         {
           "q": {
-            "en": "Is W5D a registered company?",
-            "fr": "W5D est-elle une société immatriculée ?",
-            "ar": "هل W5D شركة مسجّلة؟"
+            "en": "Who is behind W5D, legally?",
+            "fr": "Qui est derrière W5D, juridiquement ?",
+            "ar": "من يقف قانونيًا وراء W5D؟"
           },
           "a": {
-            "en": "Not at the last review ({{ dates.as_of }}). The registration is in progress and the footer states the current legal form on every page.",
-            "fr": "Pas à la dernière revue ({{ dates.as_of }}). L’immatriculation est en cours et le pied de page indique la forme juridique actuelle sur chaque page.",
-            "ar": "ليست كذلك عند آخر مراجعة ({{ dates.as_of }}). التسجيل قيد الإنجاز ويذكر التذييل الشكل القانوني الحالي في كل صفحة."
+            "en": "The site is published by its founder in Tunisia. Legal identification is given in writing on every invoice and on request for a formal notice; ask through the [contact form](/contact/).",
+            "fr": "Le site est publié par son fondateur en Tunisie. L’identification légale est indiquée par écrit sur chaque facture et sur demande pour une notification formelle ; demandez-la via le [formulaire de contact](/contact/).",
+            "ar": "يُنشر الموقع بواسطة مؤسسه في تونس. يُذكر التعريف القانوني كتابةً في كل فاتورة وعند الطلب لإشعار رسمي؛ اطلبه عبر [نموذج الاتصال](/contact/)."
           }
         },
         {
@@ -358,14 +358,14 @@
         },
         {
           "q": {
-            "en": "How will I know when the legal status changes?",
-            "fr": "Comment saurai-je que le statut juridique change ?",
-            "ar": "كيف سأعلم بتغير الوضع القانوني؟"
+            "en": "Why are some details not published?",
+            "fr": "Pourquoi certains détails ne sont-ils pas publiés ?",
+            "ar": "لماذا لا تُنشر بعض التفاصيل؟"
           },
           "a": {
-            "en": "The footer and this page change together, and the date of the last review is shown below. Orders already placed keep the terms they were placed under; see the [terms](/trust/terms/).",
-            "fr": "Le pied de page et cette page changent ensemble, et la date de la dernière revue est affichée plus bas. Les commandes déjà passées conservent les conditions sous lesquelles elles ont été passées ; voir les [conditions](/trust/terms/).",
-            "ar": "يتغير التذييل وهذه الصفحة معًا، ويظهر تاريخ آخر مراجعة أدناه. وتحتفظ الطلبات المقدمة بالشروط التي قُدّمت بموجبها؛ انظر [الشروط](/trust/terms/)."
+            "en": "Records of the owner are not public pages: they are given in writing to anyone entitled to them. Orders already placed keep the terms they were placed under; see the [terms](/trust/terms/).",
+            "fr": "Les dossiers du propriétaire ne sont pas des pages publiques : ils sont communiqués par écrit à toute personne qui y a droit. Les commandes déjà passées conservent les conditions sous lesquelles elles ont été passées ; voir les [conditions](/trust/terms/).",
+            "ar": "سجلات المالك ليست صفحات عامة: تُقدَّم كتابةً لمن له الحق فيها. وتحتفظ الطلبات المقدمة بالشروط التي قُدّمت بموجبها؛ انظر [الشروط](/trust/terms/)."
           }
         }
       ]

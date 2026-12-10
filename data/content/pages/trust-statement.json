@@ -6,8 +6,8 @@
     "ar": "الحدود المعلنة"
   },
   "description": {
-    "en": "Six limits to read before you invest, apply or share: no job promised, a design ceiling, no return, a public price curve, the real payment state and the programme dates.",
-    "fr": "Six limites à lire avant d’investir, de postuler ou de partager : aucun emploi promis, un plafond de conception, aucun rendement, une courbe de prix publique, l’état réel des paiements et les dates du programme.",
+    "en": "Six limits to read before you contribute, apply or share: no job promised, a design ceiling, no return, a public price curve, the real payment state and the programme dates.",
+    "fr": "Six limites à lire avant de contribuer, de postuler ou de partager : aucun emploi promis, un plafond de conception, aucun rendement, une courbe de prix publique, l’état réel des paiements et les dates du programme.",
     "ar": "ست حدود تُقرأ قبل أن تستثمر أو تتقدم أو تشارك: لا وظيفة موعودة، وسقف تصميمي، ولا عائد، ومنحنى أسعار علني، وحالة الدفع الفعلية، ومواعيد البرنامج."
   },
   "sections": [
@@ -22,18 +22,18 @@
         "ar": "**الحدود** المعلنة."
       },
       "lead": {
-        "en": "Read this before you invest, apply or share. It is the shortest honest description of what W5D is, and of what it is not.",
-        "fr": "Lisez ceci avant d’investir, de postuler ou de partager. C’est la description honnête la plus courte de ce qu’est W5D, et de ce qu’elle n’est pas.",
+        "en": "Read this before you contribute, apply or share. It is the shortest honest description of what W5D is, and of what it is not.",
+        "fr": "Lisez ceci avant de contribuer, de postuler ou de partager. C’est la description honnête la plus courte de ce qu’est W5D, et de ce qu’elle n’est pas.",
         "ar": "اقرأ هذا قبل أن تستثمر أو تتقدم أو تشارك. هو أقصر وصف صادق لما هي عليه W5D ولما ليست عليه."
       },
       "ctas": [
         {
           "label": {
-            "en": "Back to investing",
-            "fr": "Retour à l’investissement",
-            "ar": "العودة إلى الاستثمار"
+            "en": "Back to contributing",
+            "fr": "Retour à la contribution",
+            "ar": "العودة إلى المساهمة"
           },
-          "href": "/investors/",
+          "href": "/contribute/",
           "style": "peak",
           "arrow": true
         }
@@ -73,9 +73,9 @@
       "tier": "e",
       "focus": 2,
       "title": {
-        "en": "1. A part is an investment in a path, not a job",
-        "fr": "1. Une part est un investissement dans un parcours, pas un emploi",
-        "ar": "1. الحصة استثمار في مسار لا وظيفة"
+        "en": "1. A part is a contribution to a path, not a job",
+        "fr": "1. Une part est une contribution à un parcours, pas un emploi",
+        "ar": "1. الحصة مساهمة في مسار لا وظيفة"
       },
       "paragraphs": [
         {
@@ -201,14 +201,14 @@
           "ar": "لا يُقبل المال إلا عبر قناة مفتوحة لوضعك. وحيث لا توجد قناة مفتوحة لوضعك يُسجَّل التعهد نيةً ولا يتحرك مال. وتُعرض شروط المدفوعات الفعلية قبل أن تؤكد."
         },
         {
-          "en": "Payment is not a single on/off switch, and the honest picture is more detailed than that. The programme does not yet have every legal element that some channels require, such as a registered business and a tax identifier, so those channels are closed and say why. Others, such as a bank transfer or a mobile wallet, can be open, and when they are, the amount, the reference and the conditions are shown to you in full. The state is read live from the settings, so it cannot say “open” while the code says “closed”.",
-          "fr": "Le paiement n’est pas un simple interrupteur, et le tableau honnête est plus détaillé. Le programme ne dispose pas encore de tous les éléments juridiques que certains canaux exigent, comme une entreprise immatriculée et un identifiant fiscal ; ces canaux sont donc fermés et disent pourquoi. D’autres, comme un virement bancaire ou un portefeuille mobile, peuvent être ouverts, et dans ce cas le montant, la référence et les conditions vous sont montrés en entier. L’état est lu en direct depuis les paramètres, il ne peut donc pas dire « ouvert » quand le code dit « fermé ».",
-          "ar": "الدفع ليس مجرد مفتاح تشغيل وإيقاف، والصورة الصادقة أكثر تفصيلًا من ذلك. فالبرنامج لا يملك بعدُ كل العناصر القانونية التي تتطلبها بعض القنوات، كنشاط مسجّل ومعرّف جبائي، فتلك القنوات مغلقة وتقول لماذا. وقنوات أخرى، كالتحويل المصرفي أو المحفظة المحمولة، قد تكون مفتوحة، وحينها يُعرض عليك المبلغ والمرجع والشروط كاملة. وتُقرأ الحالة حيّة من الإعدادات فلا يمكن أن تقول «مفتوح» بينما تقول الشيفرة «مغلق»."
+          "en": "Payment is not a single on/off switch, and the honest picture is more detailed than that. Manual methods, such as a bank transfer or a mobile wallet used with a phone number, can be open on their own, and when they are, the amount, the reference and the conditions are shown to you in full. Online methods that connect to a provider’s API open only when the owner has met everything the provider requires, and a closed method says that it is closed. The state is read live from the settings, so it cannot say “open” while the code says “closed”.",
+          "fr": "Le paiement n’est pas un simple interrupteur, et le tableau honnête est plus détaillé. Les moyens manuels, comme un virement bancaire ou un portefeuille mobile utilisé avec un numéro de téléphone, peuvent être ouverts seuls, et dans ce cas le montant, la référence et les conditions vous sont montrés en entier. Les moyens en ligne qui se connectent à l’API d’un prestataire ne s’ouvrent que lorsque le propriétaire a rempli tout ce que le prestataire exige, et un moyen fermé dit qu’il est fermé. L’état est lu en direct depuis les paramètres, il ne peut donc pas dire « ouvert » quand le code dit « fermé ».",
+          "ar": "الدفع ليس مجرد مفتاح تشغيل وإيقاف، والصورة الصادقة أكثر تفصيلًا من ذلك. فالطرق اليدوية، كالتحويل المصرفي أو المحفظة المحمولة بالاستعانة برقم هاتف، قد تُفتح وحدها، وحينها يُعرض عليك المبلغ والمرجع والشروط كاملة. أما الطرق الإلكترونية التي تتصل بواجهة API لمزوّد فلا تُفتح إلا بعد أن يستوفي المالك كل ما يشترطه المزوّد، والطريقة المغلقة تقول إنها مغلقة. وتُقرأ الحالة حيّة من الإعدادات فلا يمكن أن تقول «مفتوح» بينما تقول الشيفرة «مغلق»."
         },
         {
-          "en": "Pre-paid credits and sponsorships of the registry activation follow stricter rules, because they are paid before the business can legally invoice. They are held in escrow under a written condition and returned if it is not met; the [refund rules](/trust/refunds/) and the [terms](/trust/terms/) set this out. A payment that has been received is acknowledged in writing, and a payment that cannot be accepted is returned by the same channel.",
-          "fr": "Les crédits prépayés et les parrainages de l’activation du registre suivent des règles plus strictes, car ils sont payés avant que l’entreprise puisse légalement facturer. Ils sont conservés sous séquestre sous une condition écrite et rendus si elle n’est pas remplie ; les [règles de remboursement](/trust/refunds/) et les [conditions](/trust/terms/) l’exposent. Un paiement reçu est confirmé par écrit, et un paiement qui ne peut pas être accepté est rendu par le même canal.",
-          "ar": "تخضع الأرصدة المسبقة الدفع ورعاية تفعيل السجل لقواعد أشد، لأنها تُدفع قبل أن يستطيع النشاط قانونيًا إصدار فاتورة. وتُحفظ في حساب ضمان بشرط مكتوب وتُرد إن لم يتحقق؛ وتبين ذلك [قواعد الاسترداد](/trust/refunds/) و[الشروط](/trust/terms/). ويُقرّ كتابةً بالمبلغ المستلم، ويُرد المبلغ الذي لا يمكن قبوله عبر القناة نفسها."
+          "en": "Pre-paid credits and sponsorships follow stricter rules. They are held under a written condition and returned if it is not met; the [refund rules](/trust/refunds/) and the [terms](/trust/terms/) set this out. A payment that has been received is acknowledged in writing, and a payment that cannot be accepted is returned by the same channel.",
+          "fr": "Les crédits prépayés et les parrainages suivent des règles plus strictes. Ils sont conservés sous une condition écrite et rendus si elle n’est pas remplie ; les [règles de remboursement](/trust/refunds/) et les [conditions](/trust/terms/) l’exposent. Un paiement reçu est confirmé par écrit, et un paiement qui ne peut pas être accepté est rendu par le même canal.",
+          "ar": "تخضع الأرصدة المسبقة الدفع والرعايات لقواعد أشد. فهي تُحفظ بشرط مكتوب وتُرد إن لم يتحقق؛ وتبين ذلك [قواعد الاسترداد](/trust/refunds/) و[الشروط](/trust/terms/). ويُقرّ كتابةً بالمبلغ المستلم، ويُرد المبلغ الذي لا يمكن قبوله عبر القناة نفسها."
         }
       ]
     },

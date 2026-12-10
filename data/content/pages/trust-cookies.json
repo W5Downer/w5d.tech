@@ -22,9 +22,9 @@
         "ar": "ملفات تعريف الارتباط، **واحدًا واحدًا.**"
       },
       "lead": {
-        "en": "W5D sets only the cookies it needs to work. Anything optional stays off until you say yes, and you can change your mind at any time.",
-        "fr": "W5D ne dépose que les cookies nécessaires à son fonctionnement. Tout élément facultatif reste désactivé tant que vous n’avez pas dit oui, et vous pouvez changer d’avis à tout moment.",
-        "ar": "تضع W5D ملفات تعريف الارتباط اللازمة لعملها فقط. وكل ما هو اختياري يبقى معطّلًا حتى توافق عليه، ويمكنك تغيير رأيك في أي وقت."
+        "en": "W5D sets only the cookies it needs to work. Anything optional stays restricted until you say yes, and you can change your mind at any time.",
+        "fr": "W5D ne dépose que les cookies nécessaires à son fonctionnement. Tout élément facultatif reste restreint tant que vous n’avez pas dit oui, et vous pouvez changer d’avis à tout moment.",
+        "ar": "تضع W5D ملفات تعريف الارتباط اللازمة لعملها فقط. وكل ما هو اختياري يبقى مقيّدًا حتى توافق عليه، ويمكنك تغيير رأيك في أي وقت."
       },
       "ctas": [
         {
@@ -107,9 +107,9 @@
             "ar": "`w5d_sid`"
           },
           {
-            "en": "Keeps your session: the CSRF security token on every form, your signed-in state, flash messages.",
-            "fr": "Maintient votre session : jeton de sécurité CSRF de chaque formulaire, état de connexion, messages temporaires.",
-            "ar": "يحفظ جلستك: رمز الأمان (CSRF) في كل نموذج وحالة تسجيل الدخول والرسائل المؤقتة."
+            "en": "Keeps your session: the security token on every form, your signed-in state, flash messages.",
+            "fr": "Maintient votre session : jeton de sécurité de chaque formulaire, état de connexion, messages temporaires.",
+            "ar": "يحفظ جلستك: رمز الأمان في كل نموذج وحالة تسجيل الدخول والرسائل المؤقتة."
           },
           {
             "en": "Until you close the browser. HttpOnly, SameSite=Lax, Secure over HTTPS.",
@@ -231,12 +231,34 @@
             "fr": "Strictement nécessaire (il mémorise votre choix)",
             "ar": "ضروري (يحفظ اختيارك)"
           }
+        ],
+        [
+          {
+            "en": "W5D visit counter (no cookie, no local storage)",
+            "fr": "Compteur de visites W5D (ni cookie, ni stockage local)",
+            "ar": "عدّاد زيارات W5D (بلا ملف ارتباط ولا تخزين محلي)"
+          },
+          {
+            "en": "Counts page views on the server, so it also counts visitors who choose “Essential only”. Stores only daily totals per page, language, device type (computer, phone, tablet) and referring site, in the site’s own database. No IP address, browser string, cookie or identifier is saved in that database. To estimate visitors, a one-way scrambled marker lives in a small server file for the current day only and is deleted afterwards.",
+            "fr": "Compte les pages vues sur le serveur, donc aussi les visiteurs qui choisissent « Essentiels uniquement ». N’enregistre que des totaux quotidiens par page, langue, type d’appareil (ordinateur, téléphone, tablette) et site d’origine, dans la base de données du site. Aucune adresse IP, chaîne de navigateur, cookie ou identifiant n’est enregistré dans cette base. Pour estimer les visiteurs, un repère brouillé à sens unique reste dans un petit fichier du serveur pour la journée en cours seulement, puis est supprimé.",
+            "ar": "يحسب مشاهدات الصفحات على الخادم، لذلك يحسب أيضًا من يختارون «الضرورية فقط». لا يحفظ سوى مجاميع يومية لكل صفحة ولغة ونوع جهاز (حاسوب أو هاتف أو لوحي) وموقع إحالة، في قاعدة بيانات الموقع نفسه. لا يُحفظ في تلك القاعدة أي عنوان IP أو نص متصفح أو ملف ارتباط أو معرّف. ولتقدير عدد الزوار يبقى مؤشر مشفّر باتجاه واحد في ملف صغير على الخادم لليوم الجاري فقط ثم يُحذف."
+          },
+          {
+            "en": "Daily totals: {{ privacy.analytics_days }} days. The daily marker: until the end of the day (UTC).",
+            "fr": "Totaux quotidiens : {{ privacy.analytics_days }} jours. Le repère quotidien : jusqu’à la fin de la journée (UTC).",
+            "ar": "المجاميع اليومية: {{ privacy.analytics_days }} يومًا. المؤشر اليومي: حتى نهاية اليوم (UTC)."
+          },
+          {
+            "en": "Not a cookie (legitimate interest: knowing which pages are read)",
+            "fr": "Pas un cookie (intérêt légitime : savoir quelles pages sont lues)",
+            "ar": "ليس ملف ارتباط (مصلحة مشروعة: معرفة الصفحات المقروءة)"
+          }
         ]
       ],
       "note": {
-        "en": "Optional measurement and advertising tools are not in this table because none loads unless the owner switches it on and you accept; the cookie notice lists them whenever they are in use.",
-        "fr": "Les outils facultatifs de mesure et de publicité ne figurent pas dans ce tableau : aucun ne se charge tant que le propriétaire ne l’a pas activé et que vous n’avez pas accepté ; l’avis sur les cookies les énumère dès qu’ils sont utilisés.",
-        "ar": "أدوات القياس والإعلان الاختيارية غير مدرجة في هذا الجدول لأن أيًّا منها لا يُحمَّل ما لم يفعّله المالك وتوافق أنت؛ ويسرد إشعار الملفات هذه الأدوات متى كانت قيد الاستخدام."
+        "en": "Optional measurement and advertising tools (Google, Meta) are not in this table because they store nothing until you accept; the cookie notice lists them whenever they are in use. The W5D visit counter in the last row is different: it sets no cookie and keeps no personal data, so it runs for everyone, “Essential only” included. When you accept the optional tools, Google and Meta may set cookies such as _ga, _ga_*, _gcl_*, _fbp, valid for the period each provider documents.",
+        "fr": "Les outils facultatifs de mesure et de publicité (Google, Meta) ne figurent pas dans ce tableau car ils n’enregistrent rien tant que vous n’avez pas accepté ; l’avis sur les cookies les énumère dès qu’ils sont utilisés. Le compteur de visites W5D de la dernière ligne est différent : il ne dépose aucun cookie et ne garde aucune donnée personnelle, il fonctionne donc pour tout le monde, « Essentiels uniquement » compris. Si vous acceptez les outils facultatifs, Google et Meta peuvent déposer des cookies tels que _ga, _ga_*, _gcl_*, _fbp, pour la durée que chaque fournisseur documente.",
+        "ar": "أدوات القياس والإعلان الاختيارية (Google وMeta) غير مدرجة في هذا الجدول لأنها لا تحفظ شيئًا قبل موافقتك؛ ويسرد إشعار الملفات هذه الأدوات متى كانت قيد الاستخدام. أما عدّاد زيارات W5D في الصف الأخير فمختلف: لا يضع أي ملف ارتباط ولا يحتفظ ببيانات شخصية، لذلك يعمل للجميع بمن فيهم من اختاروا «الضرورية فقط». وإذا قبلت الأدوات الاختيارية فقد تضع Google وMeta ملفات مثل _ga و_ga_* و_gcl_* و_fbp للمدة التي يوثّقها كل مزوّد."
       }
     },
     {
@@ -251,9 +273,9 @@
       },
       "paragraphs": [
         {
-          "en": "The site can be connected, by its owner, to Google Analytics 4, Google Tag Manager, Google Ads conversion measurement and the Meta Pixel. These are off in the code until a setting is switched on, and even then they stay off in your browser until you press “Accept all” or tick “Measurement and advertising” in the cookie settings. Refusing changes nothing else about the site: every page, form and payment works exactly the same.",
-          "fr": "Le propriétaire peut relier le site à Google Analytics 4, Google Tag Manager, à la mesure de conversions Google Ads et au pixel Meta. Ces outils sont désactivés dans le code tant qu’un réglage n’est pas activé, et même alors ils restent désactivés dans votre navigateur tant que vous n’avez pas cliqué sur « Tout accepter » ou coché « Mesure et publicité » dans les paramètres des cookies. Refuser ne change rien d’autre : chaque page, chaque formulaire et chaque paiement fonctionne exactement de la même façon.",
-          "ar": "يمكن لمالك الموقع ربطه بتحليلات Google 4 ومدير علامات Google وقياس تحويلات إعلانات Google وبكسل Meta. وهذه الأدوات معطّلة في الشيفرة حتى يُفعَّل إعداد ما، وحتى حينئذ تبقى معطّلة في متصفحك حتى تضغط «قبول الكل» أو تحدد «القياس والإعلان» في إعدادات الملفات. والرفض لا يغيّر شيئًا آخر: كل صفحة ونموذج وعملية دفع تعمل بالطريقة نفسها."
+          "en": "The site can be connected, by its owner, to Google Analytics 4, Google Tag Manager, Google Ads conversion measurement and the Meta Pixel. Their tags are written into the page so that Google and Meta can verify the installation, but they start in a restricted mode (Google Consent Mode v2: analytics_storage, ad_storage, ad_user_data and ad_personalization are all “denied”; Meta consent is “revoked”). In that mode no analytics or advertising cookie is stored. Your browser still downloads the provider’s script, so the provider receives your IP address and browser type, as with any file hosted by a third party. Google may also receive cookieless pings that carry no advertising identifier and are used only for aggregate, modelled measurement. Storage is granted only when you press “Accept all” or tick “Measurement and advertising” in the cookie settings, and advertising personalisation is granted only if the owner has also allowed it. Refusing changes nothing else about the site: every page, form and payment works exactly the same.",
+          "fr": "Le propriétaire peut relier le site à Google Analytics 4, Google Tag Manager, à la mesure de conversions Google Ads et au pixel Meta. Leurs balises sont écrites dans la page pour que Google et Meta puissent vérifier l’installation, mais elles démarrent en mode restreint (Google Consent Mode v2 : analytics_storage, ad_storage, ad_user_data et ad_personalization sont tous « denied » ; le consentement Meta est « révoqué »). Dans ce mode, aucun cookie d’analyse ou de publicité n’est enregistré. Votre navigateur télécharge tout de même le script du fournisseur, qui reçoit donc votre adresse IP et le type de navigateur, comme pour tout fichier hébergé par un tiers. Google peut aussi recevoir des signaux sans cookie, sans identifiant publicitaire, utilisés seulement pour une mesure agrégée et modélisée. Le stockage n’est accordé que lorsque vous cliquez sur « Tout accepter » ou cochez « Mesure et publicité » dans les paramètres des cookies, et la personnalisation publicitaire n’est accordée que si le propriétaire l’a aussi autorisée. Refuser ne change rien d’autre : chaque page, chaque formulaire et chaque paiement fonctionne exactement de la même façon.",
+          "ar": "يمكن لمالك الموقع ربطه بتحليلات Google 4 ومدير علامات Google وقياس تحويلات إعلانات Google وبكسل Meta. تُكتب علاماتها في الصفحة ليتمكن Google وMeta من التحقق من التركيب، لكنها تبدأ في وضع مقيّد (وضع الموافقة v2 من Google: analytics_storage وad_storage وad_user_data وad_personalization كلها «denied»؛ وموافقة Meta «مسحوبة»). وفي هذا الوضع لا يُحفظ أي ملف تحليلي أو إعلاني. ومع ذلك يحمّل متصفحك سكربت المزوّد فيتلقى عنوان IP ونوع المتصفح كما في أي ملف يستضيفه طرف ثالث. وقد تتلقى Google أيضًا إشارات بلا ملفات ارتباط ولا معرّف إعلاني تُستخدم للقياس المجمّع والمنمذج فقط. لا يُمنح التخزين إلا حين تضغط «قبول الكل» أو تحدد «القياس والإعلان» في إعدادات الملفات، ولا يُمنح تخصيص الإعلانات إلا إذا سمح به المالك أيضًا. والرفض لا يغيّر شيئًا آخر: كل صفحة ونموذج وعملية دفع تعمل بالطريقة نفسها."
         },
         {
           "en": "If you accept and later withdraw consent, the page reloads so that the tools already running stop. Withdrawing is as easy as accepting: one button in the footer, “Cookie settings”, reopens the choice. Pages that deal with evidence, status, checkout, credentials and sign-in never load advertising tools at all; see the [advertising policy](/trust/ads-policy/).",
@@ -387,9 +409,9 @@
             "ar": "هل يجب أن أقبل شيئًا لاستخدام الموقع؟"
           },
           "a": {
-            "en": "No. “Essential only” gives you the whole site. Only the optional measurement and advertising tools depend on a yes.",
-            "fr": "Non. « Essentiels uniquement » vous donne accès à tout le site. Seuls les outils facultatifs de mesure et de publicité dépendent d’un oui.",
-            "ar": "لا. «الضرورية فقط» تتيح لك الموقع كله. وحدها أدوات القياس والإعلان الاختيارية تعتمد على موافقتك."
+            "en": "No. “Essential only” gives you the whole site. Only the optional measurement and advertising tools depend on a yes. W5D’s own anonymous visit counter (no cookie, no personal data) still counts the page view.",
+            "fr": "Non. « Essentiels uniquement » vous donne accès à tout le site. Seuls les outils facultatifs de mesure et de publicité dépendent d’un oui. Le compteur de visites anonyme de W5D (sans cookie, sans donnée personnelle) compte tout de même la page vue.",
+            "ar": "لا. «الضرورية فقط» تتيح لك الموقع كله. وحدها أدوات القياس والإعلان الاختيارية تعتمد على موافقتك. أما عدّاد زيارات W5D المجهول (بلا ملف ارتباط وبلا بيانات شخصية) فيحتسب مشاهدة الصفحة رغم ذلك."
           }
         },
         {

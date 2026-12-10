@@ -87,8 +87,8 @@
             "ar": "الحدود المعلنة"
           },
           "body": {
-            "en": "Six limits stated before you invest, apply or share: no job promised, a design ceiling and not a headcount, no return, a public price curve, the payment state and the programme dates.",
-            "fr": "Six limites énoncées avant que vous investissiez, postuliez ou partagiez : aucun emploi promis, un plafond de conception et non un effectif, aucun rendement, une courbe de prix publique, l’état des paiements et les dates du programme.",
+            "en": "Six limits stated before you contribute, apply or share: no job promised, a design ceiling and not a headcount, no return, a public price curve, the payment state and the programme dates.",
+            "fr": "Six limites énoncées avant que vous contribuiez, postuliez ou partagiez : aucun emploi promis, un plafond de conception et non un effectif, aucun rendement, une courbe de prix publique, l’état des paiements et les dates du programme.",
             "ar": "ست حدود تُذكر قبل أن تستثمر أو تتقدم أو تشارك: لا وظيفة موعودة، وسقف تصميمي لا عدد فعلي، ولا عائد، ومنحنى أسعار علني، وحالة الدفع، ومواعيد البرنامج."
           },
           "href": "/trust/statement/",
@@ -367,9 +367,9 @@
       "rows": [
         [
           {
-            "en": "Whether a part is a job or an investment",
-            "fr": "Si une part est un emploi ou un investissement",
-            "ar": "هل الحصة وظيفة أم استثمار"
+            "en": "Whether a part is a job or a financial product",
+            "fr": "Si une part est un emploi ou un produit financier",
+            "ar": "هل الحصة وظيفة أم منتج مالي"
           },
           {
             "en": "[Declared limits](/trust/statement/)",
@@ -428,9 +428,9 @@
             "ar": "[الكوكيز](/trust/cookies/)"
           },
           {
-            "en": "Optional ones load only after you choose.",
-            "fr": "Les cookies facultatifs ne se chargent qu’après votre choix.",
-            "ar": "الاختيارية لا تُحمَّل إلا بعد اختيارك."
+            "en": "Optional ones stay restricted until you choose.",
+            "fr": "Les cookies facultatifs restent restreints jusqu’à votre choix.",
+            "ar": "الاختيارية تبقى مقيّدة حتى اختيارك."
           }
         ],
         [
@@ -527,14 +527,14 @@
       "items": [
         {
           "q": {
-            "en": "Is W5D a registered company?",
-            "fr": "W5D est-elle une société immatriculée ?",
-            "ar": "هل W5D شركة مسجّلة؟"
+            "en": "Who runs W5D?",
+            "fr": "Qui dirige W5D ?",
+            "ar": "من يدير W5D؟"
           },
           "a": {
-            "en": "Not at the last review. The [imprint](/trust/imprint/) says what exists and what is pending.",
-            "fr": "Pas à la dernière revue. Les [mentions légales](/trust/imprint/) disent ce qui existe et ce qui est en cours.",
-            "ar": "ليست كذلك عند آخر مراجعة. يقول [الإشعار القانوني](/trust/imprint/) ما هو قائم وما هو قيد الإنجاز."
+            "en": "A founder in Tunisia. The [imprint](/trust/imprint/) says how to reach the publisher and what is kept private.",
+            "fr": "Un fondateur en Tunisie. Les [mentions légales](/trust/imprint/) disent comment joindre l’éditeur et ce qui reste privé.",
+            "ar": "مؤسس في تونس. يقول [الإشعار القانوني](/trust/imprint/) كيف تتصل بالناشر وما يبقى خاصًا."
           }
         },
         {
@@ -544,9 +544,9 @@
             "ar": "هل أثق برقم في صفحة؟"
           },
           "a": {
-            "en": "Trust it as far as its date and its source. Live figures come from the database; design figures are labelled as estimates. A figure with no date is a defect, please report it.",
-            "fr": "Fiez-vous-y dans la mesure de sa date et de sa source. Les chiffres en direct viennent de la base ; les chiffres de conception sont étiquetés comme estimations. Un chiffre sans date est un défaut, merci de le signaler.",
-            "ar": "ثق به بقدر تاريخه ومصدره. الأرقام الحية من قاعدة البيانات، والأرقام التصميمية موسومة تقديرات. والرقم بلا تاريخ عيب فنرجو الإبلاغ عنه."
+            "en": "Trust it as far as its date and its source. Live figures come from the platform; design figures are labelled as estimates. A figure with no date is a defect, please report it.",
+            "fr": "Fiez-vous-y dans la mesure de sa date et de sa source. Les chiffres en direct viennent de la plateforme ; les chiffres de conception sont étiquetés comme estimations. Un chiffre sans date est un défaut, merci de le signaler.",
+            "ar": "ثق به بقدر تاريخه ومصدره. الأرقام الحية من المنصة، والأرقام التصميمية موسومة تقديرات. والرقم بلا تاريخ عيب فنرجو الإبلاغ عنه."
           }
         },
         {

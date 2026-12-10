@@ -22,9 +22,9 @@
         "ar": "الأمان، **قابل للتحقق.**"
       },
       "lead": {
-        "en": "Strict CSP, no inline scripts, CSRF tokens, rate limits, hashed secrets. Each control below can be checked in the page source or in the response headers. We also say what has not been tested by anyone outside.",
-        "fr": "CSP stricte, aucun script en ligne, jetons CSRF, limites de débit, secrets hachés. Chaque mesure ci-dessous peut être vérifiée dans le code source de la page ou dans les en-têtes de réponse. Nous disons aussi ce que personne d’extérieur n’a testé.",
-        "ar": "سياسة أمن محتوى (CSP) صارمة، ولا نصوص برمجية مضمنة، ورموز CSRF، وحدود لمعدل الطلبات، وأسرار مجزأة. ويمكن التحقق من كل ضابط أدناه في مصدر الصفحة أو في ترويسات الاستجابة. ونقول أيضًا ما لم يختبره أحد من الخارج."
+        "en": "Scripts only from our own domain, forms protected against forged requests, limits on repeated attempts, secrets stored in scrambled form. Each control below can be checked in the page source or in the response headers. We also say what has not been tested by anyone outside.",
+        "fr": "Scripts uniquement depuis notre propre domaine, formulaires protégés contre les requêtes falsifiées, limites sur les tentatives répétées, secrets conservés sous forme brouillée. Chaque mesure ci-dessous peut être vérifiée dans le code source de la page ou dans les en-têtes de réponse. Nous disons aussi ce que personne d’extérieur n’a testé.",
+        "ar": "نصوص برمجية من نطاقنا فقط، ونماذج محمية من الطلبات المزوّرة، وحدود على المحاولات المتكررة، وأسرار مخزَّنة بصورة مشفّرة. ويمكن التحقق من كل ضابط أدناه في مصدر الصفحة أو في ترويسات الاستجابة. ونقول أيضًا ما لم يختبره أحد من الخارج."
       },
       "ctas": [
         {
@@ -56,9 +56,9 @@
       },
       "paragraphs": [
         {
-          "en": "A site that asks people for their name, their e-mail address, their work history and sometimes a payment must keep that information safe, and it must be honest about how. We therefore prefer controls that are simple, that can be inspected, and that remove a risk instead of adding a promise. The site is written in plain PHP with a small SQLite database. It uses no framework package manager and loads nothing from third-party servers by default, which removes a whole family of supply-chain risks that come from code we have never read.",
-          "fr": "Un site qui demande aux gens leur nom, leur adresse e-mail, leur parcours et parfois un paiement doit protéger ces informations, et être honnête sur la manière. Nous préférons donc des mesures simples, inspectables, qui suppriment un risque au lieu d’ajouter une promesse. Le site est écrit en PHP simple avec une petite base SQLite. Il n’utilise aucun gestionnaire de paquets de framework et ne charge rien depuis des serveurs tiers par défaut, ce qui supprime toute une famille de risques de chaîne d’approvisionnement venant de code que nous n’avons jamais lu.",
-          "ar": "الموقع الذي يطلب من الناس أسماءهم وبريدهم الإلكتروني وسيرتهم المهنية وأحيانًا دفعة مالية عليه أن يحفظ هذه المعلومات، وأن يكون صادقًا في كيفية ذلك. لذلك نفضّل ضوابط بسيطة قابلة للفحص تزيل خطرًا بدل أن تضيف وعدًا. الموقع مكتوب بلغة PHP العادية مع قاعدة بيانات SQLite صغيرة. ولا يستخدم مدير حزم لإطار عمل ولا يحمّل شيئًا من خوادم طرف ثالث افتراضيًا، فيزول بذلك صنف كامل من مخاطر سلسلة التوريد الآتية من شيفرة لم نقرأها قط."
+          "en": "A site that asks people for their name, their e-mail address, their work history and sometimes a payment must keep that information safe, and it must be honest about how. We therefore prefer controls that are simple, that can be inspected, and that remove a risk instead of adding a promise. The site has few moving parts and loads nothing from third-party servers by default, which removes a whole family of risks that come from code we have never read.",
+          "fr": "Un site qui demande aux gens leur nom, leur adresse e-mail, leur parcours et parfois un paiement doit protéger ces informations, et être honnête sur la manière. Nous préférons donc des mesures simples, inspectables, qui suppriment un risque au lieu d’ajouter une promesse. Le site a peu de pièces mobiles et ne charge rien depuis des serveurs tiers par défaut, ce qui supprime toute une famille de risques venant de code que nous n’avons jamais lu.",
+          "ar": "الموقع الذي يطلب من الناس أسماءهم وبريدهم الإلكتروني وسيرتهم المهنية وأحيانًا دفعة مالية عليه أن يحفظ هذه المعلومات، وأن يكون صادقًا في كيفية ذلك. لذلك نفضّل ضوابط بسيطة قابلة للفحص تزيل خطرًا بدل أن تضيف وعدًا. للموقع أجزاء متحركة قليلة ولا يحمّل شيئًا من خوادم طرف ثالث افتراضيًا، فيزول بذلك صنف كامل من المخاطر الآتية من شيفرة لم نقرأها قط."
         },
         {
           "en": "Security is also a matter of being straightforward about limits. This page lists what is in place today, what depends on how the site is hosted, and what has not yet been verified by an independent party. It is read together with the [privacy notice](/trust/privacy/), which explains what data we hold, and the [cookie notice](/trust/cookies/), which lists every cookie.",

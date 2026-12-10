@@ -1,98 +1,98 @@
 {
- "slug": "subscription-manage",
- "title": {
-  "en": "Manage your subscription",
-  "fr": "Gérer votre abonnement",
-  "ar": "إدارة اشتراكك"
- },
- "description": {
-  "en": "Pause, resume or cancel a subscription with your reference and management key.",
-  "fr": "Mettez en pause, reprenez ou résiliez un abonnement à l’aide de votre référence et de votre clé de gestion.",
-  "ar": "أوقف الاشتراك مؤقتًا أو استأنفه أو ألغِه باستخدام الرقم المرجعي ومفتاح الإدارة."
- },
- "sections": [
-  {
-   "type": "hero",
-   "id": "mng-hero",
-   "variant": "classic",
-   "gradient": "cultures",
-   "title": {
-    "en": "Manage your **subscription.**",
-    "fr": "Gérer votre **abonnement.**",
-    "ar": "إدارة **اشتراكك.**"
-   },
-   "lead": {
-    "en": "Enter your reference and management key.",
-    "fr": "Saisissez votre référence et votre clé de gestion.",
-    "ar": "أدخل الرقم المرجعي ومفتاح الإدارة."
-   },
-   "ctas": [
-    {
-     "label": {
-      "en": "Open",
-      "fr": "Ouvrir",
-      "ar": "فتح"
-     },
-     "href": "#mng-form",
-     "style": "peak",
-     "arrow": true
-    }
-   ],
-   "eyebrow": {
-    "en": "Manage",
-    "fr": "Gérer",
-    "ar": "إدارة"
-   }
+  "slug": "subscription-manage",
+  "title": {
+    "en": "Manage your subscription",
+    "fr": "Gérer votre abonnement",
+    "ar": "إدارة اشتراكك"
   },
-  {
-   "type": "steps",
-   "id": "mng-how",
-   "tier": "i",
-   "focus": 3,
-   "title": {
-    "en": "How to manage a subscription",
-    "fr": "Comment gérer un abonnement",
-    "ar": "كيف تدير اشتراكا"
-   },
-   "items": [
+  "description": {
+    "en": "Pause, resume or cancel a subscription with your reference and management key.",
+    "fr": "Mettez en pause, reprenez ou résiliez un abonnement à l’aide de votre référence et de votre clé de gestion.",
+    "ar": "أوقف الاشتراك مؤقتًا أو استأنفه أو ألغِه باستخدام الرقم المرجعي ومفتاح الإدارة."
+  },
+  "sections": [
     {
-     "title": {
-      "en": "Find it",
-      "fr": "Retrouvez-le",
-      "ar": "اعثر عليه"
-     },
-     "body": {
-      "en": "Enter the reference (ORD-…) and the management key that was shown once when you created it.",
-      "fr": "Saisissez la référence (ORD-…) et la clé de gestion affichée une seule fois à la création.",
-      "ar": "أدخل المرجع (ORD-…) ومفتاح الإدارة الذي ظهر مرة واحدة عند الإنشاء."
-     }
+      "type": "hero",
+      "id": "mng-hero",
+      "variant": "classic",
+      "gradient": "cultures",
+      "title": {
+        "en": "Manage your **subscription.**",
+        "fr": "Gérer votre **abonnement.**",
+        "ar": "إدارة **اشتراكك.**"
+      },
+      "lead": {
+        "en": "Enter your reference and management key.",
+        "fr": "Saisissez votre référence et votre clé de gestion.",
+        "ar": "أدخل الرقم المرجعي ومفتاح الإدارة."
+      },
+      "ctas": [
+        {
+          "label": {
+            "en": "Open",
+            "fr": "Ouvrir",
+            "ar": "فتح"
+          },
+          "href": "#mng-form",
+          "style": "peak",
+          "arrow": true
+        }
+      ],
+      "eyebrow": {
+        "en": "Manage",
+        "fr": "Gérer",
+        "ar": "إدارة"
+      }
     },
     {
-     "title": {
-      "en": "Choose an action",
-      "fr": "Choisissez une action",
-      "ar": "اختر إجراء"
-     },
-     "body": {
-      "en": "Pause, resume or cancel. Cancelling stops future charges and cannot be undone; you can start a new subscription instead.",
-      "fr": "Suspendre, reprendre ou annuler. Annuler arrête les prélèvements futurs et ne peut être défait ; vous pouvez en démarrer un nouveau.",
-      "ar": "إيقاف أو استئناف أو إلغاء. الإلغاء يوقف الخصومات المقبلة ولا يمكن التراجع عنه؛ يمكنك بدء اشتراك جديد."
-     }
-    },
-    {
-     "title": {
-      "en": "Lost the key?",
-      "fr": "Clé perdue ?",
-      "ar": "فقدت المفتاح؟"
-     },
-     "body": {
-      "en": "The key is stored only as a hash, so nobody can read it back. Sign in and open Orders, or write to the investors desk with your reference.",
-      "fr": "La clé n’est conservée que sous forme de hachage ; personne ne peut la relire. Connectez-vous et ouvrez Commandes, ou écrivez au bureau investisseurs avec votre référence.",
-      "ar": "يُحفظ المفتاح كبصمة مجزّأة فقط فلا يستطيع أحد قراءته. سجّل الدخول وافتح الطلبات أو راسل مكتب المستثمرين بمرجعك."
-     }
+      "type": "steps",
+      "id": "mng-how",
+      "tier": "i",
+      "focus": 3,
+      "title": {
+        "en": "How to manage a subscription",
+        "fr": "Comment gérer un abonnement",
+        "ar": "كيف تدير اشتراكا"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Find it",
+            "fr": "Retrouvez-le",
+            "ar": "اعثر عليه"
+          },
+          "body": {
+            "en": "Enter the reference (ORD-…) and the management key that was shown once when you created it.",
+            "fr": "Saisissez la référence (ORD-…) et la clé de gestion affichée une seule fois à la création.",
+            "ar": "أدخل المرجع (ORD-…) ومفتاح الإدارة الذي ظهر مرة واحدة عند الإنشاء."
+          }
+        },
+        {
+          "title": {
+            "en": "Choose an action",
+            "fr": "Choisissez une action",
+            "ar": "اختر إجراء"
+          },
+          "body": {
+            "en": "Pause, resume or cancel. Cancelling stops future charges and cannot be undone; you can start a new subscription instead.",
+            "fr": "Suspendre, reprendre ou annuler. Annuler arrête les prélèvements futurs et ne peut être défait ; vous pouvez en démarrer un nouveau.",
+            "ar": "إيقاف أو استئناف أو إلغاء. الإلغاء يوقف الخصومات المقبلة ولا يمكن التراجع عنه؛ يمكنك بدء اشتراك جديد."
+          }
+        },
+        {
+          "title": {
+            "en": "Lost the key?",
+            "fr": "Clé perdue ?",
+            "ar": "فقدت المفتاح؟"
+          },
+          "body": {
+            "en": "The key is stored only in scrambled form, so nobody can read it back. Sign in and open Orders, or write to the contributors desk with your reference.",
+            "fr": "La clé n’est conservée que sous forme brouillée ; personne ne peut la relire. Connectez-vous et ouvrez Commandes, ou écrivez au bureau des contributeurs avec votre référence.",
+            "ar": "يُحفظ المفتاح بصورة مشفّرة فقط فلا يستطيع أحد قراءته. سجّل الدخول وافتح الطلبات أو راسل مكتب المساهمين بمرجعك."
+          }
+        }
+      ]
     }
-   ]
-  }
- ],
- "robots": "noindex,follow"
+  ],
+  "robots": "noindex,follow"
 }
