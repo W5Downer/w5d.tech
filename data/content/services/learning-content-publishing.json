@@ -1,0 +1,123 @@
+{
+ "slug": "learning-content-publishing",
+ "id": 140,
+ "macro": "technology",
+ "tier": "extension",
+ "status": "draft",
+ "status_label": {
+  "en": "Draft",
+  "fr": "Brouillon",
+  "ar": "مسودة"
+ },
+ "draft_code": "X10",
+ "icon": "book-open",
+ "bg": {
+  "primary": "J10",
+  "secondary": [
+   "J06"
+  ]
+ },
+ "placement": "Draft",
+ "placement_note": {
+  "en": "Draft extension service. A proposal only: it is not offered, not counted in the design ceiling and takes no applications. It becomes a core service only after a pilot rubric is written and the owner approves it.",
+  "fr": "Service d’extension à l’état de brouillon. Une simple proposition : il n’est pas proposé, n’entre pas dans le plafond de conception et n’accepte aucune candidature. Il ne devient service de base qu’après la rédaction d’une grille pilote et l’approbation du propriétaire.",
+  "ar": "خدمة امتداد في طور المسودة. مجرد مقترح: لا تُعرض ولا تدخل في السقف التصميمي ولا تقبل طلبات. لا تصبح خدمة أساسية إلا بعد كتابة معيار تجريبي وموافقة المالك."
+ },
+ "title": {
+  "en": "Learning Content and Educational Publishing",
+  "fr": "Contenus d’apprentissage et édition éducative",
+  "ar": "المحتوى التعليمي والنشر التربوي"
+ },
+ "short": {
+  "en": "Turn knowledge into structured learning units and web books, rights cleared.",
+  "fr": "Transformer le savoir en unités d’apprentissage structurées et en livres web, droits réglés.",
+  "ar": "تحويل المعرفة إلى وحدات تعلم منظمة وكتب ويب مع تسوية الحقوق."
+ },
+ "abstract": {
+  "en": "Structured learning units and web books: outline, drafting, review, rights check and publication in three languages.",
+  "fr": "Unités d’apprentissage structurées et livres web : plan, rédaction, relecture, vérification des droits et publication en trois langues.",
+  "ar": "وحدات تعلم منظمة وكتب ويب: مخطط وصياغة ومراجعة وفحص الحقوق ونشر بثلاث لغات."
+ },
+ "long": [
+  {
+   "en": "A weekly package is a set of structured learning units and web-book chapters. Each unit has a goal, a source list, a review record and a rights note before it is published.",
+   "fr": "Un lot hebdomadaire est un ensemble d’unités d’apprentissage structurées et de chapitres de livre web. Chaque unité a un objectif, une liste de sources, un historique de relecture et une note sur les droits avant publication.",
+   "ar": "الحزمة الأسبوعية مجموعة وحدات تعلم منظمة وفصول كتب ويب. لكل وحدة هدف وقائمة مصادر وسجل مراجعة وملاحظة حقوق قبل نشرها."
+  },
+  {
+   "en": "Evidence today: W5D’s official documents are managed as text in three languages with review records. This service overlaps Publishing and Library Modernisation; the owner may merge it into Publishing instead of approving it separately.",
+   "fr": "Preuve aujourd’hui : les documents officiels de W5D sont gérés comme textes en trois langues avec historique de relecture. Ce service recoupe l’édition et la modernisation des bibliothèques ; le propriétaire peut le fusionner avec l’édition au lieu de l’approuver séparément.",
+   "ar": "الدليل اليوم: تُدار وثائق W5D الرسمية كنصوص بثلاث لغات مع سجلات مراجعة. تتداخل هذه الخدمة مع النشر وتحديث المكتبات؛ وللمالك أن يدمجها في النشر بدل الموافقة عليها منفصلة."
+  }
+ ],
+ "fields": {
+  "en": "instructional writing, editing, translation review, publishing, copyright",
+  "fr": "rédaction pédagogique, édition, relecture de traduction, publication, droit d’auteur",
+  "ar": "الكتابة التعليمية، التحرير، مراجعة الترجمة، النشر، حقوق المؤلف"
+ },
+ "diploma": "",
+ "cohort": "—",
+ "region": {
+  "en": "No regional commitment before approval; work would be remote.",
+  "fr": "Aucun engagement régional avant approbation ; le travail se ferait à distance.",
+  "ar": "لا التزام إقليمي قبل الموافقة؛ ويكون العمل عن بُعد."
+ },
+ "deliverables": [
+  {
+   "name": {
+    "en": "Structured learning units and web books",
+    "fr": "Unités d’apprentissage structurées et livres web",
+    "ar": "وحدات تعلم منظمة وكتب ويب"
+   },
+   "unit": {
+    "en": "Structured learning units and web books",
+    "fr": "Unités d’apprentissage structurées et livres web",
+    "ar": "وحدات تعلم منظمة وكتب ويب"
+   },
+   "target": 0
+  }
+ ],
+ "evidence": {
+  "en": "Source of record: unit text in three languages, source list, review record, rights note and reviewer sign-off.",
+  "fr": "Pièces de référence : texte de l’unité en trois langues, liste de sources, historique de relecture, note de droits et validation du relecteur.",
+  "ar": "مستندات مرجعية: نص الوحدة بثلاث لغات وقائمة المصادر وسجل المراجعة وملاحظة الحقوق وتوقيع المراجع."
+ },
+ "kpi": {
+  "en": "No threshold is claimed. The acceptance thresholds are set in the pilot rubric before approval; until then this service has no target and no result.",
+  "fr": "Aucun seuil n’est annoncé. Les seuils d’acceptation sont fixés dans la grille pilote avant approbation ; d’ici là, ce service n’a ni cible ni résultat.",
+  "ar": "لا يُعلَن أي حد. تُحدَّد حدود القبول في المعيار التجريبي قبل الموافقة؛ وإلى ذلك الحين لا هدف لهذه الخدمة ولا نتيجة."
+ },
+ "boundary": {
+  "en": "copyright cleared before publication",
+  "fr": "droits d’auteur réglés avant publication",
+  "ar": "تسوية حقوق المؤلف قبل النشر"
+ },
+ "depends": [
+  {
+   "slug": "publishing",
+   "id": 9
+  },
+  {
+   "slug": "library-modernisation",
+   "id": 17
+  },
+  {
+   "slug": "stem-education",
+   "id": 76
+  }
+ ],
+ "feeds": [],
+ "sdg": [
+  {
+   "goal": "4",
+   "target": "4.4"
+  }
+ ],
+ "risks": [
+  {
+   "en": "A unit is published with uncleared third-party text → refuse acceptance without the rights note.",
+   "fr": "Une unité est publiée avec un texte de tiers non libéré → refuser l’acceptation sans la note de droits.",
+   "ar": "تُنشر وحدة بنص لطرف ثالث لم تُسوَّ حقوقه ← ارفض القبول دون ملاحظة الحقوق."
+  }
+ ]
+}

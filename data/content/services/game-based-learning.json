@@ -1,0 +1,119 @@
+{
+ "slug": "game-based-learning",
+ "id": 138,
+ "macro": "cultures",
+ "tier": "extension",
+ "status": "draft",
+ "status_label": {
+  "en": "Draft",
+  "fr": "Brouillon",
+  "ar": "مسودة"
+ },
+ "draft_code": "X08",
+ "icon": "gamepad-2",
+ "bg": {
+  "primary": "K10",
+  "secondary": [
+   "J06"
+  ]
+ },
+ "placement": "Draft",
+ "placement_note": {
+  "en": "Draft extension service. A proposal only: it is not offered, not counted in the design ceiling and takes no applications. It becomes a core service only after a pilot rubric is written and the owner approves it.",
+  "fr": "Service d’extension à l’état de brouillon. Une simple proposition : il n’est pas proposé, n’entre pas dans le plafond de conception et n’accepte aucune candidature. Il ne devient service de base qu’après la rédaction d’une grille pilote et l’approbation du propriétaire.",
+  "ar": "خدمة امتداد في طور المسودة. مجرد مقترح: لا تُعرض ولا تدخل في السقف التصميمي ولا تقبل طلبات. لا تصبح خدمة أساسية إلا بعد كتابة معيار تجريبي وموافقة المالك."
+ },
+ "title": {
+  "en": "Game-Based and Interactive Learning",
+  "fr": "Apprentissage par le jeu et interactif",
+  "ar": "التعلّم بالألعاب والتفاعل"
+ },
+ "short": {
+  "en": "Prototype learning games and test them with real players before claiming an effect.",
+  "fr": "Prototyper des jeux d’apprentissage et les tester avec de vrais joueurs avant d’annoncer un effet.",
+  "ar": "نمذجة ألعاب تعليمية واختبارها مع لاعبين حقيقيين قبل الادعاء بأي أثر."
+ },
+ "abstract": {
+  "en": "Game-based and interactive learning prototypes with playtest reports that record what happened, not what was hoped.",
+  "fr": "Prototypes d’apprentissage par le jeu et interactif avec rapports de test qui consignent ce qui s’est passé, et non ce qui était espéré.",
+  "ar": "نماذج أولية للتعلم بالألعاب والتفاعل مع تقارير اختبار لعب تسجّل ما حدث فعلاً لا ما كان متوقعاً."
+ },
+ "long": [
+  {
+   "en": "A weekly package is a set of prototypes and playtest reports. Each report states who played, what they did, where they got stuck and what changed in the next version.",
+   "fr": "Un lot hebdomadaire est un ensemble de prototypes et de rapports de test. Chaque rapport indique qui a joué, ce qu’ils ont fait, où ils ont buté et ce qui a changé dans la version suivante.",
+   "ar": "الحزمة الأسبوعية مجموعة نماذج أولية وتقارير اختبار لعب. يذكر كل تقرير من لعب وماذا فعل وأين تعثّر وما الذي تغيّر في النسخة التالية."
+  },
+  {
+   "en": "Evidence today: none beyond W5D’s own timed question rounds and learning paths, which are assessment tools, not games. The service is a proposal and claims no effect on learning without a proper study.",
+   "fr": "Preuve aujourd’hui : aucune au-delà des séries de questions chronométrées et des parcours de W5D, qui sont des outils d’évaluation, pas des jeux. Le service est une proposition et ne revendique aucun effet sur l’apprentissage sans véritable étude.",
+   "ar": "الدليل اليوم: لا شيء سوى جولات الأسئلة الموقوتة ومسارات التعلم في W5D، وهي أدوات تقييم لا ألعاب. الخدمة مقترح ولا تدّعي أي أثر في التعلم دون دراسة سليمة."
+  }
+ ],
+ "fields": {
+  "en": "game design, interaction design, learning design, playtesting",
+  "fr": "conception de jeux, conception d’interaction, conception pédagogique, tests de jeu",
+  "ar": "تصميم الألعاب، تصميم التفاعل، التصميم التعليمي، اختبار اللعب"
+ },
+ "diploma": "",
+ "cohort": "—",
+ "region": {
+  "en": "No regional commitment before approval; work would be remote.",
+  "fr": "Aucun engagement régional avant approbation ; le travail se ferait à distance.",
+  "ar": "لا التزام إقليمي قبل الموافقة؛ ويكون العمل عن بُعد."
+ },
+ "deliverables": [
+  {
+   "name": {
+    "en": "Prototypes and playtest reports",
+    "fr": "Prototypes et rapports de test de jeu",
+    "ar": "نماذج أولية وتقارير اختبار لعب"
+   },
+   "unit": {
+    "en": "Prototypes and playtest reports",
+    "fr": "Prototypes et rapports de test de jeu",
+    "ar": "نماذج أولية وتقارير اختبار لعب"
+   },
+   "target": 0
+  }
+ ],
+ "evidence": {
+  "en": "Source of record: prototype build, playtest log with number of players and observed problems, change list and reviewer sign-off.",
+  "fr": "Pièces de référence : version du prototype, journal des tests avec nombre de joueurs et problèmes observés, liste des changements et validation du relecteur.",
+  "ar": "مستندات مرجعية: نسخة النموذج الأولي وسجل الاختبار بعدد اللاعبين والمشكلات الملاحظة وقائمة التغييرات وتوقيع المراجع."
+ },
+ "kpi": {
+  "en": "No threshold is claimed. The acceptance thresholds are set in the pilot rubric before approval; until then this service has no target and no result.",
+  "fr": "Aucun seuil n’est annoncé. Les seuils d’acceptation sont fixés dans la grille pilote avant approbation ; d’ici là, ce service n’a ni cible ni résultat.",
+  "ar": "لا يُعلَن أي حد. تُحدَّد حدود القبول في المعيار التجريبي قبل الموافقة؛ وإلى ذلك الحين لا هدف لهذه الخدمة ولا نتيجة."
+ },
+ "boundary": {
+  "en": "no claim of effect without a study",
+  "fr": "aucune revendication d’effet sans étude",
+  "ar": "لا ادعاء بأثر دون دراسة"
+ },
+ "depends": [
+  {
+   "slug": "stem-education",
+   "id": 76
+  },
+  {
+   "slug": "digital-storytelling",
+   "id": 24
+  }
+ ],
+ "feeds": [],
+ "sdg": [
+  {
+   "goal": "4",
+   "target": "4.4"
+  }
+ ],
+ "risks": [
+  {
+   "en": "Engagement is reported as learning → keep engagement and learning in separate columns of the report.",
+   "fr": "L’engagement est présenté comme de l’apprentissage → séparer engagement et apprentissage dans deux colonnes du rapport.",
+   "ar": "يُعرض التفاعل على أنه تعلّم ← افصل التفاعل عن التعلم في عمودين منفصلين من التقرير."
+  }
+ ]
+}

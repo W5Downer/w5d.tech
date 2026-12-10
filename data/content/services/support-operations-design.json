@@ -1,0 +1,117 @@
+{
+ "slug": "support-operations-design",
+ "id": 139,
+ "macro": "governance",
+ "tier": "extension",
+ "status": "draft",
+ "status_label": {
+  "en": "Draft",
+  "fr": "Brouillon",
+  "ar": "مسودة"
+ },
+ "draft_code": "X09",
+ "icon": "headphones",
+ "bg": {
+  "primary": "D13",
+  "secondary": []
+ },
+ "placement": "Draft",
+ "placement_note": {
+  "en": "Draft extension service. A proposal only: it is not offered, not counted in the design ceiling and takes no applications. It becomes a core service only after a pilot rubric is written and the owner approves it.",
+  "fr": "Service d’extension à l’état de brouillon. Une simple proposition : il n’est pas proposé, n’entre pas dans le plafond de conception et n’accepte aucune candidature. Il ne devient service de base qu’après la rédaction d’une grille pilote et l’approbation du propriétaire.",
+  "ar": "خدمة امتداد في طور المسودة. مجرد مقترح: لا تُعرض ولا تدخل في السقف التصميمي ولا تقبل طلبات. لا تصبح خدمة أساسية إلا بعد كتابة معيار تجريبي وموافقة المالك."
+ },
+ "title": {
+  "en": "Customer Support Operations Design",
+  "fr": "Conception des opérations de support client",
+  "ar": "تصميم عمليات دعم العملاء"
+ },
+ "short": {
+  "en": "Write support playbooks and service levels; W5D does not staff contact centres.",
+  "fr": "Rédiger des guides de support et des niveaux de service ; W5D ne fournit pas de centres de contact.",
+  "ar": "كتابة أدلة الدعم ومستويات الخدمة؛ ولا توفّر W5D مراكز اتصال."
+ },
+ "abstract": {
+  "en": "Support playbooks and service-level definitions: queues, response targets, escalation and correction paths.",
+  "fr": "Guides de support et définitions de niveaux de service : files, délais de réponse, escalade et voies de correction.",
+  "ar": "أدلة دعم وتعريفات لمستويات الخدمة: الطوابير وأهداف الاستجابة والتصعيد ومسارات التصحيح."
+ },
+ "long": [
+  {
+   "en": "A weekly package is a set of playbooks and service-level definitions. Each one names the queue, the owner, the response target, the escalation step and how a wrong answer is corrected in public.",
+   "fr": "Un lot hebdomadaire est un ensemble de guides et de définitions de niveaux de service. Chacun nomme la file, le responsable, le délai de réponse, l’étape d’escalade et la manière de corriger publiquement une réponse erronée.",
+   "ar": "الحزمة الأسبوعية مجموعة أدلة وتعريفات لمستويات الخدمة. يسمّي كل منها الطابور والمسؤول وهدف الاستجابة وخطوة التصعيد وكيف يُصحَّح جواب خاطئ علناً."
+  },
+  {
+   "en": "Evidence today: W5D publishes its own support standards and a correction process. They are written down; they have not been tested at volume. The service designs operations and never staffs them.",
+   "fr": "Preuve aujourd’hui : W5D publie ses propres normes de support et un processus de correction. Elles sont écrites ; elles n’ont pas été éprouvées à grande échelle. Le service conçoit des opérations et ne les dote jamais en personnel.",
+   "ar": "الدليل اليوم: تنشر W5D معايير الدعم الخاصة بها وعملية للتصحيح. وهي مكتوبة ولم تُختبر بحجم كبير. تصمّم الخدمة العمليات ولا توفّر لها العاملين."
+  }
+ ],
+ "fields": {
+  "en": "customer support design, service levels, escalation design, quality review",
+  "fr": "conception du support client, niveaux de service, conception de l’escalade, revue qualité",
+  "ar": "تصميم دعم العملاء، مستويات الخدمة، تصميم التصعيد، مراجعة الجودة"
+ },
+ "diploma": "",
+ "cohort": "—",
+ "region": {
+  "en": "No regional commitment before approval; work would be remote.",
+  "fr": "Aucun engagement régional avant approbation ; le travail se ferait à distance.",
+  "ar": "لا التزام إقليمي قبل الموافقة؛ ويكون العمل عن بُعد."
+ },
+ "deliverables": [
+  {
+   "name": {
+    "en": "Support playbooks and service-level definitions",
+    "fr": "Guides de support et définitions de niveaux de service",
+    "ar": "أدلة دعم وتعريفات لمستويات الخدمة"
+   },
+   "unit": {
+    "en": "Support playbooks and service-level definitions",
+    "fr": "Guides de support et définitions de niveaux de service",
+    "ar": "أدلة دعم وتعريفات لمستويات الخدمة"
+   },
+   "target": 0
+  }
+ ],
+ "evidence": {
+  "en": "Source of record: playbook, service-level definition, escalation map and reviewer sign-off.",
+  "fr": "Pièces de référence : guide, définition des niveaux de service, carte d’escalade et validation du relecteur.",
+  "ar": "مستندات مرجعية: الدليل وتعريف مستوى الخدمة وخريطة التصعيد وتوقيع المراجع."
+ },
+ "kpi": {
+  "en": "No threshold is claimed. The acceptance thresholds are set in the pilot rubric before approval; until then this service has no target and no result.",
+  "fr": "Aucun seuil n’est annoncé. Les seuils d’acceptation sont fixés dans la grille pilote avant approbation ; d’ici là, ce service n’a ni cible ni résultat.",
+  "ar": "لا يُعلَن أي حد. تُحدَّد حدود القبول في المعيار التجريبي قبل الموافقة؛ وإلى ذلك الحين لا هدف لهذه الخدمة ولا نتيجة."
+ },
+ "boundary": {
+  "en": "no staffing of contact centres",
+  "fr": "aucune fourniture de personnel pour des centres de contact",
+  "ar": "لا توفير عاملين لمراكز الاتصال"
+ },
+ "depends": [
+  {
+   "slug": "digital-governance",
+   "id": 83
+  },
+  {
+   "slug": "municipal-capacity",
+   "id": 85
+  }
+ ],
+ "feeds": [],
+ "sdg": [
+  {
+   "goal": "16",
+   "target": "16.6"
+  }
+ ],
+ "risks": [
+  {
+   "en": "A playbook is read as a staffing promise → state that the client staffs the queues.",
+   "fr": "Un guide est lu comme une promesse de personnel → préciser que le client dote les files en personnel.",
+   "ar": "يُقرأ الدليل كوعد بتوفير عاملين ← اذكر أن العميل هو من يوفّر العاملين للطوابير."
+  }
+ ]
+}

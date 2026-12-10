@@ -1,0 +1,123 @@
+{
+ "slug": "edtech-product-design",
+ "id": 133,
+ "macro": "technology",
+ "tier": "extension",
+ "status": "draft",
+ "status_label": {
+  "en": "Draft",
+  "fr": "Brouillon",
+  "ar": "مسودة"
+ },
+ "draft_code": "X03",
+ "icon": "tablet",
+ "bg": {
+  "primary": "J06",
+  "secondary": [
+   "C02"
+  ]
+ },
+ "placement": "Draft",
+ "placement_note": {
+  "en": "Draft extension service. A proposal only: it is not offered, not counted in the design ceiling and takes no applications. It becomes a core service only after a pilot rubric is written and the owner approves it.",
+  "fr": "Service d’extension à l’état de brouillon. Une simple proposition : il n’est pas proposé, n’entre pas dans le plafond de conception et n’accepte aucune candidature. Il ne devient service de base qu’après la rédaction d’une grille pilote et l’approbation du propriétaire.",
+  "ar": "خدمة امتداد في طور المسودة. مجرد مقترح: لا تُعرض ولا تدخل في السقف التصميمي ولا تقبل طلبات. لا تصبح خدمة أساسية إلا بعد كتابة معيار تجريبي وموافقة المالك."
+ },
+ "title": {
+  "en": "Educational Technology Product Design",
+  "fr": "Conception de produits technologiques pour l’éducation",
+  "ar": "تصميم المنتجات التقنية التعليمية"
+ },
+ "short": {
+  "en": "Specify and prototype learning products before anyone claims they teach.",
+  "fr": "Spécifier et prototyper des produits d’apprentissage avant d’affirmer qu’ils enseignent.",
+  "ar": "توصيف المنتجات التعليمية ونمذجتها قبل الادعاء بأنها تُعلّم."
+ },
+ "abstract": {
+  "en": "Learning-product specifications and prototypes: who learns what, in which steps, and how the product would know.",
+  "fr": "Spécifications et prototypes de produits d’apprentissage : qui apprend quoi, en quelles étapes, et comment le produit le saurait.",
+  "ar": "مواصفات ونماذج أولية لمنتجات التعلم: من يتعلم ماذا، وبأي خطوات، وكيف يعرف المنتج ذلك."
+ },
+ "long": [
+  {
+   "en": "A weekly package is a set of specifications and clickable prototypes for learning products. Each one states the learner, the learning goal, the path and the assessment that would show whether it worked.",
+   "fr": "Un lot hebdomadaire est un ensemble de spécifications et de prototypes cliquables pour des produits d’apprentissage. Chacun indique l’apprenant, l’objectif, le parcours et l’évaluation qui montrerait si cela a fonctionné.",
+   "ar": "الحزمة الأسبوعية مجموعة مواصفات ونماذج أولية قابلة للنقر لمنتجات تعلم. يحدد كل منها المتعلّم والهدف والمسار والتقييم الذي يُظهر هل نجح المنتج."
+  },
+  {
+   "en": "Evidence today: W5D’s own learning platform (academy tasks, timed question rounds, certificates) is a working example of such a design. It shows the design process, not a learning outcome: no outcome study exists and this service claims none.",
+   "fr": "Preuve aujourd’hui : la plateforme d’apprentissage de W5D (tâches d’académie, séries de questions chronométrées, certificats) est un exemple fonctionnel de cette conception. Elle montre le processus de conception, pas un résultat d’apprentissage : aucune étude de résultat n’existe et ce service n’en revendique aucun.",
+   "ar": "الدليل اليوم: منصة التعلم في W5D (مهام الأكاديمية وجولات الأسئلة الموقوتة والشهادات) مثال عملي على هذا التصميم. وهي تُظهر عملية التصميم لا نتيجة تعلم: لا توجد دراسة أثر، ولا تدّعي هذه الخدمة أي أثر."
+  }
+ ],
+ "fields": {
+  "en": "learning design, product design, prototyping, educational technology",
+  "fr": "conception pédagogique, conception de produit, prototypage, technologies éducatives",
+  "ar": "التصميم التعليمي، تصميم المنتجات، النمذجة الأولية، التقنيات التعليمية"
+ },
+ "diploma": "",
+ "cohort": "—",
+ "region": {
+  "en": "No regional commitment before approval; work would be remote.",
+  "fr": "Aucun engagement régional avant approbation ; le travail se ferait à distance.",
+  "ar": "لا التزام إقليمي قبل الموافقة؛ ويكون العمل عن بُعد."
+ },
+ "deliverables": [
+  {
+   "name": {
+    "en": "Learning-product specifications and prototypes",
+    "fr": "Spécifications et prototypes de produits d’apprentissage",
+    "ar": "مواصفات ونماذج أولية لمنتجات تعلم"
+   },
+   "unit": {
+    "en": "Learning-product specifications and prototypes",
+    "fr": "Spécifications et prototypes de produits d’apprentissage",
+    "ar": "مواصفات ونماذج أولية لمنتجات تعلم"
+   },
+   "target": 0
+  }
+ ],
+ "evidence": {
+  "en": "Source of record: specification, prototype link, learner and goal statement, planned assessment and reviewer sign-off.",
+  "fr": "Pièces de référence : spécification, lien du prototype, énoncé de l’apprenant et de l’objectif, évaluation prévue et validation du relecteur.",
+  "ar": "مستندات مرجعية: المواصفة ورابط النموذج الأولي وبيان المتعلّم والهدف والتقييم المخطط وتوقيع المراجع."
+ },
+ "kpi": {
+  "en": "No threshold is claimed. The acceptance thresholds are set in the pilot rubric before approval; until then this service has no target and no result.",
+  "fr": "Aucun seuil n’est annoncé. Les seuils d’acceptation sont fixés dans la grille pilote avant approbation ; d’ici là, ce service n’a ni cible ni résultat.",
+  "ar": "لا يُعلَن أي حد. تُحدَّد حدود القبول في المعيار التجريبي قبل الموافقة؛ وإلى ذلك الحين لا هدف لهذه الخدمة ولا نتيجة."
+ },
+ "boundary": {
+  "en": "no claim of learning outcome without assessment data",
+  "fr": "aucune revendication de résultat d’apprentissage sans données d’évaluation",
+  "ar": "لا ادعاء بنتيجة تعلم دون بيانات تقييم"
+ },
+ "depends": [
+  {
+   "slug": "stem-education",
+   "id": 76
+  },
+  {
+   "slug": "education-culture",
+   "id": 23
+  },
+  {
+   "slug": "software-eng",
+   "id": 105
+  }
+ ],
+ "feeds": [],
+ "sdg": [
+  {
+   "goal": "4",
+   "target": "4.4"
+  }
+ ],
+ "risks": [
+  {
+   "en": "A prototype is described as effective without data → keep the claim out of the deliverable until an assessment exists.",
+   "fr": "Un prototype est présenté comme efficace sans données → retirer l’affirmation du livrable tant qu’aucune évaluation n’existe.",
+   "ar": "يُوصَف نموذج أولي بالفعالية دون بيانات ← أبقِ الادعاء خارج المخرج حتى يوجد تقييم."
+  }
+ ]
+}

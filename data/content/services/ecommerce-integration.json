@@ -1,0 +1,123 @@
+{
+ "slug": "ecommerce-integration",
+ "id": 136,
+ "macro": "technology",
+ "tier": "extension",
+ "status": "draft",
+ "status_label": {
+  "en": "Draft",
+  "fr": "Brouillon",
+  "ar": "مسودة"
+ },
+ "draft_code": "X06",
+ "icon": "shopping-cart",
+ "bg": {
+  "primary": "C15",
+  "secondary": [
+   "C02"
+  ]
+ },
+ "placement": "Draft",
+ "placement_note": {
+  "en": "Draft extension service. A proposal only: it is not offered, not counted in the design ceiling and takes no applications. It becomes a core service only after a pilot rubric is written and the owner approves it.",
+  "fr": "Service d’extension à l’état de brouillon. Une simple proposition : il n’est pas proposé, n’entre pas dans le plafond de conception et n’accepte aucune candidature. Il ne devient service de base qu’après la rédaction d’une grille pilote et l’approbation du propriétaire.",
+  "ar": "خدمة امتداد في طور المسودة. مجرد مقترح: لا تُعرض ولا تدخل في السقف التصميمي ولا تقبل طلبات. لا تصبح خدمة أساسية إلا بعد كتابة معيار تجريبي وموافقة المالك."
+ },
+ "title": {
+  "en": "E-commerce Technology Integration",
+  "fr": "Intégration technologique pour le commerce en ligne",
+  "ar": "التكامل التقني للتجارة الإلكترونية"
+ },
+ "short": {
+  "en": "Connect shops to payment gateways: integration only, W5D never holds funds.",
+  "fr": "Relier des boutiques à des passerelles de paiement : intégration seulement, W5D ne détient jamais de fonds.",
+  "ar": "ربط المتاجر ببوابات الدفع: تكامل تقني فقط، ولا تحتفظ W5D بأي أموال."
+ },
+ "abstract": {
+  "en": "Shop configurations and payment-integration reports. The service connects systems; it does not hold, move or settle money.",
+  "fr": "Configurations de boutiques et rapports d’intégration de paiement. Le service relie des systèmes ; il ne détient, ne déplace ni ne règle aucun fonds.",
+  "ar": "إعدادات متاجر وتقارير تكامل الدفع. تربط الخدمة الأنظمة ولا تحتفظ بالأموال ولا تنقلها ولا تسوّيها."
+ },
+ "long": [
+  {
+   "en": "A weekly package is a set of shop configurations and integration reports: which gateway, which test cases passed, which failure paths were checked and who holds the keys.",
+   "fr": "Un lot hebdomadaire est un ensemble de configurations de boutique et de rapports d’intégration : quelle passerelle, quels cas de test réussis, quels scénarios d’échec vérifiés et qui détient les clés.",
+   "ar": "الحزمة الأسبوعية مجموعة إعدادات متاجر وتقارير تكامل: أي بوابة، وأي حالات اختبار نجحت، وأي مسارات فشل فُحصت، ومن يحتفظ بالمفاتيح."
+  },
+  {
+   "en": "Evidence today: W5D’s own checkout integrates several payment methods, with manual and online flows and tests for each. The money is always settled by the provider or the bank, never by W5D on behalf of a third party.",
+   "fr": "Preuve aujourd’hui : le paiement de W5D intègre plusieurs moyens de paiement, avec des parcours manuels et en ligne et des tests pour chacun. L’argent est toujours réglé par le prestataire ou la banque, jamais par W5D pour le compte d’un tiers.",
+   "ar": "الدليل اليوم: يدمج الدفع في W5D عدة وسائل، بمسارات يدوية وإلكترونية واختبارات لكل منها. وتتم التسوية دائماً عبر المزوّد أو البنك، لا عبر W5D نيابة عن طرف ثالث."
+  }
+ ],
+ "fields": {
+  "en": "e-commerce platforms, payment gateway integration, checkout testing, reconciliation reports",
+  "fr": "plateformes de commerce en ligne, intégration de passerelles de paiement, tests de paiement, rapports de rapprochement",
+  "ar": "منصات التجارة الإلكترونية، تكامل بوابات الدفع، اختبار الدفع، تقارير المطابقة"
+ },
+ "diploma": "",
+ "cohort": "—",
+ "region": {
+  "en": "No regional commitment before approval; work would be remote.",
+  "fr": "Aucun engagement régional avant approbation ; le travail se ferait à distance.",
+  "ar": "لا التزام إقليمي قبل الموافقة؛ ويكون العمل عن بُعد."
+ },
+ "deliverables": [
+  {
+   "name": {
+    "en": "Shop configurations and payment-integration reports",
+    "fr": "Configurations de boutique et rapports d’intégration de paiement",
+    "ar": "إعدادات متاجر وتقارير تكامل الدفع"
+   },
+   "unit": {
+    "en": "Shop configurations and payment-integration reports",
+    "fr": "Configurations de boutique et rapports d’intégration de paiement",
+    "ar": "إعدادات متاجر وتقارير تكامل الدفع"
+   },
+   "target": 0
+  }
+ ],
+ "evidence": {
+  "en": "Source of record: configuration export without secrets, test-case log, failure-path checks and reviewer sign-off.",
+  "fr": "Pièces de référence : export de configuration sans secrets, journal des cas de test, vérifications des scénarios d’échec et validation du relecteur.",
+  "ar": "مستندات مرجعية: تصدير الإعدادات دون أسرار وسجل حالات الاختبار وفحوص مسارات الفشل وتوقيع المراجع."
+ },
+ "kpi": {
+  "en": "No threshold is claimed. The acceptance thresholds are set in the pilot rubric before approval; until then this service has no target and no result.",
+  "fr": "Aucun seuil n’est annoncé. Les seuils d’acceptation sont fixés dans la grille pilote avant approbation ; d’ici là, ce service n’a ni cible ni résultat.",
+  "ar": "لا يُعلَن أي حد. تُحدَّد حدود القبول في المعيار التجريبي قبل الموافقة؛ وإلى ذلك الحين لا هدف لهذه الخدمة ولا نتيجة."
+ },
+ "boundary": {
+  "en": "technical integration only; W5D does not hold, move or settle funds",
+  "fr": "intégration technique seulement ; W5D ne détient, ne déplace ni ne règle aucun fonds",
+  "ar": "تكامل تقني فقط؛ ولا تحتفظ W5D بأي أموال ولا تنقلها ولا تسوّيها"
+ },
+ "depends": [
+  {
+   "slug": "software-eng",
+   "id": 105
+  },
+  {
+   "slug": "cybersecurity",
+   "id": 106
+  },
+  {
+   "slug": "digital-identity",
+   "id": 111
+  }
+ ],
+ "feeds": [],
+ "sdg": [
+  {
+   "goal": "9",
+   "target": "9.c"
+  }
+ ],
+ "risks": [
+  {
+   "en": "An integration is mistaken for a payment service → name the licensed provider in every report and keep the keys with the client.",
+   "fr": "Une intégration est prise pour un service de paiement → nommer le prestataire agréé dans chaque rapport et laisser les clés au client.",
+   "ar": "يُظنّ التكامل خدمة دفع ← اذكر المزوّد المرخَّص في كل تقرير وأبقِ المفاتيح عند العميل."
+  }
+ ]
+}

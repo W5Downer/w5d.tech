@@ -1,0 +1,119 @@
+{
+ "slug": "mobile-app-delivery",
+ "id": 132,
+ "macro": "technology",
+ "tier": "extension",
+ "status": "draft",
+ "status_label": {
+  "en": "Draft",
+  "fr": "Brouillon",
+  "ar": "مسودة"
+ },
+ "draft_code": "X02",
+ "icon": "smartphone",
+ "bg": {
+  "primary": "C03",
+  "secondary": [
+   "C01"
+  ]
+ },
+ "placement": "Draft",
+ "placement_note": {
+  "en": "Draft extension service. A proposal only: it is not offered, not counted in the design ceiling and takes no applications. It becomes a core service only after a pilot rubric is written and the owner approves it.",
+  "fr": "Service d’extension à l’état de brouillon. Une simple proposition : il n’est pas proposé, n’entre pas dans le plafond de conception et n’accepte aucune candidature. Il ne devient service de base qu’après la rédaction d’une grille pilote et l’approbation du propriétaire.",
+  "ar": "خدمة امتداد في طور المسودة. مجرد مقترح: لا تُعرض ولا تدخل في السقف التصميمي ولا تقبل طلبات. لا تصبح خدمة أساسية إلا بعد كتابة معيار تجريبي وموافقة المالك."
+ },
+ "title": {
+  "en": "Mobile Application Delivery",
+  "fr": "Réalisation d’applications mobiles",
+  "ar": "تسليم تطبيقات الجوال"
+ },
+ "short": {
+  "en": "Build and ship mobile apps through signed, reviewed builds.",
+  "fr": "Construire et publier des applications mobiles via des versions signées et relues.",
+  "ar": "بناء تطبيقات الجوال وإصدارها عبر نسخ موقّعة ومراجَعة."
+ },
+ "abstract": {
+  "en": "Specification, build, signing, privacy review and store submission of mobile applications, one accepted build at a time.",
+  "fr": "Spécification, construction, signature, revue de confidentialité et soumission aux boutiques d’applications mobiles, une version acceptée à la fois.",
+  "ar": "توصيف تطبيقات الجوال وبناؤها وتوقيعها ومراجعة الخصوصية وتقديمها إلى المتاجر، نسخة مقبولة بعد أخرى."
+ },
+ "long": [
+  {
+   "en": "A weekly package is a set of accepted app builds. Each build is signed, tested on real devices and checked against the privacy declaration before it is proposed for a store.",
+   "fr": "Un lot hebdomadaire est un ensemble de versions d’application acceptées. Chaque version est signée, testée sur de vrais appareils et comparée à la déclaration de confidentialité avant d’être proposée à une boutique.",
+   "ar": "الحزمة الأسبوعية مجموعة من نسخ التطبيق المقبولة. تُوقَّع كل نسخة وتُختبر على أجهزة حقيقية وتُطابَق مع إعلان الخصوصية قبل اقتراحها لأي متجر."
+  },
+  {
+   "en": "Evidence today: none specific. Mobile delivery is currently a secondary activity of Software Engineering Teams. No store release has been made under this service; it stays a draft until a pilot rubric exists and the owner approves it.",
+   "fr": "Preuve aujourd’hui : aucune en propre. La réalisation mobile est pour l’instant une activité secondaire des équipes d’ingénierie logicielle. Aucune publication en boutique n’a été faite au titre de ce service ; il reste un brouillon tant qu’une grille pilote n’existe pas et que le propriétaire n’a pas approuvé.",
+   "ar": "الدليل اليوم: لا دليل خاص. التسليم للجوال نشاط ثانوي حالياً ضمن فرق هندسة البرمجيات. لم يُنشر أي تطبيق في متجر ضمن هذه الخدمة؛ وتبقى مسودة حتى يوجد معيار تجريبي ويوافق المالك."
+  }
+ ],
+ "fields": {
+  "en": "mobile development, device testing, app signing, privacy review",
+  "fr": "développement mobile, tests sur appareils, signature d’applications, revue de confidentialité",
+  "ar": "تطوير الجوال، اختبار الأجهزة، توقيع التطبيقات، مراجعة الخصوصية"
+ },
+ "diploma": "",
+ "cohort": "—",
+ "region": {
+  "en": "No regional commitment before approval; work would be remote.",
+  "fr": "Aucun engagement régional avant approbation ; le travail se ferait à distance.",
+  "ar": "لا التزام إقليمي قبل الموافقة؛ ويكون العمل عن بُعد."
+ },
+ "deliverables": [
+  {
+   "name": {
+    "en": "Accepted app builds",
+    "fr": "Versions d’application acceptées",
+    "ar": "نسخ تطبيق مقبولة"
+   },
+   "unit": {
+    "en": "Accepted app builds",
+    "fr": "Versions d’application acceptées",
+    "ar": "نسخ تطبيق مقبولة"
+   },
+   "target": 0
+  }
+ ],
+ "evidence": {
+  "en": "Source of record for a build: signed artefact checksum, device test log, privacy declaration and reviewer sign-off.",
+  "fr": "Pièces de référence d’une version : empreinte de l’artefact signé, journal de tests sur appareils, déclaration de confidentialité et validation du relecteur.",
+  "ar": "مستندات النسخة المرجعية: بصمة الحزمة الموقّعة وسجل اختبار الأجهزة وإعلان الخصوصية وتوقيع المراجع."
+ },
+ "kpi": {
+  "en": "No threshold is claimed. The acceptance thresholds are set in the pilot rubric before approval; until then this service has no target and no result.",
+  "fr": "Aucun seuil n’est annoncé. Les seuils d’acceptation sont fixés dans la grille pilote avant approbation ; d’ici là, ce service n’a ni cible ni résultat.",
+  "ar": "لا يُعلَن أي حد. تُحدَّد حدود القبول في المعيار التجريبي قبل الموافقة؛ وإلى ذلك الحين لا هدف لهذه الخدمة ولا نتيجة."
+ },
+ "boundary": {
+  "en": "a store release needs a signed build and a privacy review",
+  "fr": "une publication en boutique exige une version signée et une revue de confidentialité",
+  "ar": "يتطلب النشر في المتجر نسخة موقّعة ومراجعة للخصوصية"
+ },
+ "depends": [
+  {
+   "slug": "software-eng",
+   "id": 105
+  },
+  {
+   "slug": "cybersecurity",
+   "id": 106
+  }
+ ],
+ "feeds": [],
+ "sdg": [
+  {
+   "goal": "9",
+   "target": "9.c"
+  }
+ ],
+ "risks": [
+  {
+   "en": "A build ships with data collection the privacy text does not declare → block acceptance until declaration and build match.",
+   "fr": "Une version collecte des données que le texte de confidentialité ne déclare pas → bloquer l’acceptation tant que déclaration et version ne concordent pas.",
+   "ar": "تُجمع في النسخة بيانات لا يعلنها نص الخصوصية ← امنع القبول حتى يتطابق الإعلان مع النسخة."
+  }
+ ]
+}
