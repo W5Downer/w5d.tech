@@ -6,6 +6,9 @@
 //   4. no CDN / external asset URLs in templates, CSS, JS (single domain, local assets only)
 //   5. at most one primary "peak" call to action per content section
 //   6. every Blade template compiles to valid PHP
+//   7. seed documents under data/documents are public, with no pay tokens, hard-coded amounts or unknown variables
+//  11. every content page that names Businesses.group carries the <x-bg-disclosure /> block (type bg-disclosure); its words founder / partner / member
+//      are only allowed on such a page; ecosystem pages must say they are beta
 require __DIR__ . '/_boot.php';
 
 use W5D\Variables;
@@ -46,6 +49,7 @@ foreach ($content as $f) {
             foreach (['en', 'fr', 'ar'] as $l) {
                 $s = (string)($n[$l] ?? '');
                 if (preg_match_all('/\{\{\s*([a-z_][a-z0-9_.]*)/i', $s, $m)) foreach ($m[1] as $tok) if (Variables::get($tok) === null) $fail('token', $f, "$path.$l unresolved {{ $tok }}");
+                if (preg_match('/\{\{\s*hr\./i', $s)) $fail('pay', $f, "$path.$l uses an owner-only {{ hr.* }} pay token in content");
                 if (preg_match('/\b\d[\d.,]*\s?(TND|DT|dinars?)\b/iu', $s, $m)) $fail('price', $f, "$path.$l hard-coded price '{$m[0]}'");
                 if (preg_match('/130[ ,.\x{202f}\x{00a0}]?000/u', $s)) $fail('number', $f, "$path.$l hard-coded 130,000 (use {{ d.experts_target }})");
                 if (preg_match('/\b2027\b/', $s)) $fail('date', $f, "$path.$l hard-coded 2027 (use {{ dates.offer_year }})");
@@ -118,6 +122,34 @@ foreach (array_merge(iterator_to_array(files(ROOT . '/src', '/\.php$/'), false),
     $amt($f, $src);
 }
 foreach (\W5D\Funding::buildErrors() as $e) $fail('funding', ROOT . '/.env', $e);
+
+/* ---------------------------------------------------------- 7: seed documents (data/documents ships in git: public only) */
+foreach (array_merge(iterator_to_array(files(ROOT . '/data/documents', '/\.md$/'), false), iterator_to_array(files(ROOT . '/storage/documents-seed', '/\.md$/'), false)) as $f) {
+    $txt = (string)file_get_contents($f);
+    [$meta, $body] = \W5D\Markdown::split($txt);
+    $isPriv = str_contains($f, '/storage/documents-seed/');
+    if (!$isPriv && ($meta['visibility'] ?? '') !== 'public') $fail('docs', $f, 'a seed document in the repository must have visibility: public (private text lives in storage/documents)');
+    if (preg_match('/\{\{\s*hr\./i', $txt)) $fail('docs', $f, 'owner-only {{ hr.* }} token in a seed document');
+    $strip = preg_replace('/\{\{.*?\}\}/s', '', $body) ?? $body;
+    if (preg_match('/\b\d[\d.,]*\s?(TND|DT|dinars?)\b/iu', $strip, $m)) $fail('docs', $f, "hard-coded amount '{$m[0]}': use a variable");
+    preg_match_all('/\{\{\s*([a-z_][a-z0-9_.]*)/i', $body, $tk);
+    foreach (array_unique($tk[1]) as $tok) if (Variables::get($tok) === null) $fail('docs', $f, "unknown variable {{ $tok }}");
+}
+
+
+/* ---------------------------------------------------------- 11: Businesses.group disclosure (operator-affiliated member) */
+foreach ($content as $f) {
+    $j = json_decode((string)file_get_contents($f), true);
+    if (!is_array($j) || !isset($j['sections'])) continue;
+    $raw = json_encode($j['sections'], JSON_UNESCAPED_UNICODE) ?: '';
+    $slug = basename($f, '.json');
+    $names = stripos($raw, 'Businesses.group') !== false || str_starts_with($slug, 'businesses-group');
+    if (!$names) continue;
+    $has = false;
+    foreach ($j['sections'] as $sec) if (($sec['type'] ?? '') === 'bg-disclosure') $has = true;
+    if (!$has) $fail('bg', $f, 'names Businesses.group but has no bg-disclosure section (rule 11)');
+    if (preg_match('/\b(investment|investor|dividend)s?\b/i', $raw)) $fail('bg', $f, 'uses investment/investor/dividend wording on a Businesses.group page');
+}
 
 /* ---------------------------------------------------------- 6: templates compile */
 $r = \W5D\ViewCache::warm();

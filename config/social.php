@@ -13,11 +13,13 @@ return [
     ],
     // exact path => image alias (file: htdocs/assets/_base/images/social/{alias}.jpg). See docs/image-prompts.md
     'images' => [
-        '/' => 'og-home', '/investors/' => 'og-investors', '/pricing/' => 'og-pricing', '/checkout/' => 'og-checkout', '/subscription/' => 'og-subscription',
+        '/' => 'og-home', '/contribute/' => 'og-contribute', '/pricing/' => 'og-pricing', '/checkout/' => 'og-checkout', '/subscription/' => 'og-subscription',
         '/how-it-works/' => 'og-how-it-works', '/join/' => 'og-join', '/join/eligibility/' => 'og-join-eligibility', '/app/register/' => 'og-app-register',
         '/careers/' => 'og-careers', '/careers/managers/' => 'og-careers-managers', '/partners/' => 'og-partners', '/about/' => 'og-about', '/team/' => 'og-team',
         '/ontology/' => 'og-ontology', '/countries/tunisia/' => 'og-countries-tunisia', '/faq/' => 'og-faq', '/contact/' => 'og-contact',
         '/newsletter/' => 'og-newsletter', '/status/' => 'og-status', '/macro-works/' => 'og-macro-works', '/services/' => 'og-services',
-        '/projects/' => 'og-projects', '/developers/' => 'og-developers', '/agents/' => 'og-agents', '/sitemap/' => 'og-sitemap', '/for/' => 'og-for',
+        '/projects/' => 'og-projects', '/developers/' => 'og-developers', '/agents/' => 'og-agents', '/sitemap/' => 'og-sitemap', '/for/' => 'og-for', '/businesses-group/' => 'og-businesses-group',
+        '/certification/' => 'og-certification', '/certification/verify/' => 'og-certification', '/affiliate/' => 'og-affiliate', '/ecosystem/' => 'og-ecosystem',
+        '/plans/' => 'og-plans', '/documents/' => 'og-documents', '/join/thanks/' => 'og-join', '/join/eligibility/thanks/' => 'og-join',
     ],
 ];

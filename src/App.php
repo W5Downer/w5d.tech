@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace W5D;
 
-use W5D\Controllers\{Pages, Forms, Checkout, Api, Docs, Admin, Accounts, Unsubscribe, Programs, PayHooks, Funds, Pwa, Bills, Media, Company};
+use W5D\Controllers\{Pages, Forms, Checkout, Api, Docs, Admin, Accounts, Unsubscribe, Programs, PayHooks, Funds, Pwa, Bills, Media, Company, Library, Infra, PageText, Caches, Stats, Messages};
 
 final class App
 {
@@ -23,12 +23,43 @@ final class App
     {
         self::boot();
         $req = new Request();
-        self::handle($req)->send();
+        $res = self::handle($req);
+        $res->send();
+        if (function_exists('fastcgi_finish_request') && $req->method === 'GET') @fastcgi_finish_request(); // the visitor already has the page
+        Analytics::record($req, $res); // W5D Analytics: cookieless daily counters, also for "Essential only" (never throws)
         Cron::afterRequest($req); // CRON_MODE=request: at most one due job, after the visitor already has the page
+    }
+
+    /**
+     * Force https (and the canonical host). Active in production when APP_URL is https, unless FORCE_HTTPS=false.
+     * Safe by design: never on the command line, never on localhost/IP hosts, honours the TLS-terminating proxy
+     * headers (X-Forwarded-Proto, Cloudflare CF-Visitor, X-Forwarded-SSL), keeps the ACME challenge on http, uses 301 for
+     * GET/HEAD and 308 for everything else (a POST is never turned into a GET), and www.<apex> goes to <apex>.
+     */
+    public static function httpsRedirect(Request $req): ?Response
+    {
+        if (PHP_SAPI === 'cli') return null;
+        $app = (string)Env::get('APP_URL', '');
+        if (!str_starts_with($app, 'https://') || Env::get('APP_ENV') !== 'production' || !Env::bool('FORCE_HTTPS', true)) return null;
+        $host = strtolower(preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? '')));
+        if ($host === '' || $host === 'localhost' || str_ends_with($host, '.localhost') || filter_var(trim($host, '[]'), FILTER_VALIDATE_IP)) return null;
+        if (str_starts_with($req->path, '/.well-known/acme-challenge/')) return null;
+        $https = (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+            || strtolower(trim(explode(',', (string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0])) === 'https'
+            || strtolower((string)($_SERVER['HTTP_X_FORWARDED_SSL'] ?? '')) === 'on'
+            || str_contains((string)($_SERVER['HTTP_CF_VISITOR'] ?? ''), '"scheme":"https"')
+            || (string)($_SERVER['SERVER_PORT'] ?? '') === '443';
+        $apex = strtolower((string)parse_url($app, PHP_URL_HOST));
+        $wrongHost = $apex !== '' && $host === 'www.' . $apex;
+        if ($https && !$wrongHost) return null;
+        $to = 'https://' . ($wrongHost ? $apex : $host) . (string)($_SERVER['REQUEST_URI'] ?? '/');
+        return Response::redirect($to, in_array($req->method, ['GET', 'HEAD'], true) ? 301 : 308);
     }
 
     public static function handle(Request $req): Response
     {
+        if ($redir = self::httpsRedirect($req)) return $redir;
+        if ($req->prefix !== '') { Lang::force(substr($req->prefix, 1), PHP_SAPI !== 'cli'); ViewEnv::share('currentLang', Lang::current()); }
         Integrations::setPath($req->path);
         Affiliate::track($req); // ?ref=CODE: first-touch cookie + one click per visitor per day (never throws)
         try {
@@ -88,12 +119,19 @@ final class App
         $r->get('/projects/{slug}', [Pages::class, 'project']);
         $r->get('/tn', fn() => Response::redirect(url('/countries/tunisia/'), 301));
         $r->get('/tn/{gov}', [Pages::class, 'governorate']);
-                foreach (['join', 'how-it-works', 'countries/tunisia', 'partners', 'investors', 'pricing', 'about', 'ontology', 'careers', 'team', 'faq', 'status', 'trust', 'join/thanks', 'affiliate', 'certification'] as $slug) {
+                foreach (['join', 'how-it-works', 'countries/tunisia', 'partners', 'contribute', 'pricing', 'about', 'ontology', 'careers', 'team', 'faq', 'status', 'trust', 'join/thanks', 'affiliate', 'certification'] as $slug) {
             $r->get('/' . $slug, fn(Request $q) => Pages::page($q, $slug));
         }
+        // Businesses.group relation pages (hub + sub-pages); the slug is validated by Content::page, so an unknown sub-page is a 404
+        $r->get('/businesses-group', fn(Request $q) => Pages::page($q, 'businesses-group'));
+        $r->get('/businesses-group/{sub}', fn(Request $q) => Pages::page($q, 'businesses-group-' . (string)($q->params['sub'] ?? '')));
+        $r->get('/ecosystem', fn(Request $q) => Pages::page($q, 'ecosystem'));
+        $r->get('/ecosystem/{sub}', fn(Request $q) => Pages::page($q, 'ecosystem-' . (string)($q->params['sub'] ?? '')));
         $r->get('/for', fn(Request $q) => Pages::page($q, 'for'));
         $r->get('/for/{aud}', [Pages::class, 'audience']);
-        $r->get('/invest', fn() => Response::redirect(url('/investors/'), 301));
+        $r->get('/invest', fn() => Response::redirect(url('/contribute/'), 301));
+        $r->get('/investors', fn() => Response::redirect(url('/contribute/'), 301));
+        $r->get('/for/investor', fn() => Response::redirect(url('/for/contributor/'), 301));
         $r->get('/sitemap', [Pages::class, 'sitemap']);
         $r->get('/trust/{page}', [Pages::class, 'trust']);
         $r->any('/certification/verify', [Programs::class, 'certVerify']);
@@ -105,7 +143,7 @@ final class App
         $r->any('/newsletter', [Forms::class, 'newsletter']);
         $r->any('/sponsor', [Funds::class, 'sponsor']);
 
-        // ---- investor demo flows ----
+        // ---- contributor demo flows ----
         $r->any('/checkout', [Checkout::class, 'wizard']);
         $r->any('/subscription', [Checkout::class, 'subscription']);
         $r->get('/checkout/done/{ref}', [Checkout::class, 'done']);
@@ -127,7 +165,9 @@ final class App
         $r->post('/account/security', [Accounts::class, 'security']);
         $r->post('/account/qcm/start', [Programs::class, 'qcmStart']);
         $r->post('/account/qcm/answer', [Programs::class, 'qcmAnswer']);
+        $r->post('/account/qcm/guard', [Programs::class, 'qcmGuard']);
         $r->post('/account/qcm/buy', [Programs::class, 'qcmBuy']);
+        $r->post('/account/qcm/service', [Programs::class, 'qcmService']);
         $r->post('/account/qcm/task', [Programs::class, 'qcmTask']);
         $r->get('/account/qcm/attempt/{id}', [Programs::class, 'qcmAttempt']);
         $r->post('/account/qcm/attempt/{id}/submit', [Programs::class, 'qcmSubmit']);
@@ -143,6 +183,9 @@ final class App
         $r->any('/pay/{ref}', [Accounts::class, 'pay']);
         $r->get('/invoice/{number}', [Bills::class, 'view']);
         $r->get('/plans', [Bills::class, 'plans']);
+        // official documents: Markdown tree with URL aliases, per-document access (src/Documents.php)
+        $r->get('/documents', [Library::class, 'index']);
+        $r->get('/documents/{path*}', [Library::class, 'show']);
         // online gateways: buyer return (signed, re-verified) and server-to-server webhooks (signature + re-verification; no session, no CSRF by design)
         $r->get('/pay/return/{ref}', [PayHooks::class, 'back']);
         $r->any('/pay/hook/{provider}', [PayHooks::class, 'hook']);
@@ -219,6 +262,17 @@ final class App
         $r->post($m . '/payment-methods/save', [Admin::class, 'savePayMethods']);
         $r->post($m . '/billing/act', [Bills::class, 'act']);
         $r->post($m . '/company-status/save', [Company::class, 'save']);
+        $r->get($m . '/documents/edit', [Library::class, 'edit']);
+        $r->post($m . '/documents/save', [Library::class, 'save']);
+        $r->post($m . '/documents/delete', [Library::class, 'delete']);
+        $r->post($m . '/documents/skeleton', [Library::class, 'skeleton']);
+        $r->post($m . '/content/text/save', [PageText::class, 'save']);
+        $r->post($m . '/content/text/reset', [PageText::class, 'reset']);
+        $r->post($m . '/database/act', [Infra::class, 'dbAct']);
+        $r->post($m . '/cloud-storage/act', [Infra::class, 'cloudAct']);
+        $r->post($m . '/cache-manager/act', [Caches::class, 'act']);
+        $r->post($m . '/w5d-analytics/act', [Stats::class, 'act']);
+        $r->post($m . '/site-messages/act', [Messages::class, 'act']);
         $r->post($m . '/images/upload', [Media::class, 'upload']);
         $r->post($m . '/images/delete', [Media::class, 'delete']);
         $r->post($m . '/images/queue', [Media::class, 'queue']);

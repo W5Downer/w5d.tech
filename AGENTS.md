@@ -1,6 +1,6 @@
 # AGENTS.md: handoff for the next AI agent
 
-Read this file first, then `README.md` (product + doctrine) and the `docs/` pages it links. Last verified: **2026-11-18**, branch `genspark_ai_developer`.
+Read this file first, then `README.md` (what W5D OS is, permission and copyright, quick start), `docs/product-reference.md` (the long product doctrine) and the `docs/` pages they link. Last verified: **2026-11-18**, branch `genspark_ai_developer`.
 
 ## 1. What this project is (30 seconds)
 
@@ -13,7 +13,7 @@ Content = JSON in `data/content/`. State = SQLite in `storage/w5d.sqlite` (auto-
 ```bash
 cd /home/user/webapp
 php -S 0.0.0.0:8080 -t htdocs htdocs/index.php       # dev server (must be started with setsid/background in the sandbox)
-# owner portal: /panel-x9z/login/   owner@w5d.tech + password (hash in .env WEBMASTER_PASSWORD_HASH, made with php bin/password-hash.php) OR e-mailed code
+# owner portal: /<ADMIN_URL_PATH>/login/   owner@w5d.tech + password (hash in .env WEBMASTER_PASSWORD_HASH, made with php bin/password-hash.php) OR e-mailed code
 # (the dev .env of this sandbox uses a dev-only password; production.sh builds its own hash for the throw-away copy)
 ```
 
@@ -113,7 +113,7 @@ Everything from the 2026-11-17 notes plus, this session: all 31 admin menus are 
 
 ## 8. Post-upload verification checklist (https://w5d.tech)
 
-`.env` from `.env.example` (production values) -> `chmod 600 .env` -> `chmod -R u+rwX storage` -> `php bin/view.php cache` -> `php bin/preflight.php` (0 FAIL) -> then check: `/language/ar?r=%2F` (302 to `/`), `/checkout/` (302 to sign-in for guests), `/account/register/`, `/api/openapi.json`, `/.well-known/security.txt`, `/sitemap.xml` (https locs), `/unsubscribe/` (400 friendly page), `/.env` `/src/App.php` `/storage/w5d.sqlite` `/.git/config` (all 404), response headers include HSTS + CSP, `/panel-x9z/login/` works with the NEW password and the demo password is refused. Optionally run `W5D_OWNER_PASS=... python3 tests/production.py https://w5d.tech` (read-only checks; do NOT run the write suites against production).
+`.env` from `.env.example` (production values) -> `chmod 600 .env` -> `chmod -R u+rwX storage` -> `php bin/view.php cache` -> `php bin/preflight.php` (0 FAIL) -> then check: `/language/ar?r=%2F` (302 to `/`), `/checkout/` (302 to sign-in for guests), `/account/register/`, `/api/openapi.json`, `/.well-known/security.txt`, `/sitemap.xml` (https locs), `/unsubscribe/` (400 friendly page), `/.env` `/src/App.php` `/storage/w5d.sqlite` `/.git/config` (all 404), response headers include HSTS + CSP, `/<ADMIN_URL_PATH>/login/` works with the NEW password and the demo password is refused. Optionally run `W5D_OWNER_PASS=... python3 tests/production.py https://w5d.tech` (read-only checks; do NOT run the write suites against production).
 
 ## 9. Working agreements for agents
 

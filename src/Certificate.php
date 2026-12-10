@@ -77,6 +77,7 @@ final class Certificate
     public static function serviceTitle(string $slug, ?string $lang = null): string
     {
         $s = Content::get('services', $slug);
+        if (!$s && ($tt = Qcm::trackTitle($slug))) return t($tt, $lang);
         return $s ? t($s['title'], $lang) : $slug;
     }
 

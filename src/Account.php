@@ -9,9 +9,9 @@ namespace W5D;
  */
 final class Account
 {
-    public const SELF_ROLES = ['user', 'investor', 'customer'];
+    public const SELF_ROLES = ['user', 'contributor', 'customer'];
     /** Public accounts can never be created with the team domain. */
-    public const ROLES = ['owner', 'admin', 'leader', 'member', 'investor', 'customer', 'user'];
+    public const ROLES = ['owner', 'admin', 'leader', 'member', 'contributor', 'customer', 'user'];
     public const STAFF = ['admin', 'leader', 'manager'];
     private const COOKIE = 'w5d_remember';
 
@@ -33,7 +33,8 @@ final class Account
     public static function role(): string
     {
         if (Auth::check() && Auth::role() === 'owner') return 'owner';
-        return (string)($_SESSION['acct']['role'] ?? 'guest');
+        $r = (string)($_SESSION['acct']['role'] ?? 'guest');
+        return $r === 'investor' ? 'contributor' : $r;   // a session opened before the rename
     }
 
     public static function signedIn(): bool { return self::check() || Auth::check(); }
@@ -119,9 +120,35 @@ final class Account
         return $t;
     }
 
+    /** Confirmation links stay valid for 3 days (people read mail late; the link is idempotent, see confirmToken()). */
+    public const VERIFY_TTL = 259200;
+
+    /**
+     * Confirm an e-mail address from a verification token. Returns the user id, or null when the token is malformed,
+     * unknown, expired or does not match. Safe to repeat: an already-used token of an already-confirmed address
+     * is still a success (a mail scanner may have opened the link first), so nobody is told "already used" after
+     * having done the right thing. The first valid use also runs the one-time side effects (affiliate, welcome note).
+     */
+    public static function confirmToken(string $raw): ?int
+    {
+        if (!preg_match('/^([a-f0-9]{16})\.([a-f0-9]{48})$/', $raw, $m)) return null;
+        $t = DB::one("SELECT * FROM user_tokens WHERE selector = ? AND type = 'verify'", [$m[1]]);
+        if (!$t || strtotime((string)$t['expires_at']) < time() || !hash_equals((string)$t['token_hash'], hash('sha256', $m[2]))) return null;
+        $uid = (int)$t['user_id'];
+        $u = DB::one('SELECT id, email_verified_at FROM users WHERE id = ?', [$uid]);
+        if (!$u) return null;
+        if (!empty($u['email_verified_at'])) return $uid;       // repeat visit: nothing to do, still a success
+        if (!empty($t['used_at'])) return null;                  // used, but never confirmed (a newer link replaced it)
+        DB::q('UPDATE user_tokens SET used_at = CURRENT_TIMESTAMP WHERE id = ?', [$t['id']]);
+        DB::q('UPDATE users SET email_verified_at = COALESCE(email_verified_at, CURRENT_TIMESTAMP) WHERE id = ?', [$uid]);
+        Affiliate::onVerified($uid);
+        self::notify($uid, tr3('Welcome to W5D', 'Bienvenue sur W5D', 'مرحبا بك في W5D'), tr3('Your e-mail is confirmed. Complete your profile to get tailored next steps.', 'Votre e-mail est confirmé. Complétez votre profil pour obtenir des étapes adaptées.', 'تم تأكيد بريدك. أكمل ملفك للحصول على خطوات مناسبة.'), '/account/profile/');
+        return $uid;
+    }
+
     public static function sendVerification(array $u, ?string $next = null): bool
     {
-        $tok = self::issueToken((int)$u['id'], 'verify', 86400);
+        $tok = self::issueToken((int)$u['id'], 'verify', self::VERIFY_TTL);
         $nx = $next ? '?next=' . rawurlencode($next) : '';
         return Mail::send($u['email'], 'verify_email', ['name' => $u['name'] ?: '', 'url' => abs_url('/account/verify/' . $tok . '/') . $nx], $u['lang'] ?? null);
     }

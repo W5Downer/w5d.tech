@@ -18,7 +18,7 @@ return [
         'quality' => $L('Certification submissions and their review.', 'Soumissions de certification et revue.', 'طلبات الاعتماد ومراجعتها.'),
         'progressive-pricing' => $L('The price function: constants, live value, curve, public history.', 'La fonction de prix : constantes, valeur, courbe, historique public.', 'دالة السعر: الثوابت والقيمة والمنحنى والسجل العلني.'),
         'payroll' => $L('Payroll runs (simulated) per period.', 'Cycles de paie (simulés) par période.', 'دورات الأجور (محاكاة) لكل فترة.'),
-        'investors' => $L('Investors with orders and pledged totals.', 'Investisseurs avec commandes et totaux engagés.', 'المستثمرون بطلباتهم ومجاميعهم.'),
+        'contributors' => $L('Contributors with orders and pledged totals.', 'Contributeurs avec commandes et totaux engagés.', 'المساهمون بطلباتهم ومجاميعهم.'),
         'communications' => $L('Newsletter list and suppressions.', 'Liste de la lettre et suppressions.', 'قائمة النشرة والإيقافات.'),
         'support' => $L('Support tickets: requester, status, due date.', 'Tickets de support : demandeur, statut, échéance.', 'تذاكر الدعم: مقدم الطلب والحالة والاستحقاق.'),
         'content' => $L('Site pages and sections (read-only; edit the content files).', 'Pages et sections du site (lecture seule).', 'صفحات الموقع وأقسامه (قراءة فقط).'),

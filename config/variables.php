@@ -91,7 +91,7 @@ return [
     // Affiliate programme (owner-editable in the portal: Variables). Commissions are declared rates, not a promise of income.
     'affiliate' => [
         'enabled'        => 1,     // 0 hides the programme and stops tracking
-        'commission_pct' => 5.0,   // % of a referred investor's VERIFIED payment
+        'commission_pct' => 5.0,   // % of a referred contributor's VERIFIED payment
         'signup_bonus'   => 2.0,   // TND when a referred account confirms its e-mail
         'cert_bonus'     => 5.0,   // TND when a referred account earns its first certificate
         'cookie_days'    => 30,    // how long a ?ref= link is remembered
@@ -124,7 +124,32 @@ return [
         'bank_target'        => 1000,  // target questions per service (all levels together) for the full bank
         'generated'          => 1,     // 1 = the generated pool (src/QcmGen.php) is drawn from next to the stored questions
         'generated_per_level' => 1000, // generated questions per service per level (0-5000): 130 services x 4 levels x 1000 = 520,000
+        'max_services'       => 12,    // most services one person can follow in the QCM area
         'show_answers_practice' => 1,  // 1 = practice rounds reveal the correct answers and explanations
+        'require_fullscreen' => 1,     // 1 = a round opens behind a "begin in full screen" gate and stays in this window until it is submitted
+        'max_exits'          => 3,     // graded rounds: leaving full screen / the tab more than this many times closes the round with what was saved (0 = only record)
+    ],
+    // OWNER-ONLY recruitment pay settings. The repository holds NO amount: 0 means "not set". The owner enters real values on the
+    // Variables screen (stored in the database, audited). These tokens never resolve on public pages, in the API or in content files
+    // (Variables::resolve returns an empty string for every hr.* token unless the owner is signed in; the linter rejects {{ hr.* }} in content).
+    'hr' => [
+        'avg_gross_monthly'   => 0,   // average gross monthly pay per employee, owner-declared (0 = not set)
+        'employer_rate_pct'   => 0,   // employer social-security rate, set from the accountant's figure (0 = not set)
+        'runway_months'       => 12,  // months of cost that cash + committed funding must cover before a position can open
+        'show_to_candidates'  => 0,   // 0 = hidden (default). 1 = the owner has chosen to show the band letter after the score gate
+    ],
+    // Businesses.group relation (docs/businesses-group/00-pyramid-and-decisions-v1.2.md). Labels are localised in lang/*.php (bg.*), read through
+    // Variables::get('bg.*_label'). The pyramid has tiers x levels_per_tier levels; W5D starts at Member 1 and states Founder as its GOAL.
+    'bg' => [
+        'site_state'      => 'coming',        // coming | open: the site links to businesses.group only when this is 'open'
+        'founding_state'  => 'not_opened',    // not_opened | open | closed: the time-limited founding seat of category C01
+        'w5d_primary'     => 'C01',           // primary category (Software Development)
+        'w5d_secondary'   => 'C02, J04, J06, J09',
+        'taxonomy_version' => '1.1',
+        'w5d_level'       => 'M1',            // M|L|P|F + level number: where W5D stands today (Member 1 until evidence says otherwise)
+        'w5d_goal_tier'   => 'F',             // M|L|P|F: the stated goal (Founder tier); a goal, never a status
+        'tiers'           => 4,
+        'levels_per_tier' => 10,
     ],
     // Business identity shown in the footer, e-mails and legal pages. Only facts the owner can stand behind: no invented
     // registration numbers. Registry fields stay empty until the matricule fiscal / RNE entry exists (see Funding, /status/).
@@ -144,6 +169,7 @@ return [
         'retention_account_days'    => 30,   // days after an account is closed before it is erased (except records the law requires)
         'retention_accounting_years' => 10,  // orders, invoices and payment records (accounting-record retention; confirm with the accountant)
         'retention_logs_days'       => 30,   // web-server access logs
+        'analytics_days'            => 400,  // W5D Analytics daily totals (owner can change it in the portal; this is the default shown in the policy)
         'retention_affiliate_months' => 24,  // referral clicks (hashed marker only)
         'rights_days'               => 30,   // calendar days to complete a data-rights request (acknowledged sooner, see company.response_days)
         'consent_months'            => 6,    // how long a cookie choice is remembered before we ask again
@@ -155,7 +181,7 @@ return [
         'ack_hours'          => 72,          // breach notification target to the regulator where required
         'review_months'      => 6,           // trust pages are reviewed at least this often
     ],
-    'investor' => [
+    'contributor' => [
         'min_parts_per_day' => 1,
         'max_parts_per_day' => 1000,
         'max_days'          => 365,

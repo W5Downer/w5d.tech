@@ -39,7 +39,7 @@ foreach (['storage', 'storage/logs', 'storage/sessions', 'storage/framework/view
     $p = ROOT . '/' . $d; if (!is_dir($p)) @mkdir($p, 0775, true);
     is_dir($p) && is_writable($p) ? $add('OK', "writable $d", '') : $add('FAIL', "writable $d", 'not writable by the PHP user');
 }
-try { DB::available() ? $add('OK', 'database', $get('DB_DRIVER', 'sqlite') . ' reachable, ' . count(DB::all("SELECT name FROM sqlite_master WHERE type='table'")) . ' tables') : $add('FAIL', 'database', 'not reachable'); }
+try { DB::available() ? $add('OK', 'database', DB::driver() . ' reachable, ' . count(DB::tables()) . ' tables') : $add('FAIL', 'database', 'not reachable'); }
 catch (Throwable $e) { $add('FAIL', 'database', $e->getMessage()); }
 foreach (\W5D\SysCheck::requirements(null, false, false) as $r) { // same report as the browser installer (sodium, ctype, session, filter included)
     if ($r['group'] === 'ext' && !$r['ok']) $add('FAIL', 'php ext ' . $r['name'], $r['detail']);

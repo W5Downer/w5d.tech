@@ -7,7 +7,7 @@ namespace W5D;
  * Billing core. Everything that costs money is an invoice (table `invoices` + `invoice_lines`); every payment, whatever the method,
  * is a row of `payments` whose order_ref is the order reference (ORD-…) or the invoice number (INV-YYYY-NNNNN) and whose invoice_id points here.
  * Paying an invoice (Payments::settle -> markPaid) runs the fulfilment of its kind exactly once:
- *   order      the investor order is already marked paid by settle()
+ *   order      the contributor order is already marked paid by settle()
  *   qcm_pass   the QCM fee pass becomes usable
  *   cert       same, for assessment / certification / re-certification fees (cert_fees)
  *   plan       the plan subscription is activated or its period extended
@@ -96,15 +96,15 @@ final class Billing
         if (!in_array($inv['status'], ['sent', 'draft'], true) || !Gateways::enabled($method)) return null;
         $p = DB::one("SELECT * FROM payments WHERE invoice_id = ? AND method = ? AND status IN ('pending','rejected') ORDER BY id DESC", [$inv['id'], $method]);
         if ($p) return $p;
-        // an order invoice keeps the order reference so settle() also moves the investor order
+        // an order invoice keeps the order reference so settle() also moves the contributor order
         $ref = Payments::create($inv['kind'] === 'order' ? (string)$inv['source_ref'] : (string)$inv['number'], 0, (float)$inv['amount'], $method, (int)$inv['id']);
         return DB::one('SELECT * FROM payments WHERE ref = ?', [$ref]);
     }
 
     /** Create the invoice for a new order (called by Checkout::core). */
-    public static function forOrder(string $orderRef, array $investor, float $total, string|array $desc): array
+    public static function forOrder(string $orderRef, array $contributor, float $total, string|array $desc): array
     {
-        return self::create(['kind' => 'order', 'source_ref' => $orderRef, 'email' => (string)$investor['email'], 'name' => (string)$investor['full_name'], 'lang' => (string)($investor['lang'] ?? ''), 'lines' => [[$desc, 1, $total]], 'due_days' => 7]);
+        return self::create(['kind' => 'order', 'source_ref' => $orderRef, 'email' => (string)$contributor['email'], 'name' => (string)$contributor['full_name'], 'lang' => (string)($contributor['lang'] ?? ''), 'lines' => [[$desc, 1, $total]], 'due_days' => 7]);
     }
 
     /** Pay hooks ----------------------------------------------------------- */
@@ -357,16 +357,17 @@ final class Billing
         }
         $lv = (int)$fee['level'] > 0 ? ' · L' . (int)$fee['level'] : '';
         return [self::create(['kind' => 'cert', 'source_ref' => $ref, 'user_id' => (int)$u['id'], 'email' => (string)$u['email'], 'name' => (string)$u['name'], 'lang' => (string)($u['lang'] ?? ''), 'note' => $tag,
-            'lines' => [[['en' => (string)$fee['name'] . $lv, 'fr' => (string)$fee['name'] . $lv, 'ar' => (string)$fee['name'] . $lv], 1, (float)$fee['amount']]], 'due_days' => 7]), null];
+            'lines' => [[['en' => ((string)($fee['name'] ?? '')) . $lv, 'fr' => (trim((string)($fee['name_fr'] ?? '')) ?: (string)$fee['name']) . $lv, 'ar' => (trim((string)($fee['name_ar'] ?? '')) ?: (string)$fee['name']) . $lv], 1, (float)$fee['amount']]], 'due_days' => 7]), null];
     }
 
     /** QCM round fee (qcm_rules.fee): a pass + its invoice. */
-    public static function invoiceForPass(array $pass, array $u, string $ruleName): array
+    /** @param array{name:string,name_fr?:string,name_ar?:string} $rule the QCM round (its three names go on the invoice line) */
+    public static function invoiceForPass(array $pass, array $u, array $rule): array
     {
         $inv = self::forSource('qcm_pass', (string)$pass['ref']);
         if ($inv && $inv['status'] === 'sent') return $inv;
         return self::create(['kind' => 'qcm_pass', 'source_ref' => (string)$pass['ref'], 'user_id' => (int)$u['id'], 'email' => (string)$u['email'], 'name' => (string)$u['name'], 'lang' => (string)($u['lang'] ?? ''),
-            'lines' => [[['en' => 'QCM round fee · ' . $ruleName, 'fr' => 'Frais de session QCM · ' . $ruleName, 'ar' => 'رسوم جولة الاختبار · ' . $ruleName], 1, (float)$pass['amount']]], 'due_days' => 7]);
+            'lines' => [[['en' => 'QCM round fee · ' . $rule['name'], 'fr' => 'Frais de session QCM · ' . (trim((string)($rule['name_fr'] ?? '')) ?: $rule['name']), 'ar' => 'رسوم جولة الاختبار · ' . (trim((string)($rule['name_ar'] ?? '')) ?: $rule['name'])], 1, (float)$pass['amount']]], 'due_days' => 7]);
     }
 
     /* ------------------------------------------------------------------ 1. service fees (milestones) */

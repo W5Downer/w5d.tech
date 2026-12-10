@@ -29,7 +29,7 @@ final class Affiliate
     public static function paidParts(int $userId): int
     {
         try {
-            $r = DB::one("SELECT COALESCE(SUM(o.parts_per_day * o.days), 0) AS n FROM investor_orders o JOIN investors i ON i.id = o.investor_id JOIN users u ON lower(u.email) = lower(i.email) WHERE u.id = ? AND o.status = 'paid'", [$userId]);
+            $r = DB::one("SELECT COALESCE(SUM(o.parts_per_day * o.days), 0) AS n FROM contributor_orders o JOIN contributors i ON i.id = o.contributor_id JOIN users u ON lower(u.email) = lower(i.email) WHERE u.id = ? AND o.status = 'paid'", [$userId]);
             return (int)($r['n'] ?? 0);
         } catch (\Throwable) { return 0; }
     }
@@ -145,7 +145,7 @@ final class Affiliate
         try { if ($a = self::referrer($userId)) self::credit($a, 'signup', $userId, 'u' . $userId, 0, (float)self::cfg('signup_bonus')); } catch (\Throwable) {}
     }
 
-    /** A person verified a payment (investor order or QCM fee) of this account e-mail. */
+    /** A person verified a payment (contributor order or QCM fee) of this account e-mail. */
     public static function onPayment(string $email, string $ref, float $amount): void
     {
         try {
