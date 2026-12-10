@@ -1,6 +1,6 @@
-/* integrations.js — third-party services, configured by the owner (portal → Integrations). External file: CSP script-src 'self'.
- * Config arrives in the data-w5d-int attribute of this script tag (JSON, no secrets). Nothing here runs unless the owner enabled it.
- *  - consent: trackers load ONLY after the visitor accepts in the cookie notice (js/cookies.js; localStorage "w5d-consent"); refusing keeps everything off; the choice can be changed from the footer.
+/* integrations.js — reCAPTCHA, configured by the owner (portal → Integrations). External file: CSP script-src 'self'.
+ * Config arrives in the data-w5d-int attribute of this script tag (JSON, public site key only). Nothing here runs unless the owner enabled it.
+ * The measurement tags (Google tag, Tag Manager, Google Ads, Meta Pixel) are NOT here: they are in the page <head> (partials/tags-head, js/tags-boot.js).
  *  - reCAPTCHA v3 (invisible) / v2 (checkbox) on every <form> that carries [data-captcha] / [data-captcha-v2]; works for forms injected later (sign-in modal).
  */
 (function () {
@@ -16,49 +16,6 @@
     if (done) s.onload = done;
     document.head.appendChild(s); return s;
   }
-
-  /* ---------------- consent + trackers ---------------- */
-  var KEY = 'w5d-consent', loaded = false;
-  function stored() { try { var j = JSON.parse(localStorage.getItem(KEY) || 'null'); return j && j.v === 1 ? j : null; } catch (e) { return null; } }
-  function save(a) { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, a: a ? 1 : 0, t: Date.now() })); } catch (e) {} }
-
-  function loadTrackers(t) {
-    if (loaded) return; loaded = true;
-    window.dataLayer = window.dataLayer || [];
-    var gtag = window.gtag = function () { window.dataLayer.push(arguments); };
-    var sig = !!t.sig;
-    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
-    gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: sig ? 'granted' : 'denied', ad_user_data: sig ? 'granted' : 'denied', ad_personalization: sig ? 'granted' : 'denied' });
-    var first = t.ga4 || (t.ads && t.ads.id);
-    if (first) {
-      gtag('js', new Date());
-      var loc = t.loc ? { page_location: location.origin + t.loc, page_path: t.loc } : {};
-      if (t.ga4) gtag('config', t.ga4, Object.assign({ allow_google_signals: sig, allow_ad_personalization_signals: sig }, loc));
-      if (t.ads && t.ads.id) gtag('config', t.ads.id, Object.assign({ allow_ad_personalization_signals: sig }, loc));
-      if (t.conv && t.ads && t.ads.id && t.ads.label) gtag('event', 'conversion', { send_to: t.ads.id + '/' + t.ads.label });
-      if (t.conv && t.ga4) gtag('event', 'generate_lead', {});
-      addScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(first));
-    }
-    if (t.gtm) {
-      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-      addScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(t.gtm));
-    }
-    if (t.meta) {
-      var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-      if (!window._fbq) window._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
-      addScript('https://connect.facebook.net/en_US/fbevents.js');
-      n('init', t.meta); n('track', 'PageView'); if (t.conv) n('track', 'Lead');
-    }
-  }
-
-  /* The notice itself lives in js/cookies.js (always on, every page). It tells us the choice through the "w5d:consent" event
-   * and keeps the legacy localStorage record; trackers start only when measure = true. */
-  function setupConsent(t) {
-    var c = stored();
-    if (c && c.a) loadTrackers(t);
-    document.addEventListener('w5d:consent', function (e) { if (e.detail && e.detail.measure) loadTrackers(t); });
-  }
-  if (cfg.track) setupConsent(cfg.track);
 
   /* ---------------- reCAPTCHA ---------------- */
   var cap = cfg.captcha;

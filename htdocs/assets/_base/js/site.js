@@ -51,10 +51,23 @@
       var open = !mm.classList.contains('is-open');
       setPanel(mm, open);
       mt.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.documentElement.classList.toggle('mm-open', open);
     });
-    mm.addEventListener('click', function (e) { if (e.target.closest('a')) { setPanel(mm, false); mt.setAttribute('aria-expanded', 'false'); } });
-    window.addEventListener('resize', function () { if (window.innerWidth >= 1024) { setPanel(mm, false); mt.setAttribute('aria-expanded', 'false'); } });
+    mm.addEventListener('click', function (e) { if (e.target.closest('a')) { setPanel(mm, false); mt.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('mm-open'); } });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1280) { setPanel(mm, false); mt.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('mm-open'); } });
   }
+
+  /* mobile menu sections: one open at a time (accordion); the section of the current page starts open */
+  $$('[data-mm-head]').forEach(function (h) {
+    h.addEventListener('click', function () {
+      var opening = h.getAttribute('aria-expanded') !== 'true';
+      $$('[data-mm-head]').forEach(function (o) {
+        var on = o === h && opening, body = document.getElementById(o.getAttribute('aria-controls'));
+        o.setAttribute('aria-expanded', on ? 'true' : 'false');
+        if (body) body.classList.toggle('is-open', on);
+      });
+    });
+  });
 
   /* bottom tab bar (phones): "Menu" opens the same panel as the header burger */
   var tm = $('[data-tab-menu]');
@@ -358,6 +371,61 @@
       }, 500);
     }
     refresh(); show(0);
+
+    /* ---- secure round: full screen + same window (Fullscreen API needs a click, so the questions wait behind a gate) ---- */
+    var gate = $('[data-qcm-gate]'), root = document.documentElement, linkNote = $('[data-qcm-linknote]');
+    function tt(k) { return gate ? gate.getAttribute('data-t-' + k) || '' : ''; }
+    function inFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+    function report(ev) {
+      if (!gate || !window.fetch) return Promise.resolve({});
+      var body = new URLSearchParams(); body.append('_csrf', form.getAttribute('data-csrf')); body.append('attempt', form.getAttribute('data-attempt')); body.append('event', ev);
+      return fetch(gate.getAttribute('data-guard-url'), { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-Token': form.getAttribute('data-csrf'), 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (j) { if (j && j.ended) { sent = true; window.location.reload(); } return j || {}; })
+        .catch(function () { return {}; });
+    }
+    var msg = gate && $('[data-qcm-gate-msg]', gate), unlocked = false, noFs = false, exits = gate ? parseInt(gate.getAttribute('data-exits'), 10) || 0 : 0;
+    function say(t) {
+      if (!msg) return;
+      var max = parseInt(gate.getAttribute('data-max'), 10) || 0;
+      if (t && gate.getAttribute('data-graded') === '1' && max > 0) t += ' (' + Math.max(0, max - exits) + ' ' + tt('left') + ')';
+      msg.textContent = t || '';
+    }
+    function lock(t) { if (!gate || sent) return; unlocked = false; root.classList.add('qcm-locked'); say(t); var b = $('[data-qcm-fs]', gate); if (b) b.focus(); }
+    function unlock() {
+      unlocked = true; root.classList.remove('qcm-locked'); say('');
+      var f = steps[cur] && $('input', steps[cur]); if (f) f.focus({ preventScroll: true });
+    }
+    var leaving = false;
+    function lost(kind) { if (!gate || !unlocked || sent || leaving) return; exits += 1; lock(tt(kind)); report(kind); }
+    if (gate) {
+      root.classList.add('qcm-locked');
+      var go = $('[data-qcm-fs]', gate), alt = $('[data-qcm-nofs-go]', gate), altNote = $('[data-qcm-nofs]', gate), cont = $('[data-qcm-continue]', gate);
+      var req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (!req) { noFs = true; if (altNote) altNote.classList.remove('hidden'); if (alt) alt.classList.remove('hidden'); if (go) go.classList.add('hidden'); }
+      if (go) go.addEventListener('click', function () {
+        try {
+          var p = req.call(root);
+          if (p && p.then) p.then(function () { unlock(); report('enter'); }, function () { say(tt('denied')); });
+          else setTimeout(function () { if (inFs()) { unlock(); report('enter'); } else say(tt('denied')); }, 150);
+        } catch (e) { say(tt('denied')); }
+      });
+      if (cont) cont.addEventListener('click', function () { unlock(); report('nofs'); });
+      document.addEventListener('fullscreenchange', function () { if (!inFs() && !noFs) lost('exit'); });
+      document.addEventListener('webkitfullscreenchange', function () { if (!inFs() && !noFs) lost('exit'); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) lost('hidden'); });
+      if (gate.getAttribute('data-entered') === '1') { exits += 1; say(tt('reload')); report('reload'); }
+      form.addEventListener('submit', function () { if (sent && inFs()) { var x = document.exitFullscreen || document.webkitExitFullscreen; try { x.call(document); } catch (e) {} } });
+    }
+    /* same window only: no link, no window.open, no new tab while the round is open; a reload or close asks first */
+    window.open = function () { return null; };
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || sent) return;
+      e.preventDefault();
+      if (linkNote) linkNote.textContent = gate ? tt('link') : '';
+    }, true);
+    window.addEventListener('beforeunload', function (e) { if (!sent) { leaving = true; setTimeout(function () { leaving = false; }, 1500); e.preventDefault(); e.returnValue = ''; } });
   })();
 
   /* ---------- wizard (progressive enhancement; the form works without JS, every step visible) ---------- */

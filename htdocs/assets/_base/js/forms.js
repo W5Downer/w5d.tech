@@ -1,6 +1,7 @@
 /* forms.js — smart, dependency-free inputs (CSP: external file, no inline handlers).
  * Every enhancement is progressive: without JS the plain <input> keeps working and the server validates again.
- *  - phone  : input[type=tel] -> country-code picker + national number, E.164 value, country auto-detected
+ *  - phone  : input[type=tel] -> flag picker (searchable, keyboard) + national number, E.164 value, country auto-detected,
+ *             remembered on this device (localStorage w5d-phone) so it is asked once
  *  - email  : trim/lowercase + "did you mean gmail.com?" hint
  *  - draft  : form[data-draft] is auto-saved locally (never passwords, codes, keys, references) and offered back
  *  - password: show/hide + strength meter (new-password fields)
@@ -42,21 +43,46 @@
   function regionName(iso) { try { return new Intl.DisplayNames([lang], { type: 'region' }).of(iso) || iso; } catch (e) { return iso; } }
   function group(d, pat) { var out = [], i = 0; for (var k = 0; k < pat.length && i < d.length; k++) { out.push(d.substr(i, pat[k])); i += pat[k]; } if (i < d.length) out.push(d.slice(i)); return out.join(' '); }
 
+  var PH = ({
+    en: { search: 'Search a country', none: 'No country found', saved: 'Filled in from this device.', forget: 'Not mine: remove it' },
+    fr: { search: 'Rechercher un pays', none: 'Aucun pays trouvé', saved: 'Rempli depuis cet appareil.', forget: 'Ce n’est pas moi : l’effacer' },
+    ar: { search: 'ابحث عن دولة', none: 'لا توجد دولة مطابقة', saved: 'مُلئ من هذا الجهاز.', forget: 'ليس رقمي: احذفه' }
+  })[lang] || null;
+  PH = PH || { search: 'Search a country', none: 'No country found', saved: 'Filled in from this device.', forget: 'Not mine: remove it' };
+  var PHKEY = 'w5d-phone', phSeq = 0;
+
   function phone(src) {
     if (src.getAttribute('data-phone-ready')) return;
     src.setAttribute('data-phone-ready', '1');
-    var def = src.getAttribute('data-phone-default') || 'TN';
-    var wrap = doc.createElement('div'); wrap.className = 'ph-wrap';
-    var sel = doc.createElement('select'); sel.className = 'field ph-cc'; sel.setAttribute('aria-label', L.country); sel.setAttribute('autocomplete', 'off');
-    C.slice().sort(function (a, b) { return a[0] === def ? -1 : b[0] === def ? 1 : regionName(a[0]).localeCompare(regionName(b[0]), lang); }).forEach(function (c) {
-      var o = doc.createElement('option'); o.value = c[0]; o.textContent = c[0] + ' +' + c[1] + ' · ' + regionName(c[0]); o.setAttribute('data-short', c[0] + ' +' + c[1]); sel.appendChild(o);
+    var def = src.getAttribute('data-phone-default') || 'TN', flags = (src.getAttribute('data-flags') || '').replace(/\/$/, ''), id = 'ph-' + (++phSeq);
+    var flagUrl = function (iso) { return flags + '/' + iso.toLowerCase() + '.svg'; };
+    var wrap = doc.createElement('div'); wrap.className = 'ph-wrap'; wrap.setAttribute('dir', 'ltr');
+    var box = doc.createElement('div'); box.className = 'ph-cc';
+    var btn = doc.createElement('button'); btn.type = 'button'; btn.className = 'field ph-btn'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', id + '-pop');
+    var bimg = doc.createElement('img'); bimg.className = 'ph-flag'; bimg.alt = ''; bimg.width = 24; bimg.height = 18; bimg.decoding = 'async';
+    var chev = doc.createElement('span'); chev.className = 'ph-chev'; chev.setAttribute('aria-hidden', 'true');
+    btn.appendChild(bimg); btn.appendChild(chev);
+    var pop = doc.createElement('div'); pop.className = 'ph-pop'; pop.id = id + '-pop'; pop.hidden = true; pop.setAttribute('dir', doc.documentElement.getAttribute('dir') || 'ltr');
+    var q = doc.createElement('input'); q.type = 'search'; q.className = 'ph-q'; q.placeholder = PH.search; q.setAttribute('aria-label', PH.search); q.setAttribute('autocomplete', 'off'); q.setAttribute('role', 'combobox'); q.setAttribute('aria-expanded', 'true'); q.setAttribute('aria-controls', id + '-list'); q.setAttribute('enterkeyhint', 'done');
+    var ul = doc.createElement('ul'); ul.className = 'ph-list'; ul.id = id + '-list'; ul.setAttribute('role', 'listbox'); ul.setAttribute('aria-label', L.country);
+    var none = doc.createElement('li'); none.className = 'ph-none'; none.setAttribute('role', 'presentation'); none.textContent = PH.none; none.hidden = true;
+    var items = C.slice().sort(function (a, b) { return a[0] === def ? -1 : b[0] === def ? 1 : regionName(a[0]).localeCompare(regionName(b[0]), lang); }).map(function (c) {
+      var li = doc.createElement('li'); li.className = 'ph-opt'; li.id = id + '-' + c[0]; li.setAttribute('role', 'option'); li.setAttribute('data-iso', c[0]); li.setAttribute('aria-selected', 'false');
+      var im = doc.createElement('img'); im.className = 'ph-flag'; im.alt = ''; im.width = 24; im.height = 18; im.loading = 'lazy'; im.decoding = 'async'; im.src = flagUrl(c[0]);
+      var nm = doc.createElement('span'); nm.textContent = regionName(c[0]);
+      var dl = doc.createElement('span'); dl.className = 'ph-dial'; dl.textContent = '+' + c[1];
+      li.appendChild(im); li.appendChild(nm); li.appendChild(dl);
+      li._k = (regionName(c[0]) + ' ' + c[0] + ' ' + c[1]).toLowerCase();
+      ul.appendChild(li); return li;
     });
+    ul.appendChild(none);
+    pop.appendChild(q); pop.appendChild(ul); box.appendChild(btn); box.appendChild(pop);
     var vis = doc.createElement('input'); vis.type = 'tel'; vis.className = 'field ph-num'; vis.id = src.id; vis.setAttribute('inputmode', 'tel'); vis.setAttribute('autocomplete', 'tel-national'); vis.setAttribute('dir', 'ltr');
     if (src.required) vis.required = true;
-    if (src.readOnly) { vis.readOnly = true; sel.disabled = true; }
+    if (src.readOnly) { vis.readOnly = true; btn.disabled = true; }
     src.removeAttribute('id'); src.removeAttribute('required'); src.type = 'hidden';
-    src.parentNode.insertBefore(wrap, src); wrap.appendChild(sel); wrap.appendChild(vis); wrap.appendChild(src);
-    var cur = byIso[detectIso(def)];
+    src.parentNode.insertBefore(wrap, src); wrap.appendChild(box); wrap.appendChild(vis); wrap.appendChild(src);
+    var cur = byIso[detectIso(def)], active = null;
     function digits(s) { return (s || '').replace(/\D+/g, ''); }
     function sync() {
       var d = digits(vis.value);
@@ -65,16 +91,73 @@
       vis.setCustomValidity(ok ? '' : L.bad); vis.setAttribute('aria-invalid', ok ? 'false' : 'true');
       src.dispatchEvent(new Event('change', { bubbles: true }));
     }
-    function setCountry(c) { cur = c; sel.value = c[0]; }
+    function setCountry(c) {
+      cur = c; bimg.src = flagUrl(c[0]); btn.setAttribute('data-iso', c[0]);
+      var label = regionName(c[0]) + ' +' + c[1];
+      btn.setAttribute('aria-label', L.country + ': ' + label); btn.title = label;
+      vis.placeholder = group(('2012345678901').slice(0, c[2]), c[4]);
+      items.forEach(function (li) { li.setAttribute('aria-selected', li.getAttribute('data-iso') === c[0] ? 'true' : 'false'); });
+    }
+    function visible() { return items.filter(function (li) { return !li.hidden; }); }
+    function setActive(li) {
+      if (active) active.classList.remove('is-active');
+      active = li; if (li) { li.classList.add('is-active'); q.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); } else q.removeAttribute('aria-activedescendant');
+    }
+    function filter() {
+      var t = q.value.trim().toLowerCase().replace(/^\+/, ''), n = 0;
+      items.forEach(function (li) { var show = !t || li._k.indexOf(t) >= 0; li.hidden = !show; if (show) n++; });
+      none.hidden = n > 0; setActive(visible()[0] || null);
+    }
+    function open() {
+      if (btn.disabled) return;
+      pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); q.value = ''; filter();
+      setActive(items.filter(function (li) { return li.getAttribute('data-iso') === cur[0]; })[0]); q.focus();
+      try { pop.scrollIntoView({ block: 'nearest' }); } catch (e) { /* old browser: the list still works */ }
+    }
+    function close(back) { if (pop.hidden) return; pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (back) btn.focus(); }
+    function choose(li) { if (!li) return; setCountry(byIso[li.getAttribute('data-iso')]); close(false); take(vis.value); vis.focus(); }
     function take(raw) { // a typed/pasted number: + or 00 prefix selects the country, leading trunk 0 is dropped
       var s = (raw || '').trim(), intl = /^(\+|00)/.test(s), d = digits(s);
       if (intl) { d = s.charAt(0) === '+' ? d : d.slice(2); var c = byDial(d); if (c) { setCountry(c); d = d.slice(c[1].length); } }
       else d = d.replace(/^0+/, '');
       d = d.slice(0, cur[3]); vis.value = group(d, cur[4]); sync();
     }
-    var initial = src.value || src.getAttribute('value') || '';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function () { if (pop.hidden) open(); else close(true); });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+    q.addEventListener('input', filter);
+    q.addEventListener('keydown', function (e) {
+      var v = visible(), i = v.indexOf(active);
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(v[Math.min(v.length - 1, i + 1)] || null); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(v[Math.max(0, i - 1)] || null); }
+      else if (e.key === 'Home') { e.preventDefault(); setActive(v[0] || null); }
+      else if (e.key === 'End') { e.preventDefault(); setActive(v[v.length - 1] || null); }
+      else if (e.key === 'Enter') { e.preventDefault(); choose(active); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+      else if (e.key === 'Tab') close(false);
+    });
+    ul.addEventListener('click', function (e) { var li = e.target.closest ? e.target.closest('.ph-opt') : null; if (li) choose(li); });
+    ul.addEventListener('mousemove', function (e) { var li = e.target.closest ? e.target.closest('.ph-opt') : null; if (li && li !== active) setActive(li); });
+    doc.addEventListener('click', function (e) { if (!pop.hidden && !box.contains(e.target)) close(false); });
+
+    // Ask once: a number typed in one form is offered, editable, in the next one (this device only; never sent anywhere by this script).
+    var initial = src.value || src.getAttribute('value') || '', fromStore = false;
+    if (!initial && !src.readOnly) {
+      try { initial = localStorage.getItem(PHKEY) || ''; } catch (e) { initial = ''; }
+      if (initial && /gsm/.test(src.name || '') && !/^\+216/.test(initial)) initial = ''; // wallet fields are Tunisian numbers only
+      fromStore = !!initial;
+    }
     if (initial) take(initial); else setCountry(cur);
-    sel.addEventListener('change', function () { cur = byIso[sel.value]; take(vis.value); });
+    if (fromStore && src.value) {
+      var note = doc.createElement('p'); note.className = 'fld-hint ph-note'; note.setAttribute('role', 'status'); note.textContent = PH.saved + ' ';
+      var fb = doc.createElement('button'); fb.type = 'button'; fb.className = 'btn-link'; fb.textContent = PH.forget; note.appendChild(fb);
+      wrap.parentNode.insertBefore(note, wrap.nextSibling);
+      fb.addEventListener('click', function () { try { localStorage.removeItem(PHKEY); } catch (e) {} vis.value = ''; take(''); note.hidden = true; vis.focus(); });
+      vis.addEventListener('input', function () { note.hidden = true; });
+    }
+    if (src.form && !src.readOnly) src.form.addEventListener('submit', function () {
+      if (src.value && !vis.validationMessage) { try { localStorage.setItem(PHKEY, src.value); } catch (e) {} }
+    });
     vis.addEventListener('input', function () { take(vis.value); });
     vis.addEventListener('paste', function (e) { var t = (e.clipboardData || window.clipboardData); if (!t) return; e.preventDefault(); take(t.getData('text')); });
     src.addEventListener('w5d:set', function () { take(src.value); });
