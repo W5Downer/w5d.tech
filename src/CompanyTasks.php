@@ -8,7 +8,7 @@ namespace W5D;
  *
  * Each task is something the owner really does outside the site (a registration, a contract, a review). Ticking it records WHO and WHEN,
  * and a reference + real date where the task produces one. Two kinds of effect on the site:
- *   - milestone tasks (ae_registration, co_registration) decide company.legal_form, which the footer sentence reads on every page;
+ *   - milestone tasks (ae_registration, co_registration) decide company.legal_form, which only the owner sees and which gates ONLINE payment methods (see registryVerified());
  *   - "var" tasks write one variable (contact mailbox, hours, reply time, brand, review date) through the same audited store as the
  *     Variables screen.
  * Nothing here is public: the screen, the task rows and the status page are for the signed-in owner only.
@@ -79,6 +79,13 @@ final class CompanyTasks
         try { if (DB::available()) foreach (DB::all('SELECT task_key, done, ref, ref_date, done_by, done_at FROM company_tasks') as $r) $o[$r['task_key']] = $r; } catch (\Throwable) {}
         return $o;
     }
+
+    /**
+     * True when a registration milestone (auto-entrepreneur or company) is ticked with its reference and date.
+     * Only ONLINE payment methods (a provider API) need it; manual methods (D17, Flouci wallet by phone, bank, post) never do.
+     * Nothing about the registration is printed on a public page: this is a private owner record.
+     */
+    public static function registryVerified(): bool { return self::formFor(self::rows()) !== 'pending'; }
 
     /** The legal form the ticked milestones imply: company outranks auto_entrepreneur, which outranks pending. */
     public static function formFor(array $rows): string

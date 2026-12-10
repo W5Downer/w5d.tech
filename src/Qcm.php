@@ -20,10 +20,19 @@ final class Qcm
     public const LEVELS = [1, 2, 3, 4];
     public const PURPOSES = ['practice', 'certification', 'upgrade'];
     public const IDS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+    /** The one extra track that is not a service: questions about the public W5D documents (rules, ethics, exam conduct) for recruitment waves. No certificate is issued for it. */
+    public const DOCS = 'w5d-documents';
 
     public static function dir(): string { return ROOT . '/data/qcm'; }
     public static function enabled(): bool { return (int)Variables::get('qcm.enabled', 1) === 1; }
-    public static function validSlug(string $s): bool { return (bool)preg_match('/^[a-z0-9][a-z0-9-]{1,80}$/', $s) && Content::get('services', $s) !== null; }
+    public static function validSlug(string $s): bool { return (bool)preg_match('/^[a-z0-9][a-z0-9-]{1,80}$/', $s) && ($s === self::DOCS || Content::isCore(Content::get('services', $s))); }
+    public static function trackTitle(string $slug): array { return $slug === self::DOCS ? ['en' => 'W5D rules and documents (recruitment check)', 'fr' => 'Règles et documents W5D (vérification de recrutement)', 'ar' => 'قواعد ووثائق W5D (اختبار الانتداب)'] : []; }
+    /** Active questions of one service level that a round can use (stored + generated). The documents track has no generated pool. */
+    public static function avail(string $slug, int $level): int
+    {
+        if ($slug === self::DOCS) { $n = 0; foreach (self::bank($slug) as $q) if (!empty($q['active']) && (int)$q['level'] === $level) $n++; return $n; }
+        return (int)(self::counts()[$slug][$level] ?? 0);
+    }
 
     /* ======================= bank ======================= */
     /** @return list<array> every question of the service (inactive included) */
@@ -45,7 +54,7 @@ final class Qcm
         $cf = ROOT . '/storage/cache/qcm-counts.json';
         $old = is_file($cf) ? (json_decode((string)file_get_contents($cf), true) ?: []) : [];
         $out = []; $dirty = false;
-        foreach (Content::all('services') as $s) {
+        foreach (Content::core() as $s) {
             $slug = $s['slug']; $f = self::dir() . '/' . $slug . '.json';
             $mt = is_file($f) ? (int)filemtime($f) : 0;
             if (isset($old[$slug]) && ($old[$slug]['mt'] ?? -1) === $mt) { $out[$slug] = $old[$slug]; continue; }
@@ -132,9 +141,116 @@ final class Qcm
         return $a ? Affiliate::signups((int)$a['id']) : 0;
     }
 
-    public static function bestPractice(int $uid, int $level): float
+    public static function bestPractice(int $uid, int $level, string $slug = ''): float
     {
-        return (float)DB::val("SELECT COALESCE(MAX(score_pct), 0) FROM qcm_attempts WHERE user_id = ? AND purpose = 'practice' AND level = ? AND status = 'submitted'", [$uid, $level]);
+        return (float)DB::val("SELECT COALESCE(MAX(score_pct), 0) FROM qcm_attempts WHERE user_id = ? AND purpose = 'practice' AND level = ? AND status = 'submitted'" . ($slug !== '' ? ' AND service_slug = ?' : ''), $slug !== '' ? [$uid, $level, $slug] : [$uid, $level]);
+    }
+
+    /* ======================= chosen services, scoreboard, level gates, price tiers, credits ======================= */
+    /** @return list<string> services the person chose to exercise */
+    public static function userServices(int $uid): array
+    {
+        return array_column(DB::all('SELECT service_slug FROM qcm_user_services WHERE user_id = ? ORDER BY created_at, service_slug', [$uid]), 'service_slug');
+    }
+
+    public static function addService(int $uid, string $slug): bool
+    {
+        if (!self::validSlug($slug)) return false;
+        if (count(self::userServices($uid)) >= (int)Variables::get('qcm.max_services', 12) && !in_array($slug, self::userServices($uid), true)) return false;
+        DB::q('INSERT OR IGNORE INTO qcm_user_services (user_id, service_slug) VALUES (?, ?)', [$uid, $slug]);
+        return true;
+    }
+
+    public static function removeService(int $uid, string $slug): void { DB::q('DELETE FROM qcm_user_services WHERE user_id = ? AND service_slug = ?', [$uid, $slug]); }
+
+    /** Best submitted score (any purpose) of the person at one level of one service; null when never played. */
+    public static function bestScore(int $uid, string $slug, int $level): ?float
+    {
+        $v = DB::val("SELECT MAX(score_pct) FROM qcm_attempts WHERE user_id = ? AND service_slug = ? AND level = ? AND status = 'submitted'", [$uid, $slug, $level]);
+        return $v === null || $v === false ? null : (float)$v;
+    }
+
+    /** @return array<int,int> level => minimum best score at the previous level of the same service (owner-managed) */
+    public static function gates(): array
+    {
+        $o = [];
+        foreach (DB::all('SELECT level, min_prev_pct FROM qcm_level_gates WHERE active = 1') as $g) $o[(int)$g['level']] = (int)$g['min_prev_pct'];
+        return $o;
+    }
+
+    /** Level 1 is always open; level N opens when the best score at N-1 of the same service reaches the owner's minimum. @return array{open:bool,need:int,have:?float} */
+    public static function levelGate(int $uid, string $slug, int $level): array
+    {
+        $need = $level > 1 ? (self::gates()[$level] ?? 0) : 0;
+        if ($need <= 0) return ['open' => true, 'need' => 0, 'have' => null];
+        $have = self::bestScore($uid, $slug, $level - 1);
+        return ['open' => $have !== null && $have >= $need, 'need' => $need, 'have' => $have];
+    }
+
+    /** Scoreboard of the chosen services: per level the best score, attempts, gate state. */
+    public static function scoreboard(int $uid): array
+    {
+        $out = [];
+        foreach (self::userServices($uid) as $slug) {
+            $lv = [];
+            foreach (self::LEVELS as $l) {
+                $g = self::levelGate($uid, $slug, $l);
+                $lv[$l] = ['best' => self::bestScore($uid, $slug, $l), 'open' => $g['open'], 'need' => $g['need'],
+                    'n' => (int)DB::val("SELECT COUNT(*) FROM qcm_attempts WHERE user_id = ? AND service_slug = ? AND level = ? AND status = 'submitted'", [$uid, $slug, $l])];
+            }
+            $out[$slug] = $lv;
+        }
+        return $out;
+    }
+
+    /** Round ordinal of the next round of this purpose in this service for this person (1 = the first). */
+    public static function roundNo(int $uid, string $slug, string $purpose): int
+    {
+        return 1 + (int)DB::val('SELECT COUNT(*) FROM qcm_attempts WHERE user_id = ? AND service_slug = ? AND purpose = ?', [$uid, $slug, $purpose]);
+    }
+
+    /** First active price tier covering this ordinal, or null (the rule's own fee then applies). */
+    public static function tierFor(string $purpose, int $n): ?array
+    {
+        foreach (DB::all('SELECT * FROM qcm_price_tiers WHERE active = 1 ORDER BY sort, id') as $t) {
+            if ($t['purpose'] !== 'any' && $t['purpose'] !== $purpose) continue;
+            if ($n < (int)$t['from_n'] || ((int)$t['to_n'] > 0 && $n > (int)$t['to_n'])) continue;
+            return $t;
+        }
+        return null;
+    }
+
+    /** Fee of the next round of a rule in a service for a person: tier first, else the rule's fee. @return array{fee:float,tier:?array,n:int} */
+    public static function feeFor(int $uid, array $r, string $slug): array
+    {
+        $n = $slug !== '' ? self::roundNo($uid, $slug, (string)$r['purpose']) : 1;
+        $t = $slug !== '' ? self::tierFor((string)$r['purpose'], $n) : null;
+        return ['fee' => $t ? (float)$t['fee'] : (float)$r['fee'], 'tier' => $t, 'n' => $n];
+    }
+
+    /** Whole benefit credits (contribution parts) still usable by this e-mail. */
+    public static function creditsLeft(string $email): int
+    {
+        $v = DB::val("SELECT COALESCE(SUM(units - used), 0) FROM benefit_grants WHERE email = ? AND kind = 'qcm_credit' AND status = 'granted' AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP)", [mb_strtolower($email)]);
+        return (int)floor((float)$v + 1e-9);
+    }
+
+    private static function spendCredit(string $email): bool
+    {
+        $g = DB::one("SELECT id FROM benefit_grants WHERE email = ? AND kind = 'qcm_credit' AND status = 'granted' AND units - used >= 1 AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP) ORDER BY expires_at IS NULL, expires_at, id LIMIT 1", [mb_strtolower($email)]);
+        if (!$g) return false;
+        DB::q('UPDATE benefit_grants SET used = used + 1 WHERE id = ?', [$g['id']]);
+        return true;
+    }
+
+    private static function userEmail(int $uid): string { return (string)DB::val('SELECT email FROM users WHERE id = ?', [$uid]); }
+
+    /** Name of a rule in the visitor's language (tri-lingual columns, English as the fallback). */
+    public static function ruleName(array $r): string
+    {
+        $l = Lang::current();
+        $v = trim((string)($r['name_' . $l] ?? ''));
+        return $v !== '' ? $v : (string)$r['name'];
     }
 
     /** A verified, unused fee pass for this rule (the user pays once per round). */
@@ -152,15 +268,17 @@ final class Qcm
      * Every minimum requirement of a rule, with what the person has and what is needed.
      * @return array{ok:bool,checks:list<array>,pass:?array,wait:?int}
      */
-    public static function check(int $uid, array $r): array
+    public static function check(int $uid, array $r, string $slug = ''): array
     {
+        if ($slug === '' && ($r['service_slug'] ?? '') !== '') $slug = (string)$r['service_slug'];
         $c = [];
         $add = function (string $k, bool $ok, string $have, string $need) use (&$c) { $c[] = ['key' => $k, 'ok' => $ok, 'have' => $have, 'need' => $need]; };
         $myLevel = Certificate::level($uid);
         if ((int)$r['min_level'] > 0) $add('level', $myLevel >= (int)$r['min_level'], $myLevel ? 'L' . $myLevel : '—', 'L' . (int)$r['min_level']);
         if ((int)$r['min_affiliates'] > 0) { $n = self::affiliateCount($uid); $add('affiliates', $n >= (int)$r['min_affiliates'], (string)$n, (string)(int)$r['min_affiliates']); }
         if ((int)$r['min_tasks'] > 0) { $n = self::approvedTasks($uid); $add('tasks', $n >= (int)$r['min_tasks'], (string)$n, (string)(int)$r['min_tasks']); }
-        if ((int)$r['min_practice_pct'] > 0) { $b = self::bestPractice($uid, (int)$r['level']); $add('practice', $b >= (int)$r['min_practice_pct'], round($b) . '%', (int)$r['min_practice_pct'] . '%'); }
+        if ($slug !== '' && (int)$r['level'] > 1) { $g = self::levelGate($uid, $slug, (int)$r['level']); if ($g['need'] > 0) $add('gate', $g['open'], $g['have'] === null ? '—' : round($g['have']) . '%', $g['need'] . '% @ L' . ((int)$r['level'] - 1)); }
+        if ((int)$r['min_practice_pct'] > 0) { $b = self::bestPractice($uid, (int)$r['level'], $slug); $add('practice', $b >= (int)$r['min_practice_pct'], round($b) . '%', (int)$r['min_practice_pct'] . '%'); }
         $wait = null;
         if ((int)$r['cooldown_hours'] > 0) {
             $last = DB::val("SELECT MAX(started_at) FROM qcm_attempts WHERE user_id = ? AND rule_id = ?", [$uid, $r['id']]);
@@ -172,14 +290,20 @@ final class Qcm
             $n = (int)DB::val("SELECT COUNT(*) FROM qcm_attempts WHERE user_id = ? AND rule_id = ? AND started_at >= ?", [$uid, $r['id'], date('Y-m-d 00:00:00')]);
             $add('daily', $n < (int)$r['max_per_day'], (string)$n, '< ' . (int)$r['max_per_day']);
         }
-        $pass = null;
-        if ((float)$r['fee'] > 0) {
+        $pass = null; $credit = false;
+        $ff = self::feeFor($uid, $r, $slug); $fee = $ff['fee'];
+        if ($ff['tier'] && (int)$ff['tier']['min_best_pct'] > 0 && $slug !== '') {
+            $best = (float)DB::val("SELECT COALESCE(MAX(score_pct), 0) FROM qcm_attempts WHERE user_id = ? AND service_slug = ? AND status = 'submitted'", [$uid, $slug]);
+            $add('tier', $best >= (int)$ff['tier']['min_best_pct'], round($best) . '%', (int)$ff['tier']['min_best_pct'] . '%');
+        }
+        if ($fee > 0) {
             $pass = self::openPass($uid, (int)$r['id']);
-            $add('fee', (bool)$pass, $pass ? tr3('paid', 'payé', 'مدفوع') : tr3('not paid', 'non payé', 'غير مدفوع'), number_format((float)$r['fee'], 2) . ' ' . Variables::get('money.currency', 'TND'));
+            $credit = !$pass && self::creditsLeft(self::userEmail($uid)) > 0;
+            $add('fee', (bool)$pass || $credit, $pass ? tr3('paid', 'payé', 'مدفوع') : ($credit ? tr3('covered by a contribution credit', 'couvert par un crédit de contribution', 'مغطى برصيد مساهمة') : tr3('not paid', 'non payé', 'غير مدفوع')), number_format($fee, 2) . ' ' . Variables::get('money.currency', 'TND'));
         }
         $ok = true;
         foreach ($c as $x) if (!$x['ok']) $ok = false;
-        return ['ok' => $ok, 'checks' => $c, 'pass' => $pass, 'wait' => $wait];
+        return ['ok' => $ok, 'checks' => $c, 'pass' => $pass, 'wait' => $wait, 'fee' => $fee, 'credit' => $credit, 'n' => $ff['n'], 'tier' => $ff['tier']];
     }
 
     public static function human(int $sec): string
@@ -205,9 +329,9 @@ final class Qcm
     public static function pickService(int $uid, array $r): ?string
     {
         $n = (int)$r['question_count'];
-        if ($r['service_slug'] !== '') return (self::counts()[$r['service_slug']][(int)$r['level']] ?? 0) >= $n ? (string)$r['service_slug'] : null;
+        if ($r['service_slug'] !== '') return self::avail((string)$r['service_slug'], (int)$r['level']) >= $n ? (string)$r['service_slug'] : null;
         $pool = [];
-        foreach (self::counts() as $slug => $c) if (($c[(int)$r['level']] ?? 0) >= $n) $pool[] = $slug;
+        foreach (self::counts() as $slug => $c) if ($slug !== self::DOCS && ($c[(int)$r['level']] ?? 0) >= $n) $pool[] = $slug;
         if (!$pool) return null;
         // prefer services the person does not hold at this level yet; fall back to any
         $have = array_column(DB::all("SELECT service_slug FROM certificates WHERE user_id = ? AND level = ? AND status = 'valid'", [$uid, (int)$r['level']]), 'service_slug');
@@ -216,22 +340,31 @@ final class Qcm
         return $use[random_int(0, count($use) - 1)];
     }
 
-    /** @return array{0:?int,1:string} [attempt id, error key: '' | disabled | rule | requirements | bank | open] */
-    public static function start(int $uid, array $r): array
+    /** @return array{0:?int,1:string} [attempt id, error key: '' | disabled | rule | requirements | service | bank | open] */
+    public static function start(int $uid, array $r, string $chosen = ''): array
     {
         if (!self::enabled()) return [null, 'disabled'];
         if ($open = self::open($uid)) return [(int)$open['id'], 'open'];
-        $chk = self::check($uid, $r);
+        // the person picks the service from the ones they chose; a rule with a fixed service keeps it
+        $slug = $r['service_slug'] !== '' ? (string)$r['service_slug'] : $chosen;
+        if ($slug === '' || !self::validSlug($slug)) return [null, 'service'];
+        if ($slug === self::DOCS && $r['service_slug'] !== self::DOCS && $r['purpose'] !== 'practice') return [null, 'service']; // the documents track is only used by a rule fixed on it, or for practice
+        $chk = self::check($uid, $r, $slug);
         if (!$chk['ok']) return [null, 'requirements'];
-        $slug = self::pickService($uid, $r);
-        if (!$slug) return [null, 'bank'];
+        if (self::avail($slug, (int)$r['level']) < (int)$r['question_count']) return [null, 'bank'];
         $items = self::draw($slug, (int)$r['level'], (int)$r['question_count']);
         if (count($items) < (int)$r['question_count']) return [null, 'bank'];
+        $paidWith = null;
+        if ($chk['fee'] > 0 && !$chk['pass']) {
+            if (!$chk['credit'] || !self::spendCredit(self::userEmail($uid))) return [null, 'requirements'];
+            $paidWith = 'credit';
+        }
         $now = time(); $mins = max(1, (int)$r['minutes']);
-        $meta = ['pass_pct' => (int)$r['pass_pct'], 'minutes' => $mins, 'rule' => $r['name'], 'fee' => (float)$r['fee']];
+        $meta = ['pass_pct' => (int)$r['pass_pct'], 'minutes' => $mins, 'rule' => $r['name'], 'fee' => (float)$chk['fee'], 'round_no' => $chk['n'], 'paid_with' => $paidWith ?? ($chk['pass'] ? 'pass' : 'free')];
         $id = DB::insert('qcm_attempts', ['country_id' => 'tn', 'user_id' => $uid, 'rule_id' => (int)$r['id'], 'purpose' => $r['purpose'], 'level' => (int)$r['level'], 'service_slug' => $slug,
             'status' => 'open', 'questions' => json_encode(['meta' => $meta, 'items' => $items], JSON_UNESCAPED_UNICODE), 'answers' => '{}',
             'started_at' => date('Y-m-d H:i:s', $now), 'deadline_at' => date('Y-m-d H:i:s', $now + $mins * 60), 'total' => count($items), 'pass_id' => $chk['pass']['id'] ?? null]);
+        self::addService($uid, $slug); // a service you play is a service you follow
         if ($chk['pass']) DB::q("UPDATE qcm_passes SET status = 'used', attempt_id = ? WHERE id = ?", [$id, $chk['pass']['id']]);
         return [$id, ''];
     }
@@ -244,7 +377,7 @@ final class Qcm
     public static function draw(string $slug, int $level, int $n): array
     {
         $stored = array_values(array_filter(self::bank($slug), fn($q) => !empty($q['active']) && (int)$q['level'] === $level && !self::validate($q)));
-        $g = QcmGen::enabled() ? QcmGen::perLevel() : 0;
+        $g = QcmGen::enabled() && $slug !== self::DOCS ? QcmGen::perLevel() : 0;
         $total = count($stored) + $g;
         $items = []; $seen = []; $used = [];
         $guard = 0;
@@ -301,6 +434,21 @@ final class Qcm
 
     public static function same(array $a, array $b): bool { sort($a); sort($b); return $a === $b; }
 
+    /** Full-screen integrity events of an open round. Records only; a graded round ends after too many exits (owner variable). */
+    public static function integrity(array $a, string $event): array
+    {
+        if ($a['status'] !== 'open') return ['ok' => false, 'ended' => true];
+        $max = max(0, (int)Variables::get('qcm.max_exits', 3));
+        $exits = (int)($a['exits'] ?? 0);
+        if ($event === 'enter') DB::q('UPDATE qcm_attempts SET fullscreen = 1 WHERE id = ?', [$a['id']]);
+        elseif ($event === 'nofs') DB::q('UPDATE qcm_attempts SET nofs = 1 WHERE id = ?', [$a['id']]);
+        elseif (in_array($event, ['exit', 'hidden', 'reload'], true)) { $exits++; DB::q('UPDATE qcm_attempts SET exits = exits + 1 WHERE id = ?', [$a['id']]); }
+        else return ['ok' => false, 'error' => 'event'];
+        $ended = false;
+        if ($max > 0 && $exits > $max && $a['purpose'] !== 'practice') { self::finish($a, null); $ended = true; }
+        return ['ok' => true, 'exits' => $exits, 'max' => $max, 'ended' => $ended];
+    }
+
     /** Score, store, and (for a pass in a graded round) issue the certificate. */
     public static function finish(array $a, ?array $posted, bool $late = false): array
     {
@@ -317,7 +465,7 @@ final class Qcm
         $cert = null;
         DB::q("UPDATE qcm_attempts SET status = 'submitted', answers = ?, submitted_at = CURRENT_TIMESTAMP, correct = ?, total = ?, score_pct = ?, passed = ?, timed_out = ? WHERE id = ? AND status = 'open'",
             [json_encode($ans), $ok, count($items), $pct, $pass ? 1 : 0, $timedOut ? 1 : 0, $a['id']]);
-        if ($pass && in_array($a['purpose'], ['certification', 'upgrade'], true)) {
+        if ($pass && in_array($a['purpose'], ['certification', 'upgrade'], true) && $a['service_slug'] !== self::DOCS) {
             $cert = Certificate::issue((int)$a['user_id'], (string)$a['service_slug'], (int)$a['level'], $pct, (int)$a['id'], 'qcm');
             DB::q('UPDATE qcm_attempts SET cert_code = ? WHERE id = ?', [$cert, $a['id']]);
         }
@@ -342,13 +490,14 @@ final class Qcm
     }
 
     /* ======================= fee passes + tasks ======================= */
-    public static function buyPass(int $uid, array $r): ?array
+    public static function buyPass(int $uid, array $r, string $slug = ''): ?array
     {
-        if ((float)$r['fee'] <= 0) return null;
+        $fee = self::feeFor($uid, $r, $slug !== '' ? $slug : (string)$r['service_slug'])['fee'];
+        if ($fee <= 0) return null;
         if ($p = self::pendingPass($uid, (int)$r['id'])) return $p;
         if (self::openPass($uid, (int)$r['id'])) return self::openPass($uid, (int)$r['id']);
         $ref = 'QP-' . strtoupper(bin2hex(random_bytes(4)));
-        DB::insert('qcm_passes', ['country_id' => 'tn', 'ref' => $ref, 'user_id' => $uid, 'rule_id' => (int)$r['id'], 'amount' => round((float)$r['fee'], 2), 'currency' => (string)Variables::get('money.currency', 'TND'), 'status' => 'awaiting']);
+        DB::insert('qcm_passes', ['country_id' => 'tn', 'ref' => $ref, 'user_id' => $uid, 'rule_id' => (int)$r['id'], 'amount' => round($fee, 2), 'currency' => (string)Variables::get('money.currency', 'TND'), 'status' => 'awaiting']);
         return DB::one('SELECT * FROM qcm_passes WHERE ref = ?', [$ref]);
     }
 

@@ -61,6 +61,27 @@ final class Gate
         return ['name' => (string)$u['name'], 'full_name' => (string)$u['name'], 'email' => (string)$u['email'], 'phone' => (string)($u['phone'] ?? '')];
     }
 
+    /** The signed-in account's saved phone ('' when none). Every phone field starts from it, so a person is asked once. */
+    public static function phone(): string
+    {
+        $u = Account::check() ? Account::row() : null;
+        return $u ? (string)($u['phone'] ?? '') : '';
+    }
+
+    /** Same, but only when it is a Tunisian wallet number (D17 / Flouci fields accept nothing else). */
+    public static function walletPhone(): string
+    {
+        return (Payments::tnGsm(self::phone()) ?? '');
+    }
+
+    /** Remember a phone given in any form on the account that has none yet (never overwrites a saved one). */
+    public static function remember(string $phone): void
+    {
+        $phone = trim($phone);
+        if ($phone === '' || !Account::check() || self::phone() !== '' || !preg_match('/^\+?[0-9 ().-]{6,20}$/', $phone)) return;
+        try { DB::q("UPDATE users SET phone = ? WHERE id = ? AND (phone IS NULL OR phone = '')", [mb_substr($phone, 0, 40), Account::id()]); } catch (\Throwable) {}
+    }
+
     /** True when the e-mail field must show the account address read-only (the record is tied to the account). */
     public static function lockEmail(): bool { return Account::check(); }
 

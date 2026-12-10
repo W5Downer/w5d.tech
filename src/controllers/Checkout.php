@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 namespace W5D\Controllers;
 
-use W5D\{Billing, Content, Csrf, DB, Gateways, Gate, Integrations, Mail, Payments, Pricing, Request, Response, Variables, ViewEnv};
+use W5D\{Benefits, Billing, Content, Csrf, DB, Gateways, Gate, Integrations, Mail, Payments, Pricing, Request, Response, Variables, ViewEnv};
 
-/** Investor flows: pledge checkout, daily subscription, management by reference + key. Money moves only through an enabled payment method (Gateways). */
+/** Contributor flows: pledge checkout, daily subscription, management by reference + key. Money moves only through an enabled payment method (Gateways). */
 final class Checkout
 {
     /** Price quote for N parts per period. Cadence 'daily' = one charge per day, 'weekly' = one per 7 days (weekly unit). */
@@ -39,7 +39,7 @@ final class Checkout
     /** Normalise quote inputs; returns [parts, days, start, cadence, errors]. */
     public static function inputs(array $in): array
     {
-        $inv = Variables::get('investor');
+        $inv = Variables::get('contributor');
         $e = [];
         $parts = (int)($in['parts_per_day'] ?? $in['parts'] ?? 0);
         $days = (int)($in['days'] ?? 0);
@@ -58,7 +58,7 @@ final class Checkout
         return [$parts, $days, $start ?? $today, $cad, $e];
     }
 
-    /** Create investor + order (+ subscription). Shared by HTML wizard and JSON API. */
+    /** Create contributor + order (+ subscription). Shared by HTML wizard and JSON API. */
     public static function core(array $in, string $mode): array
     {
         $e = [];
@@ -76,23 +76,24 @@ final class Checkout
             $gsm = Payments::tnGsm(Forms::str($in, 'phone', 40));
             if (!$gsm) $e['phone'] = Forms::err('This payment method is for Tunisian phone numbers only: give a +216 number.', 'Ce moyen de paiement est réservé aux numéros tunisiens : indiquez un numéro +216.', 'وسيلة الدفع هذه للأرقام التونسية فقط: أدخل رقم هاتف +216.');
         }
+        if (!Benefits::sellable()) $e['accept'] = Forms::err('Parts are paused: no benefit is attached to them right now.', 'Les parts sont suspendues : aucun avantage n’y est attaché pour le moment.', 'الحصص متوقفة: لا ميزة مرتبطة بها حاليا.');
         if ($e) return ['ok' => false, 'errors' => $e];
 
         $q = self::quote($parts, $days, $start, $cad);
-        $inv = DB::one('SELECT id FROM investors WHERE country_id = ? AND email = ?', ['tn', $email]);
+        $inv = DB::one('SELECT id FROM contributors WHERE country_id = ? AND email = ?', ['tn', $email]);
         if ($inv) {
             $iid = (int)$inv['id'];
-            DB::q('UPDATE investors SET full_name = ?, phone = ?, organisation = ?, kind = ?, lang = ?, accepted_limits = 1 WHERE id = ?', [Forms::str($in, 'full_name', 120), Forms::str($in, 'phone', 40), Forms::str($in, 'organisation', 120), $kind, lang(), $iid]);
+            DB::q('UPDATE contributors SET full_name = ?, phone = ?, organisation = ?, kind = ?, lang = ?, accepted_limits = 1 WHERE id = ?', [Forms::str($in, 'full_name', 120), Forms::str($in, 'phone', 40), Forms::str($in, 'organisation', 120), $kind, lang(), $iid]);
         } else {
-            $iid = DB::insert('investors', ['country_id' => 'tn', 'email' => $email, 'full_name' => Forms::str($in, 'full_name', 120), 'phone' => Forms::str($in, 'phone', 40), 'organisation' => Forms::str($in, 'organisation', 120), 'kind' => $kind, 'lang' => lang(), 'accepted_limits' => 1]);
+            $iid = DB::insert('contributors', ['country_id' => 'tn', 'email' => $email, 'full_name' => Forms::str($in, 'full_name', 120), 'phone' => Forms::str($in, 'phone', 40), 'organisation' => Forms::str($in, 'organisation', 120), 'kind' => $kind, 'lang' => lang(), 'accepted_limits' => 1]);
         }
         $ref = Forms::ref('ORD');
-        DB::insert('investor_orders', ['country_id' => 'tn', 'ref' => $ref, 'investor_id' => $iid, 'cadence' => $cad, 'parts_per_day' => $parts, 'days' => $days, 'macro_slug' => $macro ?: null,
+        DB::insert('contributor_orders', ['country_id' => 'tn', 'ref' => $ref, 'contributor_id' => $iid, 'cadence' => $cad, 'parts_per_day' => $parts, 'days' => $days, 'macro_slug' => $macro ?: null,
             'start_on' => $start->format('Y-m-d'), 'unit_price' => $q['today']['unit'], 'total' => $q['schedule']['total'], 'p' => $q['p'], 't' => $q['t'], 'payment_mode' => $method !== '' ? $method : 'none', 'status' => $method !== '' ? 'awaiting_payment' : 'pledged']);
         $token = null;
         if ($mode === 'subscription') {
             $token = bin2hex(random_bytes(16));
-            DB::insert('investor_subscriptions', ['country_id' => 'tn', 'token' => hash('sha256', $token), 'investor_id' => $iid, 'order_ref' => $ref, 'parts_per_day' => $parts, 'macro_slug' => $macro ?: null, 'status' => 'active', 'next_charge_on' => $start->format('Y-m-d')]);
+            DB::insert('contributor_subscriptions', ['country_id' => 'tn', 'token' => hash('sha256', $token), 'contributor_id' => $iid, 'order_ref' => $ref, 'parts_per_day' => $parts, 'macro_slug' => $macro ?: null, 'status' => 'active', 'next_charge_on' => $start->format('Y-m-d')]);
         }
         $payRef = $payUrl = $gwUrl = null;
         // Every order is an invoice (the "bill" in the buyer's Invoices menu); paying it by any method settles both.
@@ -172,7 +173,7 @@ final class Checkout
     public static function done(Request $q): Response
     {
         $ref = (string)($q->params['ref'] ?? '');
-        $o = preg_match('/^ORD-[A-F0-9]{8}$/', $ref) ? DB::one('SELECT o.*, i.full_name FROM investor_orders o JOIN investors i ON i.id = o.investor_id WHERE o.ref = ?', [$ref]) : null;
+        $o = preg_match('/^ORD-[A-F0-9]{8}$/', $ref) ? DB::one('SELECT o.*, i.full_name FROM contributor_orders o JOIN contributors i ON i.id = o.contributor_id WHERE o.ref = ?', [$ref]) : null;
         if (!$o) return Pages::notFound($q);
         $receipt = $_SESSION['_receipt'] ?? null;
         $key = ($receipt && ($receipt['ref'] ?? '') === $ref) ? ($receipt['management_key'] ?? null) : null;
@@ -218,7 +219,7 @@ final class Checkout
     private static function findSub(string $ref, string $key): ?array
     {
         if (!preg_match('/^ORD-[A-F0-9]{8}$/', $ref) || !preg_match('/^[a-f0-9]{32}$/', $key)) return null;
-        return DB::one('SELECT s.*, o.days, o.start_on, o.unit_price, i.full_name FROM investor_subscriptions s JOIN investor_orders o ON o.ref = s.order_ref JOIN investors i ON i.id = s.investor_id WHERE s.order_ref = ? AND s.token = ?', [$ref, hash('sha256', $key)]);
+        return DB::one('SELECT s.*, o.days, o.start_on, o.unit_price, i.full_name FROM contributor_subscriptions s JOIN contributor_orders o ON o.ref = s.order_ref JOIN contributors i ON i.id = s.contributor_id WHERE s.order_ref = ? AND s.token = ?', [$ref, hash('sha256', $key)]);
     }
 
     public static function manage(Request $q): Response
@@ -253,7 +254,7 @@ final class Checkout
         $sub = DB::available() ? self::findSub($ref, $key) : null;
         if ($sub && in_array($act, ['pause', 'resume', 'cancel'], true) && $sub['status'] !== 'cancelled') {
             $status = ['pause' => 'paused', 'resume' => 'active', 'cancel' => 'cancelled'][$act];
-            DB::q('UPDATE investor_subscriptions SET status = ?, paused_until = NULL WHERE id = ?', [$status, $sub['id']]);
+            DB::q('UPDATE contributor_subscriptions SET status = ?, paused_until = NULL WHERE id = ?', [$status, $sub['id']]);
             \W5D\Session::flash('manage', $status);
         }
         // re-show the manage view authenticated by the same credentials

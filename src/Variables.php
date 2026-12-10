@@ -30,6 +30,8 @@ final class Variables
 
     /** Paths the owner may NOT edit as plain variables (records, or governed elsewhere). */
     public const LOCKED = ['experts.current', 'quality.sampling_percent'];
+    /** Group shown only to the owner on the Variables screen and never exported. */
+    public const OWNER_ONLY_PREFIX = ['hr.'];
     public const LOCKED_PREFIX = ['pricing.'];
 
     public static function editable(string $path): bool
@@ -92,10 +94,11 @@ final class Variables
         if (self::$flat !== null) return self::$flat;
         $v = self::base();
         $ex = $v['experts'];
-        $services = Content::count('services');
+        $services = count(Content::core()); // design maths use core services only (D4)
+        $ext = count(Content::extension());
         $macros = Content::count('macros');
         $c = [
-            'macros' => $macros, 'services' => $services,
+            'macros' => $macros, 'services' => $services, 'services_core' => $services, 'services_extension' => $ext, 'services_total' => $services + $ext,
             'projects' => Content::count('projects'), 'layers' => Content::count('layers'),
             'languages' => count(Lang::SUPPORTED), 'governorates' => count((Content::file('countries/tn.json')['regions'] ?? [])),
         ];
@@ -113,6 +116,10 @@ final class Variables
         $d['progress_pct']     = $d['experts_target'] > 0 ? round($ex['current'] / $d['experts_target'] * 100, 2) : 0;
         $v['auth'] = ['remember_days' => max(1, (int)Env::get('AUTH_REMEMBER_DAYS', '30'))]; // sign-in cookie lifetime, same source as Account
         $v['dates']['year_now'] = (int)date('Y'); // computed, never stored: copyright range end
+        $since = (int)($v['company']['since'] ?? $v['dates']['year_now']);
+        $v['dates']['copyright'] = $since >= $v['dates']['year_now'] ? (string)$since : $since . '–' . $v['dates']['year_now']; // one year while both are equal
+        $v['bg']['levels_total'] = (int)$v['bg']['tiers'] * (int)$v['bg']['levels_per_tier']; // computed, never typed
+        try { $v['bg']['categories_total'] = Bg::categoryTotal(); $v['bg']['sectors_total'] = Bg::sectorTotal(); $v['bg']['touched'] = Bg::touched(); $v['bg']['regulated'] = Bg::regulated(); $v['bg']['offered'] = count(Bg::offered()); } catch (\Throwable) {}
         $v['funding'] = Funding::tokens();
         $v['counts'] = $c;
         $v['d'] = $d;
@@ -123,8 +130,26 @@ final class Variables
         return self::$flat = $v;
     }
 
+    /** Businesses.group labels depend on the visitor's language, so they are read live from lang/*.php, not stored in the cached token map. */
+    private static function bgLabel(string $path): ?string
+    {
+        $state = (string)(self::all()['bg']['site_state'] ?? 'coming');
+        $tiers = ['M' => 'member', 'L' => 'leader', 'P' => 'partner', 'F' => 'founder'];
+        switch ($path) {
+            case 'bg.site_state_label': return __('bg.state_' . ($state === 'open' ? 'open' : 'coming'));
+            case 'bg.founding_state_label': return __('bg.founding_' . (in_array(self::all()['bg']['founding_state'] ?? '', ['open', 'closed'], true) ? self::all()['bg']['founding_state'] : 'not_opened'));
+            case 'bg.operator_disclosure': return __('bg.disclosure');
+            case 'bg.w5d_goal_label': return __('bg.tier_' . ($tiers[(string)(self::all()['bg']['w5d_goal_tier'] ?? 'F')] ?? 'founder'));
+            case 'bg.w5d_level_label':
+                $lv = (string)(self::all()['bg']['w5d_level'] ?? 'M1');
+                return __('bg.level_fmt', ['tier' => __('bg.tier_' . ($tiers[$lv[0] ?? 'M'] ?? 'member')), 'n' => (int)substr($lv, 1) ?: 1]);
+        }
+        return null;
+    }
+
     public static function get(string $path, mixed $d = null): mixed
     {
+        if (str_starts_with($path, 'bg.') && ($l = self::bgLabel($path)) !== null) return $l;
         $v = self::all();
         foreach (explode('.', $path) as $p) {
             if (!is_array($v) || !array_key_exists($p, $v)) return $d;
@@ -138,6 +163,7 @@ final class Variables
     {
         if (!str_contains($s, '{{')) return $s;
         return preg_replace_callback('/\{\{\s*([a-z_][a-z0-9_.]*)\s*(?:\|\s*(\w+))?\s*\}\}/i', function ($m) {
+            if (str_starts_with($m[1], 'hr.') && !self::ownerView()) return ''; // pay settings are owner-only: never printed publicly
             $v = self::get($m[1]);
             if ($v === null || is_array($v)) { self::$unresolved[] = $m[1]; return $m[0]; }
             return match ($m[2] ?? '') {
@@ -146,10 +172,17 @@ final class Variables
                 'pct' => rtrim(rtrim(number_format((float)$v, 2), '0'), '.') . '%',
                 'first' => (float)$v <= 0 ? __('ux.be_first') : number_format((float)$v, 0, '.', ','),
                 'devs' => self::devs((int)$v),
+                'expert', 'manager', 'day', 'hour', 'minute', 'month', 'week', 'year', 'service', 'question', 'page', 'word', 'review', 'person', 'project' => Bidi::count((float)$v, $m[2]),
                 'certs' => (int)$v <= 0 ? __('ux.cert_zero') : ((int)$v === 1 ? __('ux.cert_one') : sprintf(__('ux.cert_many'), (int)$v)),
                 default => is_numeric($v) && !is_string($v) && (float)$v >= 10000 ? number_format((float)$v, 0, '.', ',') : (string)$v,
             };
         }, $s);
+    }
+
+    /** True only inside a signed-in owner session (the sole reader of hr.* settings). */
+    private static function ownerView(): bool
+    {
+        return PHP_SAPI !== 'cli' && Auth::check() && Auth::role() === 'owner';
     }
 
     /** "1 developer" / "N developers" in the active language (Arabic has dual and few forms). */

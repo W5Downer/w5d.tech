@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace W5D\Controllers;
 
-use W5D\{Account, Content, Env, Gate, Request, Response, Variables};
+use W5D\{Account, Content, Env, Gate, Lang, Request, Response, Seo, Variables};
 
 /**
  * Documentation: one API for developers (OpenAPI + HTML), one for AI agents (manifest, tools, llms.txt).
@@ -44,8 +44,8 @@ final class Docs
             '/api/price.json' => $G('getPrice', 'Live price per part from the published function'),
             '/api/price/curve.json' => $G('getPriceCurve', 'The published price curve (p and t moving together)'),
             '/api/quote' => ['get' => ['operationId' => 'getQuote', 'summary' => 'Price schedule and total for a commitment (nothing is stored)', 'parameters' => [
-                ['name' => 'parts', 'in' => 'query', 'required' => true, 'schema' => ['type' => 'integer', 'minimum' => 1, 'maximum' => (int)Variables::get('investor.max_parts_per_day')]],
-                ['name' => 'days', 'in' => 'query', 'required' => true, 'schema' => ['type' => 'integer', 'minimum' => 1, 'maximum' => (int)Variables::get('investor.max_days')]],
+                ['name' => 'parts', 'in' => 'query', 'required' => true, 'schema' => ['type' => 'integer', 'minimum' => 1, 'maximum' => (int)Variables::get('contributor.max_parts_per_day')]],
+                ['name' => 'days', 'in' => 'query', 'required' => true, 'schema' => ['type' => 'integer', 'minimum' => 1, 'maximum' => (int)Variables::get('contributor.max_days')]],
                 ['name' => 'start', 'in' => 'query', 'schema' => ['type' => 'string', 'format' => 'date']],
                 ['name' => 'cadence', 'in' => 'query', 'schema' => ['type' => 'string', 'enum' => ['daily', 'weekly']]]], 'responses' => ['200' => ['description' => 'Schedule'], '422' => ['description' => 'Validation']]]],
             '/api/kpis.json' => $G('getKpis', 'Dated programme KPIs from daily rollups'),
@@ -71,7 +71,7 @@ final class Docs
     {
         if ($g = self::gate($q)) return $g;
         return Response::json(['openapi' => '3.0.3',
-            'info' => ['title' => 'W5D public API', 'version' => '1.0.0', 'description' => "Read endpoints are public and cached for 60 seconds. Write endpoints are rate-limited and honeypot-guarded; in demo mode no payment is taken. Honesty constraint: a part is an investment in a path, not a job; no return is promised. The 130,000 experts figure is a design equation; certified today: " . Variables::get('d.experts_current') . '.'],
+            'info' => ['title' => 'W5D public API', 'version' => '1.0.0', 'description' => "Read endpoints are public and cached for 60 seconds. Write endpoints are rate-limited and honeypot-guarded; in demo mode no payment is taken. Honesty constraint: a part is a contribution to a path, not a job; no return is promised. The 130,000 experts figure is a design equation; certified today: " . Variables::get('d.experts_current') . '.'],
             'servers' => [['url' => self::base() ?: '/']],
             'paths' => self::endpoints(),
             'tags' => [['name' => 'public']]]);
@@ -99,7 +99,7 @@ final class Docs
     public static function rules(): array
     {
         return [
-            'Never state or imply a return, dividend, resale value or employment. A part is an investment in a path, not a job.',
+            'Never state or imply a return, dividend, resale value or employment. A part is a contribution to a path, not a job.',
             'Quote the price only from /api/price.json or /api/quote. Never compute or remember a price.',
             'Say "' . Variables::get('d.experts_target') . ' experts" only as a design equation. Certified today: ' . Variables::get('d.experts_current') . '. Developers delivering today: ' . Variables::get('experts.developers_today') . '.',
             'Show the full schedule and total before a human confirms any commitment. Writes require the human\'s explicit instruction.',
@@ -114,8 +114,8 @@ final class Docs
     {
         if ($g = self::gate($q)) return $g;
         $b = self::base();
-        return Response::json(['schema_version' => '1', 'name' => 'W5D', 'description' => 'World Five Dimensions: five macro works, ' . Variables::get('counts.services') . ' services. Investors take a daily part; experts and managers join a certified path.',
-            'languages' => ['en', 'fr', 'ar'], 'contact' => Variables::get('investor.contact'),
+        return Response::json(['schema_version' => '1', 'name' => 'W5D', 'description' => 'World Five Dimensions: five macro works, ' . Variables::get('counts.services') . ' services. Contributors take a daily part; experts and managers join a certified path.',
+            'languages' => ['en', 'fr', 'ar'], 'contact' => Variables::get('contributor.contact'),
             'api' => ['base_url' => $b . '/api', 'openapi' => $b . '/api/openapi.json', 'index' => $b . '/api/index.json', 'auth' => 'none (public, rate-limited)'],
             'tools_url' => $b . '/api/docs/agents/tools.json', 'llms_txt' => $b . '/llms.txt', 'llms_full' => $b . '/llms-full.txt',
             'rules' => self::rules(), 'tools' => array_map(fn($t) => ['name' => $t['name'], 'description' => $t['description']], self::agentTools())]);
@@ -131,9 +131,9 @@ final class Docs
     {
         if ($g = self::gate($q)) return $g;
         $b = self::base();
-        $o = "# W5D — World Five Dimensions\n\n> Five macro works, " . Variables::get('counts.services') . " services, one weekly work engine. Investors take at least a part of W5D every day; experts and team managers join a certified path. A part is an investment in a path, not a job. No return is promised.\n\n";
+        $o = "# W5D — World Five Dimensions\n\n> Five macro works, " . Variables::get('counts.services') . " services, one weekly work engine. Contributors take at least a part of W5D every day; experts and team managers join a certified path. A part is a contribution to a path, not a job. No return is promised.\n\n";
         $o .= "## Rules for AI agents\n" . implode("\n", array_map(fn($r) => '- ' . $r, self::rules())) . "\n\n";
-        $o .= "## Key pages\n- [Investors]($b/investors/)\n- [Pricing]($b/pricing/)\n- [Plans]($b/plans/) (individual, team and enterprise plans; the owner sets and publishes them, and each renewal is an invoice the buyer pays)\n- [Checkout]($b/checkout/)\n- [Daily subscription]($b/subscription/)\n- [Become a manager]($b/careers/managers/)\n- [How it works]($b/how-it-works/)\n- [Trust and declared limits]($b/trust/statement/)\n- [Status]($b/status/)\n- [Sitemap]($b/sitemap/)\n\n";
+        $o .= "## Key pages\n- [Contribute]($b/contribute/)\n- [Pricing]($b/pricing/)\n- [Plans]($b/plans/) (individual, team and enterprise plans; the owner sets and publishes them, and each renewal is an invoice the buyer pays)\n- [Checkout]($b/checkout/)\n- [Daily subscription]($b/subscription/)\n- [Become a manager]($b/careers/managers/)\n- [How it works]($b/how-it-works/)\n- [Trust and declared limits]($b/trust/statement/)\n- [Status]($b/status/)\n- [Sitemap]($b/sitemap/)\n\n";
         $o .= "## Machine interfaces\n- [OpenAPI]($b/api/openapi.json)\n- [Agent manifest]($b/api/agents.json)\n- [Agent tools]($b/api/docs/agents/tools.json)\n- [API index]($b/api/index.json)\n- [Full text]($b/llms-full.txt)\n";
         return Response::text($o, 'text/plain');
     }
@@ -155,7 +155,7 @@ final class Docs
     public static function pagePath(string $slug): string
     {
         if ($slug === 'home') return '/';
-        foreach (['for', 'trust', 'join', 'careers', 'app', 'countries', 'checkout', 'subscription'] as $pre) {
+        foreach (['for', 'trust', 'join', 'careers', 'app', 'countries', 'checkout', 'subscription', 'businesses-group', 'ecosystem'] as $pre) {
             if (str_starts_with($slug, $pre . '-')) return '/' . $pre . '/' . substr($slug, strlen($pre) + 1) . '/';
         }
         return '/' . $slug . '/';
@@ -167,24 +167,24 @@ final class Docs
     /**
      * Every public, indexable URL, derived from the content (pages, audiences, macros, services, projects, regions) — nothing is typed twice.
      * Left out on purpose: noindex pages (robots key in the page JSON), gated forms (while the gate is on), and everything robots.txt disallows.
-     * No hreflang: the language is chosen by cookie/Accept-Language on the very same URL, so there is no alternate URL to declare.
+     * Language URLs: every path is also served as /en/..., /fr/..., /ar/...; sitemap() lists each of them with the full hreflang alternate set.
      * @return array<string,array{pr:float,mod:int}> path => priority + last-modified timestamp
      */
     public static function sitemapUrls(): array
     {
         $root = ROOT . '/data/content';
         $mt = fn(string $f): int => (int)(@filemtime($f) ?: time());
-        $prio = ['/' => 1.0, '/investors/' => .9, '/pricing/' => .8, '/for/' => .8, '/how-it-works/' => .8, '/join/' => .7, '/checkout/' => .9, '/subscription/' => .7,
+        $prio = ['/' => 1.0, '/contribute/' => .9, '/pricing/' => .8, '/for/' => .8, '/how-it-works/' => .8, '/join/' => .7, '/checkout/' => .9, '/subscription/' => .7,
             '/trust/' => .6, '/trust/statement/' => .6, '/sitemap/' => .3, '/newsletter/' => .4, '/contact/' => .5,
             '/trust/privacy/' => .4, '/trust/terms/' => .4, '/trust/security/' => .4, '/trust/corrections/' => .4,
-            '/trust/cookies/' => .4, '/trust/data-rights/' => .4, '/trust/refunds/' => .4, '/trust/editorial/' => .4, '/trust/accessibility/' => .3, '/trust/ads-policy/' => .3, '/trust/imprint/' => .4, '/affiliate/' => .5, '/ontology/' => .5];
+            '/trust/cookies/' => .4, '/trust/data-rights/' => .4, '/trust/refunds/' => .4, '/trust/editorial/' => .4, '/trust/accessibility/' => .3, '/trust/ads-policy/' => .3, '/trust/imprint/' => .4, '/affiliate/' => .5, '/ontology/' => .5, '/businesses-group/' => .6, '/businesses-group/pyramid/' => .6, '/ecosystem/' => .6];
         $u = [];
         foreach (glob($root . '/pages/*.json') ?: [] as $f) {
             $j = json_decode((string)file_get_contents($f), true);
             if (!is_array($j) || str_contains((string)($j['robots'] ?? ''), 'noindex') || Pages::isPrivate($j)) continue;
             $path = self::pagePath(basename($f, '.json'));
             if (isset(self::GATED[$path]) && Gate::enabled(self::GATED[$path])) continue;
-            $u[$path] = ['pr' => $prio[$path] ?? (str_starts_with($path, '/for/') ? .7 : .6), 'mod' => $mt($f)];
+            $u[$path] = ['pr' => $prio[$path] ?? (str_starts_with($path, '/for/') ? .7 : .6), 'mod' => $mt($f), 'ttl' => $j['title'] ?? null];
         }
         // pages served by code, with no JSON file of their own
         $u['/certification/verify/'] = ['pr' => .4, 'mod' => $mt($root . '/pages/certification.json')];
@@ -203,6 +203,7 @@ final class Docs
             foreach (Content::all($c) as $r) {
                 $k = $base . $r['slug'] . '/';
                 if (!isset($u[$k])) $u[$k] = ['pr' => $pr, 'mod' => $u[$base]['mod']];
+                $u[$k]['ttl'] = $r['name'] ?? $r['title'] ?? null;
             }
         }
         $tn = ROOT . '/data/countries/tn.json';
@@ -213,15 +214,22 @@ final class Docs
 
     public static function sitemap(Request $q): Response
     {
-        $b = Env::baseUrl();
         $cap = time();
-        $x = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
+        $x = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
+        $h = fn(string $v): string => htmlspecialchars($v, ENT_XML1 | ENT_QUOTES, 'UTF-8');
         foreach (self::sitemapUrls() as $path => $m) {
             $pr = $m['pr'];
             $freq = $path === '/' ? 'daily' : ($pr >= .7 ? 'weekly' : 'monthly');
             $img = \W5D\Social::imageUrl($path);
-            $x .= '  <url><loc>' . htmlspecialchars($b . url($path)) . '</loc><lastmod>' . gmdate('Y-m-d', min($m['mod'], $cap)) . '</lastmod><changefreq>' . $freq . '</changefreq><priority>' . number_format($pr, 1) . '</priority>'
-                . '<image:image><image:loc>' . htmlspecialchars($img) . '</image:loc></image:image></url>' . "\n";
+            $alt = Seo::alternates($path);
+            $links = '';
+            foreach ($alt as $hl => $href) $links .= '<xhtml:link rel="alternate" hreflang="' . $hl . '" href="' . $h($href) . '"/>';
+            // one <url> per language URL, each carrying the whole alternate cluster (Google's documented form)
+            foreach (Lang::SUPPORTED as $l) {
+                $title = !empty($m['ttl']) ? trim(strip_tags(t($m['ttl'], $l))) : '';
+                $x .= '  <url><loc>' . $h($alt[$l]) . '</loc>' . $links . '<lastmod>' . gmdate('Y-m-d', min($m['mod'], $cap)) . '</lastmod><changefreq>' . $freq . '</changefreq><priority>' . number_format($pr, 1) . '</priority>'
+                    . '<image:image><image:loc>' . $h($img) . '</image:loc>' . ($title !== '' ? '<image:title>' . $h($title) . '</image:title>' : '') . '</image:image></url>' . "\n";
+            }
         }
         return Response::text($x . '</urlset>', 'application/xml');
     }
@@ -287,7 +295,7 @@ final class Docs
                 ['term' => $L('Errors', 'Erreurs', 'الأخطاء'), 'def' => ['en' => '`404 {error:"not_found"}`, `422 {error:"validation", errors:{field:msg}}`, `429 {error:"rate_limited"}`.']],
                 ['term' => $L('Rate limit', 'Limite', 'الحد'), 'def' => ['en' => '10 writes per 10 minutes per IP.']],
                 ['term' => $L('Pricing', 'Tarification', 'التسعير'), 'def' => ['en' => 'Prices come only from the published function in `Pricing.php`; never hard-code them.']],
-                ['term' => $L('Honesty', 'Honnêteté', 'الصدق'), 'def' => $L('A part is an investment in a path, not a job.', 'Une part est un investissement dans un parcours, pas un emploi.', 'الحصة استثمار في مسار لا وظيفة.')]]],
+                ['term' => $L('Honesty', 'Honnêteté', 'الصدق'), 'def' => $L('A part is a contribution to a path, not a job.', 'Une part est une contribution à un parcours, pas un emploi.', 'الحصة مساهمة في مسار لا وظيفة.')]]],
             ['type' => 'notice', 'id' => 'dev-limits'],
         ]]);
     }

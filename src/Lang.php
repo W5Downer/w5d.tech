@@ -31,6 +31,14 @@ final class Lang
         setcookie('w5d_lang', $code, ['expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax', 'httponly' => false]);
     }
 
+    /** A language-prefixed URL decides the language of that request; the cookie follows so the next page keeps it. */
+    public static function force(string $code, bool $remember = true): void
+    {
+        if (!in_array($code, self::SUPPORTED, true)) return;
+        self::$cur = $code;
+        if ($remember && !headers_sent()) setcookie('w5d_lang', $code, ['expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax', 'httponly' => false]);
+    }
+
     /** Run $fn with another language active (used to render e-mails in the recipient's language). */
     public static function using(string $code, callable $fn): mixed
     {

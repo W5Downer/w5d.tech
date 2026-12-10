@@ -97,7 +97,7 @@ final class QcmGen
     {
         if (isset(self::$pools[$kind])) return self::$pools[$kind];
         $out = [];
-        foreach (Content::all('services') as $slug => $_) {
+        foreach (Content::core() as $slug => $_) {
             $s = self::svc($slug);
             if (!$s) continue;
             $items = match ($kind) {
@@ -244,7 +244,7 @@ final class QcmGen
                     $T('That mitigation is documented for the risk “{c}”.', 'Cette mesure est documentée pour le risque « {c} ».', 'هذا الإجراء موثّق للخطر «{c}».'), ['c' => $rk['cause'], 'm' => $rk['mit']], 'single', ['risk']];
             case 'acc':
                 $good = [$T('A PDF/A acceptance dossier', 'Un dossier d’acceptation PDF/A', 'ملف قبول بصيغة PDF/A'), $T('A CSV/JSON source manifest', 'Un manifeste de sources CSV/JSON', 'بيان مصادر بصيغة CSV/JSON'), $T('Links from each unit to its source, reviewer and version', 'Des liens de chaque unité vers sa source, son relecteur et sa version', 'روابط من كل وحدة إلى مصدرها ومراجعها وإصدارها')];
-                $bad = [$T('A promise of future income', 'Une promesse de revenus futurs', 'وعد بدخل مستقبلي'), $T('A screenshot with no source', 'Une capture d’écran sans source', 'لقطة شاشة بلا مصدر'), $T('The investor’s order reference', 'La référence de commande de l’investisseur', 'مرجع طلب المستثمر'), $T('Today’s price of a part', 'Le prix du jour d’une part', 'سعر الحصة اليوم')];
+                $bad = [$T('A promise of future income', 'Une promesse de revenus futurs', 'وعد بدخل مستقبلي'), $T('A screenshot with no source', 'Une capture d’écran sans source', 'لقطة شاشة بلا مصدر'), $T('The contributor’s order reference', 'La référence de commande du contributeur', 'مرجع طلب المساهم'), $T('Today’s price of a part', 'Le prix du jour d’une part', 'سعر الحصة اليوم')];
                 return [$T('Which items belong to the acceptance package of “{svc}”?', 'Quels éléments font partie du dossier d’acceptation de « {svc} » ?', 'أي العناصر تدخل في حزمة قبول «{svc}»؟'), self::sub($good, 2 + $round % 2, $r), self::sub($bad, 2, $r),
                     $T('The acceptance package combines a PDF/A dossier and a CSV/JSON source manifest, so every unit can be traced to its source. Orders and prices are not part of it.', 'Le dossier d’acceptation combine un dossier PDF/A et un manifeste de sources CSV/JSON, afin que chaque unité soit traçable jusqu’à sa source. Commandes et prix n’en font pas partie.', 'تجمع حزمة القبول ملف PDF/A وبيان مصادر CSV/JSON ليمكن تتبع كل وحدة إلى مصدرها. الطلبات والأسعار ليست جزءا منها.'), [], 'multiple', ['evidence']];
             case 'dep':
@@ -301,7 +301,7 @@ final class QcmGen
             case 'links':
                 return [$T('The acceptance package links “{d}” to which of these?', 'Le dossier d’acceptation relie « {d} » à quels éléments ?', 'بأي من هذه العناصر تربط حزمة القبول «{d}»؟'),
                     self::sub([$T('The source', 'La source', 'المصدر'), $T('The reviewer', 'Le relecteur', 'المراجع'), $T('The exception log', 'Le journal des exceptions', 'سجل الاستثناءات'), $T('The version', 'La version', 'الإصدار')], 2 + $round % 2, $r),
-                    self::sub([$T('The investor’s order reference', 'La référence de commande de l’investisseur', 'مرجع طلب المستثمر'), $T('Today’s price of a part', 'Le prix du jour d’une part', 'سعر الحصة اليوم'), $T('A member’s pay', 'La rémunération d’un membre', 'أجر عضو')], 2, $r),
+                    self::sub([$T('The contributor’s order reference', 'La référence de commande du contributeur', 'مرجع طلب المساهم'), $T('Today’s price of a part', 'Le prix du jour d’une part', 'سعر الحصة اليوم'), $T('A member’s pay', 'La rémunération d’un membre', 'أجر عضو')], 2, $r),
                     $T('The package links each unit to its source, reviewer, version, exception log and authorisation. Orders and prices are not part of it.', 'Le dossier relie chaque unité à sa source, son relecteur, sa version, son journal d’exceptions et son autorisation. Commandes et prix n’en font pas partie.', 'تربط الحزمة كل وحدة بمصدرها ومراجعها وإصدارها وسجل استثناءاتها وإذنها. الطلبات والأسعار ليست جزءا منها.'), $dv, 'multiple', ['evidence']];
             case 'rework':
                 $k = 2 + $round % 5;
@@ -317,7 +317,7 @@ final class QcmGen
             case 'tread':
                 return [$T('“{svc}” lists a full-capacity pilot target of {t} for “{d}”. How should that figure be read?', '« {svc} » indique pour « {d} » une cible pilote à pleine capacité de {t}. Comment lire ce chiffre ?', 'تذكر «{svc}» هدفا تجريبيا بكامل الطاقة قدره {t} لـ«{d}». كيف يُقرأ هذا الرقم؟'),
                     [$T('A staged output from commissioned cases, not a promise', 'Une production par étapes issue de cas commandés, pas une promesse', 'مخرج مرحلي من حالات مكلَّف بها، وليس وعدا')],
-                    self::sub([$T('A guarantee delivered every week', 'Une garantie livrée chaque semaine', 'ضمان يُسلَّم كل أسبوع'), $T('A minimum paid to each member', 'Un minimum versé à chaque membre', 'حد أدنى يُدفع لكل عضو'), $T('A promise of income for investors', 'Une promesse de revenu pour les investisseurs', 'وعد بدخل للمستثمرين'), $T('A penalty charged if it is missed', 'Une pénalité facturée en cas de manquement', 'غرامة تُفرض عند عدم بلوغه')], 3, $r),
+                    self::sub([$T('A guarantee delivered every week', 'Une garantie livrée chaque semaine', 'ضمان يُسلَّم كل أسبوع'), $T('A minimum paid to each member', 'Un minimum versé à chaque membre', 'حد أدنى يُدفع لكل عضو'), $T('A promise of income for contributors', 'Une promesse de revenu pour les contributeurs', 'وعد بدخل للمساهمين'), $T('A penalty charged if it is missed', 'Une pénalité facturée en cas de manquement', 'غرامة تُفرض عند عدم بلوغه')], 3, $r),
                     $T('Targets are pilot outputs at full, resourced capacity, from commissioned cases. They are not a promise to finish a whole programme each week.', 'Les cibles sont des productions pilotes à pleine capacité dotée de ressources, issues de cas commandés. Ce n’est pas la promesse d’achever un programme entier chaque semaine.', 'الأهداف مخرجات تجريبية بكامل الطاقة المزوّدة بالموارد من حالات مكلَّف بها، وليست وعدا بإنجاز برنامج كامل كل أسبوع.'), $dv, 'single', ['deliverables']];
             case 'unitrev':
                 $others = []; foreach ($D as $x) if ($x['name']['en'] !== $d['name']['en']) $others[] = $x['name'];
@@ -356,9 +356,9 @@ final class QcmGen
                     $T('Corrections are published within the declared delay.', 'Les corrections sont publiées dans le délai déclaré.', 'تُنشر التصويبات خلال الأجل المعلن.'), [], 'single', ['integrity']];
             case 'income':
                 return [$T('A client of “{svc}” asks whether a W5D part guarantees income. What is the honest answer?', 'Un client de « {svc} » demande si une part W5D garantit un revenu. Quelle est la réponse honnête ?', 'يسأل عميل لـ«{svc}» هل تضمن حصة W5D دخلا. ما الجواب الأمين؟'),
-                    [$T('No: it is an investment in a certified path, not a job, and no return is promised', 'Non : c’est un investissement dans un parcours certifié, pas un emploi, et aucun rendement n’est promis', 'لا: هي استثمار في مسار معتمد وليست وظيفة، ولا يُعد بأي عائد')],
+                    [$T('No: it is a contribution to a certified path, not a job, and no return is promised', 'Non : c’est une contribution à un parcours certifié, pas un emploi, et aucun rendement n’est promis', 'لا: هي مساهمة في مسار معتمد وليست وظيفة، ولا يُعد بأي عائد')],
                     self::sub([$T('Yes, a minimum monthly income', 'Oui, un revenu mensuel minimum', 'نعم، دخل شهري أدنى'), $T('Yes, after the first certificate', 'Oui, après le premier certificat', 'نعم، بعد أول شهادة'), $T('Yes, if the member stays a year', 'Oui, si le membre reste un an', 'نعم، إن بقي العضو سنة'), $T('Yes, a fixed yearly return', 'Oui, un rendement annuel fixe', 'نعم، عائد سنوي ثابت')], 3, $r),
-                    $T('W5D never promises income: a part is an investment in a path, not a job.', 'W5D ne promet jamais de revenu : une part est un investissement dans un parcours, pas un emploi.', 'W5D لا تعد بدخل أبدا: الحصة استثمار في مسار لا وظيفة.'), [], 'single', ['integrity']];
+                    $T('W5D never promises income: a part is a contribution to a path, not a job.', 'W5D ne promet jamais de revenu : une part est une contribution à un parcours, pas un emploi.', 'W5D لا تعد بدخل أبدا: الحصة مساهمة في مسار لا وظيفة.'), [], 'single', ['integrity']];
             case 'refuse':
                 $good = [$T('Sign off work that has no evidence', 'Valider un travail sans preuves', 'اعتماد عمل بلا أدلة'), $T('Change the sample rate for one person', 'Modifier le taux d’échantillonnage pour une seule personne', 'تغيير معدل العينة لشخص واحد'), $T('Hide a critical defect to keep a score green', 'Cacher un défaut critique pour garder un score vert', 'إخفاء عيب حرج للإبقاء على نتيجة خضراء')];
                 $bad = [$T('Request rework when evidence is missing', 'Demander une reprise quand les preuves manquent', 'طلب إعادة العمل عند غياب الأدلة'), $T('Publish a correction within the delay', 'Publier une correction dans le délai', 'نشر تصويب خلال الأجل'), $T('Log an exception', 'Consigner une exception', 'تسجيل استثناء')];

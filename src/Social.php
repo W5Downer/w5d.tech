@@ -59,6 +59,8 @@ final class Social
         $f = fn(string $a) => is_file(ROOT . '/htdocs/assets/_base/images/social/' . $a . '.jpg');
         if (preg_match('#^/macro-works/([a-z0-9-]+)/$#', $path, $m) && $f('og-macro-' . $m[1])) return 'og-macro-' . $m[1];
         if (preg_match('#^/for/([a-z]+)/$#', $path, $m) && $f('og-for-' . $m[1])) return 'og-for-' . $m[1];
+        if (str_starts_with($path, '/businesses-group/') && $f('og-businesses-group')) return 'og-businesses-group';
+        if (str_starts_with($path, '/ecosystem/') && $f('og-ecosystem')) return 'og-ecosystem';
         $prefix = ['/services/' => 'og-service', '/projects/' => 'og-project', '/tn/' => 'og-tunisia-governorate', '/trust/' => 'og-trust', '/account/' => 'og-account'];
         foreach ($prefix as $p => $a) if (str_starts_with($path, $p) && $f($a)) return $a;
         return pathinfo((string)Env::get('SOCIAL_DEFAULT_IMAGE', 'og-default.jpg'), PATHINFO_FILENAME) ?: 'og-default';

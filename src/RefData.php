@@ -18,9 +18,10 @@ final class RefData
             DB::q('INSERT OR REPLACE INTO roles(country_id, slug, label) VALUES (?,?,?)', [$c['iso'], $role, ucfirst($role)]);
             foreach ($perms as $p) DB::q('INSERT OR IGNORE INTO permissions(country_id, role_slug, perm) VALUES (?,?,?)', [$c['iso'], $role, $p]);
         }
-        foreach (Content::all('services') as $s) {
+        foreach (Content::core() as $s) {
             DB::q('INSERT OR IGNORE INTO services_country(country_id, service_slug, active, seats) VALUES (?,?,?,?)', [$c['iso'], $s['slug'], 0, 0]);
         }
+        Catalog::seed();
         return 'synced: ' . count($c['regions']) . ' regions, ' . count($matrix['roles']) . ' roles, ' . Content::count('services') . ' services';
     }
 }

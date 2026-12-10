@@ -100,6 +100,7 @@ final class Images
         while (is_file($dir . '/' . $f)) $f = $base . '-' . $i++ . '.webp';
         if (file_put_contents($dir . '/' . $f, $webp, LOCK_EX) === false) throw new \RuntimeException('Cannot write to ' . self::DIR);
         @chmod($dir . '/' . $f, 0644);
+        \W5D\CloudStore::mirror('library/' . $f, $dir . '/' . $f); // no-op unless R2 is on; never throws
         return $f;
     }
 

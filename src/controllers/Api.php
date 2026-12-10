@@ -49,7 +49,7 @@ final class Api
     public static function price(Request $q): Response
     {
         $v = Variables::all();
-        return self::ok(['price' => Pricing::snapshot($v), 'formula' => 'price = base * (1 + alpha * p^p_prog) * (1 + beta * t^p_time), capped at cap * base', 'constants' => $v['pricing'], 'base' => ['day' => $v['money']['base_day'], 'week' => $v['money']['base_week']], 'currency' => $v['money']['currency'], 'honesty' => 'A part is an investment in a path, not a job. No return is promised.'], $q);
+        return self::ok(['price' => Pricing::snapshot($v), 'formula' => 'price = base * (1 + alpha * p^p_prog) * (1 + beta * t^p_time), capped at cap * base', 'constants' => $v['pricing'], 'base' => ['day' => $v['money']['base_day'], 'week' => $v['money']['base_week']], 'currency' => $v['money']['currency'], 'honesty' => 'A part is a contribution to a path, not a job. No return is promised.'], $q);
     }
 
     public static function curve(Request $q): Response { return self::ok(['curve' => Pricing::curve(20)], $q); }
@@ -67,7 +67,7 @@ final class Api
     {
         $m = (string)($q->query['macro'] ?? '');
         $list = array_filter(Content::all('services'), fn($s) => $m === '' || $s['macro'] === $m);
-        return self::ok(['count' => count($list), 'services' => array_values(array_map(fn($s) => ['slug' => $s['slug'], 'id' => $s['id'], 'macro' => $s['macro'], 'title' => $s['title'], 'short' => $s['short'], 'url' => url('/services/' . $s['slug'] . '/')], $list))], $q);
+        return self::ok(['count' => count($list), 'services' => array_values(array_map(fn($s) => ['slug' => $s['slug'], 'id' => $s['id'], 'macro' => $s['macro'], 'tier' => $s['tier'] ?? 'core', 'status' => $s['status'] ?? 'active', 'title' => $s['title'], 'short' => $s['short'], 'url' => url('/services/' . $s['slug'] . '/')], $list))], $q);
     }
     public static function service(Request $q): Response { $x = Content::get('services', (string)$q->params['slug']); return $x ? self::ok($x, $q) : self::notFound(); }
 

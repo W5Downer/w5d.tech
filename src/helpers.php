@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-use W5D\{Html, Lang, Variables, Content, ViewEnv, Csrf, Config};
+use W5D\{Html, Lang, Variables, Content, ViewEnv, Csrf, Config, Bidi};
 
 /** Escape for HTML. Html instances pass through untouched. */
 function e(mixed $v): string
@@ -20,8 +20,11 @@ function url(string $path = ''): string
 function asset(string $path): string
 {
     $f = ROOT . '/htdocs/assets/_base/' . ltrim($path, '/');
+    // A picture freed from the host disk is served from Cloudflare R2 (owner setting); everything else stays local.
+    if (!is_file($f) && str_starts_with($path, 'images/') && ($ru = W5D\CloudStore::url(substr($path, 7))) !== '') return $ru;
     $v = is_file($f) ? substr((string)filemtime($f), -6) : '0';
-    return url('assets/_base/' . ltrim($path, '/')) . '?v=' . $v;
+    $rev = W5D\CacheManager::assetRev(); // raised from the owner Cache manager: new URL for every file, so browsers fetch fresh copies
+    return url('assets/_base/' . ltrim($path, '/')) . '?v=' . $v . ($rev !== '' ? '.' . $rev : '');
 }
 
 function lang(): string { return Lang::current(); }
@@ -32,7 +35,7 @@ function __(string $key, array $r = []): string
 {
     $s = Lang::line($key);
     foreach ($r as $k => $v) $s = str_replace(':' . $k, (string)$v, $s);
-    return Variables::resolve($s);
+    return Lang::current() === 'ar' ? Bidi::isolate(Variables::resolve($s)) : Variables::resolve($s);
 }
 
 /** Localised content value: {"en":..,"fr":..,"ar":..} | string. Tokens {{ a.b }} are resolved. */
@@ -44,7 +47,8 @@ function t(mixed $v, ?string $l = null): string
         $v = $v[$l] ?? $v['en'] ?? (is_string(reset($v)) ? reset($v) : '');
         if (is_array($v)) return '';
     }
-    return Variables::resolve((string)($v ?? ''));
+    $out = Variables::resolve((string)($v ?? ''));
+    return Lang::current() === 'ar' ? Bidi::isolate($out) : $out;
 }
 
 /** True when the value has no native translation for the active language. */
@@ -151,6 +155,21 @@ function numval(mixed $v): float
 
 /** Inline 3-language literal for the active language. */
 function tr3(string $en, string $fr, string $ar): string { return t(['en' => $en, 'fr' => $fr, 'ar' => $ar]); }
+
+/**
+ * Text of an owner-managed row in the visitor's language. Columns: base_en | base (English), base_fr, base_ar.
+ * Falls back to English, then to the plain column, so an old row never shows an empty label.
+ */
+function col3(array $row, string $base): string
+{
+    $l = Lang::current();
+    foreach ([$base . '_' . $l, $base . '_en', $base] as $k) {
+        $v = trim((string)($row[$k] ?? ''));
+        if ($v !== '') return $v;
+    }
+    return '';
+}
+
 
 /**
  * Contextual help icon for a dashboard page (config/help.php). Mode "tip" renders a tooltip (hover, tap or keyboard),

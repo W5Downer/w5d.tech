@@ -6,7 +6,7 @@ namespace W5D;
 /**
  * One dashboard per audience. Single source for: the public "your dashboard" preview on /for/{audience}/,
  * the role header + quick actions on /account/, and the role-scoped desk in the admin portal.
- * Staff roles (owner, admin, leader, manager) work in the admin portal; member, investor, customer and user in /account/.
+ * Staff roles (owner, admin, leader, manager) work in the admin portal; member, contributor, customer and user in /account/.
  */
 final class Dash
 {
@@ -57,7 +57,7 @@ final class Dash
                     ['layers', $L('Services that fit you', 'Services qui vous conviennent', 'الخدمات المناسبة لك'), $L('Indicative matches; a person confirms them.', 'Correspondances indicatives ; une personne les confirme.', 'مطابقات استرشادية يؤكدها شخص.')],
                     ['user-round', $L('Profile and security', 'Profil et sécurité', 'الملف والأمان'), $L('Phone, language, password and remembered devices.', 'Téléphone, langue, mot de passe et appareils mémorisés.', 'الهاتف واللغة وكلمة المرور والأجهزة المحفوظة.')],
                 ]],
-            'investor' => ['icon' => 'coins', 'label' => $L('Investor', 'Investisseur', 'مستثمر'),
+            'contributor' => ['icon' => 'coins', 'label' => $L('Contributor', 'Contributeur', 'مساهم'),
                 'blurb' => $L('Your parts, their schedules and their payments, with the price formula in plain view.', 'Vos parts, leurs calendriers et leurs paiements, avec la formule de prix à la vue de tous.', 'حصصك وجداولها ودفعاتها مع صيغة السعر ظاهرة.'),
                 'widgets' => [
                     ['coins', $L('Your parts', 'Vos parts', 'حصصك'), $L('Every pledge with its full schedule and reference.', 'Chaque engagement avec son calendrier complet et sa référence.', 'كل التزام بجدوله الكامل ومرجعه.')],
@@ -101,7 +101,7 @@ final class Dash
         return $r === 'guest' ? '' : $r;
     }
 
-    /** Header + tiles + quick actions for /account/ (member, investor, customer, user, and staff who open it). */
+    /** Header + tiles + quick actions for /account/ (member, contributor, customer, user, and staff who open it). */
     public static function account(array $u, array $d): array
     {
         $role = (string)($u['role_slug'] ?? 'user');
@@ -114,14 +114,14 @@ final class Dash
         $app = $d['applicant']['status'] ?? null;
         $day = money((float)($price['today'] ?? $price['day'] ?? $price['unit'] ?? 0));
         $tiles = match ($role) {
-            'investor' => [[$L('Parts ordered', 'Parts commandées', 'حصص مطلوبة'), (string)count($d['orders'] ?? []), $L('orders', 'commandes', 'طلبات')], [$L('Active subscriptions', 'Abonnements actifs', 'اشتراكات نشطة'), (string)$subsActive, $L('daily', 'quotidiens', 'يومية')], [$L('Price today', 'Prix du jour', 'سعر اليوم'), $day, $L('per part per day', 'par part et par jour', 'للحصة في اليوم')]],
+            'contributor' => [[$L('Parts ordered', 'Parts commandées', 'حصص مطلوبة'), (string)count($d['orders'] ?? []), $L('orders', 'commandes', 'طلبات')], [$L('Active subscriptions', 'Abonnements actifs', 'اشتراكات نشطة'), (string)$subsActive, $L('daily', 'quotidiens', 'يومية')], [$L('Price today', 'Prix du jour', 'سعر اليوم'), $day, $L('per part per day', 'par part et par jour', 'للحصة في اليوم')]],
             'customer' => [[$L('Requests sent', 'Demandes envoyées', 'طلبات مرسلة'), (string)$asked, $L('to the desks', 'aux bureaux', 'إلى المكاتب')], [$L('Payments', 'Paiements', 'المدفوعات'), (string)count($d['pays'] ?? []), $L('references', 'références', 'مراجع')], [$L('Services', 'Services', 'الخدمات'), (string)Variables::get('counts.services'), $L('to browse', 'à parcourir', 'للتصفح')]],
             'admin', 'leader', 'manager' => [[$L('Unread notifications', 'Notifications non lues', 'إشعارات غير مقروءة'), (string)$unread, $L('waiting', 'en attente', 'بالانتظار')], [$L('Services', 'Services', 'الخدمات'), (string)Variables::get('counts.services'), $L('to browse', 'à parcourir', 'للتصفح')], [$L('Portal menus', 'Menus du portail', 'قوائم البوابة'), (string)count(array_filter(ACL::matrix()['menus'], fn($m) => ACL::can($role, (string)($m['perm'] ?? $m['slug'])))), $L('you can open', 'accessibles', 'متاحة لك')]],
             default => [[$L('Applicant file', 'Dossier', 'الملف'), $app ? (string)$app : '—', $L('status', 'état', 'الحالة')], [$L('Unread notifications', 'Notifications non lues', 'إشعارات غير مقروءة'), (string)$unread, $L('waiting', 'en attente', 'بالانتظار')], [$L('Services', 'Services', 'الخدمات'), (string)Variables::get('counts.services'), $L('to browse', 'à parcourir', 'للتصفح')]],
         };
         $A = fn(string $ic, array $lb, string $href) => [$ic, $lb, $href];
         $actions = match ($role) {
-            'investor' => [$A('coins', $L('Take a part', 'Prendre une part', 'اقتنِ حصة'), url('/checkout/')), $A('repeat', $L('Daily subscription', 'Abonnement quotidien', 'اشتراك يومي'), url('/subscription/')), $A('trending-up', $L('See the price curve', 'Voir la courbe de prix', 'اطّلع على منحنى السعر'), url('/pricing/'))],
+            'contributor' => [$A('coins', $L('Take a part', 'Prendre une part', 'اقتنِ حصة'), url('/checkout/')), $A('repeat', $L('Daily subscription', 'Abonnement quotidien', 'اشتراك يومي'), url('/subscription/')), $A('trending-up', $L('See the price curve', 'Voir la courbe de prix', 'اطّلع على منحنى السعر'), url('/pricing/'))],
             'customer' => [$A('inbox', $L('Write to the partners desk', 'Écrire au bureau des partenaires', 'اكتب إلى مكتب الشركاء'), url('/contact/') . '?desk=partners'), $A('layers', $L('Browse services', 'Parcourir les services', 'تصفح الخدمات'), url('/services/'))],
             'admin', 'leader', 'manager' => [$A('layout-dashboard', $L('Open the admin portal', 'Ouvrir le portail d’administration', 'افتح بوابة الإدارة'), admin_url())],
             default => [$A('graduation-cap', $L('Check my eligibility', 'Vérifier mon admissibilité', 'تحقق من أهليتي'), url('/join/eligibility/')), $A('badge-check', $L('Open my applicant file', 'Ouvrir mon dossier', 'افتح ملفي'), url('/app/register/')), $A('layers', $L('Browse services', 'Parcourir les services', 'تصفح الخدمات'), url('/services/'))],

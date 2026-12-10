@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace W5D\Controllers;
 
-use W5D\{ACL, ApiGuide, Auth, Funding, Gateways, StaffAuth, Content, Crud, Csrf, DB, Dash, Env, Pricing, Request, Response, Rollup, Variables, ViewEnv};
+use W5D\{ACL, Catalog, ApiGuide, Auth, Funding, Gateways, StaffAuth, Content, Crud, Csrf, DB, Dash, Env, Pricing, Request, Response, Rollup, Variables, ViewEnv};
 
 /** Owner portal. Mounted at /{ADMIN_URL_PATH}. Every action re-checks session, permission and CSRF. */
 final class Admin
@@ -12,15 +12,15 @@ final class Admin
     private const STATUSES = [
         'manager_applications' => ['received', 'shortlisted', 'interview', 'accepted', 'declined'],
         'contact_messages' => ['new', 'read', 'answered', 'archived'],
-        'investor_subscriptions' => ['active', 'paused', 'cancelled'],
+        'contributor_subscriptions' => ['active', 'paused', 'cancelled'],
     ];
-    private const STATUS_PERM = ['manager_applications' => 'managers', 'contact_messages' => 'messages', 'investor_subscriptions' => 'investors.read'];
+    private const STATUS_PERM = ['manager_applications' => 'managers', 'contact_messages' => 'messages', 'contributor_subscriptions' => 'contributors.read'];
 
     public static function page(string $view, array $data, int $status = 200): Response
     {
         ViewEnv::share('canonicalPath', '/');
         $role = Auth::role();
-        $data += ['menus' => ACL::menus($role), 'user' => Auth::user(), 'title' => 'W5D', 'active' => ''];
+        $data += ['menus' => ACL::menus($role), 'menuGroups' => ACL::groups($role), 'user' => Auth::user(), 'title' => 'W5D', 'active' => ''];
         return Response::html(view($view, $data), $status)->withHeaders(['X-Robots-Tag' => 'noindex, nofollow', 'Cache-Control' => 'no-store']);
     }
 
@@ -93,12 +93,12 @@ final class Admin
         $recentOrders = $topManagers = $series = [];
         if ($dbOk) {
             $k = [
-                'investors' => self::count('SELECT COUNT(*) FROM investors'),
-                'orders' => self::count('SELECT COUNT(*) FROM investor_orders'),
-                'pledged_total' => (float)DB::val('SELECT COALESCE(SUM(total),0) FROM investor_orders'),
-                'subs_active' => self::count("SELECT COUNT(*) FROM investor_subscriptions WHERE status='active'"),
-                'subs_paused' => self::count("SELECT COUNT(*) FROM investor_subscriptions WHERE status='paused'"),
-                'parts_day' => self::count("SELECT COALESCE(SUM(parts_per_day),0) FROM investor_subscriptions WHERE status='active'"),
+                'contributors' => self::count('SELECT COUNT(*) FROM contributors'),
+                'orders' => self::count('SELECT COUNT(*) FROM contributor_orders'),
+                'pledged_total' => (float)DB::val('SELECT COALESCE(SUM(total),0) FROM contributor_orders'),
+                'subs_active' => self::count("SELECT COUNT(*) FROM contributor_subscriptions WHERE status='active'"),
+                'subs_paused' => self::count("SELECT COUNT(*) FROM contributor_subscriptions WHERE status='paused'"),
+                'parts_day' => self::count("SELECT COALESCE(SUM(parts_per_day),0) FROM contributor_subscriptions WHERE status='active'"),
                 'mgr_new' => self::count("SELECT COUNT(*) FROM manager_applications WHERE status='received'"),
                 'mgr_all' => self::count('SELECT COUNT(*) FROM manager_applications'),
                 'inbox_new' => self::count("SELECT COUNT(*) FROM contact_messages WHERE status='new'"),
@@ -106,9 +106,9 @@ final class Admin
                 'applicants' => self::count('SELECT COUNT(*) FROM applicants'),
                 'elig' => self::count('SELECT COUNT(*) FROM eligibility_checks'),
             ];
-            $recentOrders = DB::all('SELECT o.ref, o.parts_per_day, o.days, o.total, o.status, o.created_at, i.full_name FROM investor_orders o JOIN investors i ON i.id=o.investor_id ORDER BY o.id DESC LIMIT 8');
+            $recentOrders = DB::all('SELECT o.ref, o.parts_per_day, o.days, o.total, o.status, o.created_at, i.full_name FROM contributor_orders o JOIN contributors i ON i.id=o.contributor_id ORDER BY o.id DESC LIMIT 8');
             $topManagers = DB::all("SELECT ref, full_name, macro_slug, years, team_size_led, score, status FROM manager_applications WHERE status IN ('received','shortlisted') ORDER BY score DESC, id DESC LIMIT 8");
-            $rows = DB::all("SELECT substr(created_at,1,10) AS d, COUNT(*) AS n, COALESCE(SUM(total),0) AS s FROM investor_orders WHERE created_at >= date('now','-13 day') GROUP BY d");
+            $rows = DB::all("SELECT substr(created_at,1,10) AS d, COUNT(*) AS n, COALESCE(SUM(total),0) AS s FROM contributor_orders WHERE created_at >= date('now','-13 day') GROUP BY d");
             $by = array_column($rows, null, 'd');
             for ($i = 13; $i >= 0; $i--) { $d = date('Y-m-d', strtotime("-$i day")); $series[] = ['d' => $d, 'n' => (int)($by[$d]['n'] ?? 0), 's' => (float)($by[$d]['s'] ?? 0)]; }
         }
@@ -124,7 +124,7 @@ final class Admin
         foreach (ACL::matrix()['menus'] as $m) if ($m['slug'] === $slug) $menu = $m;
         if (!$menu) return Response::html(view('pages.404', ['title' => '404']), 404);
         if ($r = Auth::require($menu['perm'])) return $r;
-        $custom = match ($slug) { 'invoices' => Bills::vInvoices(), 'my-invoices' => Bills::vMine(), 'plan-subscriptions' => Bills::vPlanSubs(), 'milestones' => Bills::vMilestones(), 'placements' => Bills::vPlacements(), 'images' => Media::view(), 'company-status' => Company::view(), default => null };
+        $custom = match ($slug) { 'invoices' => Bills::vInvoices(), 'my-invoices' => Bills::vMine(), 'plan-subscriptions' => Bills::vPlanSubs(), 'milestones' => Bills::vMilestones(), 'placements' => Bills::vPlacements(), 'images' => Media::view(), 'company-status' => Company::view(), 'documents' => Library::view($q), 'content' => PageText::view($q), 'database' => Infra::vDatabase($q), 'cloud-storage' => Infra::vCloud($q), 'cache-manager' => Caches::view(), 'w5d-analytics' => Stats::view($q), 'site-messages' => Messages::view($q), default => null };
         $view = $custom ?? (Crud::has($slug) ? self::vCrud($slug) : match ($slug) {
             'progressive-pricing' => self::vPricing(),
             'qcm-bank' => Programs::vBank($q),
@@ -132,14 +132,14 @@ final class Admin
             'affiliates' => Programs::vAffiliates(),
             'certificates' => Programs::vCertificates(),
             'manager-applications' => self::vTable('SELECT id, ref, full_name, email, macro_slug AS macro, years, team_size_led AS team, region_slug AS region, score, status, created_at FROM manager_applications ORDER BY score DESC, id DESC LIMIT 300', 'manager_applications'),
-            'subscriptions' => self::vTable('SELECT s.id, s.order_ref AS ref, i.full_name, i.email, s.parts_per_day AS parts, s.macro_slug AS macro, s.next_charge_on AS next_charge, s.status, s.created_at FROM investor_subscriptions s JOIN investors i ON i.id=s.investor_id ORDER BY s.id DESC LIMIT 300', 'investor_subscriptions'),
+            'subscriptions' => self::vTable('SELECT s.id, s.order_ref AS ref, i.full_name, i.email, s.parts_per_day AS parts, s.macro_slug AS macro, s.next_charge_on AS next_charge, s.status, s.created_at FROM contributor_subscriptions s JOIN contributors i ON i.id=s.contributor_id ORDER BY s.id DESC LIMIT 300', 'contributor_subscriptions'),
             'payments-d17' => self::vPayments(),
             'payment-methods' => self::vPayMethods(),
             'integrations' => self::vIntegrations(),
             'funding' => Funds::view(),
             'mail-outbox' => self::vTable('SELECT id, to_email AS "to", template, lang, driver, status, substr(COALESCE(error, \'\'),1,120) AS error, created_at FROM mail_outbox ORDER BY id DESC LIMIT 300'),
             'inbox' => self::vTable('SELECT id, desk, name, email, subject, substr(body,1,160) AS message, status, created_at FROM contact_messages ORDER BY id DESC LIMIT 300', 'contact_messages'),
-            'investors' => self::vTable('SELECT i.id, i.full_name, i.email, i.kind, i.organisation, COUNT(o.id) AS orders, COALESCE(SUM(o.total),0) AS pledged, i.created_at FROM investors i LEFT JOIN investor_orders o ON o.investor_id=i.id GROUP BY i.id ORDER BY pledged DESC LIMIT 300'),
+            'contributors' => self::vTable('SELECT i.id, i.full_name, i.email, i.kind, i.organisation, COUNT(o.id) AS orders, COALESCE(SUM(o.total),0) AS pledged, i.created_at FROM contributors i LEFT JOIN contributor_orders o ON o.contributor_id=i.id GROUP BY i.id ORDER BY pledged DESC LIMIT 300'),
             'applicants' => self::vTable('SELECT id, full_name, email, macro_slug AS macro, service_slug AS service, diploma, status, created_at FROM applicants ORDER BY id DESC LIMIT 300'),
             'communications' => self::vTable("SELECT 'newsletter' AS list, n.email, n.lang, CASE WHEN n.unsubscribed_at IS NOT NULL OR s.email IS NOT NULL THEN 'unsubscribed' ELSE 'active' END AS state, COALESCE(n.unsubscribed_at, s.created_at, '') AS unsubscribed_at, COALESCE(s.source, '') AS source, n.created_at FROM newsletter_subscribers n LEFT JOIN mail_suppressions s ON lower(s.email)=lower(n.email) UNION ALL SELECT 'suppression', s.email, '', 'unsubscribed', s.created_at, s.source || ' / ' || s.scope, s.created_at FROM mail_suppressions s WHERE lower(s.email) NOT IN (SELECT lower(email) FROM newsletter_subscribers) ORDER BY 7 DESC LIMIT 300"),
             'audit' => self::vTable('SELECT id, actor, action, subject, detail, created_at FROM audit_log ORDER BY id DESC LIMIT 300'),
@@ -176,6 +176,7 @@ final class Admin
 
     private static function vCrud(string $slug): array
     {
+        if (in_array($slug, ['macro-works', 'services'], true)) Catalog::seed();
         $d = Crud::def($slug); $role = Auth::role();
         try { $rows = Crud::rows($slug, $role, self::uid()); } catch (\Throwable $e) { return ['kind' => 'crud', 'rows' => [], 'error' => $e->getMessage(), 'slug' => $slug, 'can' => [], 'def' => $d]; }
         $scoped = Crud::scopeCol($role, $d) !== null;
@@ -239,6 +240,7 @@ final class Admin
             if ($id) { Crud::update($slug, $id, $vals, $role, $uid); self::audit('crud.update', $d['table'] . '#' . $id, json_encode(Crud::redact($d, $vals), JSON_UNESCAPED_UNICODE) ?: ''); self::flash('ok', __('ux.crud_updated')); }
             else { $nid = Crud::create($slug, $vals, $uid); self::audit('crud.create', $d['table'] . '#' . $nid, json_encode(Crud::redact($d, $vals), JSON_UNESCAPED_UNICODE) ?: ''); self::flash('ok', __('ux.crud_created')); }
         } catch (\Throwable $e) { self::flash('error', __('ux.crud_failed')); }
+        if (Catalog::touches($d['table'])) { Content::forget(); Variables::reset(); }
         return Response::redirect($list);
     }
 
@@ -257,7 +259,7 @@ final class Admin
             if ($row && (strtolower((string)$row['email']) === $me || (Auth::role() !== 'owner' && $id === self::uid()))) { self::flash('error', __('ux.crud_self')); return Response::redirect($list); }
         }
         try {
-            if ($id > 0 && Crud::delete($slug, $id, Auth::role(), self::uid())) { self::audit('crud.delete', $d['table'] . '#' . $id); self::flash('ok', __('ux.crud_deleted')); }
+            if ($id > 0 && Crud::delete($slug, $id, Auth::role(), self::uid())) { if (Catalog::touches($d['table'])) { Content::forget(); Variables::reset(); } self::audit('crud.delete', $d['table'] . '#' . $id); self::flash('ok', __('ux.crud_deleted')); }
             else self::flash('error', __('ux.crud_missing'));
         } catch (\Throwable $e) { self::flash('error', __('ux.crud_in_use')); }
         return Response::redirect($list);
@@ -272,7 +274,7 @@ final class Admin
     private static function vPayments(): array
     {
         try {
-            $rows = DB::available() ? DB::all('SELECT p.id, p.ref, p.order_ref, COALESCE(i.full_name, v.name) AS full_name, COALESCE(i.email, v.email) AS email, v.number AS invoice, p.method, p.provider_ref, p.gateway_status, p.amount, p.currency, p.sender_gsm, p.txn_ref, p.status, p.note, p.verified_by, p.created_at FROM payments p LEFT JOIN investors i ON i.id = p.investor_id LEFT JOIN invoices v ON v.id = p.invoice_id ORDER BY (p.status = \'pending\' AND p.txn_ref IS NOT NULL) DESC, p.id DESC LIMIT 300') : [];
+            $rows = DB::available() ? DB::all('SELECT p.id, p.ref, p.order_ref, COALESCE(i.full_name, v.name) AS full_name, COALESCE(i.email, v.email) AS email, v.number AS invoice, p.method, p.provider_ref, p.gateway_status, p.amount, p.currency, p.sender_gsm, p.txn_ref, p.status, p.note, p.verified_by, p.created_at FROM payments p LEFT JOIN contributors i ON i.id = p.contributor_id LEFT JOIN invoices v ON v.id = p.invoice_id ORDER BY (p.status = \'pending\' AND p.txn_ref IS NOT NULL) DESC, p.id DESC LIMIT 300') : [];
         } catch (\Throwable $e) { return ['kind' => 'payments', 'rows' => [], 'error' => $e->getMessage()]; }
         return ['kind' => 'payments', 'rows' => $rows, 'enabled' => \W5D\Payments::enabled(), 'gsm' => \W5D\Payments::gsm()];
     }
@@ -282,7 +284,7 @@ final class Admin
         $defs = \W5D\Gateways::all();
         return \W5D\SettingsForm::view($defs, 'pay', admin_url('payment-methods/save'),
             'Switch each payment method on or off and enter its keys. A method is offered to buyers only when it is ON and every required field is filled. Secrets are stored encrypted, are never shown again and never appear in the change log; leave a secret box empty to keep the stored value. Online methods settle only after the provider confirms the payment to this server (the browser return and the webhook are only hints).',
-            ['site' => \W5D\Env::baseUrl(), 'pending' => self::count("SELECT COUNT(*) FROM payments WHERE status = 'pending' AND provider_ref IS NOT NULL")]);
+            ['held' => array_values(array_filter(array_keys($defs), fn($id) => \W5D\Gateways::heldForRegistry((string)$id))), 'site' => \W5D\Env::baseUrl(), 'pending' => self::count("SELECT COUNT(*) FROM payments WHERE status = 'pending' AND provider_ref IS NOT NULL")]);
     }
 
     public static function savePayMethods(Request $q): Response
@@ -319,7 +321,7 @@ final class Admin
     {
         $defs = \W5D\Integrations::all();
         return \W5D\SettingsForm::view($defs, 'int', admin_url('integrations/save'),
-            'Switch each third-party service on or off and enter its identifiers. A service goes live only when it is ON and every required field is valid. Tracking services (Google Analytics, Tag Manager, Google Ads, Meta Pixel) load only after the visitor accepts the cookie banner and never run on this portal, the account area, payment pages or the unsubscribe page. The Content-Security-Policy opens each service\'s domains only while it is live. reCAPTCHA is checked on the server for every public form; its secret key is stored encrypted and never shown again. Every change is logged with your reason.',
+            'Switch each third-party service on or off and enter its identifiers. A service goes live only when it is ON and every required field is valid. Measurement services (Google Analytics, Tag Manager, Google Ads, Meta Pixel) are written into the HTML of public pages so Google can detect them, but they store nothing until the visitor accepts the cookie banner (Consent Mode v2 starts denied), and they never run on this portal, the account area, payment pages or the unsubscribe page. Search-engine verification tokens have no switch: a valid token is published as soon as you save it. The Content-Security-Policy opens each service\'s domains only while it is live. reCAPTCHA is checked on the server for every public form; its secret key is stored encrypted and never shown again. Every change is logged with your reason.',
             ['site' => \W5D\Env::baseUrl()]);
     }
 
@@ -348,7 +350,7 @@ final class Admin
     private static function vApi(Request $q): array
     {
         $role = Auth::role();
-        $tabs = $role === 'owner' ? ['owner', 'admin', 'leader', 'manager', 'member', 'investor', 'customer', 'user', 'developer'] : [$role, 'developer'];
+        $tabs = $role === 'owner' ? ['owner', 'admin', 'leader', 'manager', 'member', 'contributor', 'customer', 'user', 'developer'] : [$role, 'developer'];
         $as = (string)($q->query['as'] ?? $role);
         if (!in_array($as, $tabs, true)) $as = $role;
         return ['kind' => 'api', 'guide' => ApiGuide::build($as, $role), 'tabs' => $tabs, 'as' => $as, 'tab_base' => admin_url('api-docs/'), 'role' => $role];
@@ -423,7 +425,7 @@ final class Admin
         $mig = []; try { $mig = array_column(DB::all('SELECT name FROM schema_migrations ORDER BY name'), 'name'); } catch (\Throwable) {}
         $dbFile = ROOT . '/storage/' . basename((string)Env::get('DB_DATABASE', 'w5d.sqlite'));
         $rows = [
-            ['check' => 'PHP', 'value' => PHP_VERSION], ['check' => 'Database', 'value' => DB::available() ? 'connected (' . Env::get('DB_DRIVER', 'sqlite') . ')' : 'unavailable'],
+            ['check' => 'PHP', 'value' => PHP_VERSION], ['check' => 'Database', 'value' => DB::available() ? 'connected (' . DB::driver() . (DB::config()['name'] ? ': ' . DB::config()['name'] : '') . ')' : 'unavailable'],
             ['check' => 'Migrations', 'value' => implode(', ', $mig) ?: 'none'], ['check' => 'Payment mode', 'value' => (string)Env::get('PAYMENT_MODE', 'demo')], ['check' => 'D17 (Tunisia)', 'value' => \W5D\Payments::enabled() ? 'enabled → ' . \W5D\Payments::gsm() : 'disabled'], ['check' => 'Mail driver', 'value' => (string)Env::get('MAIL_DRIVER', 'log') . (Env::get('MAIL_DRIVER', 'log') === 'smtp' ? ' → ' . Env::get('MAIL_HOST', '?') : '')], ['check' => 'APP_URL', 'value' => (string)(Env::get('APP_URL') ?: 'EMPTY (derived from request)')], ['check' => 'APP_ENV', 'value' => (string)Env::get('APP_ENV', '?')],
             ['check' => 'storage/ writable', 'value' => is_writable(ROOT . '/storage') ? 'yes' : 'NO'], ['check' => 'Content', 'value' => Content::count('services') . ' services · ' . Content::count('projects') . ' projects · ' . Content::count('pages') . ' pages'],
             ['check' => 'Image library (gd + WebP / zip)', 'value' => (\W5D\Images::gdOk() ? 'gd+WebP ready' : 'gd/WebP MISSING: pictures cannot be converted') . ' · ' . (\W5D\Images::zipOk() ? 'zip ready' : 'zip missing: single pictures only')],
@@ -486,17 +488,17 @@ final class Admin
         if (!Csrf::check($q)) return Response::redirect(admin_url());
         $act = (string)($q->post['do'] ?? 'seed');
         if ($act === 'purge') {
-            foreach (['investor_subscriptions' => "investor_id IN (SELECT id FROM investors WHERE email LIKE '%@example.test')", 'investor_orders' => "investor_id IN (SELECT id FROM investors WHERE email LIKE '%@example.test')", 'investors' => "email LIKE '%@example.test'", 'manager_applications' => "email LIKE '%@example.test'", 'contact_messages' => "email LIKE '%@example.test'", 'newsletter_subscribers' => "email LIKE '%@example.test'", 'applicants' => "email LIKE '%@example.test'"] as $tb => $w) DB::q("DELETE FROM $tb WHERE $w");
+            foreach (['contributor_subscriptions' => "contributor_id IN (SELECT id FROM contributors WHERE email LIKE '%@example.test')", 'contributor_orders' => "contributor_id IN (SELECT id FROM contributors WHERE email LIKE '%@example.test')", 'contributors' => "email LIKE '%@example.test'", 'manager_applications' => "email LIKE '%@example.test'", 'contact_messages' => "email LIKE '%@example.test'", 'newsletter_subscribers' => "email LIKE '%@example.test'", 'applicants' => "email LIKE '%@example.test'"] as $tb => $w) DB::q("DELETE FROM $tb WHERE $w");
             self::audit('demo.purge'); self::flash('ok', 'Demo data removed.');
             return Response::redirect(admin_url());
         }
-        if (self::count("SELECT COUNT(*) FROM investors WHERE email LIKE '%@example.test'") > 0) { self::flash('error', 'Demo data already present. Purge first.'); return Response::redirect(admin_url()); }
+        if (self::count("SELECT COUNT(*) FROM contributors WHERE email LIKE '%@example.test'") > 0) { self::flash('error', 'Demo data already present. Purge first.'); return Response::redirect(admin_url()); }
         $names = ['Amel Trabelsi', 'Karim Ben Salah', 'Sonia Mansouri', 'Yassine Gharbi', 'Leila Haddad', 'Omar Jebali', 'Ines Chaabane', 'Mehdi Ayari', 'Rania Bouazizi', 'Slim Khelifi', 'Nour Hamdi', 'Walid Sassi'];
         $i = 0;
         foreach ($names as $n) {
             $i++;
-            $x = Checkout::core(['full_name' => $n, 'email' => 'investor' . $i . '@example.test', 'kind' => $i % 4 === 0 ? 'company' : 'individual', 'parts_per_day' => (string)(1 + ($i * 3) % 9), 'days' => (string)(($i % 3 + 1) * 30), 'start_on' => date('Y-m-d', strtotime('+' . ($i % 5 + 1) . ' day')), 'cadence' => 'daily', 'macro' => Forms::MACROS[$i % 5], 'accept' => '1'], $i % 3 === 0 ? 'checkout' : 'subscription');
-            if ($x['ok']) DB::q("UPDATE investor_orders SET created_at = datetime('now', ?) WHERE ref = ?", ['-' . ($i % 12) . ' day', $x['data']['ref']]);
+            $x = Checkout::core(['full_name' => $n, 'email' => 'contributor' . $i . '@example.test', 'kind' => $i % 4 === 0 ? 'company' : 'individual', 'parts_per_day' => (string)(1 + ($i * 3) % 9), 'days' => (string)(($i % 3 + 1) * 30), 'start_on' => date('Y-m-d', strtotime('+' . ($i % 5 + 1) . ' day')), 'cadence' => 'daily', 'macro' => Forms::MACROS[$i % 5], 'accept' => '1'], $i % 3 === 0 ? 'checkout' : 'subscription');
+            if ($x['ok']) DB::q("UPDATE contributor_orders SET created_at = datetime('now', ?) WHERE ref = ?", ['-' . ($i % 12) . ' day', $x['data']['ref']]);
         }
         $govs = array_column(Content::file('countries/tn.json')['regions'] ?? [], 'slug');
         $scen = 'I would set a clear weekly rubric, ask for evidence on every report, escalate blockers before the deadline, and give written feedback; sampled reviews would be documented honestly.';
@@ -504,11 +506,11 @@ final class Admin
             $i++;
             Forms::coreManager(['name' => $n, 'email' => 'manager' . $i . '@example.test', 'region' => $govs[$i % max(1, count($govs))] ?? 'tunis', 'macro' => Forms::MACROS[$i % 5], 'years' => (string)$yrs, 'team' => (string)$team, 'profile' => 'https://example.test/' . $i, 'motivation' => 'I want to build a verifiable, honest delivery culture for graduates in my region and have led similar programmes.', 'scenario' => $scen, 'accept' => '1']);
         }
-        foreach (['investors' => 'Is the 5% sampling fixed?', 'managers' => 'How is a team of ten formed?', 'press' => 'Can we quote the design equation?', 'partners' => 'Co-funding a cohort in Kasserine'] as $desk => $subj) {
+        foreach (['contributors' => 'Is the 5% sampling fixed?', 'managers' => 'How is a team of ten formed?', 'press' => 'Can we quote the design equation?', 'partners' => 'Co-funding a cohort in Kasserine'] as $desk => $subj) {
             Forms::coreContact(['name' => 'Demo Sender', 'email' => 'sender' . (++$i) . '@example.test', 'desk' => $desk, 'subject' => $subj, 'message' => 'Demo message: ' . $subj . ' Please reply with the public source.']);
         }
         foreach (range(1, 5) as $j) DB::insert('newsletter_subscribers', ['country_id' => 'tn', 'email' => "news$j@example.test", 'lang' => ['en', 'fr', 'ar'][$j % 3]]);
-        self::audit('demo.seed', '', 'investors, orders, subscriptions, manager applications, messages');
+        self::audit('demo.seed', '', 'contributors, orders, subscriptions, manager applications, messages');
         self::flash('ok', 'Demo data seeded (all @example.test). Public KPIs are unchanged: rollups are never seeded.');
         return Response::redirect(admin_url());
     }

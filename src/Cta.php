@@ -17,7 +17,7 @@ final class Cta
      */
     private const DOORS = [
         'invest'    => ['icon' => 'coins', 'href' => '/checkout/', 'label' => 'cta.invest', 'tab' => 'ux.tab_invest',
-            'paths' => ['/investors', '/pricing', '/checkout', '/subscription', '/invest', '/trust/statement'], 'also' => []],
+            'paths' => ['/contribute', '/investors', '/pricing', '/checkout', '/subscription', '/invest', '/trust/statement'], 'also' => []],
         'learn'     => ['icon' => 'graduation-cap', 'href' => '/join/eligibility/', 'label' => 'cta.eligibility', 'tab' => 'ux.tab_learn',
             'paths' => ['/join', '/how-it-works', '/certification', '/app', '/for/member', '/for/user'], 'also' => ['/services', '/countries', '/tn']],
         'lead'      => ['icon' => 'users', 'href' => '/careers/managers/', 'label' => 'cta.manager', 'tab' => 'ux.tab_lead',

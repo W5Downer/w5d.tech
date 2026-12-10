@@ -115,7 +115,7 @@ final class Disk
     public static function vacuum(): array
     {
         $p = Env::get('DB_PATH', 'storage/w5d.sqlite'); if ($p === '' || $p[0] !== '/') $p = ROOT . '/' . $p;
-        if (Env::get('DB_DRIVER', 'sqlite') !== 'sqlite' || !is_file($p)) return ['n' => 0, 'freed' => 0];
+        if (DB::driver() !== 'sqlite' || !is_file($p)) return ['n' => 0, 'freed' => 0];
         $before = (int)filesize($p);
         try { DB::pdo()->exec('VACUUM'); } catch (\Throwable) { return ['n' => 0, 'freed' => 0]; }
         clearstatcache(true, $p); self::forget();

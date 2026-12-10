@@ -26,7 +26,26 @@ final class Gateways
     /** @return string[] labels of required fields still empty or invalid */
     public static function missing(string $id): array { return SettingsForm::missing(self::all(), 'pay', $id); }
 
-    public static function enabled(string $id): bool { return SettingsForm::ready(self::all(), 'pay', $id); }
+    /**
+     * Ready = switched on by the owner, every required field valid, and (online methods only) a verified registration on the owner's
+     * Company status screen. Manual methods never wait for a registration: the owner chose to offer them without one.
+     */
+    public static function enabled(string $id): bool
+    {
+        if (!SettingsForm::ready(self::all(), 'pay', $id)) return false;
+        return !self::online($id) || self::registryOk();
+    }
+
+    /** True while a provider (online) method is held back only because no registration is recorded yet. Owner screens read this. */
+    public static function heldForRegistry(string $id): bool
+    {
+        return self::online($id) && SettingsForm::ready(self::all(), 'pay', $id) && !self::registryOk();
+    }
+
+    private static function registryOk(): bool
+    {
+        try { return CompanyTasks::registryVerified(); } catch (\Throwable) { return false; }
+    }
 
     /** @return string[] */
     public static function enabledIds(): array { return array_values(array_filter(array_keys(self::all()), [self::class, 'enabled'])); }

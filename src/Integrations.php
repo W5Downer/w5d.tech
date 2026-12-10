@@ -5,8 +5,11 @@ namespace W5D;
 
 /**
  * Third-party integrations (config/integrations.php), configured by the owner in the portal.
- *  - tracking (GA4, GTM, Google Ads, Meta Pixel): loaded by js/integrations.js ONLY after the visitor accepts the cookie banner;
- *    never on the owner portal, the account area, payment pages, the unsubscribe page or the public API.
+ *  - Google tag (GA4, Tag Manager, Google Ads): written into the static <head> of the HTML (so Google's tag checkers and Tag Assistant
+ *    can see it), after js/gtag-boot.js has set Consent Mode v2 to "denied". No Google cookie is written and no advertising or
+ *    analytics storage is used until the visitor accepts the cookie notice (consent "update"); refusing keeps everything denied.
+ *  - Meta Pixel: loaded by js/integrations.js ONLY after the visitor accepts the cookie notice.
+ *  - None of them runs on the owner portal, the account area, payment pages, the unsubscribe page or the public API.
  *  - reCAPTCHA: server-side verification on every public form (Forms::guard / Accounts::guard / lookup / optional admin login / optional API);
  *    the secret never leaves the server.
  *  - Content-Security-Policy: each integration's domains are added only while it is active, and only on the paths where it can run.
@@ -46,7 +49,10 @@ final class Integrations
         $t = [];
         $sig = false;
         $done = (bool)preg_match('#^/checkout/done/#', $path); // URL carries an order reference: Meta cannot hide it, GA/Ads get a sanitised location
-        if (self::ready('ga4')) { $t['ga4'] = self::cfg('ga4', 'measurement_id'); $sig = $sig || self::cfg('ga4', 'signals') === '1'; }
+        // When the Tag Manager container already holds the GA4 Google tag (owner ticks "ga4_in_gtm"), the page must not also load GA4
+        // directly: the same measurement ID configured twice double-counts page views. Consent Mode is still set up for the container.
+        $viaGtm = self::ready('gtm') && self::cfg('gtm', 'ga4_in_gtm') === '1';
+        if (self::ready('ga4')) { if (!$viaGtm) $t['ga4'] = self::cfg('ga4', 'measurement_id'); $sig = $sig || self::cfg('ga4', 'signals') === '1'; }
         if (self::ready('gtm')) $t['gtm'] = self::cfg('gtm', 'container_id');
         if (self::ready('gads')) { $t['ads'] = ['id' => self::cfg('gads', 'conversion_id'), 'label' => self::cfg('gads', 'conversion_label')]; $sig = $sig || self::cfg('gads', 'signals') === '1'; }
         if (self::ready('meta') && !$done) $t['meta'] = self::cfg('meta', 'pixel_id');
@@ -55,6 +61,25 @@ final class Integrations
         $t['conv'] = (bool)preg_match('#^/(join/thanks|checkout/done/[A-Za-z0-9\-]+)/?$#', $path);
         if ($done) $t['loc'] = url('/checkout/done/');
         return $t;
+    }
+
+    /** Loader URLs written into the static <head> after tags-boot.js: one gtag.js (GA4, else Ads), Tag Manager, Meta fbevents. */
+    public static function tagScripts(array $t): array
+    {
+        $u = [];
+        $g = $t['ga4'] ?? ($t['ads']['id'] ?? '');
+        if ($g !== '') $u[] = 'https://www.googletagmanager.com/gtag/js?id=' . rawurlencode($g);
+        if (!empty($t['gtm'])) $u[] = 'https://www.googletagmanager.com/gtm.js?id=' . rawurlencode($t['gtm']);
+        if (!empty($t['meta'])) $u[] = 'https://connect.facebook.net/en_US/fbevents.js';
+        return $u;
+    }
+
+    /** Tag Manager <noscript> frame for the top of <body> ('' when GTM is off, not applicable here, or the owner switched it off). */
+    public static function gtmNoscript(?string $path = null): string
+    {
+        $t = self::tracking($path ?? self::$path);
+        if (!$t || empty($t['gtm']) || self::cfg('gtm', 'noscript') === '0') return '';
+        return '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' . e($t['gtm']) . '" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>';
     }
 
     /* ------------------------------------------------------------ reCAPTCHA */
@@ -156,11 +181,10 @@ final class Integrations
     /** @return array<string,string> meta name => content */
     public static function verificationTags(): array
     {
-        if (!self::ready('webmaster')) return [];
         $out = [];
         foreach (['google' => 'google-site-verification', 'bing' => 'msvalidate.01', 'facebook' => 'facebook-domain-verification'] as $k => $name) {
-            $v = self::cfg('webmaster', $k);
-            if ($v !== '') $out[$name] = $v;
+            $v = SettingsForm::clean(self::all(), 'webmaster', $k, self::cfg('webmaster', $k));
+            if ($v !== '' && SettingsForm::valid(self::all(), 'webmaster', $k, $v)) $out[$name] = $v; // a valid token is published as soon as it is saved
         }
         return $out;
     }
@@ -172,23 +196,25 @@ final class Integrations
         $script = ["'self'"]; $connect = ["'self'"]; $img = ["'self'", 'data:']; $frame = [];
         try {
             if ($t = self::tracking($path)) {
-                if (isset($t['ga4']) || isset($t['ads'])) {
-                    $script[] = 'https://www.googletagmanager.com';
-                    array_push($connect, 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com', 'https://stats.g.doubleclick.net');
-                    array_push($img, 'https://www.google-analytics.com', 'https://www.googletagmanager.com');
+                $google = isset($t['ga4']) || isset($t['ads']) || isset($t['gtm']);
+                if ($google) {
+                    // Google tag: scripts, measurement pings (also the cookie-free ones sent while consent is denied) and Consent Mode beacons
+                    array_push($script, 'https://www.googletagmanager.com');
+                    array_push($connect, 'https://www.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://analytics.google.com', 'https://*.analytics.google.com', 'https://*.g.doubleclick.net', 'https://www.google.com', 'https://stats.g.doubleclick.net');
+                    array_push($img, 'https://www.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com', 'https://analytics.google.com', 'https://www.google.com', 'https://*.g.doubleclick.net');
                 }
                 if (isset($t['gtm'])) {
-                    $script[] = 'https://www.googletagmanager.com';
-                    array_push($connect, 'https://www.googletagmanager.com', 'https://www.google-analytics.com', 'https://*.google-analytics.com');
-                    array_push($img, 'https://www.googletagmanager.com', 'https://www.google-analytics.com');
+                    array_push($connect, 'https://*.googletagmanager.com');
+                    if (self::cfg('gtm', 'noscript') !== '0') $frame[] = 'https://www.googletagmanager.com';
                     foreach (preg_split('/\s+/', self::cfg('gtm', 'extra_origins'), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $o) {
                         if (preg_match('#^https://[A-Za-z0-9.\-*]+(:\d+)?$#', $o)) { $script[] = $o; $connect[] = $o; $img[] = $o; }
                     }
                 }
-                if (isset($t['ads'])) {
+                if (isset($t['ads']) || isset($t['gtm'])) {
                     array_push($script, 'https://www.googleadservices.com', 'https://googleads.g.doubleclick.net');
-                    array_push($connect, 'https://www.google.com', 'https://googleads.g.doubleclick.net', 'https://pagead2.googlesyndication.com');
-                    array_push($img, 'https://googleads.g.doubleclick.net', 'https://www.google.com', 'https://www.googleadservices.com');
+                    array_push($connect, 'https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://pagead2.googlesyndication.com');
+                    array_push($img, 'https://googleads.g.doubleclick.net', 'https://www.googleadservices.com');
+                    $frame[] = 'https://td.doubleclick.net';
                 }
                 if (isset($t['meta'])) {
                     $script[] = 'https://connect.facebook.net';
@@ -203,6 +229,7 @@ final class Integrations
                 $frame[] = $d;
             }
         } catch (\Throwable) {}
+        try { if (($o = CloudStore::origin()) !== '') $img[] = $o; } catch (\Throwable) {} // pictures served from the owner's Cloudflare R2 bucket
         $u = fn(array $a) => implode(' ', array_values(array_unique($a)));
         return "default-src 'self'; img-src " . $u($img) . "; style-src 'self' 'unsafe-inline'; script-src " . $u($script) . "; font-src 'self'; connect-src " . $u($connect)
             . ($frame ? '; frame-src ' . $u(array_merge(["'self'"], $frame)) : '') . "; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";

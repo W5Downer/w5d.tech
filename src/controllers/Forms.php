@@ -11,7 +11,7 @@ use W5D\{Content, Csrf, DB, Integrations, RateLimit, Request, Response, Session}
  */
 final class Forms
 {
-    public const DESKS = ['investors', 'managers', 'partners', 'press', 'general', 'corrections'];
+    public const DESKS = ['contributors', 'managers', 'partners', 'press', 'general', 'corrections'];
     public const MACROS = ['cultures', 'built', 'sciences', 'governance', 'technology'];
     public const DIPLOMAS = ['licence', 'maitrise', 'engineer', 'phd', 'other'];
 
@@ -141,6 +141,7 @@ final class Forms
             return ['ok' => false, 'errors' => ['email' => self::err('This email is already registered.', 'Cet e-mail est déjà inscrit.', 'هذا البريد مسجل مسبقا.')]];
         $id = DB::insert('applicants', ['country_id' => 'tn', 'cin' => 'PRE-' . strtoupper(bin2hex(random_bytes(5))), 'full_name' => self::str($in, 'name', 120), 'email' => $email,
             'phone' => self::str($in, 'phone', 40), 'macro_slug' => $svc['macro'] ?? null, 'service_slug' => $svc['slug'] ?? null, 'diploma' => $dip, 'status' => 'registered', 'lang' => lang()]);
+        \W5D\Gate::remember(self::str($in, 'phone', 40)); // asked once: a signed-in person's number is kept on the account
         $ref = 'REG-' . str_pad((string)$id, 6, '0', STR_PAD_LEFT);
         \W5D\Mail::send($email, 'form_ack', ['kind' => 'register', 'name' => self::str($in, 'name', 120), 'ref' => $ref]);
         \W5D\Mail::staff('New applicant', ['ref' => $ref, 'name' => self::str($in, 'name', 120), 'email' => $email, 'service' => (string)($svc['slug'] ?? '')]);
@@ -169,7 +170,7 @@ final class Forms
         $macro = self::str($in, 'macro', 30);
         $words = array_filter(preg_split('/[\s,;\/\-]+/u', $field) ?: [], fn($w) => mb_strlen($w) >= 3);
         $scored = [];
-        foreach (Content::all('services') as $s) {
+        foreach (Content::core() as $s) {
             if ($macro !== '' && $s['macro'] !== $macro) continue;
             $hay = mb_strtolower(t($s['fields'], 'en') . ' ' . t($s['fields'], 'fr') . ' ' . t($s['title'], 'en') . ' ' . t($s['title'], 'fr'));
             $sc = 0;
@@ -245,6 +246,7 @@ final class Forms
         if ($e) return ['ok' => false, 'errors' => $e];
         $sc = self::managerScore($in);
         $ref = self::ref('MGR');
+        \W5D\Gate::remember(self::str($in, 'phone', 40));
         DB::insert('manager_applications', ['country_id' => 'tn', 'ref' => $ref, 'full_name' => self::str($in, 'name', 120), 'email' => $email, 'phone' => self::str($in, 'phone', 40),
             'macro_slug' => $macro, 'years' => (int)$in['years'], 'team_size_led' => (int)$in['team'], 'region_slug' => self::str($in, 'region', 60), 'profile_url' => $profile,
             'motivation' => self::str($in, 'motivation', 5000), 'scenario_answer' => self::str($in, 'scenario', 5000), 'score' => $sc['score'], 'status' => 'received', 'lang' => lang()]);

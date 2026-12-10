@@ -31,7 +31,7 @@ final class Rollup
         $inv = [];
         try {
             if (DB::available()) {
-                $inv = DB::one("SELECT COUNT(*) AS n, COALESCE(SUM(parts_per_day),0) AS parts FROM investor_subscriptions WHERE status = 'active'") ?: [];
+                $inv = DB::one("SELECT COUNT(*) AS n, COALESCE(SUM(parts_per_day),0) AS parts FROM contributor_subscriptions WHERE status = 'active'") ?: [];
             }
         } catch (\Throwable) {}
         return [
@@ -40,7 +40,7 @@ final class Rollup
             'verified' => (int)($r['verified'] ?? 0),
             'certified' => (int)($r['certified'] ?? 0),
             'reports_submitted' => (int)($r['reports_submitted'] ?? 0),
-            'investors_active' => (int)($inv['n'] ?? 0),
+            'contributors_active' => (int)($inv['n'] ?? 0),
             'parts_per_day_committed' => (int)($inv['parts'] ?? 0),
             'source' => 'rollups_daily',
         ];

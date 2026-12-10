@@ -22,7 +22,8 @@ final class Programs
     private static function services(): array
     {
         $o = [];
-        foreach (Content::all('services') as $s) $o[$s['slug']] = '#' . str_pad((string)$s['id'], 3, '0', STR_PAD_LEFT) . ' ' . t($s['title'], 'en');
+        foreach (Content::core() as $s) $o[$s['slug']] = '#' . str_pad((string)$s['id'], 3, '0', STR_PAD_LEFT) . ' ' . t($s['title'], 'en');
+        $o[Qcm::DOCS] = '— ' . Qcm::trackTitle(Qcm::DOCS)['en'];
         return $o;
     }
 
@@ -32,9 +33,21 @@ final class Programs
         $uid = (int)$u['id'];
         if (!DB::available()) return [];
         if ($panel === 'qcm') {
+            $mine = Qcm::userServices($uid);
+            $email = (string)($u['email'] ?? '');
+            $board = Qcm::scoreboard($uid);
             $rules = [];
-            foreach (Qcm::rules() as $r) $rules[] = ['r' => $r, 'c' => Qcm::check($uid, $r), 'pending' => (float)$r['fee'] > 0 ? Qcm::pendingPass($uid, (int)$r['id']) : null];
+            foreach (Qcm::rules() as $r) {
+                $per = [];
+                $slugs = $r['service_slug'] !== '' ? [(string)$r['service_slug']] : $mine;
+                foreach ($slugs as $sl) {
+                    $c = Qcm::check($uid, $r, $sl);
+                    $per[$sl] = ['c' => $c, 'pending' => $c['fee'] > 0 ? Qcm::pendingPass($uid, (int)$r['id']) : null];
+                }
+                $rules[] = ['r' => $r, 'name' => Qcm::ruleName($r), 'per' => $per];
+            }
             return ['q_on' => Qcm::enabled(), 'q_rules' => $rules, 'q_open' => Qcm::open($uid), 'q_level' => Certificate::level($uid), 'q_services' => self::services(),
+                'q_mine' => $mine, 'q_board' => $board, 'q_credits' => Qcm::creditsLeft($email), 'q_max' => (int)Variables::get('qcm.max_services', 12), 'q_gates' => Qcm::gates(),
                 'q_hist' => DB::all('SELECT id, purpose, level, service_slug, status, score_pct, passed, correct, total, started_at FROM qcm_attempts WHERE user_id = ? ORDER BY id DESC LIMIT 15', [$uid]),
                 'q_tasks' => DB::all('SELECT id, title, service_slug, status, note, created_at FROM qcm_tasks WHERE user_id = ? ORDER BY id DESC LIMIT 10', [$uid])];
         }
@@ -53,13 +66,27 @@ final class Programs
         if ($r = Accounts::guard($q, 'qcm-start', '/account/qcm/', 40, 600)) return $r;
         $rule = Qcm::rule((int)($q->post['rule'] ?? 0));
         if (!$rule) return self::back('/account/qcm/', 'error', self::m('This round does not exist any more.', 'Cette session n’existe plus.', 'هذه الجولة لم تعد موجودة.'));
-        [$id, $err] = Qcm::start(Account::id(), $rule);
+        [$id, $err] = Qcm::start(Account::id(), $rule, (string)($q->post['service'] ?? ''));
         if ($id) return Response::redirect(url('/account/qcm/attempt/' . $id . '/'));
         return self::back('/account/qcm/', 'error', match ($err) {
             'disabled' => self::m('QCM rounds are paused for now.', 'Les sessions QCM sont suspendues pour le moment.', 'جولات الاختبار متوقفة حاليا.'),
+            'service' => self::m('Choose one of your services first.', 'Choisissez d’abord un de vos services.', 'اختر أولا إحدى خدماتك.'),
             'requirements' => self::m('Some minimum requirements are not met yet: see the checklist on the round.', 'Certaines conditions minimales ne sont pas encore remplies : voyez la liste sur la session.', 'بعض الشروط الدنيا لم تتحقق بعد: راجع القائمة في الجولة.'),
             default => self::m('The question bank for this level is not ready yet. Try again later.', 'La banque de questions de ce niveau n’est pas encore prête. Réessayez plus tard.', 'بنك أسئلة هذا المستوى غير جاهز بعد. حاول لاحقا.'),
         });
+    }
+
+    public static function qcmService(Request $q): Response
+    {
+        if ($r = Accounts::need($q)) return $r;
+        if ($r = Accounts::guard($q, 'qcm-service', '/account/qcm/', 60, 600)) return $r;
+        $slug = (string)($q->post['service'] ?? '');
+        if (($q->post['do'] ?? '') === 'remove') {
+            Qcm::removeService(Account::id(), $slug);
+            return self::back('/account/qcm/', 'ok', self::m('Service removed from your list. Your scores are kept.', 'Service retiré de votre liste. Vos scores sont conservés.', 'أُزيلت الخدمة من قائمتك. نتائجك محفوظة.'));
+        }
+        if (!Qcm::addService(Account::id(), $slug)) return self::back('/account/qcm/', 'error', self::m('This service cannot be added (unknown, or your list is full).', 'Ce service ne peut pas être ajouté (inconnu, ou votre liste est pleine).', 'تعذّرت إضافة هذه الخدمة (غير معروفة أو قائمتك ممتلئة).'));
+        return self::back('/account/qcm/', 'ok', self::m('Service added to your list.', 'Service ajouté à votre liste.', 'أُضيفت الخدمة إلى قائمتك.'));
     }
 
     public static function qcmAttempt(Request $q): Response
@@ -69,7 +96,8 @@ final class Programs
         if (!$a) return Pages::notFound($q);
         if ($a['status'] === 'open' && !Qcm::inWindow($a)) $a = Qcm::finish($a, null, true);
         $d = ['a' => $a, 'meta' => Qcm::meta($a), 'title' => tr3('QCM round', 'Session QCM', 'جولة اختبار')];
-        if ($a['status'] === 'open') return Accounts::page($q, 'account.qcm-attempt', $d + ['items' => Qcm::items($a), 'ans' => Qcm::answersOf($a), 'left' => Qcm::secondsLeft($a)]);
+        if ($a['status'] === 'open') return Accounts::page($q, 'account.qcm-attempt', $d + ['items' => Qcm::items($a), 'ans' => Qcm::answersOf($a), 'left' => Qcm::secondsLeft($a), 'round' => true,
+            'fs' => (int)Variables::get('qcm.require_fullscreen', 1) === 1, 'maxExits' => (int)Variables::get('qcm.max_exits', 3)]);
         $cert = $a['cert_code'] ? Certificate::find((string)$a['cert_code']) : null;
         return Accounts::page($q, 'account.qcm-attempt', $d + ['review' => Qcm::review($a), 'cert' => $cert]);
     }
@@ -83,6 +111,18 @@ final class Programs
         if (!$a) return Accounts::jsonOut(['ok' => false, 'error' => 'missing'], 404);
         $ok = Qcm::saveAnswer($a, (string)($q->post['qid'] ?? ''), is_array($q->post['choice'] ?? null) ? $q->post['choice'] : []);
         return Accounts::jsonOut(['ok' => $ok, 'left' => Qcm::secondsLeft($a)], $ok ? 200 : 409);
+    }
+
+    /** Full-screen events of an open round (enter / exit / hidden / reload / nofs). Records and may close a graded round. */
+    public static function qcmGuard(Request $q): Response
+    {
+        if (!Account::check()) return Accounts::jsonOut(['ok' => false, 'error' => 'auth'], 401);
+        if (!Csrf::check($q)) return Accounts::jsonOut(['ok' => false, 'error' => 'csrf'], 419);
+        if (!RateLimit::hit('qcm-guard:' . Account::id(), 120, 600)) return Accounts::jsonOut(['ok' => false, 'error' => 'rate'], 429);
+        $a = Qcm::attempt(Account::id(), (int)($q->post['attempt'] ?? 0));
+        if (!$a) return Accounts::jsonOut(['ok' => false, 'error' => 'missing'], 404);
+        $r = Qcm::integrity($a, (string)($q->post['event'] ?? ''));
+        return Accounts::jsonOut($r, !empty($r['ok']) ? 200 : 409);
     }
 
     public static function qcmSubmit(Request $q): Response
@@ -102,12 +142,15 @@ final class Programs
         if ($r = Accounts::need($q)) return $r;
         if ($r = Accounts::guard($q, 'qcm-buy', '/account/qcm/', 20, 3600)) return $r;
         $rule = Qcm::rule((int)($q->post['rule'] ?? 0));
-        if (!$rule || (float)$rule['fee'] <= 0) return self::back('/account/qcm/', 'error', self::m('No fee is due for this round.', 'Aucun frais n’est dû pour cette session.', 'لا رسوم على هذه الجولة.'));
+        $slug = $rule ? ($rule['service_slug'] !== '' ? (string)$rule['service_slug'] : (string)($q->post['service'] ?? '')) : '';
+        if ($slug !== '' && !Qcm::validSlug($slug)) $slug = '';
+        $none = self::m('No fee is due for this round.', 'Aucun frais n’est dû pour cette session.', 'لا رسوم على هذه الجولة.');
+        if (!$rule || $slug === '' || Qcm::feeFor(Account::id(), $rule, $slug)['fee'] <= 0) return self::back('/account/qcm/', 'error', $none);
         if (!Gateways::any()) return self::back('/account/qcm/', 'error', self::m('Payments are not open yet.', 'Les paiements ne sont pas encore ouverts.', 'الدفع غير مفتوح بعد.'));
         $u = Account::row();
-        $p = Qcm::buyPass(Account::id(), $rule);
-        if (!$u || !$p) return self::back('/account/qcm/', 'error', self::m('No fee is due for this round.', 'Aucun frais n’est dû pour cette session.', 'لا رسوم على هذه الجولة.'));
-        return Response::redirect(Billing::link(Billing::invoiceForPass($p, $u, (string)$rule['name'])));
+        $p = Qcm::buyPass(Account::id(), $rule, $slug);
+        if (!$u || !$p) return self::back('/account/qcm/', 'error', $none);
+        return Response::redirect(Billing::link(Billing::invoiceForPass($p, $u, $rule)));
     }
 
     /** Old fee-payment address: the fee is an invoice now, paid on the one payment page of the platform. */
@@ -115,12 +158,12 @@ final class Programs
     {
         if ($r = Accounts::need($q)) return $r;
         $ref = (string)($q->params['ref'] ?? '');
-        $p = preg_match('/^QP-[A-F0-9]{8}$/', $ref) ? DB::one('SELECT p.*, r.name AS rule_name FROM qcm_passes p LEFT JOIN qcm_rules r ON r.id = p.rule_id WHERE p.ref = ? AND p.user_id = ?', [$ref, Account::id()]) : null;
+        $p = preg_match('/^QP-[A-F0-9]{8}$/', $ref) ? DB::one('SELECT p.*, r.name AS rule_name, r.name_fr AS rule_name_fr, r.name_ar AS rule_name_ar FROM qcm_passes p LEFT JOIN qcm_rules r ON r.id = p.rule_id WHERE p.ref = ? AND p.user_id = ?', [$ref, Account::id()]) : null;
         $u = Account::row();
         if (!$p || !$u) return Pages::notFound($q);
         if (in_array($p['status'], ['verified', 'used'], true)) return self::back('/account/invoices/', 'ok', self::m('This fee is already verified.', 'Ces frais sont déjà vérifiés.', 'تم التحقق من هذه الرسوم مسبقا.'));
         if (!Gateways::any()) return Pages::notFound($q);
-        return Response::redirect(Billing::link(Billing::invoiceForPass($p, $u, (string)($p['rule_name'] ?? ''))));
+        return Response::redirect(Billing::link(Billing::invoiceForPass($p, $u, ['name' => (string)($p['rule_name'] ?? ''), 'name_fr' => (string)($p['rule_name_fr'] ?? ''), 'name_ar' => (string)($p['rule_name_ar'] ?? '')])));
     }
 
     public static function qcmTask(Request $q): Response
@@ -251,7 +294,7 @@ final class Programs
         $perLevel = [1 => 0, 2 => 0, 3 => 0, 4 => 0];
         foreach ($all as $x) if (!empty($x['active'])) $perLevel[(int)$x['level']] = ($perLevel[(int)$x['level']] ?? 0) + 1;
         return ['kind' => 'qcm-bank', 'services' => $svc, 'slug' => $slug, 'level' => $lvl, 'rows' => array_slice($rows, ($page - 1) * $per, $per), 'total' => count($rows), 'page' => $page, 'pages' => $pages,
-            'edit' => $edit, 'new' => isset($q->query['new']), 'per_level' => $perLevel, 'target' => (int)Variables::get('qcm.bank_target', 1000), 'generated' => \W5D\QcmGen::enabled() ? \W5D\QcmGen::perLevel() : 0,
+            'edit' => $edit, 'new' => isset($q->query['new']), 'per_level' => $perLevel, 'target' => (int)Variables::get('qcm.bank_target', 1000), 'generated' => \W5D\QcmGen::enabled() && $slug !== Qcm::DOCS ? \W5D\QcmGen::perLevel() : 0,
             'can' => ['create' => Auth::can('qcm.create'), 'update' => Auth::can('qcm.update'), 'delete' => Auth::can('qcm.delete')]];
     }
 
@@ -392,6 +435,7 @@ final class Programs
         return ['kind' => 'qcm-review', 'stats' => Qcm::stats(),
             'passes' => DB::all("SELECT p.id, p.ref, p.amount, p.currency, COALESCE((SELECT y.sender_gsm FROM payments y JOIN invoices v ON v.id = y.invoice_id WHERE v.source_ref = p.ref ORDER BY y.id DESC LIMIT 1), p.sender_gsm) AS sender_gsm, COALESCE((SELECT y.txn_ref FROM payments y JOIN invoices v ON v.id = y.invoice_id WHERE v.source_ref = p.ref ORDER BY y.id DESC LIMIT 1), p.txn_ref) AS txn_ref, p.status, p.note, p.created_at, u.name, u.email, r.name AS rule FROM qcm_passes p JOIN users u ON u.id = p.user_id LEFT JOIN qcm_rules r ON r.id = p.rule_id WHERE p.status != 'awaiting' ORDER BY (p.status = 'pending') DESC, p.id DESC LIMIT 100"),
             'tasks' => DB::all("SELECT t.id, t.title, t.service_slug, t.evidence, t.status, t.note, t.created_at, u.name, u.email FROM qcm_tasks t JOIN users u ON u.id = t.user_id ORDER BY (t.status = 'submitted') DESC, t.id DESC LIMIT 100"),
+            'rounds' => DB::all("SELECT a.id, a.purpose, a.level, a.service_slug, a.status, a.score_pct, a.fullscreen, a.exits, a.nofs, a.started_at, u.name, u.email FROM qcm_attempts a JOIN users u ON u.id = a.user_id WHERE a.exits > 0 OR a.nofs = 1 ORDER BY a.id DESC LIMIT 50"),
             'can' => Auth::can('qcm.update')];
     }
 
@@ -503,7 +547,7 @@ final class Programs
         if ($r = self::gate($q, 'certificates.update', 'certificates/')) return $r;
         $uid = (int)($q->post['user_id'] ?? 0); $svc = (string)($q->post['service'] ?? ''); $lvl = (int)($q->post['level'] ?? 0);
         $u = DB::one('SELECT id FROM users WHERE id = ? AND active = 1', [$uid]);
-        if (!$u || !Qcm::validSlug($svc) || !in_array($lvl, Qcm::LEVELS, true)) { self::flashA('error', 'Choose a verified account, a service and a level.'); return Response::redirect(admin_url('certificates/')); }
+        if (!$u || $svc === Qcm::DOCS || !Qcm::validSlug($svc) || !in_array($lvl, Qcm::LEVELS, true)) { self::flashA('error', 'Choose a verified account, a service and a level.'); return Response::redirect(admin_url('certificates/')); }
         $code = Certificate::issue($uid, $svc, $lvl, null, null, 'owner:' . self::who());
         Admin::audit('certificate.issue', $code, $svc . ' L' . $lvl);
         self::flashA('ok', 'Issued ' . $code);

@@ -8,10 +8,44 @@ final class DB
 {
     private static ?\PDO $pdo = null;
 
+    private static ?array $cfg = null;
+
+    /** The engine in use: a MySQL profile chosen in the portal, else .env (DB_DRIVER). */
+    public static function config(): array
+    {
+        if (self::$cfg) return self::$cfg;
+        if ($p = DbProfiles::active()) {
+            return self::$cfg = ['driver' => 'mysql', 'host' => $p['host'], 'port' => (int)$p['port'], 'database' => $p['database'], 'username' => $p['username'],
+                'password' => DbProfiles::password($p), 'tls' => !empty($p['tls']), 'slot' => (int)$p['slot'], 'name' => $p['name']];
+        }
+        $d = (string)Env::get('DB_DRIVER', 'sqlite');
+        return self::$cfg = ['driver' => $d, 'host' => Env::get('DB_HOST', 'localhost'), 'port' => (int)Env::get('DB_PORT', $d === 'mysql' ? '3306' : '5432'),
+            'database' => Env::get('DB_DATABASE', 'w5d'), 'username' => Env::get('DB_USERNAME'), 'password' => Env::get('DB_PASSWORD'), 'tls' => Env::bool('DB_TLS', false), 'slot' => 0, 'name' => ''];
+    }
+
+    public static function driver(): string { return self::config()['driver']; }
+
+    /** A MySQL/TiDB connection (also used by the portal to test a profile before it is activated). */
+    public static function mysql(array $c): \PDO
+    {
+        $opt = [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION, \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC, \PDO::ATTR_EMULATE_PREPARES => false, \PDO::ATTR_TIMEOUT => 8];
+        if (!empty($c['tls'])) {
+            foreach (['/etc/ssl/certs/ca-certificates.crt', '/etc/pki/tls/certs/ca-bundle.crt', '/etc/ssl/cert.pem', '/etc/ssl/ca-bundle.pem'] as $ca) if (is_file($ca)) { $opt[\PDO::MYSQL_ATTR_SSL_CA] = $ca; break; }
+            $opt[\PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+        }
+        $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $c['host'], (int)$c['port'], $c['database']);
+        $pdo = new \PDO($dsn, (string)$c['username'], (string)$c['password'], $opt);
+        // UTC like SQLite's CURRENT_TIMESTAMP; lenient GROUP BY like SQLite; strict enough to refuse silent truncation
+        $pdo->exec("SET time_zone = '+00:00'");
+        $pdo->exec("SET SESSION sql_mode = 'STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION'");
+        return $pdo;
+    }
+
     public static function pdo(): \PDO
     {
         if (self::$pdo) return self::$pdo;
-        $driver = Env::get('DB_DRIVER', 'sqlite');
+        $c = self::config();
+        $driver = $c['driver'];
         $opt = [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION, \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC];
         if ($driver === 'sqlite') {
             $path = Env::get('DB_PATH', 'storage/w5d.sqlite');
@@ -24,11 +58,12 @@ final class DB
                 $pdo->exec('PRAGMA ' . $p);
             }
             if (Env::get('DB_AUTO_MIGRATE', 'true') !== 'false') Migrator::run($pdo);
-        } elseif ($driver === 'mysql' || $driver === 'pgsql') {
-            $dsn = sprintf('%s:host=%s;port=%s;dbname=%s%s', $driver, Env::get('DB_HOST', 'localhost'),
-                Env::get('DB_PORT', $driver === 'mysql' ? '3306' : '5432'), Env::get('DB_DATABASE', 'w5d'),
-                $driver === 'mysql' ? ';charset=' . Env::get('DB_CHARSET', 'utf8mb4') : '');
-            $pdo = new \PDO($dsn, Env::get('DB_USERNAME'), Env::get('DB_PASSWORD'), $opt);
+        } elseif ($driver === 'mysql') {
+            $pdo = self::mysql($c);
+            if (Env::get('DB_AUTO_MIGRATE', 'true') !== 'false') Migrator::run($pdo);
+        } elseif ($driver === 'pgsql') {
+            $dsn = sprintf('pgsql:host=%s;port=%s;dbname=%s', $c['host'], $c['port'], $c['database']);
+            $pdo = new \PDO($dsn, $c['username'], $c['password'], $opt);
         } else {
             throw new \RuntimeException("Unsupported DB_DRIVER: $driver");
         }
@@ -44,7 +79,9 @@ final class DB
 
     public static function q(string $sql, array $p = []): \PDOStatement
     {
-        $st = self::pdo()->prepare($sql);
+        $pdo = self::pdo();
+        if (self::$cfg['driver'] === 'mysql') [$sql, $p] = Dialect::query($sql, $p);
+        $st = $pdo->prepare($sql);
         $st->execute($p);
         return $st;
     }
@@ -61,5 +98,13 @@ final class DB
     }
 
     /** Forget the open connection (the browser installer switches to the database it has just configured). */
-    public static function reset(): void { self::$pdo = null; Migrator::$ran = false; }
+    public static function reset(): void { self::$pdo = null; self::$cfg = null; Migrator::$ran = false; }
+
+    /** Table names of the active database. */
+    public static function tables(?\PDO $pdo = null): array
+    {
+        $pdo ??= self::pdo();
+        $sql = $pdo->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'sqlite' ? "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name" : 'SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE() ORDER BY table_name';
+        return array_map('strval', $pdo->query($sql)->fetchAll(\PDO::FETCH_COLUMN));
+    }
 }

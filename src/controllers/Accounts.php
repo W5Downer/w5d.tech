@@ -140,7 +140,7 @@ final class Accounts
         } elseif (!$u['email_verified_at'] && RateLimit::hit('acct-verify:' . sha1($email), 3, 3600)) {
             Account::sendVerification($u, $next);
         }
-        self::flash('ok', self::m('Almost done: we sent a confirmation link to this address (valid 24 hours). If the address was already registered, sign in or reset your password.', 'Presque fini : nous avons envoyé un lien de confirmation à cette adresse (valable 24 heures). Si l’adresse était déjà inscrite, connectez-vous ou réinitialisez votre mot de passe.', 'أوشكنا: أرسلنا رابط تأكيد إلى هذا العنوان (صالح 24 ساعة). إن كان العنوان مسجلا مسبقا فسجّل الدخول أو أعد تعيين كلمة المرور.'));
+        self::flash('ok', self::m('Almost done: we sent a confirmation link to this address (valid 3 days). If the address was already registered, sign in or reset your password.', 'Presque fini : nous avons envoyé un lien de confirmation à cette adresse (valable 3 jours). Si l’adresse était déjà inscrite, connectez-vous ou réinitialisez votre mot de passe.', 'أوشكنا: أرسلنا رابط تأكيد إلى هذا العنوان (صالح 3 أيام). إن كان العنوان مسجلا مسبقا فسجّل الدخول أو أعد تعيين كلمة المرور.'));
         return Response::redirect(url('/account/login/') . self::nextQ($next));
     }
 
@@ -157,13 +157,19 @@ final class Accounts
         return Response::redirect(url('/account/login/'));
     }
 
+    /**
+     * E-mail confirmation link. Idempotent on purpose: mail scanners (Outlook Safe Links, Gmail, antivirus gateways)
+     * open links before the person does, and a one-time token that a scanner burned used to leave the real click
+     * with "invalid, expired or already used". Now: HEAD never changes anything; the first GET confirms the
+     * address; a repeated GET of the same (unexpired) link for an address that is already confirmed shows success.
+     */
     public static function verify(Request $q): Response
     {
-        $t = DB::available() ? Account::readToken((string)($q->params['token'] ?? ''), 'verify') : null;
-        if (!$t) return self::page($q, 'account.auth', ['mode' => 'notice', 'title' => __('acct.verify'), 'ok' => false, 'text' => self::m('This confirmation link is invalid, expired or already used. Request a new one from the sign-in page.', 'Ce lien de confirmation est invalide, expiré ou déjà utilisé. Demandez-en un nouveau depuis la page de connexion.', 'رابط التأكيد غير صالح أو منتهٍ أو مستعمل. اطلب رابطا جديدا من صفحة الدخول.')], 410);
-        DB::q('UPDATE users SET email_verified_at = COALESCE(email_verified_at, CURRENT_TIMESTAMP) WHERE id = ?', [$t['user_id']]);
-        Affiliate::onVerified((int)$t['user_id']);
-        Account::notify((int)$t['user_id'], tr3('Welcome to W5D', 'Bienvenue sur W5D', 'مرحبا بك في W5D'), tr3('Your e-mail is confirmed. Complete your profile to get tailored next steps.', 'Votre e-mail est confirmé. Complétez votre profil pour obtenir des étapes adaptées.', 'تم تأكيد بريدك. أكمل ملفك للحصول على خطوات مناسبة.'), '/account/profile/');
+        if ($q->method === 'HEAD') return new Response('', 200, ['Content-Type' => 'text/html; charset=utf-8', 'X-Robots-Tag' => 'noindex, nofollow']);
+        $uid = DB::available() ? Account::confirmToken((string)($q->params['token'] ?? '')) : null;
+        if (!$uid) {
+            return self::page($q, 'account.auth', ['mode' => 'notice', 'title' => __('acct.verify'), 'ok' => false, 'resendForm' => true, 'text' => self::m('This confirmation link has expired or is not valid. Enter your e-mail address below and we will send a new one. If you already confirmed, just sign in.', 'Ce lien de confirmation a expiré ou n’est pas valide. Saisissez votre adresse e-mail ci-dessous et nous en enverrons un nouveau. Si vous avez déjà confirmé, connectez-vous simplement.', 'انتهت صلاحية رابط التأكيد أو أنه غير صالح. أدخل بريدك الإلكتروني أدناه وسنرسل رابطا جديدا. إن كنت قد أكّدت مسبقا فسجّل الدخول مباشرة.')], 410);
+        }
         self::flash('ok', self::m('E-mail confirmed. You can sign in now.', 'E-mail confirmé. Vous pouvez vous connecter.', 'تم تأكيد البريد. يمكنك تسجيل الدخول الآن.'));
         return Response::redirect(url('/account/login/') . self::nextQ(Account::safeNext((string)$q->input('next', ''))));
     }
@@ -245,15 +251,15 @@ final class Accounts
     /** Everything the dashboard needs for the signed-in user (by verified e-mail). */
     public static function data(array $u): array
     {
-        $inv = DB::one('SELECT * FROM investors WHERE country_id = ? AND email = ?', ['tn', $u['email']]);
+        $inv = DB::one('SELECT * FROM contributors WHERE country_id = ? AND email = ?', ['tn', $u['email']]);
         $orders = $subs = $pays = [];
         if ($inv) {
-            $orders = DB::all('SELECT o.*, (SELECT status FROM payments p WHERE p.order_ref = o.ref ORDER BY p.id DESC LIMIT 1) AS pay_status FROM investor_orders o WHERE o.investor_id = ? ORDER BY o.id DESC LIMIT 50', [$inv['id']]);
-            $subs = DB::all('SELECT * FROM investor_subscriptions WHERE investor_id = ? ORDER BY id DESC LIMIT 20', [$inv['id']]);
-            $pays = DB::all('SELECT * FROM payments WHERE investor_id = ? ORDER BY id DESC LIMIT 50', [$inv['id']]);
+            $orders = DB::all('SELECT o.*, (SELECT status FROM payments p WHERE p.order_ref = o.ref ORDER BY p.id DESC LIMIT 1) AS pay_status FROM contributor_orders o WHERE o.contributor_id = ? ORDER BY o.id DESC LIMIT 50', [$inv['id']]);
+            $subs = DB::all('SELECT * FROM contributor_subscriptions WHERE contributor_id = ? ORDER BY id DESC LIMIT 20', [$inv['id']]);
+            $pays = DB::all('SELECT * FROM payments WHERE contributor_id = ? ORDER BY id DESC LIMIT 50', [$inv['id']]);
         }
         return [
-            'investor' => $inv, 'orders' => $orders, 'subs' => $subs, 'pays' => $pays,
+            'contributor' => $inv, 'orders' => $orders, 'subs' => $subs, 'pays' => $pays,
             'applicant' => DB::one('SELECT * FROM applicants WHERE country_id = ? AND email = ? ORDER BY id DESC', ['tn', $u['email']]),
             'managers' => DB::all('SELECT ref, macro_slug, status, score, created_at FROM manager_applications WHERE email = ? ORDER BY id DESC LIMIT 5', [$u['email']]),
             'notes' => DB::all('SELECT * FROM notifications WHERE user_id = ? ORDER BY id DESC LIMIT 50', [$u['id']]),
@@ -270,7 +276,7 @@ final class Accounts
         }
         if (!$u['phone'] || $u['phone'] === '') return ['icon' => 'user-round', 'title' => $L('Complete your profile', 'Complétez votre profil', 'أكمل ملفك'), 'body' => $L('A phone number lets us reach you about orders and D17 payments.', 'Un numéro de téléphone nous permet de vous joindre pour les commandes et les paiements D17.', 'رقم الهاتف يتيح لنا التواصل معك بشأن الطلبات ودفعات D17.'), 'href' => url('/account/profile/'), 'cta' => $L('Edit profile', 'Modifier le profil', 'عدّل الملف')];
         return match ($u['role_slug']) {
-            'investor' => $d['orders'] ? ['icon' => 'repeat', 'title' => $L('Keep a daily part going', 'Gardez une part quotidienne', 'واصل حصة يومية'), 'body' => $L('See today’s price and extend your schedule.', 'Voyez le prix du jour et prolongez votre calendrier.', 'اطّلع على سعر اليوم ومدّد جدولك.'), 'href' => url('/subscription/'), 'cta' => $L('Daily subscription', 'Abonnement quotidien', 'اشتراك يومي')]
+            'contributor' => $d['orders'] ? ['icon' => 'repeat', 'title' => $L('Keep a daily part going', 'Gardez une part quotidienne', 'واصل حصة يومية'), 'body' => $L('See today’s price and extend your schedule.', 'Voyez le prix du jour et prolongez votre calendrier.', 'اطّلع على سعر اليوم ومدّد جدولك.'), 'href' => url('/subscription/'), 'cta' => $L('Daily subscription', 'Abonnement quotidien', 'اشتراك يومي')]
                 : ['icon' => 'coins', 'title' => $L('Take your first part', 'Prenez votre première part', 'احصل على حصتك الأولى'), 'body' => $L('Three steps, a full schedule, a reference you can verify.', 'Trois étapes, un calendrier complet, une référence vérifiable.', 'ثلاث خطوات وجدول كامل ومرجع يمكنك التحقق منه.'), 'href' => url('/checkout/'), 'cta' => $L('Take a part today', 'Prendre une part', 'احصل على حصة')],
             'customer' => ['icon' => 'briefcase', 'title' => $L('Describe the work you need', 'Décrivez le travail dont vous avez besoin', 'صف العمل الذي تحتاجه'), 'body' => $L('Browse the services, then write to the partners desk.', 'Parcourez les services puis écrivez au bureau des partenaires.', 'تصفّح الخدمات ثم اكتب إلى مكتب الشركاء.'), 'href' => url('/contact/') . '?desk=partners', 'cta' => $L('Request a quote', 'Demander un devis', 'اطلب عرض سعر')],
             default => $d['applicant'] ? ['icon' => 'badge-check', 'title' => $L('Your applicant file is ' . $d['applicant']['status'], 'Votre dossier est « ' . $d['applicant']['status'] . ' »', 'حالة ملفك: ' . $d['applicant']['status']), 'body' => $L('A human reviewer checks identity and eligibility next.', 'Un relecteur humain vérifie ensuite l’identité et l’éligibilité.', 'يتحقق مراجع بشري بعد ذلك من الهوية والأهلية.'), 'href' => url('/how-it-works/'), 'cta' => $L('How it works', 'Comment ça marche', 'كيف يعمل')]
@@ -354,7 +360,7 @@ final class Accounts
         // One payment page for everything that is billed: an order reference (ORD-…) or any invoice number (INV-YYYY-NNNNN).
         $inv = null; $o = null;
         if (preg_match('/^ORD-[A-F0-9]{8}$/', $ref)) {
-            $o = DB::one('SELECT o.*, i.full_name, i.email, i.phone FROM investor_orders o JOIN investors i ON i.id = o.investor_id WHERE o.ref = ?', [$ref]);
+            $o = DB::one('SELECT o.*, i.full_name, i.email, i.phone FROM contributor_orders o JOIN contributors i ON i.id = o.contributor_id WHERE o.ref = ?', [$ref]);
             if ($o) $inv = Billing::forSource('order', $ref);
         } elseif ($inv = Billing::byNumber($ref)) {
             $ph = $inv['user_id'] ? (string)DB::val('SELECT phone FROM users WHERE id = ?', [$inv['user_id']]) : '';

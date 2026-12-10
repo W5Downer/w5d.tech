@@ -10,7 +10,9 @@ final class Router
 
     public function add(string $method, string $pattern, callable $h): void
     {
-        $re = preg_replace('#\{(\w+)\}#', '(?P<$1>[^/]+)', rtrim($pattern, '/'));
+        // {name} = one path segment; {name*} = the rest of the path (may contain slashes)
+        $re = preg_replace('#\{(\w+)\*\}#', '(?P<$1>.+?)', rtrim($pattern, '/'));
+        $re = preg_replace('#\{(\w+)\}#', '(?P<$1>[^/]+)', $re);
         $this->routes[] = [$method, '#^' . $re . '/?$#u', $h];
     }
     public function get(string $p, callable $h): void { $this->add('GET', $p, $h); }
@@ -26,7 +28,7 @@ final class Router
         if ($req->method === 'GET' && $req->path !== '/' && !str_ends_with($req->path, '/')
             && !preg_match('#\.[a-z0-9]{2,12}$#i', $req->path) && !str_starts_with($req->path, '/api/') && !str_starts_with($req->path, '/lang/') && !str_starts_with($req->path, '/language/')) {
             $q = $_SERVER['QUERY_STRING'] ?? '';
-            return Response::redirect(url($req->path . '/') . ($q ? '?' . $q : ''), 301);
+            return Response::redirect(url($req->prefix . $req->path . '/') . ($q ? '?' . $q : ''), 301);
         }
 
         $allowed = false; $methods = [];

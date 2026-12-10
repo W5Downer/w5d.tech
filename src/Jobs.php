@@ -59,6 +59,7 @@ final class Jobs
     public static function backup(): array
     {
         $o = '';
+        if (DB::driver() !== 'sqlite') return self::r(true, 'The active database is ' . DB::driver() . ' (' . (DB::config()['name'] ?: 'remote') . '): its provider keeps the backups. Switch back to the local file in the portal to snapshot SQLite.');
         if (Env::get('BACKUP_DRIVER', 'external') === 'external') $o .= "BACKUP_DRIVER=external: configure your off-server shipper to pull storage/backups/latest.sqlite\n";
         $dir = ROOT . '/storage/backups';
         if (!is_dir($dir)) @mkdir($dir, 0775, true);
@@ -84,7 +85,7 @@ final class Jobs
             return self::r(false, "ARCHIVE_DRIVER=external: no S3 adapter is configured in this build; refusing to delete $old rows.", 2);
         }
         DB::q('DELETE FROM weekly_reports WHERE week_id < ?', [$week]);
-        if (Env::get('DB_DRIVER', 'sqlite') === 'sqlite') DB::pdo()->exec('VACUUM');
+        if (DB::driver() === 'sqlite') DB::pdo()->exec('VACUUM');
         return self::r(true, "archived/removed $old rows (driver=$driver)");
     }
 
@@ -93,6 +94,7 @@ final class Jobs
         $p = Env::get('DB_PATH', 'storage/w5d.sqlite');
         if ($p === '' || $p[0] !== '/') $p = ROOT . '/' . $p;
         $bytes = 0;
+        if (DB::driver() !== 'sqlite') $p = '/nonexistent'; // the local file is not the live database; its size is not a quota risk
         foreach ([$p, $p . '-wal', $p . '-shm'] as $f) if (is_file($f)) $bytes += filesize($f);
         $mb = round($bytes / 1048576, 2);
         $state = $mb > 90 ? 'refuse-uploads' : ($mb > 60 ? 'warn' : 'ok');
