@@ -1,6 +1,6 @@
 # W5D image prompts (one file for the whole site)
 
-Every picture of the site is described here: **45 social share pictures** and **362 card pictures** (327 cards). Nothing else is needed to commission the artwork.
+Every picture of the site is described here: **51 social share pictures** and **432 card pictures** (397 cards). Nothing else is needed to commission the artwork.
 
 ## How to use it
 
@@ -19,25 +19,25 @@ Brand: integrate the W5D brand and its logo (the logo image is uploaded together
 
 ## Contents
 
-- [Social share pictures](#social-share-pictures) (45)
+- [Social share pictures](#social-share-pictures) (51)
 - [Cards: careers](#cards-careers) (7)
 - [Cards: contact](#cards-contact) (6)
 - [Cards: for-admin](#cards-for-admin) (6)
 - [Cards: for-customer](#cards-for-customer) (6)
-- [Cards: for-investor](#cards-for-investor) (6)
+- [Cards: for-contributor](#cards-for-contributor) (6)
 - [Cards: for-leader](#cards-for-leader) (6)
 - [Cards: for-member](#cards-for-member) (6)
 - [Cards: for-owner](#cards-for-owner) (6)
 - [Cards: for-user](#cards-for-user) (6)
 - [Cards: home](#cards-home) (8)
 - [Cards: how-it-works](#cards-how-it-works) (8)
-- [Cards: investors](#cards-investors) (3)
+- [Cards: contribute](#cards-contribute) (3)
 - [Cards: join](#cards-join) (4)
-- [Cards: partners](#cards-partners) (3)
+- [Cards: partners](#cards-partners) (4)
 - [Cards: team](#cards-team) (4)
 - [Cards: macro-works](#cards-macro-works) (15)
 - [Cards: projects](#cards-projects) (50)
-- [Cards: services](#cards-services) (130)
+- [Cards: services](#cards-services) (140)
 - [Cards: quick-paths](#cards-quick-paths) (7)
 - [Cards: affiliate](#cards-affiliate) (4)
 - [Cards: app-register](#cards-app-register) (3)
@@ -54,7 +54,16 @@ Brand: integrate the W5D brand and its logo (the logo image is uploaded together
 - [Cards: trust-refunds](#cards-trust-refunds) (4)
 - [Cards: trust-sampling](#cards-trust-sampling) (4)
 - [Cards: trust-security](#cards-trust-security) (4)
-- [Cards: trust](#cards-trust) (14)
+- [Cards: trust](#cards-trust) (12)
+- [Cards: businesses-group-founder](#cards-businesses-group-founder) (4)
+- [Cards: businesses-group-partner](#cards-businesses-group-partner) (7)
+- [Cards: businesses-group-pyramid](#cards-businesses-group-pyramid) (9)
+- [Cards: businesses-group](#cards-businesses-group) (4)
+- [Cards: ecosystem-2030b](#cards-ecosystem-2030b) (10)
+- [Cards: ecosystem-dyon](#cards-ecosystem-dyon) (5)
+- [Cards: ecosystem-metax-academy](#cards-ecosystem-metax-academy) (9)
+- [Cards: ecosystem-metax-expert-path](#cards-ecosystem-metax-expert-path) (8)
+- [Cards: ecosystem](#cards-ecosystem) (5)
 - [Other brand files](#other-brand-files)
 
 ## Social share pictures
@@ -81,11 +90,11 @@ Social-share illustration for the W5D website, theme "Five macro works. One path
 Social-share illustration for the W5D website, theme "Take a part. Fund a path.": five glowing macro-work orbs (violet, indigo, cyan, pink, teal) orbiting one central daily-sunrise disc, deep ink background, premium fintech-meets-education feel. Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
 ```
 
-### og-investors.jpg
+### og-contribute.jpg
 
-- Used on: `/investors/`
+- Used on: `/contribute/`
 - Alt text: A part every day - W5D
-- File: `htdocs/assets/_base/images/social/og-investors.jpg`
+- File: `htdocs/assets/_base/images/social/og-contribute.jpg`
 
 ```text
 Social-share illustration for the W5D website, theme "A part every day": a calendar strip of thirty small glowing tiles filling up one by one, a single bright tile for today, calm confident mood, no money piles, no charts promising profit. Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
@@ -191,6 +200,66 @@ Social-share illustration for the W5D website, theme "Lead a macro work": a lead
 Social-share illustration for the W5D website, theme "Build with W5D": two interlocking rings of light, one violet one cyan, with a handshake silhouette, institutional tone. Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
 ```
 
+### og-businesses-group.jpg
+
+- Used on: `/businesses-group/ (all sub-pages)`
+- Alt text: A pyramid climbed by solving problems - W5D
+- File: `htdocs/assets/_base/images/social/og-businesses-group.jpg`
+
+```text
+Social-share illustration for the W5D website, theme "A pyramid climbed by solving problems": two linked rings of light on a platform and a four-step pyramid of small glowing blocks rising behind them, a thin bridge to a distant dim skyline that is not yet open, calm honest mood, no money piles, no profit promise. Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
+```
+
+### og-certification.jpg
+
+- Used on: `/certification/ and /certification/verify/`
+- Alt text: Four levels, one public record - W5D
+- File: `htdocs/assets/_base/images/social/og-certification.jpg`
+
+```text
+Social-share illustration for the W5D website, theme "Four levels, one public record": four stair steps of glowing glass, the first lit, and a certificate outline with an empty record field under a magnifier, calm institutional mood, no real name, no real number. Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
+```
+
+### og-affiliate.jpg
+
+- Used on: `/affiliate/`
+- Alt text: Share a link, wait for the hold - W5D
+- File: `htdocs/assets/_base/images/social/og-affiliate.jpg`
+
+```text
+Social-share illustration for the W5D website, theme "Share a link, wait for the hold": a hand passing a glowing link-chain to another hand across a table, a small hourglass between them showing a waiting period, no money piles, no income promise. Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
+```
+
+### og-ecosystem.jpg
+
+- Used on: `/ecosystem/ and /ecosystem/{2030b,metax-academy,metax-expert-path,dyon}/`
+- Alt text: Neighbours, described fairly - W5D
+- File: `htdocs/assets/_base/images/social/og-ecosystem.jpg`
+
+```text
+Social-share illustration for the W5D website, theme "Neighbours, described fairly": a centre node with four satellite nodes joined by thin bridges, each satellite wearing a small beta flag, calm map-like composition. Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
+```
+
+### og-plans.jpg
+
+- Used on: `/plans/`
+- Alt text: Plans, side by side - W5D
+- File: `htdocs/assets/_base/images/social/og-plans.jpg`
+
+```text
+Social-share illustration for the W5D website, theme "Plans, side by side": three plain plan cards on a table with a ruler laid across them, no numbers, a pause symbol on one card. Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
+```
+
+### og-documents.jpg
+
+- Used on: `/documents/ (noindex; used when the page is shared)`
+- Alt text: Official documents in three languages - W5D
+- File: `htdocs/assets/_base/images/social/og-documents.jpg`
+
+```text
+Social-share illustration for the W5D website, theme "Official documents in three languages": a tidy shelf of folders with three coloured tabs for English, French and Arabic, a reader lamp, no readable text. Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
+```
+
 ### og-team.jpg
 
 - Used on: `/team/`
@@ -248,7 +317,7 @@ Social-share illustration for the W5D website, theme "Straight answers": stacked
 - File: `htdocs/assets/_base/images/social/og-contact.jpg`
 
 ```text
-Social-share illustration for the W5D website, theme "Write to the right desk": an envelope opening into five coloured desks icons (investors, partners, press, support, security). Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
+Social-share illustration for the W5D website, theme "Write to the right desk": an envelope opening into five coloured desks icons (contributors, partners, press, support, security). Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
 ```
 
 ### og-newsletter.jpg
@@ -381,14 +450,14 @@ Social-share illustration for the W5D website, theme "W5D for the leader": a lea
 Social-share illustration for the W5D website, theme "W5D for the member": a team of people seated around a glowing table, collaborative. Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
 ```
 
-### og-for-investor.jpg
+### og-for-contributor.jpg
 
-- Used on: `/for/investor/`
-- Alt text: W5D for the investor - W5D
-- File: `htdocs/assets/_base/images/social/og-for-investor.jpg`
+- Used on: `/for/contributor/`
+- Alt text: W5D for the contributor - W5D
+- File: `htdocs/assets/_base/images/social/og-for-contributor.jpg`
 
 ```text
-Social-share illustration for the W5D website, theme "W5D for the investor": one bright tile added to a calendar each day, a hand placing it gently. Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
+Social-share illustration for the W5D website, theme "W5D for the contributor": one bright tile added to a calendar each day, a hand placing it gently. Wide 1200x630 (1.91:1) social-share illustration, safe area 60 px, deep ink background #070711, violet #7c3aed / indigo #6366f1 / cyan #06b6d4 accents, soft glow, premium flat-3D style, generous empty space on the left for the page title, no photographs of real people, no stock-market charts, no currency symbols or promised numbers. Honest tone: investing in a path, not a job, no promised returns. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed.
 ```
 
 ### og-for-customer.jpg
@@ -578,13 +647,13 @@ Illustration for the card "Pilot" (careers page): one stage of a process shown a
 
 ## Cards: contact
 
-### IMG-0008 · Investors
+### IMG-0008 · Contributors
 
 - Card key: `desks:con-desks:0` (desks)
 - File: `htdocs/assets/_base/images/cards/img-0008.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Investors" (contact page): a service desk with a friendly neutral silhouette, a mail and phone symbol, orderly and calm. Context: Dossier, schedule and legal questions.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Contributors" (contact page): a service desk with a friendly neutral silhouette, a mail and phone symbol, orderly and calm. Context: Dossier, schedule and legal questions.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0009 · Managers
@@ -640,7 +709,7 @@ Illustration for the card "Direct" (contact page): a service desk with a friendl
 - File: `htdocs/assets/_base/images/cards/img-0014.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Payments queue" (for-admin page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Check the D17 transaction reference, then verify or reject with a note. The investor is notified by e-mail.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Payments queue" (for-admin page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Check the D17 transaction reference, then verify or reject with a note. The contributor is notified by e-mail.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0015 · Applications
@@ -744,60 +813,60 @@ Illustration for the card "Get a scoped answer" (for-customer page): one stage o
 Illustration for the card "Receive weekly packages" (for-customer page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Each package is reviewed before it reaches you.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
-## Cards: for-investor
+## Cards: for-contributor
 
 ### IMG-0026 · A public price
 
-- Card key: `cards:for-investor-cards:0` (cards)
+- Card key: `cards:for-contributor-cards:0` (cards)
 - File: `htdocs/assets/_base/images/cards/img-0026.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "A public price" (for-investor page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: The formula, the cap and today’s value are published. Compare before you pledge.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "A public price" (for-contributor page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: The formula, the cap and today’s value are published. Compare before you pledge.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0027 · Pay with D17 in Tunisia
 
-- Card key: `cards:for-investor-cards:1` (cards)
+- Card key: `cards:for-contributor-cards:1` (cards)
 - File: `htdocs/assets/_base/images/cards/img-0027.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Pay with D17 in Tunisia" (for-investor page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Send the D17 transfer, enter the reference, and an administrator verifies it by hand.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Pay with D17 in Tunisia" (for-contributor page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Send the D17 transfer, enter the reference, and an administrator verifies it by hand.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0028 · Daily or one-off
 
-- Card key: `cards:for-investor-cards:2` (cards)
+- Card key: `cards:for-contributor-cards:2` (cards)
 - File: `htdocs/assets/_base/images/cards/img-0028.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Daily or one-off" (for-investor page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Pledge a schedule of daily parts, or take a single part. You can manage it with your key.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Daily or one-off" (for-contributor page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Pledge a schedule of daily parts, or take a single part. You can manage it with your key.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0029 · Verify
 
-- Card key: `steps:for-investor-steps:0` (steps)
+- Card key: `steps:for-contributor-steps:0` (steps)
 - File: `htdocs/assets/_base/images/cards/img-0029.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Verify" (for-investor page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Read the declared limits and today’s price.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Verify" (for-contributor page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Read the declared limits and today’s price.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0030 · Pledge
 
-- Card key: `steps:for-investor-steps:1` (steps)
+- Card key: `steps:for-contributor-steps:1` (steps)
 - File: `htdocs/assets/_base/images/cards/img-0030.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Pledge" (for-investor page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Choose parts per day and number of days; see the full schedule.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Pledge" (for-contributor page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Choose parts per day and number of days; see the full schedule.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0031 · Pay and follow
 
-- Card key: `steps:for-investor-steps:2` (steps)
+- Card key: `steps:for-contributor-steps:2` (steps)
 - File: `htdocs/assets/_base/images/cards/img-0031.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Pay and follow" (for-investor page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Pay, then follow status and receipts in your account.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Pay and follow" (for-contributor page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Pay, then follow status and receipts in your account.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ## Cards: for-leader
@@ -985,7 +1054,7 @@ Illustration for the card "Understand" (for-user page): an editorial scene that 
 - File: `htdocs/assets/_base/images/cards/img-0051.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "One account, three roles" (for-user page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Choose investor, customer or learner when you register. You can follow everything in one dashboard.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "One account, three roles" (for-user page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Choose contributor, customer or learner when you register. You can follow everything in one dashboard.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0052 · Your data, your choice
@@ -1021,18 +1090,18 @@ Illustration for the card "Create an account" (for-user page): one stage of a pr
 - File: `htdocs/assets/_base/images/cards/img-0055.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Pick your door" (for-user page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Invest, apply, or order work, whichever fits you.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Pick your door" (for-user page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Contribute, apply, or order work, whichever fits you.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ## Cards: home
 
-### IMG-0056 · I want to invest
+### IMG-0056 · I want to contribute
 
 - Card key: `cards:home-fit:0` (cards)
 - File: `htdocs/assets/_base/images/cards/img-0056.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "I want to invest" (home page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Take one part today or commit to one every day. See the price function and the full schedule first.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "I want to contribute" (home page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Take one part today or commit to one every day. See the price function and the full schedule first.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0057 · I can lead a team
@@ -1172,7 +1241,7 @@ Illustration for the card "Sit a graded round" (how-it-works page): one stage of
 Illustration for the card "Move up" (how-it-works page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: An upgrade round at the next level builds on your certificate. Delivery work follows certified headcount and funded capacity.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
-## Cards: investors
+## Cards: contribute
 
 ### IMG-0068 · Choose
 
@@ -1180,7 +1249,7 @@ Illustration for the card "Move up" (how-it-works page): one stage of a process 
 - File: `htdocs/assets/_base/images/cards/img-0068.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Choose" (investors page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Parts per day, start date, number of days, and optionally a macro work you want to follow.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Choose" (contribute page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Parts per day, start date, number of days, and optionally a macro work you want to follow.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0069 · Review
@@ -1189,7 +1258,7 @@ Illustration for the card "Choose" (investors page): one stage of a process show
 - File: `htdocs/assets/_base/images/cards/img-0069.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Review" (investors page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: See the unit price for each day, the total, any payment fee and the declared limits before you confirm.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Review" (contribute page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: See the unit price for each day, the total, any payment fee and the declared limits before you confirm.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0070 · Confirm
@@ -1198,7 +1267,7 @@ Illustration for the card "Review" (investors page): one stage of a process show
 - File: `htdocs/assets/_base/images/cards/img-0070.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Confirm" (investors page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: You receive a reference and a management key. Pause, resume or cancel from the manage page.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Confirm" (contribute page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: You receive a reference and a management key. Pause, resume or cancel from the manage page.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ## Cards: join
@@ -1266,6 +1335,15 @@ Illustration for the card "Acceptance rule" (partners page): an editorial scene 
 
 ```text
 Illustration for the card "Named beneficiary" (partners page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: An advisory product without a named public-service partner is not assumed to help anyone.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0430 · Work with W5D through Businesses.group
+
+- Card key: `cards:par-bg:0` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0430.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Work with W5D through Businesses.group" (partners page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: W5D is a member of Businesses.group. Partners may propose an exchange there. Only services whose status permits it can be proposed.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ## Cards: team
@@ -1487,7 +1565,7 @@ Illustration for the card "MetaX Academy" (projects page): a project dossier sce
 - File: `htdocs/assets/_base/images/cards/img-0107.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "KernID" (projects page): a project dossier scene: a map, a timeline strip and the main deliverable as an object. Context: Identity and credential layer, closest to the Dyon account system.. Frame 1 of 2: wide establishing view. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "KernID" (projects page): a project dossier scene: a map, a timeline strip and the main deliverable as an object. Context: A concept for an identity and credential layer. Not linked to Dyon.. Frame 1 of 2: wide establishing view. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0108 · KernID (image 2 of 2)
@@ -1496,7 +1574,7 @@ Illustration for the card "KernID" (projects page): a project dossier scene: a m
 - File: `htdocs/assets/_base/images/cards/img-0108.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "KernID" (projects page): a project dossier scene: a map, a timeline strip and the main deliverable as an object. Context: Identity and credential layer, closest to the Dyon account system.. Frame 2 of 2: close-up detail of the work in progress. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "KernID" (projects page): a project dossier scene: a map, a timeline strip and the main deliverable as an object. Context: A concept for an identity and credential layer. Not linked to Dyon.. Frame 2 of 2: close-up detail of the work in progress. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0109 · SelfAI (image 1 of 2)
@@ -1661,22 +1739,22 @@ Illustration for the card "Departments registry" (projects page): a project doss
 Illustration for the card "Departments registry" (projects page): a project dossier scene: a map, a timeline strip and the main deliverable as an object. Context: departments around the ontology.. Frame 2 of 2: close-up detail of the work in progress. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
-### IMG-0127 · Dyon identity-linked accounts (image 1 of 2)
+### IMG-0127 · Dyon — the Commitments Ledger (image 1 of 2)
 
 - Card key: `project:dyon` (project)
 - File: `htdocs/assets/_base/images/cards/img-0127.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Dyon identity-linked accounts" (projects page): a project dossier scene: a map, a timeline strip and the main deliverable as an object. Context: One accountable identity for every contributor, reviewer and certificate.. Frame 1 of 2: wide establishing view. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Dyon — the Commitments Ledger" (projects page): a project dossier scene: a map, a timeline strip and the main deliverable as an object. Context: A local-first ledger of personal commitments: no account, no servers, no sharing, no interest.. Frame 1 of 2: wide establishing view. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
-### IMG-0128 · Dyon identity-linked accounts (image 2 of 2)
+### IMG-0128 · Dyon — the Commitments Ledger (image 2 of 2)
 
 - Card key: `project:dyon` (project)
 - File: `htdocs/assets/_base/images/cards/img-0128.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Dyon identity-linked accounts" (projects page): a project dossier scene: a map, a timeline strip and the main deliverable as an object. Context: One accountable identity for every contributor, reviewer and certificate.. Frame 2 of 2: close-up detail of the work in progress. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Dyon — the Commitments Ledger" (projects page): a project dossier scene: a map, a timeline strip and the main deliverable as an object. Context: A local-first ledger of personal commitments: no account, no servers, no sharing, no interest.. Frame 2 of 2: close-up detail of the work in progress. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0129 · Weekly work engine (image 1 of 2)
@@ -3067,6 +3145,96 @@ Illustration for the card "Cold Chain & Logistics Tech" (services page): the mai
 Illustration for the card "Disaster Response Technology" (services page): the main deliverable of the service as a simple object on a tidy desk, one expert silhouette (no face). Context: The service provides early warning, drones, portable comms.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
+### IMG-0431 · Web Platform Delivery
+
+- Card key: `service:web-platform-delivery` (service)
+- File: `htdocs/assets/_base/images/cards/img-0431.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Web Platform Delivery" (services page): the main deliverable of the service as a simple object on a tidy desk, one expert silhouette (no face). Context: Design, build and release web platforms in accepted, reversible steps.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0432 · Mobile Application Delivery
+
+- Card key: `service:mobile-app-delivery` (service)
+- File: `htdocs/assets/_base/images/cards/img-0432.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Mobile Application Delivery" (services page): the main deliverable of the service as a simple object on a tidy desk, one expert silhouette (no face). Context: Build and ship mobile apps through signed, reviewed builds.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0433 · Educational Technology Product Design
+
+- Card key: `service:edtech-product-design` (service)
+- File: `htdocs/assets/_base/images/cards/img-0433.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Educational Technology Product Design" (services page): the main deliverable of the service as a simple object on a tidy desk, one expert silhouette (no face). Context: Specify and prototype learning products before anyone claims they teach.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0434 · Assessment and Certification Design
+
+- Card key: `service:assessment-certification-design` (service)
+- File: `htdocs/assets/_base/images/cards/img-0434.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Assessment and Certification Design" (services page): the main deliverable of the service as a simple object on a tidy desk, one expert silhouette (no face). Context: Design item banks, rubrics and validity reports for assessments.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0435 · Digital Presence and Search Visibility
+
+- Card key: `service:digital-presence-search` (service)
+- File: `htdocs/assets/_base/images/cards/img-0435.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Digital Presence and Search Visibility" (services page): the main deliverable of the service as a simple object on a tidy desk, one expert silhouette (no face). Context: Audit sites and fix structured data, speed and crawlability, with no ranking promise.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0436 · E-commerce Technology Integration
+
+- Card key: `service:ecommerce-integration` (service)
+- File: `htdocs/assets/_base/images/cards/img-0436.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "E-commerce Technology Integration" (services page): the main deliverable of the service as a simple object on a tidy desk, one expert silhouette (no face). Context: Connect shops to payment gateways: integration only, W5D never holds funds.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0437 · Visual Identity and Design Systems
+
+- Card key: `service:visual-identity-design-systems` (service)
+- File: `htdocs/assets/_base/images/cards/img-0437.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Visual Identity and Design Systems" (services page): the main deliverable of the service as a simple object on a tidy desk, one expert silhouette (no face). Context: Build design systems that keep a brand consistent across pages and languages.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0438 · Game-Based and Interactive Learning
+
+- Card key: `service:game-based-learning` (service)
+- File: `htdocs/assets/_base/images/cards/img-0438.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Game-Based and Interactive Learning" (services page): the main deliverable of the service as a simple object on a tidy desk, one expert silhouette (no face). Context: Prototype learning games and test them with real players before claiming an effect.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0439 · Customer Support Operations Design
+
+- Card key: `service:support-operations-design` (service)
+- File: `htdocs/assets/_base/images/cards/img-0439.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Customer Support Operations Design" (services page): the main deliverable of the service as a simple object on a tidy desk, one expert silhouette (no face). Context: Write support playbooks and service levels; W5D does not staff contact centres.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0440 · Learning Content and Educational Publishing
+
+- Card key: `service:learning-content-publishing` (service)
+- File: `htdocs/assets/_base/images/cards/img-0440.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Learning Content and Educational Publishing" (services page): the main deliverable of the service as a simple object on a tidy desk, one expert silhouette (no face). Context: Turn knowledge into structured learning units and web books, rights cleared.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
 ## Cards: quick-paths
 
 ### IMG-0283 · Invest
@@ -3149,7 +3317,7 @@ Illustration for the card "Apply" (affiliate page): one stage of a process shown
 - File: `htdocs/assets/_base/images/cards/img-0291.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Share your link" (affiliate page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Copy the link or your code. Clicks are counted without storing anything about the visitor beyond a hashed, short-lived marker.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Share your link" (affiliate page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Copy the link or your code. Clicks are counted without storing anything about the visitor beyond a scrambled, short-lived marker.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0292 · Wait for the hold
@@ -3348,7 +3516,7 @@ Illustration for the card "Choose an action" (subscription-manage page): one sta
 - File: `htdocs/assets/_base/images/cards/img-0316.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Lost the key?" (subscription-manage page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: The key is stored only as a hash, so nobody can read it back. Sign in and open Orders, or write to the investors desk with your reference.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Lost the key?" (subscription-manage page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: The key is stored only in scrambled form, so nobody can read it back. Sign in and open Orders, or write to the contributors desk with your reference.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ## Cards: trust-accessibility
@@ -3558,7 +3726,7 @@ Illustration for the card "4. We tell you" (trust-data-rights page): one stage o
 - File: `htdocs/assets/_base/images/cards/img-0338.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Draft from sources" (trust-editorial page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: A draft is written from the settings file, the database or a named source. Figures are tokens, never typed.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Draft from sources" (trust-editorial page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: A draft is written from the settings, the platform’s records or a named source. Figures are tokens, never typed.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0339 · Automatic checks
@@ -3719,43 +3887,25 @@ Illustration for the card "Tell the people affected" (trust-security page): one 
 - File: `htdocs/assets/_base/images/cards/img-0355.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Declared limits" (trust page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Six limits stated before you invest, apply or share: no job promised, a design ceiling and not a headcount, no return, a public price curve, the payment state and the programme dates.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Declared limits" (trust page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Six limits stated before you contribute, apply or share: no job promised, a design ceiling and not a headcount, no return, a public price curve, the payment state and the programme dates.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
-### IMG-0356 · Sampling method
+### IMG-0356 · Editorial policy
 
 - Card key: `cards:tr-claims:1` (cards)
 - File: `htdocs/assets/_base/images/cards/img-0356.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Sampling method" (trust page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: How a fixed share of weekly reports is drawn at random and re-checked against source evidence, and what happens when a sample fails.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+Illustration for the card "Editorial policy" (trust page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Where facts come from, how figures are dated, what is generated and what is written by hand, and why sponsors and advertisers cannot change a verdict.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
-### IMG-0357 · Editorial policy
+### IMG-0357 · Corrections
 
 - Card key: `cards:tr-claims:2` (cards)
 - File: `htdocs/assets/_base/images/cards/img-0357.webp` (640x360, plus a 320x180 variant made for you)
 
 ```text
-Illustration for the card "Editorial policy" (trust page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Where facts come from, how figures are dated, what is generated and what is written by hand, and why sponsors and advertisers cannot change a verdict.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
-```
-
-### IMG-0358 · Corrections
-
-- Card key: `cards:tr-claims:3` (cards)
-- File: `htdocs/assets/_base/images/cards/img-0358.webp` (640x360, plus a 320x180 variant made for you)
-
-```text
 Illustration for the card "Corrections" (trust page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: A form and a promise: name the page and the sentence, give your source, and receive a written answer within the stated number of days.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
-```
-
-### IMG-0359 · Live status
-
-- Card key: `cards:tr-claims:4` (cards)
-- File: `htdocs/assets/_base/images/cards/img-0359.webp` (640x360, plus a 320x180 variant made for you)
-
-```text
-Illustration for the card "Live status" (trust page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Live counts, funding channels and their reasons for being open or closed, and the state of the advertising gate. Awaiting means awaiting.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ### IMG-0360 · Privacy policy
@@ -3837,6 +3987,573 @@ Illustration for the card "Accessibility" (trust page): an editorial scene that 
 
 ```text
 Illustration for the card "Advertising policy" (trust page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: No advertising today, where it may never appear, and why it is not part of the funding plan.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+## Cards: businesses-group-founder
+
+### IMG-0369 · Resolve problems
+
+- Card key: `steps:bgf-path:0` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0369.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Resolve problems" (businesses-group-founder page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Offer help on small businesses’ software problems in Tunisia; record each closed problem with the owner’s confirmation.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0370 · Share solutions
+
+- Card key: `steps:bgf-path:1` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0370.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Share solutions" (businesses-group-founder page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Publish checklists and templates from W5D’s own delivery work in the commons library, only what can be reused.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0371 · Exchange services and tools
+
+- Card key: `steps:bgf-path:2` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0371.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Exchange services and tools" (businesses-group-founder page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Hand over documented scripts and tools; give services only when their status permits it.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0372 · Be reviewed like everyone
+
+- Card key: `steps:bgf-path:3` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0372.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Be reviewed like everyone" (businesses-group-founder page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Tier-up decisions come from a reviewer of another business; W5D’s own reviewers are excluded by a conflict-of-interest block.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+## Cards: businesses-group-partner
+
+### IMG-0373 · Direct reciprocal
+
+- Card key: `cards:bgp-models:0` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0373.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Direct reciprocal" (businesses-group-partner page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Two businesses exchange services or tools with each other.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0374 · Multilateral
+
+- Card key: `cards:bgp-models:1` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0374.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Multilateral" (businesses-group-partner page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Three or more businesses close a loop of contributions.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0375 · Hybrid
+
+- Card key: `cards:bgp-models:2` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0375.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Hybrid" (businesses-group-partner page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Part non-cash exchange, part money.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0376 · Conventional
+
+- Card key: `cards:bgp-models:3` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0376.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Conventional" (businesses-group-partner page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: An ordinary commercial transaction, recorded on the platform.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0377 · Check the status
+
+- Card key: `steps:bgp-how:0` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0377.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Check the status" (businesses-group-partner page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Only an offerable service can be proposed. Planned services cannot.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0378 · One door per job
+
+- Card key: `steps:bgp-how:1` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0378.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "One door per job" (businesses-group-partner page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Use either the Businesses.group exchange proposal or the W5D engagement flow, never both for the same job.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0379 · Regulated activity: ask a member
+
+- Card key: `steps:bgp-how:2` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0379.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Regulated activity: ask a member" (businesses-group-partner page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: For work W5D does not deliver, ask a licensed member in that category. W5D only refers or coordinates.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+## Cards: businesses-group-pyramid
+
+### IMG-0380 · Member
+
+- Card key: `cards:bgy-tiers:0` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0380.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Member" (businesses-group-pyramid page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Takes part, declares capabilities and needs, completes first exchanges. “I can do this, and I need that.”. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0381 · Leader
+
+- Card key: `cards:bgy-tiers:1` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0381.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Leader" (businesses-group-pyramid page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Repeatedly resolves other members’ problems and helps others do the same. “I solve problems for others, reliably.”. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0382 · Partner
+
+- Card key: `cards:bgy-tiers:2` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0382.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Partner" (businesses-group-pyramid page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Co-designs solutions and tools with other businesses and carries shared work across categories. “I build solutions with others.”. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0383 · Founder
+
+- Card key: `cards:bgy-tiers:3` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0383.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Founder" (businesses-group-pyramid page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Shapes a category or the platform’s practice, mentors leaders and partners, keeps the commons healthy. “I keep a part of the commons alive.”. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0384 · Evidence only
+
+- Card key: `steps:bgy-rules:0` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0384.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Evidence only" (businesses-group-pyramid page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Points come only from confirmed evidence, weighted by problem complexity and with diminishing returns per counterparty.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0385 · No purchase
+
+- Card key: `steps:bgy-rules:1` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0385.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "No purchase" (businesses-group-pyramid page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Money, fees, ads, operator affiliation, account age and logins never give points.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0386 · Breadth gates
+
+- Card key: `steps:bgy-rules:2` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0386.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Breadth gates" (businesses-group-pyramid page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Between tiers a business also needs several different counterparties, several categories and enough time.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0387 · Review and appeal
+
+- Card key: `steps:bgy-rules:3` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0387.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Review and appeal" (businesses-group-pyramid page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: A reviewer of the target tier or above, from another business, decides in writing; one appeal.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0388 · No leaderboard
+
+- Card key: `steps:bgy-rules:4` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0388.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "No leaderboard" (businesses-group-pyramid page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: A profile shows its tier, level and evidence summary. There is no “top” list.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+## Cards: businesses-group
+
+### IMG-0389 · Founder: a goal and a seat
+
+- Card key: `cards:bg-relations:0` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0389.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Founder: a goal and a seat" (businesses-group page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: The Founder level is where W5D wants to go. The founding seat of category C01 is a different, time-limited thing.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0390 · Partner: work with W5D
+
+- Card key: `cards:bg-relations:1` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0390.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Partner: work with W5D" (businesses-group page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: How another business can propose an exchange to W5D, using only services whose status permits it.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0391 · Member: W5D’s profile
+
+- Card key: `cards:bg-relations:2` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0391.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Member: W5D’s profile" (businesses-group page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: The same fields as every business: categories, capabilities, needs, verification state, affiliation badge.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0392 · The pyramid
+
+- Card key: `cards:bg-relations:3` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0392.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "The pyramid" (businesses-group page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Member, Leader, Partner, Founder: how a business climbs, and where W5D stands today.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+## Cards: ecosystem-2030b
+
+### IMG-0393 · Be Smarter
+
+- Card key: `cards:e30-projects:0` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0393.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Be Smarter" (ecosystem-2030b page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Knowledge and reasoning.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0394 · Be Honester
+
+- Card key: `cards:e30-projects:1` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0394.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Be Honester" (ecosystem-2030b page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Honesty and integrity.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0395 · Be Healthier
+
+- Card key: `cards:e30-projects:2` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0395.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Be Healthier" (ecosystem-2030b page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Body and mind health.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0396 · Be Creater
+
+- Card key: `cards:e30-projects:3` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0396.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Be Creater" (ecosystem-2030b page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Creativity and making.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0397 · Be Kinder
+
+- Card key: `cards:e30-projects:4` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0397.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Be Kinder" (ecosystem-2030b page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Kindness and care.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0398 · Be Braver
+
+- Card key: `cards:e30-projects:5` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0398.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Be Braver" (ecosystem-2030b page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Courage in action.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0399 · Be Wiser
+
+- Card key: `cards:e30-projects:6` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0399.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Be Wiser" (ecosystem-2030b page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Judgement and wisdom.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0400 · Be Fairer
+
+- Card key: `cards:e30-projects:7` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0400.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Be Fairer" (ecosystem-2030b page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Fairness and justice.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0401 · Be Freer
+
+- Card key: `cards:e30-projects:8` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0401.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Be Freer" (ecosystem-2030b page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Freedom with responsibility.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0402 · Be Grateful
+
+- Card key: `cards:e30-projects:9` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0402.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Be Grateful" (ecosystem-2030b page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Gratitude and acknowledgement.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+## Cards: ecosystem-dyon
+
+### IMG-0403 · Local-first
+
+- Card key: `cards:edy-facts:0` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0403.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Local-first" (ecosystem-dyon page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Data stays on the device. No account, no servers, no sharing.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0404 · No interest, no late fees
+
+- Card key: `cards:edy-facts:1` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0404.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "No interest, no late fees" (ecosystem-dyon page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Stated as a rule of the design (RL-01): the ledger never adds interest or late fees to a commitment.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0405 · Islamic mode
+
+- Card key: `cards:edy-facts:2` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0405.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Islamic mode" (ecosystem-dyon page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: A cultural layer only: it changes wording and presentation, not the ledger’s rules.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0406 · In-app guide
+
+- Card key: `cards:edy-facts:3` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0406.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "In-app guide" (ecosystem-dyon page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: A guide inside the app explains how to use it.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0407 · English, French, Arabic
+
+- Card key: `cards:edy-facts:4` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0407.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "English, French, Arabic" (ecosystem-dyon page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: The same three languages as W5D.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+## Cards: ecosystem-metax-academy
+
+### IMG-0408 · TopTech
+
+- Card key: `cards:emx-pillars:0` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0408.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "TopTech" (ecosystem-metax-academy page): an editorial scene that explains the idea of the card in one clear visual metaphor. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0409 · Method
+
+- Card key: `cards:emx-pillars:1` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0409.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Method" (ecosystem-metax-academy page): an editorial scene that explains the idea of the card in one clear visual metaphor. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0410 · Ascent
+
+- Card key: `cards:emx-pillars:2` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0410.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Ascent" (ecosystem-metax-academy page): an editorial scene that explains the idea of the card in one clear visual metaphor. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0411 · Meta-X
+
+- Card key: `cards:emx-pillars:3` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0411.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Meta-X" (ecosystem-metax-academy page): an editorial scene that explains the idea of the card in one clear visual metaphor. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0412 · Academies
+
+- Card key: `cards:emx-pillars:4` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0412.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Academies" (ecosystem-metax-academy page): an editorial scene that explains the idea of the card in one clear visual metaphor. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0413 · Credentials
+
+- Card key: `cards:emx-pillars:5` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0413.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Credentials" (ecosystem-metax-academy page): an editorial scene that explains the idea of the card in one clear visual metaphor. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0414 · Library
+
+- Card key: `cards:emx-pillars:6` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0414.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Library" (ecosystem-metax-academy page): an editorial scene that explains the idea of the card in one clear visual metaphor. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0415 · License
+
+- Card key: `cards:emx-pillars:7` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0415.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "License" (ecosystem-metax-academy page): an editorial scene that explains the idea of the card in one clear visual metaphor. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0416 · About
+
+- Card key: `cards:emx-pillars:8` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0416.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "About" (ecosystem-metax-academy page): an editorial scene that explains the idea of the card in one clear visual metaphor. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+## Cards: ecosystem-metax-expert-path
+
+### IMG-0417 · State the claim
+
+- Card key: `steps:emp-habits:0` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0417.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "State the claim" (ecosystem-metax-expert-path page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Write what you can now do in one sentence a stranger could test.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0418 · Say what would prove you wrong
+
+- Card key: `steps:emp-habits:1` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0418.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Say what would prove you wrong" (ecosystem-metax-expert-path page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Name the test, the case or the reviewer that would show the claim fails.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0419 · Declare your limits
+
+- Card key: `steps:emp-habits:2` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0419.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Declare your limits" (ecosystem-metax-expert-path page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: List what you cannot yet do. A short honest list is stronger than a long vague one.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0420 · Practise on real work
+
+- Card key: `steps:emp-habits:3` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0420.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Practise on real work" (ecosystem-metax-expert-path page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: Do a small real task with a named beneficiary and an acceptance rule, as a W5D weekly work package does.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0421 · Correct and record
+
+- Card key: `steps:emp-habits:4` (steps)
+- File: `htdocs/assets/_base/images/cards/img-0421.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Correct and record" (ecosystem-metax-expert-path page): one stage of a process shown as a tangible step, with a path of light leading on to the next stage. Context: When a reviewer finds an error, fix it, record what changed and update your claim.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0422 · Check eligibility
+
+- Card key: `cards:emp-combine:0` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0422.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Check eligibility" (ecosystem-metax-expert-path page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: See the service fields and diplomas W5D accepts, then choose where to practise.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0423 · Pick a service
+
+- Card key: `cards:emp-combine:1` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0423.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Pick a service" (ecosystem-metax-expert-path page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Each service lists its deliverables, evidence and boundaries: the real task for habit four.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0424 · Take W5D certification
+
+- Card key: `cards:emp-combine:2` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0424.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Take W5D certification" (ecosystem-metax-expert-path page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: The certification is W5D’s own check, with its own records. It is not a MetaX credential.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+## Cards: ecosystem
+
+### IMG-0425 · 2030B
+
+- Card key: `cards:eco-cards:0` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0425.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "2030B" (ecosystem page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: Ten projects, thirty books and a long-horizon frame for the whole person.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0426 · MetaX.academy
+
+- Card key: `cards:eco-cards:1` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0426.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "MetaX.academy" (ecosystem page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: One estate, nine pillars: method, ascent, academies, credentials, library, licence.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0427 · How MetaX makes you more expert
+
+- Card key: `cards:eco-cards:2` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0427.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "How MetaX makes you more expert" (ecosystem page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: A candid reading: what the published method can do for you, and what it cannot yet show.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0428 · Dyon
+
+- Card key: `cards:eco-cards:3` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0428.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Dyon" (ecosystem page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: The Commitments Ledger: local-first, no interest and no late fees by design.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
+```
+
+### IMG-0429 · Businesses.group
+
+- Card key: `cards:eco-bg:0` (cards)
+- File: `htdocs/assets/_base/images/cards/img-0429.webp` (640x360, plus a 320x180 variant made for you)
+
+```text
+Illustration for the card "Businesses.group" (ecosystem page): an editorial scene that explains the idea of the card in one clear visual metaphor. Context: A pyramid of businesses, Member to Founder. W5D is a member with the stated goal of reaching the Founder tier.. Flat editorial illustration with soft depth, rounded geometric shapes, a palette of violet, indigo, cyan and a touch of pink on a deep ink-violet or light lavender ground, subtle grid texture, generous negative space, calm and honest mood. No recognisable real people, no money piles, no promise of profit. Brand: integrate the W5D brand and its logo (the logo image is uploaded together with this prompt) naturally into the scene, as a physical part of an object or place such as a sign, a screen, a banner, an engraved plate, a building face or a product, with the same shape and colours as the uploaded logo; never as a tattoo, a sticker, a stamp, a corner overlay or a watermark. No text: no words, letters, numbers, captions, labels or UI text anywhere in the picture (this website is multilingual), and no other logo or brand mark; the uploaded logo is the only mark allowed. 16:9, 1280x720.
 ```
 
 ## Other brand files

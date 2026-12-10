@@ -5,7 +5,7 @@ Content lives in `data/content/layers/l0.json` ... `l5.json` (`{slug, code, orde
 | Code | Name | What it is | Source of truth |
 |---|---|---|---|
 | L0 | Doctrine and dimensions | The five dimensions of W5D and the rule of **Sidq**: no page asserts more than its evidence supports | `layers/l0.json`, `config/variables.php` (`dates.doctrine`) |
-| L1 | Meta solutions | Cross-cutting tools used by every service: identity (KernID, Dyon), training (MetaX Academy), self-training agents (SelfAI), publishing (WebBooks) | `layers/l1.json` |
+| L1 | Meta solutions | Cross-cutting tools used by every service: identity (KernID, a concept; Dyon is a separate local-first ledger and is not used for identity), training (MetaX Academy), self-training agents (SelfAI), publishing (WebBooks) | `layers/l1.json` |
 | L2 | Services | 130 registered services (26 per macro), each with deliverable unit, evidence rule, declared boundary | `data/content/services/*.json`, `counts.services` |
 | L3 | Macro works | 5 top-level demand areas: Cultures/Humanities, Built Environment, Sciences, Governance, Technology | `data/content/macros/*.json`, `counts.macros` |
 | L4 | Projects | 25 projects consuming services; each publishes a dated status: live / building / concept / draft | `data/content/projects/*.json`, `counts.projects` |
