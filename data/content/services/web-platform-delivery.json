@@ -1,0 +1,123 @@
+{
+ "slug": "web-platform-delivery",
+ "id": 131,
+ "macro": "technology",
+ "tier": "extension",
+ "status": "draft",
+ "status_label": {
+  "en": "Draft",
+  "fr": "Brouillon",
+  "ar": "مسودة"
+ },
+ "draft_code": "X01",
+ "icon": "globe",
+ "bg": {
+  "primary": "C02",
+  "secondary": [
+   "C01"
+  ]
+ },
+ "placement": "Draft",
+ "placement_note": {
+  "en": "Draft extension service. A proposal only: it is not offered, not counted in the design ceiling and takes no applications. It becomes a core service only after a pilot rubric is written and the owner approves it.",
+  "fr": "Service d’extension à l’état de brouillon. Une simple proposition : il n’est pas proposé, n’entre pas dans le plafond de conception et n’accepte aucune candidature. Il ne devient service de base qu’après la rédaction d’une grille pilote et l’approbation du propriétaire.",
+  "ar": "خدمة امتداد في طور المسودة. مجرد مقترح: لا تُعرض ولا تدخل في السقف التصميمي ولا تقبل طلبات. لا تصبح خدمة أساسية إلا بعد كتابة معيار تجريبي وموافقة المالك."
+ },
+ "title": {
+  "en": "Web Platform Delivery",
+  "fr": "Réalisation de plateformes web",
+  "ar": "تسليم المنصات الإلكترونية"
+ },
+ "short": {
+  "en": "Design, build and release web platforms in accepted, reversible steps.",
+  "fr": "Concevoir, construire et publier des plateformes web par étapes acceptées et réversibles.",
+  "ar": "تصميم المنصات الإلكترونية وبناؤها وإصدارها على مراحل مقبولة وقابلة للتراجع."
+ },
+ "abstract": {
+  "en": "Specification, build, test, staging and release of websites and web applications, with a rollback plan for every production release.",
+  "fr": "Spécification, construction, tests, préproduction et mise en ligne de sites et d’applications web, avec un plan de retour arrière pour chaque mise en production.",
+  "ar": "توصيف المواقع والتطبيقات الإلكترونية وبناؤها واختبارها وتجهيزها وإصدارها، مع خطة تراجع لكل إصدار إنتاجي."
+ },
+ "long": [
+  {
+   "en": "A weekly package is a set of accepted web releases. Each release has a written scope, passing tests, a staging check and a rollback plan before it reaches production. Reviewers accept or reject a release against that checklist; hours and attendance are not the product.",
+   "fr": "Un lot hebdomadaire est un ensemble de versions web acceptées. Chaque version a un périmètre écrit, des tests réussis, un contrôle en préproduction et un plan de retour arrière avant d’arriver en production. Les relecteurs acceptent ou rejettent une version selon cette liste ; les heures et la présence ne sont pas le produit.",
+   "ar": "الحزمة الأسبوعية مجموعة من الإصدارات الإلكترونية المقبولة. لكل إصدار نطاق مكتوب واختبارات ناجحة وفحص في بيئة التجهيز وخطة تراجع قبل وصوله إلى الإنتاج. يقبل المراجعون الإصدار أو يرفضونه وفق هذه القائمة؛ والساعات والحضور ليسا هو المنتج."
+  },
+  {
+   "en": "Evidence today: W5D’s own platform is built and released this way by one developer. That shows the method, not delivery capacity: no client release has been commissioned under this service, and it stays a draft until the pilot rubric is written and the owner approves it.",
+   "fr": "Preuve aujourd’hui : la plateforme de W5D est construite et publiée ainsi par un seul développeur. Cela montre la méthode, pas une capacité de livraison : aucune version client n’a été commandée au titre de ce service, qui reste un brouillon tant que la grille pilote n’est pas rédigée et que le propriétaire n’a pas approuvé.",
+   "ar": "الدليل اليوم: منصة W5D نفسها تُبنى وتُصدر بهذه الطريقة على يد مطوّر واحد. هذا يُظهر المنهج لا طاقة التسليم: لم يُكلَّف أي إصدار لعميل ضمن هذه الخدمة، وتبقى مسودة حتى يُكتب المعيار التجريبي ويوافق المالك."
+  }
+ ],
+ "fields": {
+  "en": "web engineering, front-end and back-end development, testing, release management",
+  "fr": "ingénierie web, développement front-end et back-end, tests, gestion des mises en production",
+  "ar": "هندسة الويب، تطوير الواجهات والخوادم، الاختبار، إدارة الإصدارات"
+ },
+ "diploma": "",
+ "cohort": "—",
+ "region": {
+  "en": "No regional commitment before approval; work would be remote.",
+  "fr": "Aucun engagement régional avant approbation ; le travail se ferait à distance.",
+  "ar": "لا التزام إقليمي قبل الموافقة؛ ويكون العمل عن بُعد."
+ },
+ "deliverables": [
+  {
+   "name": {
+    "en": "Accepted web releases",
+    "fr": "Versions web acceptées",
+    "ar": "إصدارات إلكترونية مقبولة"
+   },
+   "unit": {
+    "en": "Accepted web releases",
+    "fr": "Versions web acceptées",
+    "ar": "إصدارات إلكترونية مقبولة"
+   },
+   "target": 0
+  }
+ ],
+ "evidence": {
+  "en": "Source of record for a release: scope note, test log, staging check, rollback test and reviewer sign-off.",
+  "fr": "Pièces de référence d’une version : note de périmètre, journal de tests, contrôle en préproduction, test de retour arrière et validation du relecteur.",
+  "ar": "مستندات الإصدار المرجعية: مذكرة النطاق وسجل الاختبارات وفحص التجهيز واختبار التراجع وتوقيع المراجع."
+ },
+ "kpi": {
+  "en": "No threshold is claimed. The acceptance thresholds are set in the pilot rubric before approval; until then this service has no target and no result.",
+  "fr": "Aucun seuil n’est annoncé. Les seuils d’acceptation sont fixés dans la grille pilote avant approbation ; d’ici là, ce service n’a ni cible ni résultat.",
+  "ar": "لا يُعلَن أي حد. تُحدَّد حدود القبول في المعيار التجريبي قبل الموافقة؛ وإلى ذلك الحين لا هدف لهذه الخدمة ولا نتيجة."
+ },
+ "boundary": {
+  "en": "a production release needs staging, tests and a rollback plan",
+  "fr": "une mise en production exige préproduction, tests et plan de retour arrière",
+  "ar": "يتطلب الإصدار الإنتاجي بيئة تجهيز واختبارات وخطة تراجع"
+ },
+ "depends": [
+  {
+   "slug": "software-eng",
+   "id": 105
+  },
+  {
+   "slug": "platform-eng",
+   "id": 112
+  },
+  {
+   "slug": "cybersecurity",
+   "id": 106
+  }
+ ],
+ "feeds": [],
+ "sdg": [
+  {
+   "goal": "9",
+   "target": "9.c"
+  }
+ ],
+ "risks": [
+  {
+   "en": "A release goes live without a tested rollback → refuse acceptance until the rollback is tested on staging.",
+   "fr": "Une version est publiée sans retour arrière testé → refuser l’acceptation tant que le retour arrière n’est pas testé en préproduction.",
+   "ar": "يُنشر إصدار دون تراجع مُختبَر ← ارفض القبول حتى يُختبر التراجع في بيئة التجهيز."
+  }
+ ]
+}

@@ -1,0 +1,1088 @@
+{
+ "taxonomy": "Businesses.group business classification",
+ "version": "1.1",
+ "status": "DECIDED - owner delegation 2026-12-05 (see docs/businesses-group/00-pyramid-and-decisions-v1.2.md)",
+ "language": "en",
+ "sectors": [
+  {
+   "id": "A",
+   "name": "Agriculture, food and natural resources",
+   "categories": [
+    {
+     "id": "A01",
+     "name": "Agriculture and Crop Production",
+     "definition": "cultivation of crops and agricultural plants.",
+     "note": ""
+    },
+    {
+     "id": "A02",
+     "name": "Livestock and Animal Production",
+     "definition": "breeding and raising farm animals.",
+     "note": ""
+    },
+    {
+     "id": "A03",
+     "name": "Aquaculture and Fisheries",
+     "definition": "fish farming, fishing and aquatic production.",
+     "note": ""
+    },
+    {
+     "id": "A04",
+     "name": "Forestry and Timber",
+     "definition": "forest management, timber production and related services.",
+     "note": ""
+    },
+    {
+     "id": "A05",
+     "name": "Food Processing and Manufacturing",
+     "definition": "transformation of agricultural products into food.",
+     "note": ""
+    },
+    {
+     "id": "A06",
+     "name": "Food and Beverage Distribution",
+     "definition": "wholesale supply of food and beverages.",
+     "note": ""
+    },
+    {
+     "id": "A07",
+     "name": "Agricultural Equipment and Technology",
+     "definition": "machinery, tools and technology for agriculture.",
+     "note": ""
+    },
+    {
+     "id": "A08",
+     "name": "Agricultural Services",
+     "definition": "farming consultancy, irrigation, soil management and farm support.",
+     "note": ""
+    },
+    {
+     "id": "A09",
+     "name": "Natural Resource Extraction",
+     "definition": "extraction of non-energy natural materials.",
+     "note": ""
+    },
+    {
+     "id": "A10",
+     "name": "Floriculture and Horticulture",
+     "definition": "flowers, ornamental plants, nurseries and horticultural production.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Industry, manufacturing and construction",
+   "categories": [
+    {
+     "id": "B01",
+     "name": "Automotive and Vehicle Manufacturing",
+     "definition": "production of cars, commercial vehicles and components.",
+     "note": ""
+    },
+    {
+     "id": "B02",
+     "name": "Aerospace and Aviation Manufacturing",
+     "definition": "aircraft, aerospace components and related equipment.",
+     "note": ""
+    },
+    {
+     "id": "B03",
+     "name": "Electronics and Electrical Equipment",
+     "definition": "electronic devices, components and electrical systems.",
+     "note": ""
+    },
+    {
+     "id": "B04",
+     "name": "Machinery and Industrial Equipment",
+     "definition": "industrial machines, tools and equipment.",
+     "note": ""
+    },
+    {
+     "id": "B05",
+     "name": "Metalworking and Metallurgy",
+     "definition": "metal production, processing and fabrication.",
+     "note": ""
+    },
+    {
+     "id": "B06",
+     "name": "Chemicals and Materials Manufacturing",
+     "definition": "industrial chemicals, polymers and advanced materials.",
+     "note": ""
+    },
+    {
+     "id": "B07",
+     "name": "Pharmaceuticals Manufacturing",
+     "definition": "production of pharmaceutical products.",
+     "note": ""
+    },
+    {
+     "id": "B08",
+     "name": "Textiles, Clothing and Footwear",
+     "definition": "fabric, garment, footwear and textile production.",
+     "note": ""
+    },
+    {
+     "id": "B09",
+     "name": "Furniture and Wood Products",
+     "definition": "furniture, carpentry and wood-based products.",
+     "note": ""
+    },
+    {
+     "id": "B10",
+     "name": "Plastics and Rubber Manufacturing",
+     "definition": "plastic and rubber products and components.",
+     "note": ""
+    },
+    {
+     "id": "B11",
+     "name": "Building Materials Manufacturing",
+     "definition": "cement, glass, ceramics and construction materials.",
+     "note": ""
+    },
+    {
+     "id": "B12",
+     "name": "Construction and Civil Engineering",
+     "definition": "buildings, roads, bridges and civil works.",
+     "note": ""
+    },
+    {
+     "id": "B13",
+     "name": "Architecture, Building Design and Design Consulting",
+     "definition": "architectural planning, building design and related design advice.",
+     "note": "Absorbs former D11."
+    },
+    {
+     "id": "B14",
+     "name": "Industrial Maintenance and Engineering",
+     "definition": "installation, repair and maintenance of industrial systems.",
+     "note": ""
+    },
+    {
+     "id": "B15",
+     "name": "Printing, Packaging and Paper Products",
+     "definition": "printing services, packaging production and paper-based products.",
+     "note": "New in 1.1."
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Technology and digital economy",
+   "categories": [
+    {
+     "id": "C01",
+     "name": "Software Development",
+     "definition": "development of software applications and systems.",
+     "note": ""
+    },
+    {
+     "id": "C02",
+     "name": "Web Development",
+     "definition": "websites, web applications and web platforms.",
+     "note": ""
+    },
+    {
+     "id": "C03",
+     "name": "Mobile Application Development",
+     "definition": "applications for mobile devices.",
+     "note": ""
+    },
+    {
+     "id": "C04",
+     "name": "IT Services and Consulting",
+     "definition": "information technology support and consulting.",
+     "note": ""
+    },
+    {
+     "id": "C05",
+     "name": "Cloud Computing, Hosting and Domain Services",
+     "definition": "cloud infrastructure, server and web hosting, domain registration and DNS.",
+     "note": "Absorbs former C06."
+    },
+    {
+     "id": "C07",
+     "name": "Cybersecurity",
+     "definition": "protection of systems, networks and information.",
+     "note": ""
+    },
+    {
+     "id": "C08",
+     "name": "Artificial Intelligence and Machine Learning",
+     "definition": "AI systems, models and applications.",
+     "note": ""
+    },
+    {
+     "id": "C09",
+     "name": "Data Science and Analytics",
+     "definition": "extracting insights from structured and unstructured data.",
+     "note": ""
+    },
+    {
+     "id": "C10",
+     "name": "Business Intelligence Technology",
+     "definition": "reporting, dashboards and decision-support systems.",
+     "note": ""
+    },
+    {
+     "id": "C11",
+     "name": "Telecommunications Technology",
+     "definition": "communication networks and telecommunications systems.",
+     "note": ""
+    },
+    {
+     "id": "C12",
+     "name": "Internet of Things and Embedded Systems",
+     "definition": "connected devices, sensors and embedded technology.",
+     "note": ""
+    },
+    {
+     "id": "C13",
+     "name": "Robotics and Automation Technology",
+     "definition": "robotic systems and industrial or service automation.",
+     "note": ""
+    },
+    {
+     "id": "C14",
+     "name": "Digital Marketing Technology",
+     "definition": "software and platforms supporting digital marketing.",
+     "note": ""
+    },
+    {
+     "id": "C15",
+     "name": "E-commerce Technology",
+     "definition": "technology enabling online buying and selling.",
+     "note": ""
+    },
+    {
+     "id": "C16",
+     "name": "Blockchain and Distributed Ledger Technology",
+     "definition": "distributed databases and blockchain applications.",
+     "note": ""
+    },
+    {
+     "id": "C17",
+     "name": "Telecommunications Services and Operators",
+     "definition": "provision of telecommunications, internet-access and connectivity services to customers.",
+     "note": "New in 1.1."
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Professional and business services",
+   "categories": [
+    {
+     "id": "D01",
+     "name": "Management Consulting",
+     "definition": "strategy, management and organizational consulting.",
+     "note": ""
+    },
+    {
+     "id": "D02",
+     "name": "Business Development Services",
+     "definition": "growth, partnerships and commercial development.",
+     "note": ""
+    },
+    {
+     "id": "D03",
+     "name": "Marketing and Advertising Services",
+     "definition": "promotion, campaigns and brand communication.",
+     "note": ""
+    },
+    {
+     "id": "D04",
+     "name": "Public Relations and Corporate Communications",
+     "definition": "reputation and stakeholder communications.",
+     "note": ""
+    },
+    {
+     "id": "D05",
+     "name": "Human Resources and Recruitment",
+     "definition": "staffing, recruitment and workforce management.",
+     "note": ""
+    },
+    {
+     "id": "D06",
+     "name": "Professional and Corporate Training",
+     "definition": "professional development and organizational training.",
+     "note": ""
+    },
+    {
+     "id": "D07",
+     "name": "Accounting and Bookkeeping",
+     "definition": "accounting, financial records and bookkeeping services.",
+     "note": ""
+    },
+    {
+     "id": "D08",
+     "name": "Tax Advisory Services",
+     "definition": "tax planning, preparation and advisory services.",
+     "note": ""
+    },
+    {
+     "id": "D09",
+     "name": "Legal Services",
+     "definition": "legal advice, representation and legal documentation.",
+     "note": ""
+    },
+    {
+     "id": "D10",
+     "name": "Engineering Consulting",
+     "definition": "technical engineering advice and project services.",
+     "note": ""
+    },
+    {
+     "id": "D12",
+     "name": "Business Process Outsourcing",
+     "definition": "outsourced administrative and operational functions.",
+     "note": ""
+    },
+    {
+     "id": "D13",
+     "name": "Customer Support and Contact Centres",
+     "definition": "customer service and contact-centre operations.",
+     "note": ""
+    },
+    {
+     "id": "D14",
+     "name": "Procurement and Supply Chain Consulting",
+     "definition": "purchasing and supply-chain optimization.",
+     "note": ""
+    },
+    {
+     "id": "D15",
+     "name": "Quality Management and Certification Services",
+     "definition": "quality systems, audits and certification.",
+     "note": ""
+    },
+    {
+     "id": "D16",
+     "name": "Translation and Language Services",
+     "definition": "translation, interpretation and localization.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Finance, insurance, investment and real estate",
+   "categories": [
+    {
+     "id": "E01",
+     "name": "Banking and Financial Institutions",
+     "definition": "banking and deposit-taking services.",
+     "note": ""
+    },
+    {
+     "id": "E02",
+     "name": "Payment Services and Fintech",
+     "definition": "digital payments and financial technology.",
+     "note": ""
+    },
+    {
+     "id": "E03",
+     "name": "Insurance Services",
+     "definition": "insurance products and risk coverage.",
+     "note": ""
+    },
+    {
+     "id": "E04",
+     "name": "Reinsurance",
+     "definition": "insurance services for insurance companies.",
+     "note": ""
+    },
+    {
+     "id": "E05",
+     "name": "Investment Management",
+     "definition": "management of investment portfolios and funds.",
+     "note": ""
+    },
+    {
+     "id": "E06",
+     "name": "Venture Capital and Private Equity",
+     "definition": "investment in private businesses.",
+     "note": ""
+    },
+    {
+     "id": "E07",
+     "name": "Financial Advisory Services",
+     "definition": "financial planning and advisory services.",
+     "note": ""
+    },
+    {
+     "id": "E08",
+     "name": "Brokerage and Securities Services",
+     "definition": "securities trading and brokerage.",
+     "note": ""
+    },
+    {
+     "id": "E09",
+     "name": "Leasing and Asset Financing",
+     "definition": "financing through leasing and asset-backed arrangements.",
+     "note": ""
+    },
+    {
+     "id": "E10",
+     "name": "Microfinance and Alternative Finance",
+     "definition": "microcredit and other non-traditional financing.",
+     "note": ""
+    },
+    {
+     "id": "E11",
+     "name": "Real Estate and Property Management",
+     "definition": "property sales, letting, brokerage, development ownership and property management.",
+     "note": "New in 1.1."
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Commerce, trade and distribution",
+   "categories": [
+    {
+     "id": "F01",
+     "name": "Wholesale Trade",
+     "definition": "bulk sales to retailers or other businesses.",
+     "note": ""
+    },
+    {
+     "id": "F02",
+     "name": "Retail Trade",
+     "definition": "direct sales to end consumers.",
+     "note": ""
+    },
+    {
+     "id": "F03",
+     "name": "E-commerce Retail",
+     "definition": "online retail sales.",
+     "note": ""
+    },
+    {
+     "id": "F04",
+     "name": "Business-to-Business Commerce",
+     "definition": "commercial trading between businesses.",
+     "note": ""
+    },
+    {
+     "id": "F05",
+     "name": "Import and Export Trade",
+     "definition": "international sourcing and sales.",
+     "note": ""
+    },
+    {
+     "id": "F06",
+     "name": "Consumer Goods Distribution",
+     "definition": "distribution of products for consumers.",
+     "note": ""
+    },
+    {
+     "id": "F07",
+     "name": "Industrial and Commercial Supplies",
+     "definition": "supply of materials and products to businesses.",
+     "note": ""
+    },
+    {
+     "id": "F08",
+     "name": "Food and Agricultural Trade",
+     "definition": "trading agricultural products and food commodities.",
+     "note": ""
+    },
+    {
+     "id": "F09",
+     "name": "Franchise Operations",
+     "definition": "operating businesses under franchise agreements.",
+     "note": ""
+    },
+    {
+     "id": "F10",
+     "name": "Sales Agencies and Commercial Representation",
+     "definition": "representing products, brands or suppliers commercially.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Transportation, logistics and mobility",
+   "categories": [
+    {
+     "id": "G01",
+     "name": "Road Freight and Cargo Transport",
+     "definition": "transportation of goods by road.",
+     "note": ""
+    },
+    {
+     "id": "G02",
+     "name": "Passenger Transportation",
+     "definition": "transport of passengers by road or other land-based services.",
+     "note": ""
+    },
+    {
+     "id": "G03",
+     "name": "Maritime Transport and Shipping",
+     "definition": "sea transport and shipping operations.",
+     "note": ""
+    },
+    {
+     "id": "G04",
+     "name": "Air Cargo and Freight",
+     "definition": "air transportation of goods.",
+     "note": ""
+    },
+    {
+     "id": "G05",
+     "name": "Warehousing and Storage",
+     "definition": "storage and inventory facilities.",
+     "note": ""
+    },
+    {
+     "id": "G06",
+     "name": "Logistics and Supply Chain Operations",
+     "definition": "end-to-end logistics management.",
+     "note": ""
+    },
+    {
+     "id": "G07",
+     "name": "Courier and Express Delivery",
+     "definition": "parcel and document delivery.",
+     "note": ""
+    },
+    {
+     "id": "G08",
+     "name": "Freight Forwarding and Customs Services",
+     "definition": "freight coordination and customs support.",
+     "note": ""
+    },
+    {
+     "id": "G09",
+     "name": "Vehicle Rental and Leasing",
+     "definition": "rental and leasing of vehicles.",
+     "note": ""
+    },
+    {
+     "id": "G10",
+     "name": "Mobility and Transport Technology",
+     "definition": "mobility platforms and transport software.",
+     "note": ""
+    },
+    {
+     "id": "G11",
+     "name": "Vehicle Maintenance and Repair",
+     "definition": "repair, servicing and maintenance of vehicles.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "H",
+   "name": "Energy, environment and sustainability",
+   "categories": [
+    {
+     "id": "H01",
+     "name": "Oil and Gas",
+     "definition": "exploration, production and supply of oil and gas.",
+     "note": ""
+    },
+    {
+     "id": "H02",
+     "name": "Renewable Energy",
+     "definition": "solar, wind, hydro and other renewable energy.",
+     "note": ""
+    },
+    {
+     "id": "H03",
+     "name": "Electricity Generation and Distribution",
+     "definition": "power generation, transmission and distribution.",
+     "note": ""
+    },
+    {
+     "id": "H04",
+     "name": "Energy Efficiency and Management",
+     "definition": "reducing and managing energy consumption.",
+     "note": ""
+    },
+    {
+     "id": "H05",
+     "name": "Environmental Consulting",
+     "definition": "environmental assessments and advisory services.",
+     "note": ""
+    },
+    {
+     "id": "H06",
+     "name": "Waste Management and Recycling",
+     "definition": "waste collection, treatment and recycling.",
+     "note": ""
+    },
+    {
+     "id": "H07",
+     "name": "Water Supply and Treatment",
+     "definition": "water production, purification and distribution.",
+     "note": ""
+    },
+    {
+     "id": "H08",
+     "name": "Environmental Remediation",
+     "definition": "restoration of contaminated land and environments.",
+     "note": ""
+    },
+    {
+     "id": "H09",
+     "name": "Sustainable Products and Services",
+     "definition": "products and services designed around sustainability.",
+     "note": ""
+    },
+    {
+     "id": "H10",
+     "name": "Carbon Management and Climate Services",
+     "definition": "emissions measurement, reduction and climate-related services.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "I",
+   "name": "Healthcare, medical and life sciences",
+   "categories": [
+    {
+     "id": "I01",
+     "name": "Hospitals and Medical Centres",
+     "definition": "hospital and multi-specialty medical services.",
+     "note": ""
+    },
+    {
+     "id": "I02",
+     "name": "Medical Clinics and Outpatient Services",
+     "definition": "consultation and outpatient treatment.",
+     "note": ""
+    },
+    {
+     "id": "I03",
+     "name": "Dental Services",
+     "definition": "dental care and oral health.",
+     "note": ""
+    },
+    {
+     "id": "I04",
+     "name": "Pharmaceutical Services and Distribution",
+     "definition": "pharmaceutical supply and distribution.",
+     "note": ""
+    },
+    {
+     "id": "I05",
+     "name": "Medical Devices and Equipment",
+     "definition": "medical instruments, equipment and technologies.",
+     "note": ""
+    },
+    {
+     "id": "I06",
+     "name": "Medical Laboratories and Diagnostics",
+     "definition": "testing, laboratory and diagnostic services.",
+     "note": ""
+    },
+    {
+     "id": "I07",
+     "name": "Biotechnology and Life Sciences",
+     "definition": "biological research and commercial biotechnology.",
+     "note": ""
+    },
+    {
+     "id": "I08",
+     "name": "Healthcare Technology and Digital Health",
+     "definition": "health software and digital health services.",
+     "note": ""
+    },
+    {
+     "id": "I09",
+     "name": "Nursing and Home Healthcare",
+     "definition": "nursing and care delivered at home.",
+     "note": ""
+    },
+    {
+     "id": "I10",
+     "name": "Rehabilitation and Physiotherapy",
+     "definition": "physical rehabilitation and therapy.",
+     "note": ""
+    },
+    {
+     "id": "I11",
+     "name": "Mental Health and Psychological Services",
+     "definition": "psychological care and mental health services.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "J",
+   "name": "Education, knowledge and research",
+   "categories": [
+    {
+     "id": "J01",
+     "name": "Early Childhood Education",
+     "definition": "nursery and early childhood learning.",
+     "note": ""
+    },
+    {
+     "id": "J02",
+     "name": "Primary and Secondary Education",
+     "definition": "school-level education.",
+     "note": ""
+    },
+    {
+     "id": "J03",
+     "name": "Higher Education",
+     "definition": "universities and higher education institutions.",
+     "note": ""
+    },
+    {
+     "id": "J04",
+     "name": "Vocational and Technical Education",
+     "definition": "practical and technical education.",
+     "note": ""
+    },
+    {
+     "id": "J05",
+     "name": "Online Education and E-learning",
+     "definition": "digital education and online learning.",
+     "note": ""
+    },
+    {
+     "id": "J06",
+     "name": "Educational Technology",
+     "definition": "technology products for education.",
+     "note": ""
+    },
+    {
+     "id": "J07",
+     "name": "Research and Development Services",
+     "definition": "scientific and applied research.",
+     "note": ""
+    },
+    {
+     "id": "J08",
+     "name": "Scientific Research Institutions",
+     "definition": "organizations conducting scientific research.",
+     "note": ""
+    },
+    {
+     "id": "J09",
+     "name": "Educational Consulting and Assessment",
+     "definition": "education advisory, testing and assessment.",
+     "note": ""
+    },
+    {
+     "id": "J10",
+     "name": "Learning Content and Educational Publishing",
+     "definition": "textbooks, learning materials and educational publications.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Media, communication and creative industries",
+   "categories": [
+    {
+     "id": "K01",
+     "name": "Film and Television Production",
+     "definition": "audiovisual production for film and television.",
+     "note": ""
+    },
+    {
+     "id": "K02",
+     "name": "Music and Audio Production",
+     "definition": "music production, recording and audio services.",
+     "note": ""
+    },
+    {
+     "id": "K03",
+     "name": "Broadcasting and Radio",
+     "definition": "radio and television broadcasting.",
+     "note": ""
+    },
+    {
+     "id": "K04",
+     "name": "Digital Media and Online Publishing",
+     "definition": "digital publications and media platforms.",
+     "note": ""
+    },
+    {
+     "id": "K05",
+     "name": "Publishing and Media",
+     "definition": "books, magazines, newspapers and media publishing.",
+     "note": ""
+    },
+    {
+     "id": "K06",
+     "name": "Journalism and News Services",
+     "definition": "reporting, news production and journalism.",
+     "note": ""
+    },
+    {
+     "id": "K07",
+     "name": "Photography and Videography",
+     "definition": "professional photography and video services.",
+     "note": ""
+    },
+    {
+     "id": "K08",
+     "name": "Graphic and Visual Design",
+     "definition": "visual communication and graphic design.",
+     "note": ""
+    },
+    {
+     "id": "K09",
+     "name": "Animation and Visual Effects",
+     "definition": "animation, motion graphics and visual effects.",
+     "note": ""
+    },
+    {
+     "id": "K10",
+     "name": "Gaming and Interactive Entertainment",
+     "definition": "video games and interactive entertainment.",
+     "note": ""
+    },
+    {
+     "id": "K11",
+     "name": "Creative Arts and Cultural Production",
+     "definition": "artistic and cultural production.",
+     "note": ""
+    },
+    {
+     "id": "K12",
+     "name": "Event Production and Entertainment",
+     "definition": "entertainment production and event programming.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "L",
+   "name": "Tourism, hospitality and leisure",
+   "categories": [
+    {
+     "id": "L01",
+     "name": "Hotels and Accommodation",
+     "definition": "hotels, guesthouses and other accommodation.",
+     "note": ""
+    },
+    {
+     "id": "L02",
+     "name": "Travel Agencies and Tour Operators",
+     "definition": "travel planning and organized tours.",
+     "note": ""
+    },
+    {
+     "id": "L03",
+     "name": "Tourism Services and Experiences",
+     "definition": "guided activities and visitor experiences.",
+     "note": ""
+    },
+    {
+     "id": "L04",
+     "name": "Restaurants and Food Services",
+     "definition": "restaurants, catering and food-service operations.",
+     "note": ""
+    },
+    {
+     "id": "L05",
+     "name": "Cafés and Beverage Services",
+     "definition": "cafés and specialist beverage services.",
+     "note": ""
+    },
+    {
+     "id": "L06",
+     "name": "Event Tourism and Business Travel",
+     "definition": "conferences, exhibitions and business travel.",
+     "note": ""
+    },
+    {
+     "id": "L07",
+     "name": "Sports and Recreation Facilities",
+     "definition": "recreational and sports facilities.",
+     "note": ""
+    },
+    {
+     "id": "L08",
+     "name": "Leisure and Entertainment Venues",
+     "definition": "leisure venues and visitor attractions.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "M",
+   "name": "Public services, infrastructure and security",
+   "categories": [
+    {
+     "id": "M01",
+     "name": "Public Administration Services",
+     "definition": "administrative services and public-sector support.",
+     "note": ""
+    },
+    {
+     "id": "M02",
+     "name": "Infrastructure Development and Management",
+     "definition": "development and management of public infrastructure.",
+     "note": ""
+    },
+    {
+     "id": "M03",
+     "name": "Facility Management",
+     "definition": "management of buildings and facilities.",
+     "note": ""
+    },
+    {
+     "id": "M04",
+     "name": "Private Security Services",
+     "definition": "security guarding and protective services.",
+     "note": ""
+    },
+    {
+     "id": "M05",
+     "name": "Safety and Risk Management",
+     "definition": "occupational safety and risk services.",
+     "note": ""
+    },
+    {
+     "id": "M06",
+     "name": "Emergency and Disaster Management",
+     "definition": "emergency preparedness and disaster-response services.",
+     "note": ""
+    },
+    {
+     "id": "M07",
+     "name": "Urban Development and Smart Cities",
+     "definition": "urban planning and smart-city services.",
+     "note": ""
+    },
+    {
+     "id": "M08",
+     "name": "Public Utilities and Essential Services",
+     "definition": "essential utility and public-service operations.",
+     "note": ""
+    },
+    {
+     "id": "M09",
+     "name": "Social Services and NGO Activities",
+     "definition": "social-assistance, community and humanitarian services delivered by NGOs and similar organizations.",
+     "note": "New in 1.1."
+    }
+   ]
+  },
+  {
+   "id": "N",
+   "name": "Personal, household and consumer services",
+   "categories": [
+    {
+     "id": "N01",
+     "name": "Personal Care and Beauty",
+     "definition": "beauty salons, grooming and personal-care services.",
+     "note": ""
+    },
+    {
+     "id": "N02",
+     "name": "Fitness and Personal Wellness",
+     "definition": "fitness, exercise and wellness services.",
+     "note": ""
+    },
+    {
+     "id": "N03",
+     "name": "Household Maintenance and Repair",
+     "definition": "home repair and maintenance.",
+     "note": ""
+    },
+    {
+     "id": "N04",
+     "name": "Cleaning and Domestic Services",
+     "definition": "residential cleaning and domestic support.",
+     "note": ""
+    },
+    {
+     "id": "N05",
+     "name": "Childcare and Family Services",
+     "definition": "childcare and family support services.",
+     "note": ""
+    },
+    {
+     "id": "N06",
+     "name": "Elderly and Assisted Living Services",
+     "definition": "non-hospital elderly care and assistance.",
+     "note": ""
+    },
+    {
+     "id": "N07",
+     "name": "Pet Care and Veterinary Services",
+     "definition": "animal care and veterinary services.",
+     "note": ""
+    },
+    {
+     "id": "N08",
+     "name": "Personal and Lifestyle Services",
+     "definition": "personal assistance and lifestyle services.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "O",
+   "name": "Science, innovation and specialized industries",
+   "categories": [
+    {
+     "id": "O01",
+     "name": "Scientific and Technical Consulting",
+     "definition": "specialist scientific and technical advice.",
+     "note": ""
+    },
+    {
+     "id": "O02",
+     "name": "Laboratory and Testing Services",
+     "definition": "independent testing and laboratory services.",
+     "note": ""
+    },
+    {
+     "id": "O03",
+     "name": "Nanotechnology and Advanced Materials",
+     "definition": "nanoscale technology and advanced materials.",
+     "note": ""
+    },
+    {
+     "id": "O04",
+     "name": "Space Technology and Services",
+     "definition": "space-related technology and services.",
+     "note": ""
+    },
+    {
+     "id": "O05",
+     "name": "Marine and Ocean Technology",
+     "definition": "marine research, engineering and ocean technologies.",
+     "note": ""
+    },
+    {
+     "id": "O06",
+     "name": "Geospatial and Mapping Services",
+     "definition": "geographic information, mapping and surveying technology.",
+     "note": ""
+    },
+    {
+     "id": "O07",
+     "name": "Forensic and Specialized Analysis",
+     "definition": "forensic and specialist analytical services.",
+     "note": ""
+    },
+    {
+     "id": "O08",
+     "name": "Innovation and Technology Transfer",
+     "definition": "commercialization and transfer of innovation.",
+     "note": ""
+    },
+    {
+     "id": "O09",
+     "name": "Specialized Industrial and Technical Services",
+     "definition": "**temporary \"under review\" holding category only.** A business placed here must be reclassified into a named category, or a new category must be proposed through taxonomy change control, within a set review period. It cannot be a permanent primary category.",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

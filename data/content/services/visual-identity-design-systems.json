@@ -1,0 +1,117 @@
+{
+ "slug": "visual-identity-design-systems",
+ "id": 137,
+ "macro": "cultures",
+ "tier": "extension",
+ "status": "draft",
+ "status_label": {
+  "en": "Draft",
+  "fr": "Brouillon",
+  "ar": "مسودة"
+ },
+ "draft_code": "X07",
+ "icon": "palette",
+ "bg": {
+  "primary": "K08",
+  "secondary": []
+ },
+ "placement": "Draft",
+ "placement_note": {
+  "en": "Draft extension service. A proposal only: it is not offered, not counted in the design ceiling and takes no applications. It becomes a core service only after a pilot rubric is written and the owner approves it.",
+  "fr": "Service d’extension à l’état de brouillon. Une simple proposition : il n’est pas proposé, n’entre pas dans le plafond de conception et n’accepte aucune candidature. Il ne devient service de base qu’après la rédaction d’une grille pilote et l’approbation du propriétaire.",
+  "ar": "خدمة امتداد في طور المسودة. مجرد مقترح: لا تُعرض ولا تدخل في السقف التصميمي ولا تقبل طلبات. لا تصبح خدمة أساسية إلا بعد كتابة معيار تجريبي وموافقة المالك."
+ },
+ "title": {
+  "en": "Visual Identity and Design Systems",
+  "fr": "Identité visuelle et systèmes de design",
+  "ar": "الهوية البصرية وأنظمة التصميم"
+ },
+ "short": {
+  "en": "Build design systems that keep a brand consistent across pages and languages.",
+  "fr": "Construire des systèmes de design qui gardent une marque cohérente entre pages et langues.",
+  "ar": "بناء أنظمة تصميم تحافظ على اتساق العلامة عبر الصفحات واللغات."
+ },
+ "abstract": {
+  "en": "Design-system packages: tokens, components, usage rules and right-to-left behaviour, handed over with the rules for using them.",
+  "fr": "Lots de systèmes de design : jetons, composants, règles d’usage et comportement de droite à gauche, remis avec les règles pour les utiliser.",
+  "ar": "حزم أنظمة تصميم: رموز تصميم ومكوّنات وقواعد استخدام وسلوك الكتابة من اليمين إلى اليسار، تُسلَّم مع قواعد استعمالها."
+ },
+ "long": [
+  {
+   "en": "A weekly package is a set of design-system packages: colour and type tokens, components with their states, accessibility notes and a right-to-left check for Arabic.",
+   "fr": "Un lot hebdomadaire est un ensemble de systèmes de design : jetons de couleur et de typographie, composants avec leurs états, notes d’accessibilité et contrôle de droite à gauche pour l’arabe.",
+   "ar": "الحزمة الأسبوعية مجموعة حزم أنظمة تصميم: رموز الألوان والخطوط ومكوّنات بحالاتها وملاحظات إمكانية الوصول وفحص الاتجاه من اليمين إلى اليسار للعربية."
+  },
+  {
+   "en": "Evidence today: W5D’s documented design system (tokens, components, three languages, right-to-left) is the working example. Brand ownership stays with the brand’s owner; the service delivers a system, not a trademark.",
+   "fr": "Preuve aujourd’hui : le système de design documenté de W5D (jetons, composants, trois langues, droite à gauche) en est l’exemple fonctionnel. La propriété de la marque reste à son titulaire ; le service livre un système, pas une marque déposée.",
+   "ar": "الدليل اليوم: نظام التصميم الموثَّق في W5D (رموز ومكوّنات وثلاث لغات واتجاه من اليمين إلى اليسار) هو المثال العملي. تبقى ملكية العلامة لصاحبها؛ والخدمة تُسلّم نظاماً لا علامة تجارية."
+  }
+ ],
+ "fields": {
+  "en": "visual design, design systems, typography, accessibility, right-to-left layout",
+  "fr": "design visuel, systèmes de design, typographie, accessibilité, mise en page de droite à gauche",
+  "ar": "التصميم البصري، أنظمة التصميم، الطباعة، إمكانية الوصول، التخطيط من اليمين إلى اليسار"
+ },
+ "diploma": "",
+ "cohort": "—",
+ "region": {
+  "en": "No regional commitment before approval; work would be remote.",
+  "fr": "Aucun engagement régional avant approbation ; le travail se ferait à distance.",
+  "ar": "لا التزام إقليمي قبل الموافقة؛ ويكون العمل عن بُعد."
+ },
+ "deliverables": [
+  {
+   "name": {
+    "en": "Design-system packages",
+    "fr": "Lots de systèmes de design",
+    "ar": "حزم أنظمة تصميم"
+   },
+   "unit": {
+    "en": "Design-system packages",
+    "fr": "Lots de systèmes de design",
+    "ar": "حزم أنظمة تصميم"
+   },
+   "target": 0
+  }
+ ],
+ "evidence": {
+  "en": "Source of record: token file, component list with states, accessibility notes, the brand owner’s approval of the rules and reviewer sign-off.",
+  "fr": "Pièces de référence : fichier de jetons, liste des composants avec états, notes d’accessibilité, approbation des règles par le titulaire de la marque et validation du relecteur.",
+  "ar": "مستندات مرجعية: ملف الرموز وقائمة المكوّنات بحالاتها وملاحظات إمكانية الوصول وموافقة صاحب العلامة على القواعد وتوقيع المراجع."
+ },
+ "kpi": {
+  "en": "No threshold is claimed. The acceptance thresholds are set in the pilot rubric before approval; until then this service has no target and no result.",
+  "fr": "Aucun seuil n’est annoncé. Les seuils d’acceptation sont fixés dans la grille pilote avant approbation ; d’ici là, ce service n’a ni cible ni résultat.",
+  "ar": "لا يُعلَن أي حد. تُحدَّد حدود القبول في المعيار التجريبي قبل الموافقة؛ وإلى ذلك الحين لا هدف لهذه الخدمة ولا نتيجة."
+ },
+ "boundary": {
+  "en": "brand usage rules stay with the owner of the brand",
+  "fr": "les règles d’usage de la marque restent au titulaire de la marque",
+  "ar": "تبقى قواعد استخدام العلامة لدى صاحبها"
+ },
+ "depends": [
+  {
+   "slug": "digital-storytelling",
+   "id": 24
+  },
+  {
+   "slug": "publishing",
+   "id": 9
+  }
+ ],
+ "feeds": [],
+ "sdg": [
+  {
+   "goal": "8",
+   "target": "8.3"
+  }
+ ],
+ "risks": [
+  {
+   "en": "A system is applied against its owner’s brand rules → record the owner’s approval of the rules before handover.",
+   "fr": "Un système est appliqué contre les règles de marque de son titulaire → consigner l’approbation des règles par le titulaire avant la remise.",
+   "ar": "يُطبَّق نظام ضد قواعد علامة صاحبه ← سجّل موافقة صاحب العلامة على القواعد قبل التسليم."
+  }
+ ]
+}

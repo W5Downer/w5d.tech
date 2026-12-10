@@ -8,7 +8,7 @@ The public preview at `w5d.metax.academy` presents W5D as **“a company and a w
 |---|---|---|---|
 | **2030B** | Live / building | Appears as a dated horizon marker; the site labels itself “2030B Building” | The dossier’s planning horizon is pre-2027 hiring; 2030B is the longer strategic frame |
 | **MetaX Academy** | Live | One of the five programmes, each dated; site linked | The academy layer that forms capability for the 130 services |
-| **KernID** | Concept | Listed as a concept with dated status | Identity/credential layer; closest to the Dyon identity-linked account system described in the README |
+| **KernID** | Concept | Listed as a concept with dated status | Identity/credential layer; a concept only; not part of Dyon (a separate local-first ledger) — corrected 2026-12-05 |
 | **SelfAI** | Concept | Listed as a concept; separate web search shows SelfAI as an external research framework, not necessarily W5D-owned | Possibly a meta-solution for self-training AI agents; not yet mapped to a specific service |
 | **Ontology Department** | Live | One of the listed projects; “Ontology Department” appears as a live item | The organisational home of the five-macro / 130-service ontology |
 | **كن أعلم** (“Be More Knowing” / the eleventh project) | Draft / listed | Arabic-language project; appears in the project registry | Likely an Arabic-language knowledge/capability programme, not yet specified in the dossier |
