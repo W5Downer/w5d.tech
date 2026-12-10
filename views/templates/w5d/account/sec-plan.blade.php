@@ -75,4 +75,4 @@
     @foreach($pl_weekly as $r)<tr class="border-t border-slate-200 dark:border-white/10"><td class="p-3 tabular-nums">{{ $r['week_id'] }}</td><td class="p-3">{{ \W5D\Certificate::serviceTitle((string)$r['service_slug']) }}</td><td class="p-3 text-end tabular-nums">{{ $r['reports'] }}</td><td class="p-3 text-end tabular-nums">{{ $r['approved'] }}</td></tr>@endforeach
   </tbody></table></div>@endif
 @endif
-<p class="mt-8 text-xs text-slate-600 dark:text-slate-400">{{ __('limits.returns') }}</p>
+<p class="mt-8 text-xs text-slate-600 dark:text-slate-400">{{ \W5D\SiteMessages::html('account_note') }}</p>

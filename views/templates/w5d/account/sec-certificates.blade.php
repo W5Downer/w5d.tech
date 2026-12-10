@@ -44,10 +44,10 @@
   <ul class="mt-3 grid gap-3 sm:grid-cols-2">
     @foreach($c_fees as $f)
       <li class="rounded-2xl border border-slate-200 dark:border-white/10 p-4 flex flex-wrap items-center justify-between gap-3" data-fee="{{ $f['id'] }}">
-        <div><p class="eyebrow">{{ \W5D\Billing::kindLabel((string)$f['kind']) }}@if((int)$f['level'] > 0) · L{{ $f['level'] }}@endif</p><p class="font-semibold">{{ $f['name'] }}</p><p class="text-sm tabular-nums text-slate-600 dark:text-slate-300">{{ number_format((float)$f['amount'], 2) }} {{ \W5D\Billing::currency() }}</p></div>
+        <div><p class="eyebrow">{{ \W5D\Billing::kindLabel((string)$f['kind']) }}@if((int)$f['level'] > 0) · L{{ $f['level'] }}@endif</p><p class="font-semibold">{{ col3($f, 'name') }}</p><p class="text-sm tabular-nums text-slate-600 dark:text-slate-300">{{ number_format((float)$f['amount'], 2) }} {{ \W5D\Billing::currency() }}</p></div>
         <form method="post" action="{{ url('/account/fee/buy') }}">{!! csrf_field() !!}<input type="hidden" name="fee" value="{{ $f['id'] }}"><button class="btn-focus" type="submit">{{ tr3('Pay this fee', 'Payer ces frais', 'ادفع هذه الرسوم') }}</button></form>
       </li>
     @endforeach
   </ul>
 @endif
-<p class="mt-8 text-xs text-slate-600 dark:text-slate-400">{{ __('limits.returns') }}</p>
+<p class="mt-8 text-xs text-slate-600 dark:text-slate-400">{{ \W5D\SiteMessages::html('account_note') }}</p>

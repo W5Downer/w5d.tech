@@ -26,7 +26,7 @@
         </fieldset>
         <button type="submit" class="btn-peak w-full">{{ tr3('Continue', 'Continuer', 'متابعة') }}</button>
       </form>
-      <p class="mt-6 text-xs text-slate-600 dark:text-slate-400">{{ __('limits.returns') }}</p>
+      <p class="mt-6 text-xs text-slate-600 dark:text-slate-400">{{ \W5D\SiteMessages::html('checkout_note') }}</p>
     </div>
   </div>
 </section>

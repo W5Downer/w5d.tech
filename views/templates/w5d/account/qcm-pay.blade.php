@@ -11,7 +11,7 @@
 <section class="py-14 sm:py-20">
   <div class="mx-auto max-w-xl px-4 sm:px-6">
     <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/5 p-6 sm:p-8">
-      <p class="eyebrow">{{ $p['ref'] }} · {{ $p['rule_name'] }}</p>
+      <p class="eyebrow">{{ $p['ref'] }} · {{ col3($p, 'rule_name') }}</p>
       <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">{{ $title }}</h1>
       <p class="mt-3 text-slate-600 dark:text-slate-300">{{ __('acct.pay_steps') }}</p>
       @if(!empty($flash))<p class="mt-4 rounded-lg p-3 text-sm bg-emerald-500/10 border border-emerald-500/40" role="status" data-swal-flash data-kind="{{ ($flash['kind'] ?? 'ok') === 'ok' ? 'ok' : (($flash['kind'] ?? '') === 'info' ? 'info' : 'error') }}">{{ t($flash['msg']) }}</p>@endif
@@ -27,14 +27,14 @@
       @if(!in_array($p['status'], ['verified', 'used'], true))
       <form method="post" action="{{ url('/account/qcm/pay/' . $p['ref'] . '/') }}" class="mt-6 space-y-4" novalidate>
         {!! csrf_field() !!}<input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
-        <x-form-field name="sender_gsm" :label="__('acct.pay_sender')" type="tel" :required="true" :value="$p['sender_gsm'] ?? ''" :errors="$errors" />
+        <x-form-field name="sender_gsm" :label="__('acct.pay_sender')" type="tel" :required="true" :value="$p['sender_gsm'] ?? \W5D\Gate::walletPhone()" :errors="$errors" />
         <x-form-field name="txn_ref" :label="__('acct.pay_txn')" :required="true" :value="$p['txn_ref'] ?? ''" :errors="$errors" />
         <button type="submit" class="btn-peak w-full">{{ __('acct.pay_submit') }}</button>
       </form>
       @else
       <p class="mt-6"><a class="btn-peak" href="{{ url('/account/qcm/') }}">{{ tr3('Back to QCM rounds', 'Retour aux sessions QCM', 'العودة إلى جولات الاختبار') }}</a></p>
       @endif
-      <p class="mt-6 text-xs text-slate-600 dark:text-slate-400">{{ __('limits.returns') }}</p>
+      <p class="mt-6 text-xs text-slate-600 dark:text-slate-400">{{ \W5D\SiteMessages::html('checkout_note') }}</p>
     </div>
   </div>
 </section>

@@ -21,12 +21,23 @@
         <p class="mt-4 rounded-lg bg-red-500/10 border border-red-500/40 p-3 text-sm" role="alert" data-swal-flash data-kind="error">{{ t($errors['_form']) }}</p>
       @endif
       @if(!empty($devLink))
-        <p class="mt-4 rounded-lg bg-amber-500/10 border border-amber-500/40 p-3 text-xs break-all" role="note">DEV ONLY (MAIL_DRIVER=log): <a class="underline" href="{{ $devLink }}">{{ $devLink }}</a></p>
+        <p class="mt-4 rounded-lg bg-amber-500/10 border border-amber-500/40 p-3 text-xs break-all" role="note">{{ tr3('DEV ONLY', 'DEV UNIQUEMENT', 'للتطوير فقط') }} (MAIL_DRIVER=log): <a class="underline" href="{{ $devLink }}">{{ $devLink }}</a></p>
       @endif
 
       @if($mode === 'notice')
         <p class="mt-4 text-slate-600 dark:text-slate-300">{{ t($text) }}</p>
-        <p class="mt-6"><a class="btn-peak" href="{{ url('/account/login/') . $nextQ }}">{{ __('acct.login') }}</a></p>
+        @if(!empty($resendForm))
+          <form method="post" action="{{ url('/account/resend/') }}" class="mt-6 space-y-4" novalidate>
+            {!! csrf_field() !!}
+            <input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+            {!! \W5D\Integrations::field() !!}
+            <x-form-field name="email" :label="__('acct.email')" type="email" :required="true" :errors="$errors" />
+            <button type="submit" class="btn-peak w-full">{{ __('acct.resend') }}</button>
+          </form>
+          <p class="mt-4 text-sm"><a class="btn-link" href="{{ url('/account/login/') . $nextQ }}">{{ __('acct.login') }}</a></p>
+        @else
+          <p class="mt-6"><a class="btn-peak" href="{{ url('/account/login/') . $nextQ }}">{{ __('acct.login') }}</a></p>
+        @endif
 
       @elseif($mode === 'login')
         <form method="post" action="{{ url('/account/login/') . $nextQ }}" class="mt-6 space-y-4" novalidate>
@@ -67,7 +78,7 @@
           {!! \W5D\Integrations::field() !!}
           <x-form-field name="name" :label="__('acct.name')" :required="true" :errors="$errors" />
           <x-form-field name="email" :label="__('acct.email')" type="email" :required="true" :errors="$errors" />
-          <x-form-field name="role" :label="__('acct.role')" type="select" :options="['user' => __('acct.role_user'), 'investor' => __('acct.role_investor'), 'customer' => __('acct.role_customer')]" :errors="$errors" />
+          <x-form-field name="role" :label="__('acct.role')" type="select" :options="['user' => __('acct.role_user'), 'contributor' => __('acct.role_contributor'), 'customer' => __('acct.role_customer')]" :errors="$errors" />
           <x-form-field name="password" :label="__('acct.password')" type="password" autocomplete="new-password" :required="true" :hint="__('acct.pw_hint')" :errors="$errors" />
           <x-form-field name="password2" :label="__('acct.password2')" type="password" autocomplete="new-password" :required="true" :errors="$errors" />
           <x-form-field name="accept" :label="__('acct.accept') . ' ([' . __('cta.read_limits') . '](/trust/statement/))'" type="checkbox" :required="true" :errors="$errors" />

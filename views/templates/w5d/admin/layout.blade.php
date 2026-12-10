@@ -33,20 +33,29 @@
       <button type="button" data-admin-nav-toggle class="btn-ghost rounded-lg w-10 h-10 inline-flex items-center justify-center shrink-0" aria-label="{{ __('nav.menu') }}" aria-controls="adminNav" aria-expanded="false">{{ icon('menu', 'w-5 h-5') }}</button></span>
     </header>
     <div class="admin-backdrop lg:hidden" data-admin-nav-close></div>
-    <aside id="adminNav" class="admin-nav" aria-label="Admin" aria-hidden="true">
+    <aside id="adminNav" class="admin-nav" aria-label="{{ tr3('Admin', 'Administration', 'الإدارة') }}" aria-hidden="true">
       <div class="px-5 py-4 flex items-center justify-between gap-3">
         <a href="{{ admin_url() }}" class="flex items-center gap-2 min-w-0">
           <img src="{{ asset('images/logo.svg') }}" alt="" width="40" height="19" class="h-7 w-auto shrink-0" decoding="async">
           <span class="min-w-0"><span class="block font-display font-bold leading-tight text-slate-900 dark:text-white truncate">{{ __('admin.title') }}</span><span class="block text-xs text-slate-600 dark:text-slate-400 truncate">{{ $user['name'] ?? '' }} · {{ $user['role'] ?? '' }}</span></span>
         </a>
-        <button type="button" data-admin-nav-close class="lg:hidden btn-ghost rounded-lg w-9 h-9 inline-flex items-center justify-center shrink-0" aria-label="Close">{{ icon('x', 'w-5 h-5') }}</button>
+        <button type="button" data-admin-nav-close class="lg:hidden btn-ghost rounded-lg w-9 h-9 inline-flex items-center justify-center shrink-0" aria-label="{{ tr3('Close', 'Fermer', 'إغلاق') }}">{{ icon('x', 'w-5 h-5') }}</button>
       </div>
-      <nav class="px-3 pb-4 grid grid-cols-1 gap-0.5 text-sm">
-        @foreach($menus as $m)
-          @php $href = $m['slug'] === 'command-center' ? admin_url() : admin_url($m['slug'] . '/'); @endphp
-          <a href="{{ $href }}" class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 transition {{ ($active ?? '') === $m['slug'] ? 'bg-brand-500/15 text-brand-700 dark:text-brand-300 font-semibold' : 'hover:bg-slate-500/10' }}" @if(($active ?? '') === $m['slug']) aria-current="page" @endif>
-            {{ icon($m['icon'], 'w-4 h-4 shrink-0') }}<span class="truncate">{{ t($m['label']) }}</span>
-          </a>
+      <nav class="px-3 pb-4 text-sm" aria-label="{{ tr3('Sections', 'Rubriques', 'الأقسام') }}">
+        @php $groups = $menuGroups ?? []; $cur = ($active ?? ''); @endphp
+        @foreach($groups as $g)
+          @php $open = count(array_filter($g['items'], fn($x) => $x['slug'] === $cur)) > 0 || ($cur === '' && $g['slug'] === 'overview'); @endphp
+          <details class="admin-group" data-admin-group="{{ $g['slug'] }}" @if($open) open @endif>
+            <summary class="admin-group-head">{{ icon($g['icon'], 'w-4 h-4 shrink-0') }}<span class="truncate">{{ t($g['label']) }}</span><span class="admin-group-n">{{ count($g['items']) }}</span>{{ icon('chevron-down', 'w-4 h-4 shrink-0 admin-group-chev') }}</summary>
+            <div class="grid grid-cols-1 gap-0.5 pb-1">
+              @foreach($g['items'] as $m)
+                @php $href = $m['slug'] === 'command-center' ? admin_url() : admin_url($m['slug'] . '/'); @endphp
+                <a href="{{ $href }}" class="flex items-center gap-2.5 rounded-lg ps-5 pe-3 py-2 transition {{ $cur === $m['slug'] ? 'bg-brand-500/15 text-brand-700 dark:text-brand-300 font-semibold' : 'hover:bg-slate-500/10' }}" @if($cur === $m['slug']) aria-current="page" @endif>
+                  {{ icon($m['icon'], 'w-4 h-4 shrink-0') }}<span class="truncate">{{ t($m['label']) }}</span>
+                </a>
+              @endforeach
+            </div>
+          </details>
         @endforeach
       </nav>
       <div class="px-5 pb-3">

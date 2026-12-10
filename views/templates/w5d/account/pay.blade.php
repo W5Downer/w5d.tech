@@ -46,14 +46,14 @@
       <form method="post" action="{{ url('/pay/' . $o['ref'] . '/') . '?s=' . $sig }}" class="mt-6 space-y-4" novalidate>
         {!! csrf_field() !!}<input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
         @php $isPhone = \W5D\Gateways::senderIsPhone($m); $gd = \W5D\Gateways::guide($m); @endphp
-        <x-form-field name="sender_gsm" :label="$isPhone ? __('acct.pay_sender') : tr3('Sender name or account', 'Nom ou compte de l’émetteur', 'اسم أو حساب المرسل')" :type="$isPhone ? 'tel' : 'text'" :required="true" :value="$p['sender_gsm'] ?? ($isPhone ? ($o['phone'] ?? '') : '')" :errors="$errors" />
+        <x-form-field name="sender_gsm" :label="$isPhone ? __('acct.pay_sender') : tr3('Sender name or account', 'Nom ou compte de l’émetteur', 'اسم أو حساب المرسل')" :type="$isPhone ? 'tel' : 'text'" :required="true" :value="$p['sender_gsm'] ?? ($isPhone ? (\W5D\Payments::tnGsm((string)($o['phone'] ?? '')) ?? \W5D\Gate::walletPhone()) : '')" :errors="$errors" />
         <x-form-field name="txn_ref" :label="__('acct.pay_txn')" :required="true" :value="$p['txn_ref'] ?? ''" :errors="$errors" />
         <button type="submit" class="btn-peak w-full">{{ __('acct.pay_submit') }}</button>
       </form>
       @endif
       @if(!empty($canChange))<p class="mt-4 text-sm"><a class="btn-link" href="{{ url('/pay/' . $o['ref'] . '/') . '?s=' . $sig . '&change=1' }}">{{ tr3('Pay another way', 'Payer autrement', 'ادفع بطريقة أخرى') }}</a></p>@endif
       @if(!empty($inv))<p class="mt-2 text-sm"><a class="btn-link" href="{{ \W5D\Billing::viewLink((string)$inv['number']) }}">{{ tr3('View the invoice', 'Voir la facture', 'عرض الفاتورة') }}</a></p>@endif
-      <p class="mt-6 text-xs text-slate-600 dark:text-slate-400">{{ __('limits.returns') }}</p>
+      <p class="mt-6 text-xs text-slate-600 dark:text-slate-400">{{ \W5D\SiteMessages::html('checkout_note') }}</p>
     </div>
   </div>
 </section>

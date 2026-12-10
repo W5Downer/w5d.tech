@@ -8,7 +8,7 @@
   <form method="post" action="{{ url('/account/affiliate/apply/') }}" class="mt-6 max-w-xl space-y-4" novalidate>
     {!! csrf_field() !!}
     <x-form-field name="pitch" type="textarea" :label="tr3('How will you share W5D? (optional)', 'Comment partagerez-vous W5D ? (facultatif)', 'كيف ستشارك W5D؟ (اختياري)')" :errors="$errors" :rows="3" />
-    <x-form-field name="payout_gsm" type="tel" :label="tr3('D17 number for payouts (optional now)', 'Numéro D17 pour les paiements (facultatif pour l’instant)', 'رقم D17 للصرف (اختياري الآن)')" :hint="'+216 · 8 ' . tr3('digits', 'chiffres', 'أرقام')" :errors="$errors" />
+    <x-form-field name="payout_gsm" type="tel" :label="tr3('D17 number for payouts (optional now)', 'Numéro D17 pour les paiements (facultatif pour l’instant)', 'رقم D17 للصرف (اختياري الآن)')" :value="\W5D\Gate::walletPhone()" :hint="'+216 · 8 ' . tr3('digits', 'chiffres', 'أرقام')" :errors="$errors" />
     <x-form-field name="accept" type="checkbox" :label="tr3('I accept the programme rules: no spam, no promised income, honest descriptions only.', 'J’accepte les règles du programme : pas de spam, pas de revenu promis, descriptions honnêtes uniquement.', 'أقبل قواعد البرنامج: لا رسائل مزعجة ولا دخل موعود ووصف صادق فقط.')" :required="true" :errors="$errors" />
     <button class="btn-peak" type="submit">{{ tr3('Join the programme', 'Rejoindre le programme', 'انضم إلى البرنامج') }}</button>
   </form>
@@ -55,4 +55,4 @@
     <ul class="mt-3 space-y-2 max-w-xl">@foreach($a_pays as $x)<li class="rounded-xl border border-slate-200 dark:border-white/10 p-3 text-sm flex justify-between gap-3"><span>{{ number_format((float)$x['amount'], 2) }} {{ $cur }} <span class="text-xs text-slate-600 dark:text-slate-400">· {{ substr((string)$x['created_at'], 0, 10) }}@if($x['txn_ref']) · {{ $x['txn_ref'] }}@endif</span></span><span class="rounded-full px-2 py-0.5 text-xs h-fit {{ $stl($x['status'] === 'paid' ? 'verified' : ($x['status'] === 'rejected' ? 'rejected' : 'pending')) }}">{{ $x['status'] }}</span></li>@endforeach</ul>
   @endif
 @endif
-<p class="mt-8 text-xs text-slate-600 dark:text-slate-400">{{ __('limits.returns') }} {{ tr3('Affiliate commissions are not a salary and are never guaranteed.', 'Les commissions d’affiliation ne sont pas un salaire et ne sont jamais garanties.', 'عمولات الإحالة ليست راتبا ولا تُضمن أبدا.') }}</p>
+<p class="mt-8 text-xs text-slate-600 dark:text-slate-400">{{ \W5D\SiteMessages::html('account_note') }} {{ tr3('Affiliate commissions are not a salary and are never guaranteed.', 'Les commissions d’affiliation ne sont pas un salaire et ne sont jamais garanties.', 'عمولات الإحالة ليست راتبا ولا تُضمن أبدا.') }}</p>

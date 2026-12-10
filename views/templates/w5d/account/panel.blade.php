@@ -70,7 +70,7 @@
           <h2 class="mt-8 font-display text-lg font-semibold">{{ __('acct.notifications') }}</h2>
           <ul class="mt-3 space-y-2">@foreach(array_slice($d['notes'], 0, 3) as $n)<li class="rounded-xl border border-slate-200 dark:border-white/10 p-3 text-sm"><strong>{{ $n['title'] }}</strong> <span class="text-slate-600 dark:text-slate-400">· {{ $n['body'] }}</span></li>@endforeach</ul>
         @endif
-        <p class="mt-8 text-xs text-slate-600 dark:text-slate-400">{{ __('limits.jobs') }}</p>
+        <p class="mt-8 text-xs text-slate-600 dark:text-slate-400">{{ \W5D\SiteMessages::html('account_note') }}</p>
 
       @elseif($panel === 'api')
         <div class="mt-6">@include('partials.api-guide', ['guide' => $guide, 'tabs' => $tabs, 'as' => $as, 'tab_base' => $tab_base, 'role' => $role])</div>
@@ -98,7 +98,11 @@
             <thead class="text-start text-xs uppercase text-slate-600 dark:text-slate-400"><tr><th class="p-3 text-start">{{ __('acct.order') }}</th><th class="p-3 text-start">{{ __('lbl.parts') }}</th><th class="p-3 text-start">{{ __('lbl.days') }}</th><th class="p-3 text-start">{{ __('acct.amount') }}</th><th class="p-3 text-start">{{ __('acct.status') }}</th></tr></thead>
             <tbody>@foreach($d['orders'] as $o)<tr class="border-t border-slate-200 dark:border-white/10"><td class="p-3 font-mono">{{ $o['ref'] }}</td><td class="p-3">{{ $o['parts_per_day'] ?? '' }}</td><td class="p-3">{{ $o['days'] ?? '' }}</td><td class="p-3">{{ number_format((float)($o['total'] ?? 0), 2) }} {{ $o['currency'] ?? '' }}</td><td class="p-3"><span class="rounded-full px-2 py-0.5 text-xs {{ $stl($o['pay_status'] ?? $o['status']) }}">{{ $stx($o['pay_status'] ?? $o['status']) }}</span></td></tr>@endforeach</tbody>
           </table></div>
-          <p class="mt-4"><a class="btn-ghost" href="{{ url('/subscription/manage/') }}">{{ __('acct.go_manage') }}</a></p>
+          @php $grants = \W5D\Benefits::forEmail((string)$u['email']); @endphp
+          <h2 class="mt-8 font-display text-lg font-semibold">{{ tr3('Benefits of your parts', 'Avantages de vos parts', 'مزايا حصصك') }}</h2>
+          @if(!$grants)<p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{{ tr3('Benefits appear here once a payment is verified.', 'Les avantages apparaissent ici dès qu’un paiement est vérifié.', 'تظهر المزايا هنا عند التحقق من دفعة.') }}</p>
+          @else<ul class="mt-3 space-y-2 max-w-2xl" data-grants>@foreach($grants as $g)<li class="rounded-xl border border-slate-200 dark:border-white/10 p-3 text-sm flex flex-wrap justify-between gap-2"><span><strong>{{ col3($g, 'name') }}</strong> <span class="font-mono text-xs">{{ $g['order_ref'] }}</span><span class="block text-xs text-slate-600 dark:text-slate-400">{{ rtrim(rtrim(number_format((float)$g['units'] - (float)$g['used'], 1), '0'), '.') }} / {{ rtrim(rtrim(number_format((float)$g['units'], 1), '0'), '.') }}@if($g['expires_at']) · {{ substr((string)$g['expires_at'], 0, 10) }}@endif</span></span><span class="rounded-full px-2 py-0.5 text-xs h-fit {{ $stl($g['status'] === 'granted' ? 'verified' : 'pending') }}">{{ $g['status'] }}</span></li>@endforeach</ul>@endif
+          <p class="mt-6"><a class="btn-ghost" href="{{ url('/subscription/manage/') }}">{{ __('acct.go_manage') }}</a></p>
         @endif
 
       @elseif($panel === 'payments')
@@ -112,12 +116,12 @@
         @endif
 
       @elseif($panel === 'applications')
-        @php $any = $d['applicant'] || $d['managers'] || $d['investor']; @endphp
+        @php $any = $d['applicant'] || $d['managers'] || $d['contributor']; @endphp
         @if(!$any)<p class="mt-6 text-slate-600 dark:text-slate-300">{{ __('acct.none_apps') }}</p>
           <p class="mt-4 flex flex-wrap gap-3"><a class="btn-peak" href="{{ url('/app/register/') }}">{{ __('cta.register') }}</a><a class="btn-ghost" href="{{ url('/careers/managers/') }}">{{ __('cta.manager') }}</a></p>
         @else
           <ul class="mt-6 space-y-3">
-            @if($d['investor'])<li class="rounded-2xl border border-slate-200 dark:border-white/10 p-4"><p class="font-semibold">{{ __('acct.kind_investor') }}</p><p class="text-xs text-slate-600 dark:text-slate-400">{{ $d['investor']['ref'] ?? '' }}</p></li>@endif
+            @if($d['contributor'])<li class="rounded-2xl border border-slate-200 dark:border-white/10 p-4"><p class="font-semibold">{{ __('acct.kind_contributor') }}</p><p class="text-xs text-slate-600 dark:text-slate-400">{{ $d['contributor']['ref'] ?? '' }}</p></li>@endif
             @if($d['applicant'])<li class="rounded-2xl border border-slate-200 dark:border-white/10 p-4 flex justify-between"><div><p class="font-semibold">{{ __('acct.kind_applicant') }}</p><p class="text-xs text-slate-600 dark:text-slate-400">{{ $d['applicant']['ref'] ?? '' }}</p></div><span class="rounded-full px-2 py-0.5 text-xs h-fit {{ $stl($d['applicant']['status']) }}">{{ $d['applicant']['status'] }}</span></li>@endif
             @foreach($d['managers'] as $m)<li class="rounded-2xl border border-slate-200 dark:border-white/10 p-4 flex justify-between"><div><p class="font-semibold">{{ __('acct.kind_manager') }} · {{ $m['macro_slug'] }}</p><p class="text-xs text-slate-600 dark:text-slate-400">{{ $m['ref'] }}</p></div><span class="rounded-full px-2 py-0.5 text-xs h-fit {{ $stl($m['status']) }}">{{ $m['status'] }}</span></li>@endforeach
           </ul>

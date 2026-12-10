@@ -16,6 +16,34 @@
     <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">{{ $meta['rule'] ?? $title }}</h1>
 
     @if($open)
+      @if(!empty($fs))
+      <div class="qcm-gate" data-qcm-gate role="dialog" aria-modal="true" aria-labelledby="qcm-gate-t" aria-describedby="qcm-gate-d"
+           data-entered="{{ (int)($a['fullscreen'] ?? 0) }}" data-guard-url="{{ url('/account/qcm/guard/') }}"
+           data-max="{{ (int)$maxExits }}" data-graded="{{ $a['purpose'] === 'practice' ? 0 : 1 }}" data-exits="{{ (int)($a['exits'] ?? 0) }}"
+           data-t-exit="{{ tr3('You left full screen. Return to it to continue; the timer did not stop.', 'Vous avez quitté le plein écran. Revenez-y pour continuer ; le chronomètre ne s’est pas arrêté.', 'غادرت وضع ملء الشاشة. ارجع إليه للمتابعة؛ لم يتوقف المؤقت.') }}"
+           data-t-hidden="{{ tr3('You left this tab. Return to full screen to continue; the timer did not stop.', 'Vous avez quitté cet onglet. Revenez en plein écran pour continuer ; le chronomètre ne s’est pas arrêté.', 'غادرت هذه التبويبة. ارجع إلى ملء الشاشة للمتابعة؛ لم يتوقف المؤقت.') }}"
+           data-t-reload="{{ tr3('This round was reloaded. Return to full screen to continue; the timer did not stop.', 'Cette session a été rechargée. Revenez en plein écran pour continuer ; le chronomètre ne s’est pas arrêté.', 'أُعيد تحميل هذه الجولة. ارجع إلى ملء الشاشة للمتابعة؛ لم يتوقف المؤقت.') }}"
+           data-t-denied="{{ tr3('Your browser refused full screen. Try the button again.', 'Votre navigateur a refusé le plein écran. Essayez à nouveau le bouton.', 'رفض المتصفح ملء الشاشة. جرّب الزر مرة أخرى.') }}"
+           data-t-left="{{ tr3('exits left in this graded round', 'sorties restantes dans cette session notée', 'مرات خروج متبقية في هذه الجولة المصحَّحة') }}"
+           data-t-link="{{ tr3('Links are disabled until you submit this round.', 'Les liens sont désactivés jusqu’à l’envoi de cette session.', 'الروابط معطّلة إلى أن ترسل هذه الجولة.') }}">
+        <div class="qcm-gate-card">
+          <p class="eyebrow">{{ icon('shield-check', 'w-4 h-4 inline') }} {{ tr3('Secure round', 'Session sécurisée', 'جولة مؤمَّنة') }}</p>
+          <h2 id="qcm-gate-t" class="mt-1 font-display text-2xl font-bold">{{ tr3('This round runs in full screen', 'Cette session se déroule en plein écran', 'تجري هذه الجولة بملء الشاشة') }}</h2>
+          <p id="qcm-gate-d" class="mt-3 text-sm text-slate-600 dark:text-slate-300">{{ tr3('To keep the round fair, the questions appear only in full screen and in this window. No new window or tab opens, and links stay off, until you submit your answers.', 'Pour que la session reste équitable, les questions n’apparaissent qu’en plein écran et dans cette fenêtre. Aucune nouvelle fenêtre ni aucun onglet ne s’ouvre, et les liens restent désactivés, jusqu’à l’envoi de vos réponses.', 'للحفاظ على عدالة الجولة تظهر الأسئلة بملء الشاشة وفي هذه النافذة فقط. لا تُفتح نافذة أو تبويبة جديدة وتبقى الروابط معطّلة إلى أن ترسل إجاباتك.') }}</p>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc ms-5">
+            <li>{{ tr3('The timer is already running on the server: it does not wait for you.', 'Le chronomètre tourne déjà côté serveur : il ne vous attend pas.', 'المؤقت يعمل بالفعل على الخادم: ولا ينتظرك.') }}</li>
+            <li>{{ tr3('Leaving full screen or the tab is recorded and shown to the reviewers.', 'Quitter le plein écran ou l’onglet est enregistré et visible des examinateurs.', 'تُسجَّل مغادرة ملء الشاشة أو التبويبة ويراها المراجعون.') }}</li>
+            @if($a['purpose'] !== 'practice' && $maxExits > 0)<li>{{ tr3('In a graded round, more than', 'Dans une session notée, plus de', 'في الجولة المصحَّحة، أكثر من') }} {{ $maxExits }} {{ tr3('exits close the round and score what was saved.', 'sorties closent la session et notent ce qui a été enregistré.', 'مرات خروج تُغلق الجولة وتُصحَّح بما تم حفظه.') }}</li>@endif
+            <li>{{ tr3('This is a deterrent, not a proof: it cannot see other devices.', 'C’est un moyen dissuasif, pas une preuve : il ne voit pas les autres appareils.', 'هذا رادع وليس إثباتا: فهو لا يرى الأجهزة الأخرى.') }}</li>
+          </ul>
+          <p class="mt-3 text-sm font-semibold text-amber-700 dark:text-amber-300" data-qcm-gate-msg role="alert" aria-live="assertive"></p>
+          <p class="mt-5"><button type="button" class="btn-peak" data-qcm-fs>{{ icon('maximize', 'w-4 h-4') }} {{ tr3('Begin in full screen', 'Commencer en plein écran', 'ابدأ بملء الشاشة') }}</button></p>
+          <p class="mt-3 hidden text-xs text-slate-600 dark:text-slate-400" data-qcm-nofs>{{ tr3('This browser cannot do full screen (for example iPhone Safari). You may continue here; the round is marked as run without full screen.', 'Ce navigateur ne gère pas le plein écran (par exemple Safari sur iPhone). Vous pouvez continuer ici ; la session est marquée comme faite sans plein écran.', 'لا يدعم هذا المتصفح ملء الشاشة (مثل سفاري على آيفون). يمكنك المتابعة هنا؛ وتُوسَم الجولة بأنها بلا ملء شاشة.') }}</p>
+          <p class="mt-2 hidden" data-qcm-nofs-go><button type="button" class="btn-focus" data-qcm-continue>{{ tr3('Continue without full screen', 'Continuer sans plein écran', 'المتابعة بدون ملء الشاشة') }}</button></p>
+        </div>
+      </div>
+      @endif
+      <div data-qcm-wrap>
       <div class="qcm-bar sticky top-16 z-20 mt-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-[#0b0b18]/90 backdrop-blur p-3 flex flex-wrap items-center gap-3 justify-between" data-qcm-bar>
         <p class="flex items-center gap-2 font-mono text-lg font-semibold" aria-live="off">{{ icon('timer', 'w-5 h-5 text-violet-500') }}<span data-qcm-clock data-left="{{ $left }}" dir="ltr">{{ sprintf('%02d:%02d', intdiv($left, 60), $left % 60) }}</span></p>
         <p class="text-sm text-slate-600 dark:text-slate-300"><span data-qcm-count>0</span> / {{ $total }} {{ tr3('answered', 'répondues', 'تمت الإجابة') }} · {{ tr3('pass at', 'réussite à', 'النجاح عند') }} {{ $meta['pass_pct'] ?? 70 }}%</p>
@@ -52,8 +80,10 @@
           <button type="button" class="btn-ghost hidden" data-qcm-next>{{ tr3('Next', 'Suivant', 'التالي') }}</button>
           <button type="submit" class="btn-peak" data-qcm-submit data-confirm-text="{{ tr3('Some questions are unanswered. Submit anyway?', 'Certaines questions restent sans réponse. Soumettre quand même ?', 'بعض الأسئلة بلا إجابة. هل ترسل رغم ذلك؟') }}">{{ icon('circle-check', 'w-4 h-4') }} {{ tr3('Submit my answers', 'Soumettre mes réponses', 'أرسل إجاباتي') }}</button>
         </nav>
+        <p class="mt-4 text-xs text-slate-600 dark:text-slate-400" data-qcm-linknote></p>
         <p class="mt-4 text-xs text-slate-600 dark:text-slate-400">{{ tr3('Your answers are saved as you go. When the timer ends the round is closed and scored with what was saved.', 'Vos réponses sont enregistrées au fil de l’eau. À la fin du chronomètre, la session est close et notée avec ce qui a été enregistré.', 'تُحفظ إجاباتك أثناء التقدم. عند انتهاء المؤقت تُغلق الجولة وتُصحَّح بما تم حفظه.') }}</p>
       </form>
+      </div>
     @else
       @php $pct = (float)$a['score_pct']; $pass = (int)$a['passed'] === 1; @endphp
       <div class="mt-6 rounded-2xl border p-6 text-center {{ $pass ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-amber-500/40 bg-amber-500/10' }}" data-qcm-result="{{ $pass ? 'passed' : 'failed' }}">
@@ -66,6 +96,7 @@
         @elseif(!$pass)
           <p class="mt-3 text-sm">{{ tr3('A practice round is free and shows the right answers. Try again when the wait on the round allows it.', 'Un entraînement est gratuit et montre les bonnes réponses. Réessayez quand l’attente de la session le permet.', 'التدريب مجاني ويُظهر الإجابات الصحيحة. حاول مجددا عندما يسمح انتظار الجولة.') }}</p>
         @endif
+        @if(!empty($a['nofs']) || !empty($a['exits']) || !empty($a['fullscreen']))<p class="mt-2 text-xs text-slate-600 dark:text-slate-400" data-qcm-integrity>{{ !empty($a['fullscreen']) ? tr3('Full screen: yes', 'Plein écran : oui', 'ملء الشاشة: نعم') : tr3('Full screen: no', 'Plein écran : non', 'ملء الشاشة: لا') }} · {{ tr3('exits', 'sorties', 'مرات الخروج') }}: {{ (int)$a['exits'] }}</p>@endif
         <p class="mt-4"><a class="btn-ghost" href="{{ url('/account/qcm/') }}">{{ icon('list-checks', 'w-4 h-4') }} {{ tr3('Back to QCM rounds', 'Retour aux sessions QCM', 'العودة إلى جولات الاختبار') }}</a></p>
       </div>
 
@@ -86,7 +117,7 @@
         @endforeach
       </ol>
     @endif
-    <p class="mt-8 text-xs text-slate-600 dark:text-slate-400">{{ __('limits.returns') }}</p>
+    <p class="mt-8 text-xs text-slate-600 dark:text-slate-400">{{ \W5D\SiteMessages::html('account_note') }}</p>
   </div>
 </section>
 @endsection
