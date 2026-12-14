@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Master Business Register · BG-CUN-006</title><meta name="description" content="CUN Business, Owner & W5D Exchange Intelligence Master Database">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/js/businesses.js"></script><script src="assets/app.js"></script></head><body>
+<script>
+const ds=getData("businesses");const main=shell("businesses.html","Master Business Register","One row per distinct CUN business entity \u2014 trading names shown; registered names need RNE verification");let kp=[],extra="",after=null;
+const r=ds.records;kp=[["Businesses",r.length],["Verified location",r.filter(x=>/^Verified/.test(x.location_verification_status)).length,"text-emerald-600"],["With website",r.filter(x=>/^http/.test(x.official_website||"")).length],["High BG suitability",r.filter(x=>x.initial_bg_membership_suitability==="High").length,"text-indigo-600"],["Sectors",new Set(r.map(x=>x.primary_sector)).size],["Buildings",new Set(r.map(x=>x.building_id)).size]];
+  extra=`<div class="grid lg:grid-cols-2 gap-4">${card("By primary sector",canvas("c1"))}${card("By source reliability",canvas("c2"))}</div>`;
+  after=()=>{const a=countBy(r,"primary_sector");chart("c1","bar",a.map(x=>x[0]),a.map(x=>x[1]),{horizontal:true});const b=countBy(r,"source_reliability").sort();chart("c2","doughnut",b.map(x=>x[0]),b.map(x=>x[1]));};
+main.innerHTML=(kp.length?kpiCards(kp):"")+extra+'<div id="tbl"></div>';dataTable(document.getElementById("tbl"),ds,{"visible": ["business_id", "french_name", "primary_sector", "primary_category", "building_name", "official_website", "public_telephone", "location_verification_status", "initial_bg_membership_suitability", "research_confidence"], "filters": ["primary_sector", "location_verification_status", "initial_bg_membership_suitability", "research_confidence", "source_reliability", "independent_business_status"], "badges": ["location_verification_status", "initial_bg_membership_suitability", "research_confidence", "source_reliability"], "titleKey": "french_name"});if(after)after();
+</script></body></html>

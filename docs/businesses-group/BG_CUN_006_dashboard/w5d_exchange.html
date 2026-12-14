@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W5D Exchange Value · BG-CUN-006</title><meta name="description" content="CUN Business, Owner & W5D Exchange Intelligence Master Database">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/js/w5d_exchange.js"></script><script src="assets/app.js"></script></head><body>
+<script>
+
+const ds=getData("w5d_exchange");const T=ds.totals;const main=shell("w5d_exchange.html","W5D Exchange Value & What W5D Receives","All values ESTIMATED · every structure PROPOSED · nothing agreed or executed");
+const r=ds.records;
+main.innerHTML=kpiCards([["Service value",T.total_proposed_w5d_service_value,"",1],["Delivery cost",T.total_estimated_w5d_delivery_cost,"text-rose-600",1],["Cash proposed",T.total_proposed_cash_revenue,"text-emerald-600",1],["Non-cash proposed",T.total_estimated_non_cash_consideration,"text-indigo-600",1],["Gross contribution",T.gross_contribution_before_overhead_tax,"text-[#1F3864]",1],["Cash / non-cash",(T.cash_non_cash_ratio||0).toFixed(2)]])+
+`<div class="grid lg:grid-cols-3 gap-4">${card("Scenarios (illustrative, NOT agreed)",`<div class="overflow-x-auto"><table class="min-w-full text-sm"><thead class="text-[11px] uppercase text-slate-500"><tr><th class="text-left py-1">Scenario</th><th class="text-right">Cash</th><th class="text-right">Non-cash</th><th class="text-right">Gross contr.</th></tr></thead><tbody>${ds.scenarios.map(s=>`<tr class="border-t"><td class="py-2">${esc(s.scenario)}</td><td class="text-right tabular-nums">${fmt(s.cash_tnd,1)}</td><td class="text-right tabular-nums">${fmt(s.non_cash_tnd,1)}</td><td class="text-right tabular-nums">${fmt(s.gross_contribution_tnd,1)}</td></tr>`).join("")}</tbody></table></div><p class="mt-3 text-xs text-slate-500">Non-cash values are negotiation targets, not received cash. Scenario D requires multilateral BG matching.</p>`,"lg:col-span-2")}${card("Consideration by contribution category",canvas("c1"))}</div>`+
+card("Cash vs non-cash per exchange (TND, ESTIMATED)",canvas("c2","h-80"))+'<div id="tbl"></div>';
+const m={};r.forEach(x=>m[x.contribution_category]=(m[x.contribution_category]||0)+x.total_consideration_tnd);const e=Object.entries(m).sort((a,b)=>b[1]-a[1]);chart("c1","doughnut",e.map(x=>x[0]),e.map(x=>x[1]));
+chart("c2","bar",r.map(x=>x.exchange_id+" "+x.business_name.slice(0,14)),[r.map(x=>x.cash_component_received_tnd_proposed),r.map(x=>x.non_cash_value_received_tnd_estimated)],{stacked:true,series:["Cash (PROPOSED)","Non-cash (ESTIMATED)"]});
+dataTable(document.getElementById("tbl"),ds,{visible:["exchange_id","business_name","w5d_service_delivered","w5d_service_reference_value_tnd_estimated","estimated_w5d_cost_tnd","contribution_category","cash_component_received_tnd_proposed","non_cash_value_received_tnd_estimated","gross_contribution_before_overhead_tax_tnd","exchange_attractiveness","proposed_exchange_structure","agreement_status"],
+ filters:["contribution_category","exchange_attractiveness","proposed_exchange_structure","agreement_status"],badges:["exchange_attractiveness","proposed_exchange_structure","valuation_confidence"],
+ money:["w5d_service_reference_value_tnd_estimated","estimated_w5d_cost_tnd","estimated_fmv_of_counterparty_contribution_tnd_target_parity_es","cash_component_received_tnd_proposed","cash_paid_by_w5d_tnd","non_cash_value_received_tnd_estimated","non_cash_value_provided_tnd","total_consideration_tnd","value_difference_vs_reference_tnd","gross_contribution_before_overhead_tax_tnd"],titleKey:"business_name"});
+</script></body></html>

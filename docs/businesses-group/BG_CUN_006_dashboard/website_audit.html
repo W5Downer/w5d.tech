@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website & Digital Quality Audit · BG-CUN-006</title><meta name="description" content="CUN Business, Owner & W5D Exchange Intelligence Master Database">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/js/website_audit.js"></script><script src="assets/app.js"></script></head><body>
+<script>
+const ds=getData("website_audit");const main=shell("website_audit.html","Website & Digital Quality Audit","Measured values only \u2014 PageSpeed NOT invented (API quota exceeded on 2026-12-13)");let kp=[],extra="",after=null;
+const r=ds.records;const live=r.filter(x=>/^Accessible/.test(x.availability_measured));
+  kp=[["Records",r.length],["Accessible",live.length,"text-emerald-600"],["No website",r.filter(x=>/NO WEBSITE/.test(x.availability_measured)).length,"text-amber-600"],["Inaccessible",r.filter(x=>/INACC/.test(x.availability_measured)).length,"text-rose-600"],["Slow > 4 s",r.filter(x=>x.fetch_time_s_measured_single_test>4).length,"text-rose-600"],["PSI measured",0]];
+  extra=`<div class="grid lg:grid-cols-3 gap-4">${card("Availability",canvas("c1"))}${card("Detected CMS (live sites)",canvas("c2"))}${card("Fetch time (s) — live sites",canvas("c3"))}</div>`;
+  after=()=>{const a=countBy(r,"availability_measured");chart("c1","doughnut",a.map(x=>x[0].slice(0,28)),a.map(x=>x[1]));const b=countBy(live,"cms_detected_from_html");chart("c2","doughnut",b.map(x=>x[0]),b.map(x=>x[1]));const s=live.filter(x=>typeof x.fetch_time_s_measured_single_test==="number").sort((a,b)=>b.fetch_time_s_measured_single_test-a.fetch_time_s_measured_single_test).slice(0,12);chart("c3","bar",s.map(x=>x.business_name.slice(0,18)),s.map(x=>x.fetch_time_s_measured_single_test),{horizontal:true});};
+main.innerHTML=(kp.length?kpiCards(kp):"")+extra+'<div id="tbl"></div>';dataTable(document.getElementById("tbl"),ds,{"visible": ["website_audit_id", "business_name", "domain", "availability_measured", "https_status_measured", "cms_detected_from_html", "fetch_time_s_measured_single_test", "html_size_kb_measured", "major_deficiencies_evidence", "recommended_improvement"], "filters": ["availability_measured", "cms_detected_from_html", "https_status_measured", "mobile_viewport_tag_measured"], "badges": ["availability_measured"], "titleKey": "business_name"});if(after)after();
+</script></body></html>

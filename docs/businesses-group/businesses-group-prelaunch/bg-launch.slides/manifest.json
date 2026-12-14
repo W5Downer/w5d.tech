@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "format": "html",
+  "metadata": {
+    "title": "Businesses.group — Pre-launch experience",
+    "description": "Animated under-construction & subscription goals prototype (EN/FR/AR)",
+    "author": ""
+  },
+  "canvas": {"width": 1920, "height": 1080},
+  "playlist": [
+    "hero.html",
+    "vision.html",
+    "milestones.html",
+    "roadmap-chart.html",
+    "growth-chart.html",
+    "composition-chart.html",
+    "welcome-campaign.html",
+    "progress-rules.html"
+  ]
+}

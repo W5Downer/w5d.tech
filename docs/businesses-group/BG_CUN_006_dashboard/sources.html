@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sources & Verification Log · BG-CUN-006</title><meta name="description" content="CUN Business, Owner & W5D Exchange Intelligence Master Database">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/js/sources.js"></script><script src="assets/app.js"></script></head><body>
+<script>
+const ds=getData("sources");const main=shell("sources.html","Sources & Verification Log","R1 official \u00b7 R2 institutional \u00b7 R3 directory \u00b7 R4 social/secondary \u00b7 R5 weak lead");let kp=[],extra="",after=null;
+const r=ds.records;const g=k=>r.filter(x=>x.reliability_grade===k).length;kp=[["Sources",r.length],["R1 official",g("R1"),"text-emerald-600"],["R2 institutional",g("R2"),"text-teal-600"],["R3 directory",g("R3"),"text-sky-600"],["R4 social",g("R4"),"text-amber-600"],["R5 weak",g("R5"),"text-rose-600"]];
+  extra=`<div class="grid lg:grid-cols-2 gap-4">${card("By reliability grade",canvas("c1"))}${card("By record type",canvas("c2"))}</div>`;
+  after=()=>{const gs=["R1","R2","R3","R4","R5"];chart("c1","bar",gs,gs.map(g));const a=countBy(r,"related_record_type");chart("c2","doughnut",a.map(x=>x[0]),a.map(x=>x[1]));};
+main.innerHTML=(kp.length?kpiCards(kp):"")+extra+'<div id="tbl"></div>';dataTable(document.getElementById("tbl"),ds,{"visible": ["source_id", "related_record_type", "related_record_id", "field_verified", "source_title", "source_url", "reliability_grade", "verification_method"], "filters": ["related_record_type", "reliability_grade", "verification_method"], "badges": ["reliability_grade"], "titleKey": "source_title"});if(after)after();
+</script></body></html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Businesses.group — Growth vision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<script>if(window.tailwind){tailwind.config={corePlugins:{preflight:false}};}</script>
+<link rel="stylesheet" href="../assets/bg-theme.css">
+</head>
+<body>
+<div class="slide-container" data-screen-label="05 Growth vision" style="position:relative;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(135deg,#070711 0%,#0B0B18 45%,#17113A 75%,#0A2233 100%);">
+  <div data-object="true" data-object-type="shape" class="orb" style="position:absolute;left:1380px;top:-220px;width:760px;height:760px;z-index:1;border-radius:50%;background:linear-gradient(135deg,#8B5CF6 0%,#6366F1 100%);opacity:.30;"></div>
+  <div data-object="true" data-object-type="shape" class="orb orb-b" style="position:absolute;left:-200px;top:700px;width:560px;height:560px;z-index:1;border-radius:50%;background:linear-gradient(135deg,#06B6D4 0%,#EC4899 100%);opacity:.24;"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:96px;top:60px;width:700px;z-index:10;">
+    <div class="wordmark">Businesses<span class="dot">.</span>group</div>
+    <div class="slide-tag" data-i18n="s5">05 / 08 · Growth vision</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:1424px;top:66px;width:400px;z-index:10;">
+    <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" class="reveal d1" style="position:absolute;left:96px;top:186px;width:1300px;z-index:10;">
+    <h2 class="h-title" data-i18n="g.title" style="font-size:62px;">Where the network aims to grow</h2>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" class="reveal d2" style="position:absolute;left:96px;top:296px;width:1728px;z-index:10;">
+    <span class="tag-illus" data-i18n="g.tag">ILLUSTRATIVE GROWTH TARGETS — NOT ACTUAL SUBSCRIPTION HISTORY</span>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute;left:96px;top:380px;width:1728px;height:590px;z-index:1;background:linear-gradient(160deg,#141433 0%,#0B0B18 100%);border:1px solid rgba(148,163,184,.16);border-radius:28px;"></div>
+
+  <div data-object="true" data-object-type="chart" class="reveal d3" style="position:absolute;left:136px;top:410px;width:1648px;height:530px;z-index:10;">
+    <canvas id="c-growth" class="bg-chart" width="1648" height="530" role="img"
+      aria-label="Illustrative line chart rising through the nine milestone targets from 1 to 1,000 validated subscriptions. Not actual history."></canvas>
+    <p class="chart-fallback">1 → 10 → 25 → 50 → 100 → 163 → 250 → 500 → 1,000</p>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:96px;top:1000px;width:1728px;z-index:10;">
+    <p class="footer-note" data-i18n="g.note" style="margin:0;">No dates implied. The line shows order and scale of goals, not a forecast.</p>
+  </div>
+</div>
+<script src="../assets/bg-config.js"></script>
+<script src="../assets/bg-i18n.js"></script>
+<script src="../assets/bg-core.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+  var chart = null, data = null;
+  function draw(){
+    if(!window.Chart){ document.documentElement.classList.add('no-chartjs'); return; }
+    var ms = data.milestones, rtl = BG.lang === 'ar', cv = document.getElementById('c-growth');
+    Chart.defaults.font.family = rtl ? "'Cairo', sans-serif" : "'Instrument Sans', sans-serif";
+    Chart.defaults.font.size = 22; Chart.defaults.color = '#9BA7BB';
+    var g = cv.getContext('2d').createLinearGradient(0, 0, 0, 500);
+    g.addColorStop(0, 'rgba(139,92,246,.45)'); g.addColorStop(1, 'rgba(6,182,212,0)');
+    var n = ms.length, perPoint = 1100 / n;
+    if(chart) chart.destroy();
+    chart = new Chart(cv, {
+      type: 'line',
+      data: { labels: ms.map(function(m){ return 'M' + m.order; }),
+        datasets: [{ label: BG.t('g.series'), data: ms.map(function(m){ return m.target; }),
+          borderColor: '#A78BFA', backgroundColor: g, fill: true, tension: .35, borderWidth: 4,
+          pointRadius: ms.map(function(m){ return m.campaign ? 11 : 7; }),
+          pointBackgroundColor: ms.map(function(m){ return m.campaign ? '#22D3EE' : '#0B1F45'; }),
+          pointBorderColor: ms.map(function(m){ return m.campaign ? '#22D3EE' : '#A78BFA'; }), pointBorderWidth: 3 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false, locale: BG.lang,
+        animation: BG.reducedMotion ? false : {
+          x: { type: 'number', easing: 'linear', duration: perPoint, from: NaN,
+               delay: function(c){ if(c.type !== 'data' || c.xStarted) return 0; c.xStarted = true; return c.index * perPoint; } },
+          y: { type: 'number', easing: 'linear', duration: perPoint,
+               from: function(c){ return c.index === 0 ? c.chart.scales.y.getPixelForValue(0) : c.chart.getDatasetMeta(c.datasetIndex).data[c.index - 1].getProps(['y'], true).y; },
+               delay: function(c){ if(c.type !== 'data' || c.yStarted) return 0; c.yStarted = true; return c.index * perPoint; } } },
+        plugins: { legend: { display: false },
+          tooltip: { rtl: rtl, padding: 14, titleFont:{size:22}, bodyFont:{size:22}, callbacks: {
+            title: function(i){ return BG.pick(ms[i[0].dataIndex].title); },
+            label: function(i){ return BG.t('r.target') + ': ' + BG.fmt(i.raw); } } } },
+        scales: {
+          x: { reverse: rtl, grid: { display: false }, title: { display: true, text: BG.t('g.x'), color: '#9BA7BB' }, ticks: { color: '#F3EDE4' } },
+          y: { beginAtZero: true, max: 1050, position: rtl ? 'right' : 'left', grid: { color: 'rgba(243,237,228,.08)' },
+               ticks: { stepSize: 250, callback: function(v){ return BG.fmt(v); } } }
+        }
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    BG.data().then(function(d){ data = d; draw(); });
+    document.addEventListener('bg:lang', function(){ if(data) draw(); });
+  });
+})();
+</script>
+</body>
+</html>

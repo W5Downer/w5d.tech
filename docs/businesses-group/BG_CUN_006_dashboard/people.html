@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owners, Executives & Decision-Makers · BG-CUN-006</title><meta name="description" content="CUN Business, Owner & W5D Exchange Intelligence Master Database">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/js/people.js"></script><script src="assets/app.js"></script></head><body>
+<script>
+const ds=getData("people");const main=shell("people.html","Owners, Executives & Decision-Makers","Public professional information only \u2014 ownership never inferred from title");let kp=[],extra="",after=null;
+const r=ds.records;kp=[["People",r.length],["Businesses covered",new Set(r.map(x=>x.business_id)).size],["High confidence",r.filter(x=>x.confidence==="High").length,"text-emerald-600"],["High priority",r.filter(x=>x.contact_priority==="High").length,"text-indigo-600"],["Verified authority",r.filter(x=>x.decision_making_authority==="Verified").length],["Probable authority",r.filter(x=>x.decision_making_authority==="Probable").length]];
+main.innerHTML=(kp.length?kpiCards(kp):"")+extra+'<div id="tbl"></div>';dataTable(document.getElementById("tbl"),ds,{"visible": ["person_id", "business_id", "business_name", "full_public_name", "role_category", "decision_making_authority", "verification_status", "confidence", "contact_priority"], "filters": ["role_category", "decision_making_authority", "confidence", "contact_priority"], "badges": ["decision_making_authority", "confidence", "contact_priority"], "titleKey": "full_public_name"});if(after)after();
+</script></body></html>

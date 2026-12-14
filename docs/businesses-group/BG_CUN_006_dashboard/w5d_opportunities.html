@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W5D Service Opportunity Register · BG-CUN-006</title><meta name="description" content="CUN Business, Owner & W5D Exchange Intelligence Master Database">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/js/w5d_opportunities.js"></script><script src="assets/app.js"></script></head><body>
+<script>
+const ds=getData("w5d_opportunities");const main=shell("w5d_opportunities.html","W5D Service Opportunity Register","One W5D service per row \u2014 reference values ESTIMATED from pricing assumptions");let kp=[],extra="",after=null;
+const r=ds.records;const tot=r.reduce((s,x)=>s+(x.reference_value_tnd_estimated_formula||0),0);
+  kp=[["Opportunities",r.length],["High priority",r.filter(x=>x.priority==="High").length,"text-emerald-600"],["Departments",new Set(r.map(x=>x.w5d_service_department)).size],["Businesses",new Set(r.map(x=>x.business_id)).size],["Reference value",tot,"text-indigo-600",1],["Avg / opportunity",Math.round(tot/r.length),"",1]];
+  extra=`<div class="grid lg:grid-cols-2 gap-4">${card("By department",canvas("c1"))}${card("Value by business (TND, ESTIMATED)",canvas("c2"))}</div>`;
+  after=()=>{const a=countBy(r,"w5d_service_department");chart("c1","doughnut",a.map(x=>x[0]),a.map(x=>x[1]));const m={};r.forEach(x=>m[x.business_name]=(m[x.business_name]||0)+x.reference_value_tnd_estimated_formula);const e=Object.entries(m).sort((a,b)=>b[1]-a[1]);chart("c2","bar",e.map(x=>x[0].slice(0,20)),e.map(x=>x[1]),{horizontal:true});};
+main.innerHTML=(kp.length?kpiCards(kp):"")+extra+'<div id="tbl"></div>';dataTable(document.getElementById("tbl"),ds,{"visible": ["opportunity_id", "business_name", "w5d_service_department", "proposed_w5d_service", "evidence_of_business_need", "priority", "opportunity_probability", "recommended_commercial_approach", "reference_value_tnd_estimated_formula"], "filters": ["w5d_service_department", "priority", "opportunity_probability", "w5d_capability_status"], "badges": ["priority", "opportunity_probability", "confidence", "recommended_commercial_approach"], "money": ["reference_value_tnd_estimated_formula"], "titleKey": "proposed_w5d_service"});if(after)after();
+</script></body></html>

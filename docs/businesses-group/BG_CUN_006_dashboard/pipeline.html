@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BG-CUN Acquisition Pipeline · BG-CUN-006</title><meta name="description" content="CUN Business, Owner & W5D Exchange Intelligence Master Database">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/js/pipeline.js"></script><script src="assets/app.js"></script></head><body>
+<script>
+const ds=getData("pipeline");const main=shell("pipeline.html","BG-CUN Acquisition Pipeline","No business is marked active without verified approval & activation evidence \u00b7 stage names to validate vs BG-CUN-005");let kp=[],extra="",after=null;
+const r=ds.records;const ST=["Discovery","Registration","Verification","Classification","Qualification","Prioritization","Category Allocation","Invitation","Engagement","Application","Approval","Activation"];
+  kp=[["Prospects",r.length],["Qualification",r.filter(x=>x.current_pipeline_stage==="Qualification").length,"text-indigo-600"],["Verification",r.filter(x=>x.current_pipeline_stage==="Verification").length,"text-violet-600"],["Invitations sent",r.filter(x=>x.invitation_sent==="Yes").length],["Applications",0],["Activated",0,"text-emerald-600"]];
+  extra=card("Funnel — prospects by stage",`<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-12 gap-2">${ST.map((s,i)=>{const n=r.filter(x=>x.current_pipeline_stage===s).length;return `<div class="rounded-lg p-3 text-center ${n?"bg-indigo-600 text-white":"bg-slate-100 text-slate-500"}"><div class="text-[10px] uppercase">${i+1}. ${s}</div><div class="text-xl font-bold">${n}</div></div>`}).join("")}</div>`);
+main.innerHTML=(kp.length?kpiCards(kp):"")+extra+'<div id="tbl"></div>';dataTable(document.getElementById("tbl"),ds,{"visible": ["prospect_id", "business_name", "current_pipeline_stage", "previous_stage", "outstanding_requirements", "next_action", "follow_up_date", "invitation_sent", "response_status", "reason_for_delay_rejection"], "filters": ["current_pipeline_stage", "invitation_sent", "response_status"], "badges": ["current_pipeline_stage"], "titleKey": "business_name"});if(after)after();
+</script></body></html>

@@ -1,0 +1,132 @@
+{
+ "dataset": "research_log",
+ "title": "Research Log & Gaps",
+ "description": "Methodology, coverage and open tasks",
+ "source_sheet": "12_Research_Log",
+ "snapshot_date": "2026-12-13",
+ "count": 28,
+ "columns": [
+  {
+   "key": "item",
+   "label": "Item"
+  },
+  {
+   "key": "detail",
+   "label": "Detail"
+  }
+ ],
+ "records": [
+  {
+   "item": "Scope",
+   "detail": "Centre Urbain Nord, Tunis (postcodes 1080/1082/1003 as published)."
+  },
+  {
+   "item": "Method",
+   "detail": "18 targeted web searches (FR) by sector & building; official sites, professional registers (OECT), insurer agency lists, institutional PDFs (ANME, CMF, BVMT), directories, social pages. Live HTTP tests on 42 websites."
+  },
+  {
+   "item": "Search queries used",
+   "detail": "\"Centre Urbain Nord\" + Tunis + {société siège, immeuble entreprises, agence informatique, expertise comptable, assurance banque, clinique laboratoire, marketing communication, cabinet avocat, bureau d'études architecte, centre de formation, ESN, restaurant hôtel, télécom, agence immobilière, conseil RH, import export, Golden/Yasmine Tower}"
+  },
+  {
+   "item": "Businesses discovered",
+   "detail": "63"
+  },
+  {
+   "item": "Buildings identified",
+   "detail": "28"
+  },
+  {
+   "item": "Public decision-makers recorded",
+   "detail": "11"
+  },
+  {
+   "item": "Duplicates removed",
+   "detail": "Web Visibilité 24 & Domiciliation.tn kept separate (same address, distinct brands/sites – flagged). CENTURY 21 HQ and CENTURY 21 Masters kept separate (distinct entities)."
+  },
+  {
+   "item": "PageSpeed",
+   "detail": "Google PSI API returned HTTP 429 (daily quota exceeded) on 2026-12-13 → NO scores recorded. Re-run Lighthouse/PSI for all sites in 03."
+  },
+  {
+   "item": "Known coverage gaps",
+   "detail": "Arabic-language searches; Google Maps/building-by-building walk-through; RNE registry (legal names, IDs); LinkedIn people search; sectors under-covered: retail, wholesale/distribution, logistics, construction contractors, medical specialists (dozens of doctors on med.tn), pharmacies, associations, banks HQ (e.g. bank branches beyond TSB)."
+  },
+  {
+   "item": "Estimated coverage",
+   "detail": "PARTIAL – CUN hosts several hundred to thousands of entities; this database is a verified starting sample, NOT a census."
+  },
+  {
+   "item": "BG constraints not verified",
+   "detail": "BG category register (163 positions), campaign terms, BG-CUN-005 stage names, existing member list – not supplied; all fields marked UNVERIFIED."
+  },
+  {
+   "item": "W5D constraints not verified",
+   "detail": "W5D capacity, rate card and cost model not supplied → capability \"to be confirmed\"; costs use assumption sheet 11."
+  },
+  {
+   "item": "Next research actions",
+   "detail": "1) PSI/Lighthouse runs; 2) RNE checks for legal names; 3) building walk-through of Golden Towers, Le Palace, Cercle des Bureaux, ICC, Coral; 4) med.tn / OECT / ONAT bulk extraction; 5) Arabic searches; 6) LinkedIn decision-maker verification."
+  },
+  {
+   "item": "MISSING INFORMATION / VERIFICATION TASKS",
+   "detail": null
+  },
+  {
+   "item": "T01",
+   "detail": "Registered legal names & RNE identifiers for all 63 entities"
+  },
+  {
+   "item": "T02",
+   "detail": "GPS coordinates for all buildings"
+  },
+  {
+   "item": "T03",
+   "detail": "Decision-makers for 52 businesses without named contact"
+  },
+  {
+   "item": "T04",
+   "detail": "Measured mobile/desktop PageSpeed for all websites"
+  },
+  {
+   "item": "T05",
+   "detail": "Websites for entities marked NOT FOUND (verify absence vs. not indexed)"
+  },
+  {
+   "item": "T06",
+   "detail": "Royal ASBU Hotel official site & contact"
+  },
+  {
+   "item": "T07",
+   "detail": "Confirm City Center (L07) vs International City Center (L06) are same complex"
+  },
+  {
+   "item": "T08",
+   "detail": "Confirm First School is within CUN boundary"
+  },
+  {
+   "item": "T09",
+   "detail": "Confirm SFBT current HQ address (2018 source)"
+  },
+  {
+   "item": "T10",
+   "detail": "Confirm STEG-ER & SFBT website outages (retest from Tunisia)"
+  },
+  {
+   "item": "T11",
+   "detail": "Activity of AddMeIn, QACODE, Formozaic"
+  },
+  {
+   "item": "T12",
+   "detail": "Work Zone domiciliation price (conflicting snippet 62.5 vs 62,500 DT)"
+  },
+  {
+   "item": "T13",
+   "detail": "BG category register to settle category conflicts (accounting ×7, insurance ×6, legal ×4, real estate ×4, IT ESN ×6)"
+  },
+  {
+   "item": "T14",
+   "detail": "W5D real cost model & rate card to replace assumption A9/A13"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Executive Dashboard · BG-CUN-006</title><meta name="description" content="CUN Business, Owner & W5D Exchange Intelligence Master Database">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/js/dashboard.js"></script><script src="data/js/bg_priority.js"></script><script src="data/js/w5d_opportunities.js"></script><script src="data/js/website_audit.js"></script><script src="data/js/w5d_exchange.js"></script><script src="assets/app.js"></script></head><body>
+<script>
+
+const D=getData("dashboard");const main=shell("dashboard.html","Executive Dashboard","Auto-generated from the workbook formulas · snapshot 2026-12-13");
+const V=(s,l)=>(D.kpis[s].find(x=>x.label.startsWith(l))||{}).value;
+const S1="CUN MARKET COVERAGE",S2="BG ACQUISITION",S3="WEBSITE OPPORTUNITIES",S4="W5D COMMERCIAL OPPORTUNITIES (TND, ESTIMATED)";
+const bg=getData("bg_priority").records, op=getData("w5d_opportunities").records, ex=getData("w5d_exchange");
+const topList=[...bg].sort((a,b)=>b.priority_score_100_formula-a.priority_score_100_formula).slice(0,10);
+const block=(s)=>`<ul class="divide-y divide-slate-100 text-sm">${D.kpis[s].map(k=>`<li class="flex justify-between gap-3 py-1.5"><span class="text-slate-600">${esc(k.label)}</span><span class="font-semibold tabular-nums">${typeof k.value==="number"?(k.value>0&&k.value<1?(k.value*100).toFixed(1)+"%":k.value.toLocaleString("fr-TN")):esc(k.value)}</span></li>`).join("")}</ul>`;
+main.innerHTML=kpiCards([["Businesses",V(S1,"Total businesses")],["Verified location",V(S1,"Businesses with verified")],["Completeness",V(S1,"Research completeness"),"text-indigo-600"],["Grade B prospects",V(S2,"Grade B"),"text-sky-600"],["Opportunities",V(S4,"Total identified")],["Est. service value",V(S4,"Estimated W5D service value"),"text-emerald-600",1]])+
+`<div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4">${card("Businesses by sector",canvas("c1","h-72"))}${card("Pipeline stage",canvas("c2","h-72"))}${card("BG priority grades",canvas("c3","h-72"))}${card("W5D cash vs non-cash (TND)",canvas("c4","h-72"))}</div>
+<div class="grid lg:grid-cols-3 gap-4">${card("Top 10 BG prospects",`<ol class="space-y-2">${topList.map((x,i)=>`<li class="flex items-center gap-3"><span class="w-6 text-xs text-slate-400">${i+1}</span><div class="flex-1 min-w-0"><div class="text-sm font-medium truncate">${esc(x.business_name)}</div><div class="h-1.5 rounded bg-slate-100 mt-1"><div class="h-1.5 rounded bg-indigo-600" style="width:${x.priority_score_100_formula}%"></div></div></div><span class="text-sm font-bold tabular-nums">${x.priority_score_100_formula}</span>${badge(x.priority_grade_formula)}</li>`).join("")}</ol>`)}
+${card("Top W5D buildings",canvas("c5","h-80"))}${card("W5D opportunities by department",canvas("c6","h-80"))}</div>
+<div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4">${card("Market coverage",block(S1))}${card("BG acquisition",block(S2))}${card("Website opportunities",block(S3))}${card("W5D commercial (TND, ESTIMATED)",block(S4))}</div>`;
+chart("c1","doughnut",D.by_sector.map(x=>x.label),D.by_sector.map(x=>x.value));
+chart("c2","bar",D.by_stage.map(x=>x.label),D.by_stage.map(x=>x.value));
+const gs=["A+","A","B","C","D","E"];chart("c3","bar",gs,gs.map(g=>bg.filter(x=>x.priority_grade_formula===g).length));
+chart("c4","doughnut",["Cash (PROPOSED)","Non-cash (ESTIMATED)"],[ex.totals.total_proposed_cash_revenue,ex.totals.total_estimated_non_cash_consideration]);
+chart("c5","bar",D.top_buildings.map(x=>x.label.replace("Immeuble ","")),D.top_buildings.map(x=>x.value),{horizontal:true});
+const a=countBy(op,"w5d_service_department");chart("c6","bar",a.map(x=>x[0]),a.map(x=>x[1]));
+</script></body></html>

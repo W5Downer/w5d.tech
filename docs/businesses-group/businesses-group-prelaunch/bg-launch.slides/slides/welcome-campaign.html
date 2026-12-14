@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Businesses.group — 163 welcome campaign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<script>if(window.tailwind){tailwind.config={corePlugins:{preflight:false}};}</script>
+<link rel="stylesheet" href="../assets/bg-theme.css">
+<style>
+  .seats{display:grid;grid-template-columns:repeat(21,1fr);gap:12px;}
+  .seat{aspect-ratio:1;border-radius:50%;border:2px solid rgba(34,211,238,.55);opacity:0;transform:scale(.4);}
+  .seat.on{opacity:1;transform:none;transition:opacity .4s, transform .4s;}
+  .seat.alloc{background:#22D3EE;border-color:#22D3EE;}
+  @media (prefers-reduced-motion: reduce){ .seat{opacity:1;transform:none;} }
+  .seat-legend{display:flex;gap:36px;font-size:26px;color:var(--muted);margin-top:26px;}
+  .seat-legend span{display:inline-flex;align-items:center;gap:12px;}
+  .seat-legend i{width:20px;height:20px;border-radius:50%;border:2px solid #22D3EE;}
+  .kpi2{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px;}
+  .kpi2 .n{font-family:var(--serif);font-size:104px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums;}
+  html[lang="ar"] .kpi2 .n{font-family:var(--sans);font-weight:600;font-size:86px;}
+  .kpi2 .n.ivory{color:var(--ivory);}
+  .kpi2 .l{font-size:26px;line-height:1.3;color:var(--muted);margin-top:8px;}
+  .kpi2 > div{border-top:2px solid var(--line);padding-top:20px;}
+</style>
+</head>
+<body>
+<div class="slide-container" data-screen-label="07 Welcome campaign" style="position:relative;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(135deg,#070711 0%,#0B0B18 45%,#17113A 75%,#0A2233 100%);">
+  <div data-object="true" data-object-type="shape" class="orb" style="position:absolute;left:1380px;top:-220px;width:760px;height:760px;z-index:1;border-radius:50%;background:linear-gradient(135deg,#8B5CF6 0%,#6366F1 100%);opacity:.30;"></div>
+  <div data-object="true" data-object-type="shape" class="orb orb-b" style="position:absolute;left:-200px;top:700px;width:560px;height:560px;z-index:1;border-radius:50%;background:linear-gradient(135deg,#06B6D4 0%,#EC4899 100%);opacity:.24;"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:96px;top:60px;width:700px;z-index:10;">
+    <div class="wordmark">Businesses<span class="dot">.</span>group</div>
+    <div class="slide-tag" data-i18n="s7">07 / 08 · Welcome campaign</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:1424px;top:66px;width:400px;z-index:10;">
+    <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" class="reveal d1" style="position:absolute;left:96px;top:186px;width:1500px;z-index:10;">
+    <h2 class="h-title" data-i18n="w.title" style="font-size:62px;">163 welcome positions. One per primary category.</h2>
+    <p class="lede" data-i18n="w.sub" style="margin-top:14px;font-size:30px;">A campaign goal — not a count of existing subscriptions.</p>
+  </div>
+
+  <div data-object="true" data-object-type="chart" class="reveal d2" style="position:absolute;left:96px;top:410px;width:1020px;z-index:10;">
+    <div class="seats" id="seats" role="img" aria-label="163 campaign positions, 0 allocated, 163 remaining."></div>
+    <div class="seat-legend"><span><i style="background:#22D3EE;"></i><b data-i18n="w.alloc" style="font-weight:500;">Allocated</b></span><span><i></i><b data-i18n="w.rem" style="font-weight:500;">Remaining</b></span></div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" class="reveal d3" style="position:absolute;left:1232px;top:410px;width:592px;z-index:10;">
+    <div class="kpi2 stagger">
+      <div><div class="n" data-k="positions">163</div><div class="l" data-i18n="w.k1">campaign positions</div></div>
+      <div><div class="n" data-k="uniquePrimaryCategories">163</div><div class="l" data-i18n="w.k2">unique primary categories</div></div>
+      <div><div class="n ivory" data-k="allocated">0</div><div class="l" data-i18n="w.k3">positions allocated</div></div>
+      <div><div class="n ivory" data-k="remaining">163</div><div class="l" data-i18n="w.k4">positions remaining</div></div>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:1232px;top:900px;width:592px;z-index:10;">
+    <span class="tag-illus" data-i18n="w.unv" style="line-height:1.35;">Allocations shown as 0 until verified BG records exist</span>
+  </div>
+</div>
+<script src="../assets/bg-config.js"></script>
+<script src="../assets/bg-i18n.js"></script>
+<script src="../assets/bg-core.js"></script>
+<script>
+(function(){
+  var vals = null;
+  function kpis(animate){
+    document.querySelectorAll('[data-k]').forEach(function(el){
+      var v = vals[el.dataset.k]; if(animate) BG.countUp(el, v, 1400); else el.textContent = BG.fmt(v); });
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    BG.data().then(function(d){
+      var c = d.campaign, alloc = c.allocationsVerified ? Math.min(c.allocated, c.positions) : 0;  // unverified => 0
+      vals = {positions:c.positions, uniquePrimaryCategories:c.uniquePrimaryCategories, allocated:alloc, remaining:c.positions - alloc};
+      var box = document.getElementById('seats'), html = '';
+      for(var i=0;i<c.positions;i++) html += '<span class="seat' + (i < alloc ? ' alloc' : '') + '"></span>';
+      box.innerHTML = html;
+      box.setAttribute('aria-label', c.positions + ' campaign positions, ' + alloc + ' allocated, ' + (c.positions - alloc) + ' remaining.');
+      var seats = box.children;
+      if(BG.reducedMotion){ for(var j=0;j<seats.length;j++) seats[j].classList.add('on'); }
+      else { var k = 0; (function step(){ for(var s=0;s<6 && k<seats.length;s++,k++) seats[k].classList.add('on'); if(k<seats.length) requestAnimationFrame(step); })(); }
+      kpis(true);
+    });
+    document.addEventListener('bg:lang', function(){ if(vals) kpis(false); });
+  });
+})();
+</script>
+</body>
+</html>

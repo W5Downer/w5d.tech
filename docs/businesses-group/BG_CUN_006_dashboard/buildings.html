@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building & Business Location Register · BG-CUN-006</title><meta name="description" content="CUN Business, Owner & W5D Exchange Intelligence Master Database">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/js/buildings.js"></script><script src="assets/app.js"></script></head><body>
+<script>
+const ds=getData("buildings");const main=shell("buildings.html","Building & Business Location Register","Building owner \u2260 tenant owners \u00b7 GPS not yet established");let kp=[],extra="",after=null;
+const r=ds.records;kp=[["Buildings",r.filter(x=>x.building_id!=="L00").length],["Businesses located",r.reduce((s,x)=>s+(x.no_identified_businesses_formula||0),0)],["Unassigned (L00)",(r.find(x=>x.building_id==="L00")||{}).no_identified_businesses_formula,"text-amber-600"],["With GPS",0,"text-rose-600"],["Office towers/buildings",r.filter(x=>/Office/.test(x.property_type)).length],["Hotels",r.filter(x=>/Hotel/.test(x.property_type)).length]];
+  const t=r.filter(x=>x.building_id!=="L00"&&x.no_identified_businesses_formula>0).sort((a,b)=>b.no_identified_businesses_formula-a.no_identified_businesses_formula);
+  extra=card("Businesses per building",canvas("c1","h-96"));after=()=>chart("c1","bar",t.map(x=>x.building_name.replace("Immeuble ","")),t.map(x=>x.no_identified_businesses_formula),{horizontal:true});
+main.innerHTML=(kp.length?kpiCards(kp):"")+extra+'<div id="tbl"></div>';dataTable(document.getElementById("tbl"),ds,{"visible": ["building_id", "building_name", "full_address", "no_identified_businesses_formula", "known_business_names", "property_type", "verification_status"], "filters": ["property_type", "verification_status"], "titleKey": "building_name"});if(after)after();
+</script></body></html>

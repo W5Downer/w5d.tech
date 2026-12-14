@@ -1,0 +1,79 @@
+{
+ "project": "BG-CUN-006",
+ "title": "CUN Business, Owner & W5D Exchange Intelligence Master Database",
+ "snapshot_date": "2026-12-13",
+ "currency": "TND",
+ "datasets": [
+  {
+   "key": "businesses",
+   "title": "Master Business Register",
+   "count": 63,
+   "json": "data/json/businesses.json"
+  },
+  {
+   "key": "people",
+   "title": "Owners & Decision-Makers",
+   "count": 11,
+   "json": "data/json/people.json"
+  },
+  {
+   "key": "website_audit",
+   "title": "Website & Digital Audit",
+   "count": 63,
+   "json": "data/json/website_audit.json"
+  },
+  {
+   "key": "bg_priority",
+   "title": "BG Subscription Priority",
+   "count": 63,
+   "json": "data/json/bg_priority.json"
+  },
+  {
+   "key": "w5d_opportunities",
+   "title": "W5D Service Opportunities",
+   "count": 20,
+   "json": "data/json/w5d_opportunities.json"
+  },
+  {
+   "key": "w5d_exchange",
+   "title": "W5D Exchange Value",
+   "count": 20,
+   "json": "data/json/w5d_exchange.json"
+  },
+  {
+   "key": "buildings",
+   "title": "Buildings & Locations",
+   "count": 29,
+   "json": "data/json/buildings.json"
+  },
+  {
+   "key": "sources",
+   "title": "Sources & Verification",
+   "count": 123,
+   "json": "data/json/sources.json"
+  },
+  {
+   "key": "pipeline",
+   "title": "BG-CUN Acquisition Pipeline",
+   "count": 63,
+   "json": "data/json/pipeline.json"
+  },
+  {
+   "key": "assumptions",
+   "title": "Pricing Assumptions (TND)",
+   "count": 13,
+   "json": "data/json/assumptions.json"
+  },
+  {
+   "key": "research_log",
+   "title": "Research Log & Gaps",
+   "count": 28,
+   "json": "data/json/research_log.json"
+  },
+  {
+   "key": "dashboard",
+   "title": "Executive Dashboard",
+   "json": "data/json/dashboard.json"
+  }
+ ]
+}

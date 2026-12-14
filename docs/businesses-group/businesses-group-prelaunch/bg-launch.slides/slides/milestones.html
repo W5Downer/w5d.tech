@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Businesses.group — Subscription milestones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+<script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<script>if(window.tailwind){tailwind.config={corePlugins:{preflight:false}};}</script>
+<link rel="stylesheet" href="../assets/bg-theme.css">
+<style>
+  /* Reserve height before Owl initialises -> no layout shift. Fallback: first cards in a row. */
+  #ms{height:640px;}
+  #ms:not(.owl-loaded){display:flex;gap:32px;overflow:hidden;}
+  #ms:not(.owl-loaded) .ms-card{flex:0 0 calc((100% - 64px)/3);}
+  .ms-card{height:620px;background:linear-gradient(160deg,#16163A 0%,#0B0B18 100%);border:1px solid var(--line);
+    border-radius:28px;padding:36px 38px;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+  .ms-card::after{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--acc);}
+  .ms-card.campaign{border-color:rgba(34,211,238,.55);}
+  .ms-head{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  .ms-idx{font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+  html[lang="ar"] .ms-idx{letter-spacing:0;}
+  .ms-body{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:22px;}
+  .ms-target{font-family:var(--serif);font-size:180px;line-height:.9;color:var(--acc);font-variant-numeric:tabular-nums;}
+  html[lang="ar"] .ms-target{font-family:var(--sans);font-weight:600;font-size:124px;}
+  .ms-net{width:170px;height:125px;flex:none;}
+  .ms-title{font-family:var(--serif);font-size:52px;line-height:1.08;margin:30px 0 14px;color:var(--ivory);}
+  html[lang="ar"] .ms-title{font-family:var(--ar);font-weight:700;font-size:38px;line-height:1.35;}
+  .ms-obj{font-size:28px;line-height:1.4;color:var(--muted);margin:0;}
+  .ms-obj b{color:var(--copper-2);font-weight:600;}
+  .ms-desc{font-size:24px;line-height:1.4;color:var(--muted);margin:12px 0 0;}
+  .ms-foot{margin-top:auto;}
+  .ms-bar{height:12px;border-radius:999px;background:rgba(243,237,228,.1);overflow:hidden;}
+  .ms-bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:999px;transition:width 1.4s cubic-bezier(.2,.7,.2,1);}
+  .ms-prog{display:flex;justify-content:space-between;font-size:24px;color:var(--muted);margin-top:12px;font-variant-numeric:tabular-nums;}
+  .ms-chip{font-size:22px;color:var(--gold);border:1px dashed var(--gold);border-radius:6px;padding:4px 10px;}
+  /* controls */
+  .ms-ctrl{display:flex;gap:14px;}
+  .ms-ctrl button{width:72px;height:72px;border-radius:50%;border:2px solid rgba(243,237,228,.25);background:transparent;color:var(--ivory);
+    font-size:30px;cursor:pointer;transition:all .2s;display:grid;place-items:center;}
+  .ms-ctrl button:hover{border-color:var(--copper);color:var(--copper-2);}
+  html[dir="rtl"] .ms-ctrl button svg{transform:scaleX(-1);}
+  .owl-theme .owl-dots{margin-top:18px !important;}
+  .owl-theme .owl-dots .owl-dot span{width:14px;height:14px;background:rgba(243,237,228,.22);margin:6px 8px;}
+  .owl-theme .owl-dots .owl-dot.active span,.owl-theme .owl-dots .owl-dot:hover span{background:var(--copper);}
+  .owl-theme .owl-dots .owl-dot:focus-visible span{outline:3px solid var(--gold);outline-offset:2px;}
+</style>
+</head>
+<body>
+<div class="slide-container" data-screen-label="03 Milestones" style="position:relative;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(135deg,#070711 0%,#0B0B18 45%,#17113A 75%,#0A2233 100%);">
+  <div data-object="true" data-object-type="shape" class="orb" style="position:absolute;left:1380px;top:-220px;width:760px;height:760px;z-index:1;border-radius:50%;background:linear-gradient(135deg,#8B5CF6 0%,#6366F1 100%);opacity:.30;"></div>
+  <div data-object="true" data-object-type="shape" class="orb orb-b" style="position:absolute;left:-200px;top:700px;width:560px;height:560px;z-index:1;border-radius:50%;background:linear-gradient(135deg,#06B6D4 0%,#EC4899 100%);opacity:.24;"></div>
+
+  <canvas id="bg-net" width="1920" height="1080" aria-hidden="true" data-object="true" data-object-type="image"
+    style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;z-index:0;opacity:.35;"></canvas>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:96px;top:60px;width:700px;z-index:10;">
+    <div class="wordmark">Businesses<span class="dot">.</span>group</div>
+    <div class="slide-tag" data-i18n="s3">03 / 08 · Milestones</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:1424px;top:66px;width:400px;z-index:10;">
+    <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" class="reveal d1" style="position:absolute;left:96px;top:186px;width:1340px;z-index:10;">
+    <h2 class="h-title" data-i18n="m.title" style="font-size:62px;">Nine milestones toward an international business network</h2>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:1660px;top:290px;width:164px;z-index:10;">
+    <div class="ms-ctrl">
+      <button type="button" class="ms-prev" data-i18n-aria="m.prev" aria-label="Previous milestones" aria-controls="ms">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="ms-next" data-i18n-aria="m.next" aria-label="Next milestones" aria-controls="ms">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="chart" class="reveal d2" style="position:absolute;left:96px;top:392px;width:1728px;height:640px;z-index:10;">
+    <section aria-roledescription="carousel" data-i18n-aria="m.title" aria-label="Milestones">
+      <div id="ms" class="owl-carousel owl-theme" tabindex="0"></div>
+    </section>
+  </div>
+</div>
+
+<script src="../assets/bg-config.js"></script>
+<script src="../assets/bg-i18n.js"></script>
+<script src="../assets/bg-core.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script>
+(function(){
+  var data = null, $ms = null;
+
+  // Small network glyph: node count grows with the milestone order.
+  function netSvg(order, acc){
+    var n = Math.min(3 + order, 12), pts = [], s = '';
+    for(var i=0;i<n;i++){ var a = i / n * Math.PI * 2 + order; var r = i === 0 ? 0 : (i % 2 ? 44 : 30);
+      pts.push([75 + Math.cos(a) * r * 1.35, 55 + Math.sin(a) * r]); }
+    for(var j=1;j<n;j++){ s += '<line x1="'+pts[0][0]+'" y1="'+pts[0][1]+'" x2="'+pts[j][0]+'" y2="'+pts[j][1]+'" stroke="'+acc+'" stroke-opacity=".45" stroke-width="1.5"/>';
+      if(j > 1) s += '<line x1="'+pts[j-1][0]+'" y1="'+pts[j-1][1]+'" x2="'+pts[j][0]+'" y2="'+pts[j][1]+'" stroke="#F3EDE4" stroke-opacity=".18" stroke-width="1"/>'; }
+    pts.forEach(function(p, k){ s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k === 0 ? 7 : 4)+'" fill="'+(k === 0 ? acc : '#F3EDE4')+'" fill-opacity="'+(k === 0 ? 1 : .7)+'"/>'; });
+    return '<svg class="ms-net" viewBox="0 0 150 110" aria-hidden="true">' + s + '</svg>';
+  }
+
+  function card(m){
+    return '<article class="ms-card lift' + (m.campaign ? ' campaign' : '') + '" style="--acc:' + m.accent + '" aria-label="' + BG.t('m.milestone') + ' ' + m.order + ': ' + BG.pick(m.title) + ', ' + BG.t('status.' + m.status) + '">' +
+      '<div class="ms-head"><span class="ms-idx">' + BG.t('m.milestone') + ' ' + BG.fmt(m.order) + ' / ' + BG.fmt(9) + '</span>' +
+        '<span class="badge ' + m.status + '">' + BG.t('status.' + m.status) + '</span></div>' +
+      '<div class="ms-body"><div class="ms-target" data-to="' + m.target + '">0</div>' + netSvg(m.order, m.accent) + '</div>' +
+      '<h3 class="ms-title">' + BG.pick(m.title) + '</h3>' +
+      '<p class="ms-obj">' + BG.pick(m.objective) + '</p>' +
+      '<div class="ms-foot"><div class="ms-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + m.progress.toFixed(0) + '"><i data-w="' + m.progress + '"></i></div>' +
+        '<div class="ms-prog"><span>' + BG.fmt(m.validatedSubscriptions) + ' / ' + BG.fmt(m.target) + ' ' + BG.t('m.validated') + '</span>' +
+        (m.campaign ? '<span class="ms-chip">' + BG.t('m.campaign') + '</span>' : '<span>' + m.progress.toFixed(0) + '%</span>') + '</div></div>' +
+    '</article>';
+  }
+
+  function animateVisible(){
+    document.querySelectorAll('#ms .owl-item.active .ms-target:not(.done), #ms:not(.owl-loaded) .ms-target:not(.done)').forEach(function(el){
+      el.classList.add('done'); BG.countUp(el, +el.dataset.to, 1300); });
+    document.querySelectorAll('#ms .ms-bar i').forEach(function(i){ i.style.width = Math.max(+i.dataset.w, 0) + '%'; });
+  }
+
+  function build(){
+    var el = document.getElementById('ms');
+    var hasOwl = window.jQuery && jQuery.fn && jQuery.fn.owlCarousel;
+    if($ms){ $ms.trigger('destroy.owl.carousel'); $ms.removeClass('owl-loaded owl-drag owl-rtl'); }
+    el.innerHTML = data.milestones.map(card).join('');
+    if(!hasOwl){ animateVisible(); return; }          // graceful fallback: static row of cards
+    $ms = jQuery(el);
+    $ms.on('initialized.owl.carousel translated.owl.carousel', function(){ setTimeout(animateVisible, 30); });
+    $ms.owlCarousel({
+      rtl: BG.lang === 'ar', margin: 32, loop: false, rewind: true, dots: true, nav: false,
+      autoplay: !BG.reducedMotion, autoplayTimeout: 6500, autoplayHoverPause: true, smartSpeed: BG.reducedMotion ? 0 : 650,
+      responsive: { 0:{items:1}, 600:{items:1, stagePadding:40}, 900:{items:2}, 1280:{items:3} }
+    });
+    jQuery('.owl-dot').each(function(i){ this.setAttribute('aria-label', BG.t('m.milestone') + ' ' + (i + 1)); });
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    BG.data().then(function(d){ data = d; build(); });
+    document.querySelector('.ms-prev').addEventListener('click', function(){ $ms && $ms.trigger('prev.owl.carousel'); });
+    document.querySelector('.ms-next').addEventListener('click', function(){ $ms && $ms.trigger('next.owl.carousel'); });
+    document.getElementById('ms').addEventListener('keydown', function(e){
+      if(!$ms) return; var rtl = BG.lang === 'ar';
+      if(e.key === 'ArrowRight'){ e.preventDefault(); $ms.trigger(rtl ? 'prev.owl.carousel' : 'next.owl.carousel'); }
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); $ms.trigger(rtl ? 'next.owl.carousel' : 'prev.owl.carousel'); }
+    });
+    document.addEventListener('visibilitychange', function(){ if(!$ms) return;
+      $ms.trigger(document.hidden ? 'stop.owl.autoplay' : 'play.owl.autoplay'); });
+    document.addEventListener('bg:lang', function(){ if(data) build(); });
+  });
+})();
+</script>
+</body>
+</html>

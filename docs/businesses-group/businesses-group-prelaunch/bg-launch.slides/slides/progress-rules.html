@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Businesses.group — How progress is counted</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<script>if(window.tailwind){tailwind.config={corePlugins:{preflight:false}};}</script>
+<link rel="stylesheet" href="../assets/bg-theme.css">
+<style>
+  .stages{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;}
+  .stage{border-radius:18px;padding:24px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;
+    background:rgba(15,23,42,.6);border:1px dashed rgba(148,163,184,.3);}
+  .stage .k{font-size:22px;color:var(--muted);}
+  .stage .t{font-size:28px;line-height:1.2;color:var(--muted);font-weight:600;}
+  .stage.count{background:#2F6B55;border:2px solid #5FB894;}
+  .stage.count .k,.stage.count .t{color:#E6F4EC;}
+  .interest{display:flex;gap:14px;}
+  .interest input[type=email]{flex:1;font:400 28px/1 var(--sans);color:var(--ivory);background:rgba(243,237,228,.06);
+    border:2px solid rgba(243,237,228,.22);border-radius:14px;padding:22px 24px;min-width:0;}
+  html[lang="ar"] .interest input[type=email]{text-align:right;}
+  .interest input::placeholder{color:#6F7B90;}
+  .interest input[aria-invalid=true]{border-color:#E07A6A;}
+  .interest button{font:700 28px/1 var(--sans);background:var(--copper);color:var(--ink);border:0;border-radius:14px;padding:0 34px;cursor:pointer;white-space:nowrap;}
+  html[lang="ar"] .interest button{font-family:var(--ar);}
+  .interest button:hover{background:var(--copper-2);} .interest button[disabled]{opacity:.7;cursor:progress;}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  .form-status{min-height:34px;font-size:24px;margin-top:14px;color:var(--muted);}
+  .form-status.error{color:#F0A094;} .form-status.ok{color:#9FD8BC;}
+  .mini-cd{display:flex;gap:28px;font-variant-numeric:tabular-nums;}
+  .mini-cd div{text-align:center;}
+  .mini-cd .cd-num{font-family:var(--serif);font-size:84px;line-height:1;color:var(--ivory);display:block;}
+  html[lang="ar"] .mini-cd .cd-num{font-family:var(--sans);font-weight:500;font-size:72px;}
+  .mini-cd .cd-lbl{font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+  html[lang="ar"] .mini-cd .cd-lbl{letter-spacing:0;}
+  .cd-note{font-size:22px;margin-top:14px;} .cd-note .is-placeholder{color:var(--gold);}
+</style>
+</head>
+<body>
+<div class="slide-container" data-screen-label="08 Join" style="position:relative;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(135deg,#070711 0%,#0B0B18 45%,#17113A 75%,#0A2233 100%);">
+  <div data-object="true" data-object-type="shape" class="orb" style="position:absolute;left:1380px;top:-220px;width:760px;height:760px;z-index:1;border-radius:50%;background:linear-gradient(135deg,#8B5CF6 0%,#6366F1 100%);opacity:.30;"></div>
+  <div data-object="true" data-object-type="shape" class="orb orb-b" style="position:absolute;left:-200px;top:700px;width:560px;height:560px;z-index:1;border-radius:50%;background:linear-gradient(135deg,#06B6D4 0%,#EC4899 100%);opacity:.24;"></div>
+
+  <canvas id="bg-net" width="1920" height="1080" aria-hidden="true" data-object="true" data-object-type="image"
+    style="position:absolute;left:0px;top:0px;width:1920px;height:1080px;z-index:0;opacity:.45;"></canvas>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:96px;top:60px;width:700px;z-index:10;">
+    <div class="wordmark">Businesses<span class="dot">.</span>group</div>
+    <div class="slide-tag" data-i18n="s8">08 / 08 · Join</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:1424px;top:66px;width:400px;z-index:10;">
+    <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" class="reveal d1" style="position:absolute;left:96px;top:196px;width:1500px;z-index:10;">
+    <h2 class="h-title" data-i18n="q.title" style="font-size:62px;">Only validated subscriptions count.</h2>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" class="reveal d2" style="position:absolute;left:96px;top:330px;width:1728px;z-index:10;">
+    <div class="stages stagger">
+      <div class="stage lift"><span class="k" data-i18n="q.notc">Not counted</span><span class="t" data-i18n="q.st1">Prospects</span></div>
+      <div class="stage lift"><span class="k" data-i18n="q.notc">Not counted</span><span class="t" data-i18n="q.st2">Invitations</span></div>
+      <div class="stage lift"><span class="k" data-i18n="q.notc">Not counted</span><span class="t" data-i18n="q.st3">Interested</span></div>
+      <div class="stage lift"><span class="k" data-i18n="q.notc">Not counted</span><span class="t" data-i18n="q.st4">Applications</span></div>
+      <div class="stage lift"><span class="k" data-i18n="q.notc">Not counted</span><span class="t" data-i18n="q.st5">Approved</span></div>
+      <div class="stage count lift"><span class="k" data-i18n="q.cnt">Counts toward progress</span><span class="t" data-i18n="q.st6">Activated &amp; validated</span></div>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="shape" style="position:absolute;left:96px;top:580px;width:1728px;height:2px;z-index:1;background:rgba(243,237,228,.14);"></div>
+
+  <div data-object="true" data-object-type="textbox" class="reveal d3" style="position:absolute;left:96px;top:640px;width:1000px;z-index:10;">
+    <p class="serif gradient-text" data-i18n="q.cta" style="margin:0 0 26px;font-size:50px;line-height:1.15;">Be among the first. Register your interest.</p>
+    <form class="interest-form" novalidate>
+      <label for="bg-email2" class="sr-only" data-i18n="form.label">Business email</label>
+      <div class="interest">
+        <input id="bg-email2" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required
+          placeholder="you@yourcompany.com" data-i18n-ph="form.ph" aria-describedby="bg-email2-status" aria-invalid="false">
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" class="btn-blue"><span data-i18n="form.btn">Register interest</span></button>
+      </div>
+      <div id="bg-email2-status" class="form-status" data-status role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" class="reveal d4" style="position:absolute;left:1260px;top:660px;width:564px;z-index:10;">
+    <section class="countdown" aria-labelledby="cd2-title">
+      <p id="cd2-title" class="eyebrow" data-i18n="cd.label" style="margin:0 0 18px;">Launch countdown</p>
+      <div class="mini-cd stagger" dir="ltr">
+        <div><span class="cd-num" data-cd="d">0</span><span class="cd-lbl" data-i18n="cd.d">Days</span></div>
+        <div><span class="cd-num" data-cd="h">00</span><span class="cd-lbl" data-i18n="cd.h">Hours</span></div>
+        <div><span class="cd-num" data-cd="m">00</span><span class="cd-lbl" data-i18n="cd.m">Minutes</span></div>
+        <div><span class="cd-num" data-cd="s">00</span><span class="cd-lbl" data-i18n="cd.s">Seconds</span></div>
+      </div>
+      <div class="cd-note"><span data-cd-note class="is-placeholder">Placeholder date · to be confirmed</span></div>
+      <p class="sr-only" data-cd-live role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:96px;top:1000px;width:1728px;z-index:10;">
+    <p class="footer-note" data-i18n="form.note" style="margin:0;">Registering interest is not a membership application or subscription.</p>
+  </div>
+</div>
+<script src="../assets/bg-config.js"></script>
+<script src="../assets/bg-i18n.js"></script>
+<script src="../assets/bg-core.js"></script>
+<script src="../assets/bg-widgets.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    BG.initCountdown(document.querySelector('.countdown'));
+    BG.initForm(document.querySelector('.interest-form'));
+  });
+</script>
+</body>
+</html>

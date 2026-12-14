@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Businesses.group — Network composition vision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<script>if(window.tailwind){tailwind.config={corePlugins:{preflight:false}};}</script>
+<link rel="stylesheet" href="../assets/bg-theme.css">
+<style>
+  .legend{list-style:none;margin:0;padding:0;display:grid;gap:18px;}
+  .legend li{display:flex;align-items:center;gap:20px;font-size:30px;color:var(--ivory);padding-bottom:16px;border-bottom:1px solid var(--line);}
+  .legend i{width:22px;height:22px;border-radius:6px;flex:none;}
+  .donut-center{text-align:center;}
+  .donut-center .n{font-family:var(--serif);font-size:150px;line-height:1;color:var(--ivory);}
+  html[lang="ar"] .donut-center .n{font-family:var(--sans);font-weight:600;font-size:120px;}
+  .donut-center .l{font-size:28px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+  html[lang="ar"] .donut-center .l{letter-spacing:0;}
+</style>
+</head>
+<body>
+<div class="slide-container" data-screen-label="06 Composition" style="position:relative;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(135deg,#070711 0%,#0B0B18 45%,#17113A 75%,#0A2233 100%);">
+  <div data-object="true" data-object-type="shape" class="orb" style="position:absolute;left:1380px;top:-220px;width:760px;height:760px;z-index:1;border-radius:50%;background:linear-gradient(135deg,#8B5CF6 0%,#6366F1 100%);opacity:.30;"></div>
+  <div data-object="true" data-object-type="shape" class="orb orb-b" style="position:absolute;left:-200px;top:700px;width:560px;height:560px;z-index:1;border-radius:50%;background:linear-gradient(135deg,#06B6D4 0%,#EC4899 100%);opacity:.24;"></div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:96px;top:60px;width:700px;z-index:10;">
+    <div class="wordmark">Businesses<span class="dot">.</span>group</div>
+    <div class="slide-tag" data-i18n="s6">06 / 08 · Composition</div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:1424px;top:66px;width:400px;z-index:10;">
+    <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" class="reveal d1" style="position:absolute;left:96px;top:186px;width:1400px;z-index:10;">
+    <h2 class="h-title" data-i18n="c.title" style="font-size:62px;">The mix of businesses BG aims to connect</h2>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" class="reveal d2" style="position:absolute;left:96px;top:296px;width:1728px;z-index:10;">
+    <span class="tag-illus" data-i18n="c.tag">ILLUSTRATIVE COMPOSITION — NOT MEMBER STATISTICS</span>
+  </div>
+
+  <div data-object="true" data-object-type="chart" class="reveal d3" style="position:absolute;left:160px;top:400px;width:620px;height:620px;z-index:10;">
+    <canvas id="c-comp" class="bg-chart" width="620" height="620" role="img"
+      aria-label="Illustrative doughnut chart with seven equal sector shares. Not member statistics."></canvas>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" style="position:absolute;left:320px;top:620px;width:300px;z-index:10;pointer-events:none;">
+    <div class="donut-center"><div class="n">7</div><div class="l" data-i18n="c.center">sectors</div></div>
+  </div>
+
+  <div data-object="true" data-object-type="textbox" class="reveal d4" style="position:absolute;left:960px;top:410px;width:864px;z-index:10;">
+    <ul class="legend stagger" id="comp-legend"></ul>
+  </div>
+</div>
+<script src="../assets/bg-config.js"></script>
+<script src="../assets/bg-i18n.js"></script>
+<script src="../assets/bg-core.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+  var COLORS = ['#8B5CF6','#6366F1','#06B6D4','#EC4899','#A78BFA','#22D3EE','#F472B6'], chart = null;
+  var sectors = BG_CONFIG.sectors;
+  function legend(){
+    document.getElementById('comp-legend').innerHTML = sectors.map(function(s, i){
+      return '<li><i style="background:' + COLORS[i] + '"></i>' + BG.pick(s) + '</li>'; }).join('');
+  }
+  function draw(){
+    legend();
+    if(!window.Chart){ document.documentElement.classList.add('no-chartjs'); return; }
+    var rtl = BG.lang === 'ar';
+    Chart.defaults.font.family = rtl ? "'Cairo', sans-serif" : "'Instrument Sans', sans-serif";
+    Chart.defaults.font.size = 22;
+    if(chart) chart.destroy();
+    chart = new Chart(document.getElementById('c-comp'), {
+      type: 'doughnut',
+      data: { labels: sectors.map(BG.pick), datasets: [{ data: sectors.map(function(){ return 1; }),
+        backgroundColor: COLORS, borderColor: '#0B0B18', borderWidth: 6, hoverOffset: 18 }] },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '68%',
+        animation: BG.reducedMotion ? false : { animateRotate: true, animateScale: true, duration: 1500, easing: 'easeOutQuart' },
+        plugins: { legend: { display: false },
+          tooltip: { rtl: rtl, padding: 14, bodyFont:{size:22}, callbacks: { label: function(i){ return i.label; } } } } }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', draw);
+  document.addEventListener('bg:lang', draw);
+})();
+</script>
+</body>
+</html>

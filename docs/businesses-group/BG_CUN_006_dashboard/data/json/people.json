@@ -1,0 +1,349 @@
+{
+ "dataset": "people",
+ "title": "Owners & Decision-Makers",
+ "description": "Public professional contacts only",
+ "source_sheet": "02_People",
+ "snapshot_date": "2026-12-13",
+ "count": 11,
+ "columns": [
+  {
+   "key": "person_id",
+   "label": "Person ID"
+  },
+  {
+   "key": "business_id",
+   "label": "Business ID"
+  },
+  {
+   "key": "business_name",
+   "label": "Business name"
+  },
+  {
+   "key": "full_public_name",
+   "label": "Full public name"
+  },
+  {
+   "key": "public_professional_title",
+   "label": "Public professional title"
+  },
+  {
+   "key": "role_category",
+   "label": "Role category"
+  },
+  {
+   "key": "decision_making_authority",
+   "label": "Decision-making authority"
+  },
+  {
+   "key": "relationship_to_company",
+   "label": "Relationship to company"
+  },
+  {
+   "key": "public_bio",
+   "label": "Public bio"
+  },
+  {
+   "key": "public_linkedin",
+   "label": "Public LinkedIn"
+  },
+  {
+   "key": "official_profile_source",
+   "label": "Official profile source"
+  },
+  {
+   "key": "public_professional_email",
+   "label": "Public professional email"
+  },
+  {
+   "key": "public_business_telephone",
+   "label": "Public business telephone"
+  },
+  {
+   "key": "business_contact_page",
+   "label": "Business contact page"
+  },
+  {
+   "key": "best_verified_contact_route",
+   "label": "Best verified contact route"
+  },
+  {
+   "key": "evidence_source",
+   "label": "Evidence source"
+  },
+  {
+   "key": "verification_status",
+   "label": "Verification status"
+  },
+  {
+   "key": "confidence",
+   "label": "Confidence"
+  },
+  {
+   "key": "last_verified",
+   "label": "Last verified"
+  },
+  {
+   "key": "contact_priority",
+   "label": "Contact priority"
+  },
+  {
+   "key": "notes",
+   "label": "Notes"
+  }
+ ],
+ "records": [
+  {
+   "person_id": "P001",
+   "business_id": "B002",
+   "business_name": "TELNET",
+   "full_public_name": "Lotfi Zghal",
+   "public_professional_title": "Named contact for TELNET on an old IT company list",
+   "role_category": "Other",
+   "decision_making_authority": "Unknown",
+   "relationship_to_company": "Historic listed contact",
+   "public_bio": "NOT COLLECTED",
+   "public_linkedin": "NOT FOUND",
+   "official_profile_source": "https://fr.scribd.com/doc/12805454/liste-Des-Entreprises-en-informatique-en-Tunisie",
+   "public_professional_email": "Use business channel",
+   "public_business_telephone": "+216 71 706 922",
+   "business_contact_page": "https://groupe-telnet.com/",
+   "best_verified_contact_route": "Business email/phone of the entity (see 01)",
+   "evidence_source": "https://fr.scribd.com/doc/12805454/liste-Des-Entreprises-en-informatique-en-Tunisie",
+   "verification_status": "UNVERIFIED – outdated list; do not use for outreach until confirmed",
+   "confidence": "Low",
+   "last_verified": "2026-12-13",
+   "contact_priority": "Low",
+   "notes": "Public professional info only. Ownership NOT inferred from title."
+  },
+  {
+   "person_id": "P002",
+   "business_id": "B002",
+   "business_name": "TELNET",
+   "full_public_name": "Majdi Ben Haj Ali",
+   "public_professional_title": "Named contact for TELNET on an old IT company list",
+   "role_category": "Other",
+   "decision_making_authority": "Unknown",
+   "relationship_to_company": "Historic listed contact",
+   "public_bio": "NOT COLLECTED",
+   "public_linkedin": "NOT FOUND",
+   "official_profile_source": "https://fr.scribd.com/doc/12805454/liste-Des-Entreprises-en-informatique-en-Tunisie",
+   "public_professional_email": "Use business channel",
+   "public_business_telephone": "+216 71 706 922",
+   "business_contact_page": "https://groupe-telnet.com/",
+   "best_verified_contact_route": "Business email/phone of the entity (see 01)",
+   "evidence_source": "https://fr.scribd.com/doc/12805454/liste-Des-Entreprises-en-informatique-en-Tunisie",
+   "verification_status": "UNVERIFIED – outdated list",
+   "confidence": "Low",
+   "last_verified": "2026-12-13",
+   "contact_priority": "Low",
+   "notes": "Public professional info only. Ownership NOT inferred from title."
+  },
+  {
+   "person_id": "P003",
+   "business_id": "B006",
+   "business_name": "Al Baraka Assurances",
+   "full_public_name": "Firas Gam",
+   "public_professional_title": "Agency holder named on Al Baraka Assurances agency list",
+   "role_category": "Owner",
+   "decision_making_authority": "Probable",
+   "relationship_to_company": "Agency holder (agent status not verified)",
+   "public_bio": "NOT COLLECTED",
+   "public_linkedin": "NOT FOUND",
+   "official_profile_source": "https://www.albaraka-assurances.com/reseau-agences-albaraka-assurances/",
+   "public_professional_email": "f.gam.tunis@albaraka-assurances.com",
+   "public_business_telephone": "+216 99 10 26 63",
+   "business_contact_page": "https://www.albaraka-assurances.com/reseau-agences-albaraka-assurances/",
+   "best_verified_contact_route": "Business email/phone of the entity (see 01)",
+   "evidence_source": "https://www.albaraka-assurances.com/reseau-agences-albaraka-assurances/",
+   "verification_status": "Verified – name & business email on official list",
+   "confidence": "High",
+   "last_verified": "2026-12-13",
+   "contact_priority": "High",
+   "notes": "Public professional info only. Ownership NOT inferred from title."
+  },
+  {
+   "person_id": "P004",
+   "business_id": "B007",
+   "business_name": "STAR",
+   "full_public_name": "Faten Chouchi",
+   "public_professional_title": "Agency holder named in STAR announcement",
+   "role_category": "Owner",
+   "decision_making_authority": "Probable",
+   "relationship_to_company": "Agency holder",
+   "public_bio": "NOT COLLECTED",
+   "public_linkedin": "NOT FOUND",
+   "official_profile_source": "https://www.facebook.com/StarAssurances/posts/nous-sommes-heureux-de-vous-accueillir-dans-notre-nouvelle-agence-faten-chouchi-/1267410792081113/",
+   "public_professional_email": "Use business channel",
+   "public_business_telephone": "+216 54 171 155 / 90 076 838",
+   "business_contact_page": "https://www.facebook.com/StarAssurances/posts/nous-sommes-heureux-de-vous-accueillir-dans-notre-nouvelle-agence-faten-chouchi-/1267410792081113/",
+   "best_verified_contact_route": "Business email/phone of the entity (see 01)",
+   "evidence_source": "https://www.facebook.com/StarAssurances/posts/nous-sommes-heureux-de-vous-accueillir-dans-notre-nouvelle-agence-faten-chouchi-/1267410792081113/",
+   "verification_status": "Verified – official STAR social page",
+   "confidence": "High",
+   "last_verified": "2026-12-13",
+   "contact_priority": "Medium",
+   "notes": "Public professional info only. Ownership NOT inferred from title."
+  },
+  {
+   "person_id": "P005",
+   "business_id": "B016",
+   "business_name": "Laboratoire d'Analyses médicales Centre Urbain Nord",
+   "full_public_name": "Dr Rania Bouchiba",
+   "public_professional_title": "Biologist (laboratory named after her on maps/directories)",
+   "role_category": "Owner",
+   "decision_making_authority": "Probable",
+   "relationship_to_company": "Laboratory biologist",
+   "public_bio": "NOT COLLECTED",
+   "public_linkedin": "NOT FOUND",
+   "official_profile_source": "https://www.allo-docteur.com.tn/fr/tunis/1309-laboratoire-d-analyse-medical/laboratoire-d-analyse-medical/centre-urbain-nord.html",
+   "public_professional_email": "Use business channel",
+   "public_business_telephone": "+216 71 822 213",
+   "business_contact_page": "https://www.allo-docteur.com.tn/fr/tunis/1309-laboratoire-d-analyse-medical/laboratoire-d-analyse-medical/centre-urbain-nord.html",
+   "best_verified_contact_route": "Business email/phone of the entity (see 01)",
+   "evidence_source": "https://www.allo-docteur.com.tn/fr/tunis/1309-laboratoire-d-analyse-medical/laboratoire-d-analyse-medical/centre-urbain-nord.html",
+   "verification_status": "Probable – directory evidence; ownership not verified",
+   "confidence": "Medium",
+   "last_verified": "2026-12-13",
+   "contact_priority": "Medium",
+   "notes": "Public professional info only. Ownership NOT inferred from title."
+  },
+  {
+   "person_id": "P006",
+   "business_id": "B017",
+   "business_name": "Laboratoire Masmoudi",
+   "full_public_name": "Dr Senda Jeribi Masmoudi",
+   "public_professional_title": "Biologist – laboratory bears her name",
+   "role_category": "Owner",
+   "decision_making_authority": "Probable",
+   "relationship_to_company": "Laboratory biologist",
+   "public_bio": "NOT COLLECTED",
+   "public_linkedin": "NOT FOUND",
+   "official_profile_source": "https://www.laboratoire-masmoudi.com/contact/",
+   "public_professional_email": "Use business channel",
+   "public_business_telephone": "+216 36 402 060 (garde +216 24 111 722)",
+   "business_contact_page": "https://www.laboratoire-masmoudi.com/contact/",
+   "best_verified_contact_route": "Business email/phone of the entity (see 01)",
+   "evidence_source": "https://www.laboratoire-masmoudi.com/contact/",
+   "verification_status": "Probable – official site names lab after her; ownership not verified",
+   "confidence": "High",
+   "last_verified": "2026-12-13",
+   "contact_priority": "Medium",
+   "notes": "Public professional info only. Ownership NOT inferred from title."
+  },
+  {
+   "person_id": "P007",
+   "business_id": "B018",
+   "business_name": "Laboratoire d'analyse médicale Dr Hanene Abid",
+   "full_public_name": "Dr Hanene Abid",
+   "public_professional_title": "Biologist – laboratory bears her name",
+   "role_category": "Owner",
+   "decision_making_authority": "Probable",
+   "relationship_to_company": "Laboratory biologist",
+   "public_bio": "NOT COLLECTED",
+   "public_linkedin": "NOT FOUND",
+   "official_profile_source": "https://www.medecin-online.tn/laboratoire-danalyse-medicale-centre-urbain-hanene-abid/",
+   "public_professional_email": "Use business channel",
+   "public_business_telephone": "+216 70 033 175",
+   "business_contact_page": "https://www.medecin-online.tn/laboratoire-danalyse-medicale-centre-urbain-hanene-abid/",
+   "best_verified_contact_route": "Business email/phone of the entity (see 01)",
+   "evidence_source": "https://www.medecin-online.tn/laboratoire-danalyse-medicale-centre-urbain-hanene-abid/",
+   "verification_status": "Probable – directory",
+   "confidence": "Medium",
+   "last_verified": "2026-12-13",
+   "contact_priority": "Medium",
+   "notes": "Public professional info only. Ownership NOT inferred from title."
+  },
+  {
+   "person_id": "P008",
+   "business_id": "B010",
+   "business_name": "Audit & Consultancy",
+   "full_public_name": "Slim Ouanes",
+   "public_professional_title": "Expert-comptable & commissaire aux comptes (firm brand)",
+   "role_category": "Founder",
+   "decision_making_authority": "Probable",
+   "relationship_to_company": "Firm name/brand holder",
+   "public_bio": "NOT COLLECTED",
+   "public_linkedin": "NOT FOUND",
+   "official_profile_source": "https://www.audit-consultancy.com/qui-sommes-nous.html",
+   "public_professional_email": "Use business channel",
+   "public_business_telephone": "NOT FOUND",
+   "business_contact_page": "https://www.audit-consultancy.com/qui-sommes-nous.html",
+   "best_verified_contact_route": "Business email/phone of the entity (see 01)",
+   "evidence_source": "https://www.audit-consultancy.com/qui-sommes-nous.html",
+   "verification_status": "Probable – brand on official site; founder status not stated explicitly",
+   "confidence": "High",
+   "last_verified": "2026-12-13",
+   "contact_priority": "Medium",
+   "notes": "Public professional info only. Ownership NOT inferred from title."
+  },
+  {
+   "person_id": "P009",
+   "business_id": "B015",
+   "business_name": "Cabinet Wael Ketata (Expert-comptable)",
+   "full_public_name": "Wael Ketata",
+   "public_professional_title": "Expert-comptable (OECT member)",
+   "role_category": "Owner",
+   "decision_making_authority": "Probable",
+   "relationship_to_company": "Registered practitioner",
+   "public_bio": "NOT COLLECTED",
+   "public_linkedin": "NOT FOUND",
+   "official_profile_source": "https://oect.org.tn/annuaire-des-membres-de-lordre-des-experts-comptables-de-tunisie-w/",
+   "public_professional_email": "Use business channel",
+   "public_business_telephone": "NOT FOUND",
+   "business_contact_page": "https://oect.org.tn/annuaire-des-membres-de-lordre-des-experts-comptables-de-tunisie-w/",
+   "best_verified_contact_route": "Business email/phone of the entity (see 01)",
+   "evidence_source": "https://oect.org.tn/annuaire-des-membres-de-lordre-des-experts-comptables-de-tunisie-w/",
+   "verification_status": "Verified – professional register",
+   "confidence": "Medium",
+   "last_verified": "2026-12-13",
+   "contact_priority": "Medium",
+   "notes": "Public professional info only. Ownership NOT inferred from title."
+  },
+  {
+   "person_id": "P010",
+   "business_id": "B029",
+   "business_name": "Ouerfelli Attorneys & Counsels",
+   "full_public_name": "Ahmed Ourfelli",
+   "public_professional_title": "Avocat (directory listing)",
+   "role_category": "Owner",
+   "decision_making_authority": "Probable",
+   "relationship_to_company": "Named practitioner",
+   "public_bio": "NOT COLLECTED",
+   "public_linkedin": "NOT FOUND",
+   "official_profile_source": "https://ween.tn/fiche/ourfelli-ahmed",
+   "public_professional_email": "Use business channel",
+   "public_business_telephone": "+216 70 817 025",
+   "business_contact_page": "https://ween.tn/fiche/ourfelli-ahmed",
+   "best_verified_contact_route": "Business email/phone of the entity (see 01)",
+   "evidence_source": "https://ween.tn/fiche/ourfelli-ahmed",
+   "verification_status": "Probable – directory",
+   "confidence": "Medium",
+   "last_verified": "2026-12-13",
+   "contact_priority": "Medium",
+   "notes": "Public professional info only. Ownership NOT inferred from title."
+  },
+  {
+   "person_id": "P011",
+   "business_id": "B030",
+   "business_name": "Cabinet Maître Meha Ben Abda",
+   "full_public_name": "Meha Ben Abda",
+   "public_professional_title": "Avocate (Maître)",
+   "role_category": "Owner",
+   "decision_making_authority": "Probable",
+   "relationship_to_company": "Named practitioner",
+   "public_bio": "NOT COLLECTED",
+   "public_linkedin": "NOT FOUND",
+   "official_profile_source": "https://www.expat.com/fr/entreprises/134693_cabinet-maitre-meha-ben-abda.html",
+   "public_professional_email": "Use business channel",
+   "public_business_telephone": "NOT FOUND",
+   "business_contact_page": "https://www.expat.com/fr/entreprises/134693_cabinet-maitre-meha-ben-abda.html",
+   "best_verified_contact_route": "Business email/phone of the entity (see 01)",
+   "evidence_source": "https://www.expat.com/fr/entreprises/134693_cabinet-maitre-meha-ben-abda.html",
+   "verification_status": "Probable – directory",
+   "confidence": "Low",
+   "last_verified": "2026-12-13",
+   "contact_priority": "Medium",
+   "notes": "Public professional info only. Ownership NOT inferred from title."
+  }
+ ]
+}

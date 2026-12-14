@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing & Valuation Assumptions (TND) · BG-CUN-006</title><meta name="description" content="CUN Business, Owner & W5D Exchange Intelligence Master Database">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/js/assumptions.js"></script><script src="assets/app.js"></script></head><body>
+<script>
+const ds=getData("assumptions");const main=shell("assumptions.html","Pricing & Valuation Assumptions (TND)","All values ESTIMATED \u2014 edit in the workbook (sheet 11) to re-run valuations");let kp=[],extra="",after=null;
+kp=[];
+main.innerHTML=(kp.length?kpiCards(kp):"")+extra+'<div id="tbl"></div>';dataTable(document.getElementById("tbl"),ds,{"visible": ["assumption_id", "parameter", "value", "basis_label", "source_url"], "perPage": 50, "titleKey": "parameter"});if(after)after();
+</script></body></html>

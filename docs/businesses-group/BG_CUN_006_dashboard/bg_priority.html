@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BG Subscription Priority & Acquisition · BG-CUN-006</title><meta name="description" content="CUN Business, Owner & W5D Exchange Intelligence Master Database">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/js/bg_priority.js"></script><script src="assets/app.js"></script></head><body>
+<script>
+const ds=getData("bg_priority");const main=shell("bg_priority.html","BG Subscription Priority & Acquisition","Transparent 100-point model (20/20/15/15/10/10/10) \u2014 prioritisation, not a prediction of acceptance");let kp=[],extra="",after=null;
+const r=ds.records;const g=k=>r.filter(x=>x.priority_grade_formula===k).length;
+  kp=[["Prospects",r.length],["Grade A+/A",g("A+")+g("A"),"text-emerald-600"],["Grade B",g("B"),"text-sky-600"],["Grade C",g("C"),"text-amber-600"],["Grade D/E",g("D")+g("E")],["Welcome candidates",r.filter(x=>/^Candidate/.test(x.business_tier_welcome_eligibility)).length,"text-indigo-600"]];
+  const topList=[...r].sort((a,b)=>b.priority_score_100_formula-a.priority_score_100_formula).slice(0,15);
+  extra=`<div class="grid lg:grid-cols-3 gap-4">${card("Top 15 prospects — stacked score components",canvas("c1","h-96"),"lg:col-span-2")}${card("Grade distribution",canvas("c2","h-96"))}</div>`;
+  after=()=>{const ks=["s1_strategic_value_20","s2_complementarity_20","s3_quality_maturity_15","s4_exchange_potential_15","s5_decision_maker_access_10","s6_category_uniqueness_fit_10","s7_onboarding_readiness_10"];
+   chart("c1","bar",topList.map(x=>x.business_name.slice(0,22)),ks.map(k=>topList.map(x=>x[k])),{horizontal:true,stacked:true,series:["Strategic","Complementarity","Quality","Exchange","Access","Uniqueness","Readiness"]});
+   const gs=["A+","A","B","C","D","E"];chart("c2","doughnut",gs,gs.map(g));};
+main.innerHTML=(kp.length?kpiCards(kp):"")+extra+'<div id="tbl"></div>';dataTable(document.getElementById("tbl"),ds,{"visible": ["bg_prospect_id", "business_name", "primary_category", "priority_score_100_formula", "priority_grade_formula", "category_uniqueness_in_cun_dataset_formula", "business_tier_welcome_eligibility", "reciprocal_exchange_potential", "acquisition_status"], "filters": ["priority_grade_formula", "business_tier_welcome_eligibility", "reciprocal_exchange_potential", "acquisition_status"], "badges": ["priority_grade_formula", "business_tier_welcome_eligibility", "reciprocal_exchange_potential"], "titleKey": "business_name"});if(after)after();
+</script></body></html>

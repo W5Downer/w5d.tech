@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON Data · BG-CUN-006</title><meta name="description" content="CUN Business, Owner & W5D Exchange Intelligence Master Database">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data/js/dashboard.js"></script><script src="assets/app.js"></script></head><body>
+<script>
+
+const main=shell("data.html","JSON Data Files / Reuse API","Every sheet exported as standalone JSON (data/json) plus a script mirror (data/js) for offline file:// use");
+const files=[["manifest","Index of all datasets"],["businesses","01 Master register"],["people","02 Decision-makers"],["website_audit","03 Website audit"],["bg_priority","04 BG priority"],["w5d_opportunities","05 W5D opportunities"],["w5d_exchange","06 Exchange value + totals + scenarios"],["buildings","07 Buildings"],["sources","08 Sources log"],["pipeline","09 Acquisition pipeline"],["dashboard","10 Dashboard KPIs"],["assumptions","11 Pricing assumptions"],["research_log","12 Research log"]];
+main.innerHTML=card("Files",`<div class="overflow-x-auto"><table class="min-w-full text-sm"><thead class="text-[11px] uppercase text-slate-500 text-left"><tr><th class="py-2">Dataset</th><th>Content</th><th>JSON</th><th>JS mirror</th></tr></thead><tbody>${files.map(([k,d])=>`<tr class="border-t"><td class="py-2 font-mono text-xs">${k}</td><td>${d}</td><td><a class="text-indigo-600 hover:underline" href="data/json/${k}.json" download>data/json/${k}.json</a></td><td>${k==="manifest"?"—":`<span class="font-mono text-xs text-slate-500">data/js/${k}.js</span>`}</td></tr>`).join("")}</tbody></table></div>`)+
+card("Schema","<p class='text-sm text-slate-600 mb-2'>Each dataset file follows the same envelope:</p><pre class='bg-slate-900 text-slate-100 rounded-lg p-4 text-xs overflow-x-auto'>{\n  \"dataset\": \"businesses\",\n  \"title\": \"Master Business Register\",\n  \"source_sheet\": \"01_Master_Register\",\n  \"snapshot_date\": \"2026-12-13\",\n  \"count\": 63,\n  \"columns\": [{\"key\": \"business_id\", \"label\": \"Business ID\"}, ...],\n  \"records\": [{\"business_id\": \"B001\", ...}, ...]\n}</pre><p class='text-xs text-slate-500 mt-2'>Relational keys: business_id (B###), person_id (P###), website_audit_id (W###), bg_prospect_id (BGP-###), opportunity_id (OPP-###), exchange_id (EXC-###), building_id (L##), source_id (S###).</p>")+
+card("Reuse examples",`<pre class='bg-slate-900 text-slate-100 rounded-lg p-4 text-xs overflow-x-auto'>// Browser / Node 18+
+const res = await fetch("data/json/businesses.json");
+const { records } = await res.json();
+const highFit = records.filter(r => r.initial_bg_membership_suitability === "High");
+
+# Python
+import json
+biz = json.load(open("data/json/businesses.json", encoding="utf-8"))["records"]
+opps = json.load(open("data/json/w5d_opportunities.json", encoding="utf-8"))["records"]
+by_id = {b["business_id"]: b for b in biz}
+for o in opps: print(o["opportunity_id"], by_id[o["business_id"]]["french_name"])</pre>`);
+</script></body></html>

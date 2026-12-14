@@ -1,0 +1,309 @@
+{
+ "dataset": "dashboard",
+ "title": "Executive Dashboard",
+ "snapshot_date": "2026-12-13",
+ "kpis": {
+  "CUN MARKET COVERAGE": [
+   {
+    "label": "Total businesses discovered",
+    "value": 63
+   },
+   {
+    "label": "Businesses with verified location (official/register/institutional)",
+    "value": 40
+   },
+   {
+    "label": "Businesses with confirmed CUN address (incl. directory)",
+    "value": 62
+   },
+   {
+    "label": "Businesses with ≥1 public decision-maker",
+    "value": 10
+   },
+   {
+    "label": "Businesses with website",
+    "value": 40
+   },
+   {
+    "label": "Businesses without website",
+    "value": 23
+   },
+   {
+    "label": "Websites inaccessible in test",
+    "value": 3
+   },
+   {
+    "label": "Websites with measured PageSpeed",
+    "value": 0
+   },
+   {
+    "label": "Buildings identified",
+    "value": 28
+   },
+   {
+    "label": "Research completeness (verified ÷ discovered)",
+    "value": 0.6349
+   }
+  ],
+  "BG ACQUISITION": [
+   {
+    "label": "Grade A+/A prospects",
+    "value": 0
+   },
+   {
+    "label": "Grade B prospects",
+    "value": 12
+   },
+   {
+    "label": "Grade C prospects",
+    "value": 16
+   },
+   {
+    "label": "Grade D/E prospects",
+    "value": 35
+   },
+   {
+    "label": "Unique primary categories in dataset",
+    "value": 45
+   },
+   {
+    "label": "Primary categories already allocated",
+    "value": 0
+   },
+   {
+    "label": "Business-tier welcome candidates",
+    "value": 42
+   },
+   {
+    "label": "Invitations sent",
+    "value": 0
+   },
+   {
+    "label": "Approved members",
+    "value": 0
+   },
+   {
+    "label": "Activated members",
+    "value": 0
+   },
+   {
+    "label": "Prospects in Qualification stage",
+    "value": 40
+   },
+   {
+    "label": "Prospects still in Verification",
+    "value": 23
+   }
+  ],
+  "WEBSITE OPPORTUNITIES": [
+   {
+    "label": "Websites below 92 mobile PSI (measured)",
+    "value": 0
+   },
+   {
+    "label": "Websites with detected deficiencies",
+    "value": 15
+   },
+   {
+    "label": "Slow fetch > 4 s",
+    "value": 3
+   },
+   {
+    "label": "Missing mobile viewport",
+    "value": 1
+   },
+   {
+    "label": "Businesses with no website",
+    "value": 23
+   }
+  ],
+  "W5D COMMERCIAL OPPORTUNITIES (TND, ESTIMATED)": [
+   {
+    "label": "Total identified opportunities",
+    "value": 20
+   },
+   {
+    "label": "High-priority opportunities",
+    "value": 4
+   },
+   {
+    "label": "Web & Performance opportunities",
+    "value": 14
+   },
+   {
+    "label": "IT Infrastructure opportunities",
+    "value": 3
+   },
+   {
+    "label": "Digital Business / BizDev opportunities",
+    "value": 3
+   },
+   {
+    "label": "Estimated W5D service value",
+    "value": 48050
+   },
+   {
+    "label": "Estimated W5D delivery cost",
+    "value": 28830
+   },
+   {
+    "label": "Proposed cash revenue",
+    "value": 9700
+   },
+   {
+    "label": "Estimated non-cash consideration",
+    "value": 38350
+   },
+   {
+    "label": "Estimated total consideration",
+    "value": 48050
+   },
+   {
+    "label": "Gross contribution before overhead & tax",
+    "value": 19220
+   },
+   {
+    "label": "Opportunities awaiting commercial validation",
+    "value": 20
+   }
+  ]
+ },
+ "by_sector": [
+  {
+   "label": "Education & Training",
+   "value": 5
+  },
+  {
+   "label": "Energy & Technical Services",
+   "value": 1
+  },
+  {
+   "label": "Engineering & Architecture",
+   "value": 3
+  },
+  {
+   "label": "Finance & Insurance",
+   "value": 6
+  },
+  {
+   "label": "Healthcare",
+   "value": 4
+  },
+  {
+   "label": "Hospitality",
+   "value": 4
+  },
+  {
+   "label": "Industry & Manufacturing",
+   "value": 1
+  },
+  {
+   "label": "Legal",
+   "value": 4
+  },
+  {
+   "label": "Marketing & Media",
+   "value": 4
+  },
+  {
+   "label": "Professional Services",
+   "value": 11
+  },
+  {
+   "label": "Public Institution",
+   "value": 1
+  },
+  {
+   "label": "Real Estate & Construction",
+   "value": 6
+  },
+  {
+   "label": "Technology & Telecommunications",
+   "value": 13
+  }
+ ],
+ "by_stage": [
+  {
+   "label": "Discovery",
+   "value": 0
+  },
+  {
+   "label": "Registration",
+   "value": 0
+  },
+  {
+   "label": "Verification",
+   "value": 23
+  },
+  {
+   "label": "Classification",
+   "value": 0
+  },
+  {
+   "label": "Qualification",
+   "value": 40
+  },
+  {
+   "label": "Prioritization",
+   "value": 0
+  },
+  {
+   "label": "Category Allocation",
+   "value": 0
+  },
+  {
+   "label": "Invitation",
+   "value": 0
+  },
+  {
+   "label": "Engagement",
+   "value": 0
+  },
+  {
+   "label": "Application",
+   "value": 0
+  },
+  {
+   "label": "Approval",
+   "value": 0
+  },
+  {
+   "label": "Activation",
+   "value": 0
+  }
+ ],
+ "top_buildings": [
+  {
+   "label": "Immeuble Golden Tower(s)",
+   "value": 5
+  },
+  {
+   "label": "Immeuble Le Cercle des Bureaux",
+   "value": 4
+  },
+  {
+   "label": "Immeuble Le Palace",
+   "value": 4
+  },
+  {
+   "label": "Immeuble Le Coral",
+   "value": 3
+  },
+  {
+   "label": "International City Center (ICC)",
+   "value": 3
+  },
+  {
+   "label": "Immeuble Tamayouz",
+   "value": 2
+  },
+  {
+   "label": "Tour des Bureaux",
+   "value": 2
+  },
+  {
+   "label": "Immeuble New Tower",
+   "value": 2
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "businesses-group-prelaunch",
+  "private": true,
+  "description": "Builds bg.css for the Businesses.group pre-launch page (W5D OS).",
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.js -i input.css -o ../bg.css --minify",
+    "watch": "tailwindcss -c tailwind.config.js -i input.css -o ../bg.css --watch"
+  },
+  "devDependencies": { "tailwindcss": "3.4.17" }
+}
